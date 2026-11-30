@@ -1,0 +1,47 @@
+{
+  "prime": 13,
+  "parameters": {
+    "xi": 4,
+    "delta": 9,
+    "K": 1
+  },
+  "curve_coordinate": "K=1+t",
+  "precision": 13,
+  "point": [
+    10,
+    8,
+    7,
+    9,
+    4,
+    10,
+    2,
+    1
+  ],
+  "omega_first_coefficients": [
+    0,
+    1,
+    4,
+    1,
+    6,
+    1,
+    10,
+    6
+  ],
+  "coefficient_t_to_p_minus_1": 5,
+  "D_K_to_p_minus_1_of_omega_coefficient_at_point": 8,
+  "specialized_function_field_exactness": "NONEXACT",
+  "generic_characteristic_p_component_exactness": "NONEXACT",
+  "checks": {
+    "implicit_curve_equations_mod_t_to_p": "PASS",
+    "series_matrix_inverses": "PASS",
+    "volume_density_at_center": "PASS",
+    "full_series_volume_coordinate_identity": "PASS",
+    "full_series_source_binding": "PASS",
+    "independent_endpoint_divergence_all_coefficients": "PASS",
+    "exact_derivative_sanity": "PASS",
+    "logarithmic_sanity": "PASS"
+  },
+  "series_sha256": "8543121a5875c594cfdd0b79c72d7a44be857c616a49eeea1381b5885a501a3d",
+  "elapsed_seconds": 1.231,
+  "scope": "A nonzero coefficient obstructs exactness on the specialized curve component and on the dominating characteristic-p incidence component through this etale point: D_K^p=0, but D_K^(p-1)(omega/dK) is nonzero here. A zero coefficient is inconclusive for this point test. No characteristic-zero or target-certificate verdict follows."
+}
