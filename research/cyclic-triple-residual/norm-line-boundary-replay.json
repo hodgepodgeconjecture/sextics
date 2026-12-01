@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-01",
+  "checks": [
+    {
+      "script": "norm_line_boundary_audit.py",
+      "source_sha256": "68d90741b68560dd663181a6bfbf4fd1f0af1d465ee6c8c76b2c8e1426604a67",
+      "report": "norm-line-boundary-audit.json",
+      "report_sha256": "8a184577c782b212081ab313b30b1a3536e3b4ea4317522eebcec334d6fab016",
+      "result": "PASS; exact report replay",
+      "seconds": 1.6
+    },
+    {
+      "script": "norm_line_rank5_boundary.py",
+      "source_sha256": "acfd78a662cbe728fbbd7e4c7c9779dfbeb3ece77f16d2258506b29f1378704c",
+      "report": "norm-line-rank5-boundary.json",
+      "report_sha256": "84d98291a3b3903a6c3d4f68813e5c0a8e88d7fa866029c7912d2b888ba4066d",
+      "result": "PASS; exact report replay",
+      "seconds": 1.421
+    }
+  ],
+  "scope": "Symbolic audit replay only; no new Lean proof or target verification."
+}
