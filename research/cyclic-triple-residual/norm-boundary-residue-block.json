@@ -1,0 +1,331 @@
+{
+  "protected_target_sha256": "79ca990e5f76fc799a64081cc8b610e51b4a7b1b27843e33f1456ac01c85d41d",
+  "ambient_coordinate_jacobian": "2*epsilon**124",
+  "norm_incidence_order_sum": 138,
+  "canonical_base_volume_order": -14,
+  "relative_elliptic_differential_order": -3,
+  "canonical_three_form_order": -17,
+  "epsilon16_residue_density": "-343/(40500*E**2*V**6*r**10 + 40500*E*V**6*r**11)",
+  "basic_numerators": [
+    "U2*c0^3*p0^9",
+    "U2*e*c0*p0^10"
+  ],
+  "basic_residue_constant_mod_V3_minus_1": "-49/(24300*V**2*r**10)",
+  "basic_residue_forms": [
+    "dE wedge dx/y",
+    "E*dE wedge dx/y"
+  ],
+  "degree14_sections": [
+    {
+      "basis": 0,
+      "r_power": 0,
+      "V_power": 0,
+      "p0_padding": 9,
+      "total_L_degree": 14,
+      "local_residue": "constant*r^i*V^j*E^basis*dE wedge dx/y"
+    },
+    {
+      "basis": 0,
+      "r_power": 0,
+      "V_power": 1,
+      "p0_padding": 7,
+      "total_L_degree": 14,
+      "local_residue": "constant*r^i*V^j*E^basis*dE wedge dx/y"
+    },
+    {
+      "basis": 0,
+      "r_power": 0,
+      "V_power": 2,
+      "p0_padding": 5,
+      "total_L_degree": 14,
+      "local_residue": "constant*r^i*V^j*E^basis*dE wedge dx/y"
+    },
+    {
+      "basis": 0,
+      "r_power": 1,
+      "V_power": 0,
+      "p0_padding": 8,
+      "total_L_degree": 14,
+      "local_residue": "constant*r^i*V^j*E^basis*dE wedge dx/y"
+    },
+    {
+      "basis": 0,
+      "r_power": 1,
+      "V_power": 1,
+      "p0_padding": 6,
+      "total_L_degree": 14,
+      "local_residue": "constant*r^i*V^j*E^basis*dE wedge dx/y"
+    },
+    {
+      "basis": 0,
+      "r_power": 1,
+      "V_power": 2,
+      "p0_padding": 4,
+      "total_L_degree": 14,
+      "local_residue": "constant*r^i*V^j*E^basis*dE wedge dx/y"
+    },
+    {
+      "basis": 0,
+      "r_power": 2,
+      "V_power": 0,
+      "p0_padding": 7,
+      "total_L_degree": 14,
+      "local_residue": "constant*r^i*V^j*E^basis*dE wedge dx/y"
+    },
+    {
+      "basis": 0,
+      "r_power": 2,
+      "V_power": 1,
+      "p0_padding": 5,
+      "total_L_degree": 14,
+      "local_residue": "constant*r^i*V^j*E^basis*dE wedge dx/y"
+    },
+    {
+      "basis": 0,
+      "r_power": 2,
+      "V_power": 2,
+      "p0_padding": 3,
+      "total_L_degree": 14,
+      "local_residue": "constant*r^i*V^j*E^basis*dE wedge dx/y"
+    },
+    {
+      "basis": 0,
+      "r_power": 3,
+      "V_power": 0,
+      "p0_padding": 6,
+      "total_L_degree": 14,
+      "local_residue": "constant*r^i*V^j*E^basis*dE wedge dx/y"
+    },
+    {
+      "basis": 0,
+      "r_power": 3,
+      "V_power": 1,
+      "p0_padding": 4,
+      "total_L_degree": 14,
+      "local_residue": "constant*r^i*V^j*E^basis*dE wedge dx/y"
+    },
+    {
+      "basis": 0,
+      "r_power": 3,
+      "V_power": 2,
+      "p0_padding": 2,
+      "total_L_degree": 14,
+      "local_residue": "constant*r^i*V^j*E^basis*dE wedge dx/y"
+    },
+    {
+      "basis": 0,
+      "r_power": 4,
+      "V_power": 0,
+      "p0_padding": 5,
+      "total_L_degree": 14,
+      "local_residue": "constant*r^i*V^j*E^basis*dE wedge dx/y"
+    },
+    {
+      "basis": 0,
+      "r_power": 4,
+      "V_power": 1,
+      "p0_padding": 3,
+      "total_L_degree": 14,
+      "local_residue": "constant*r^i*V^j*E^basis*dE wedge dx/y"
+    },
+    {
+      "basis": 0,
+      "r_power": 4,
+      "V_power": 2,
+      "p0_padding": 1,
+      "total_L_degree": 14,
+      "local_residue": "constant*r^i*V^j*E^basis*dE wedge dx/y"
+    },
+    {
+      "basis": 0,
+      "r_power": 5,
+      "V_power": 0,
+      "p0_padding": 4,
+      "total_L_degree": 14,
+      "local_residue": "constant*r^i*V^j*E^basis*dE wedge dx/y"
+    },
+    {
+      "basis": 0,
+      "r_power": 5,
+      "V_power": 1,
+      "p0_padding": 2,
+      "total_L_degree": 14,
+      "local_residue": "constant*r^i*V^j*E^basis*dE wedge dx/y"
+    },
+    {
+      "basis": 0,
+      "r_power": 5,
+      "V_power": 2,
+      "p0_padding": 0,
+      "total_L_degree": 14,
+      "local_residue": "constant*r^i*V^j*E^basis*dE wedge dx/y"
+    },
+    {
+      "basis": 1,
+      "r_power": 0,
+      "V_power": 0,
+      "p0_padding": 10,
+      "total_L_degree": 14,
+      "local_residue": "constant*r^i*V^j*E^basis*dE wedge dx/y"
+    },
+    {
+      "basis": 1,
+      "r_power": 0,
+      "V_power": 1,
+      "p0_padding": 8,
+      "total_L_degree": 14,
+      "local_residue": "constant*r^i*V^j*E^basis*dE wedge dx/y"
+    },
+    {
+      "basis": 1,
+      "r_power": 0,
+      "V_power": 2,
+      "p0_padding": 6,
+      "total_L_degree": 14,
+      "local_residue": "constant*r^i*V^j*E^basis*dE wedge dx/y"
+    },
+    {
+      "basis": 1,
+      "r_power": 1,
+      "V_power": 0,
+      "p0_padding": 9,
+      "total_L_degree": 14,
+      "local_residue": "constant*r^i*V^j*E^basis*dE wedge dx/y"
+    },
+    {
+      "basis": 1,
+      "r_power": 1,
+      "V_power": 1,
+      "p0_padding": 7,
+      "total_L_degree": 14,
+      "local_residue": "constant*r^i*V^j*E^basis*dE wedge dx/y"
+    },
+    {
+      "basis": 1,
+      "r_power": 1,
+      "V_power": 2,
+      "p0_padding": 5,
+      "total_L_degree": 14,
+      "local_residue": "constant*r^i*V^j*E^basis*dE wedge dx/y"
+    },
+    {
+      "basis": 1,
+      "r_power": 2,
+      "V_power": 0,
+      "p0_padding": 8,
+      "total_L_degree": 14,
+      "local_residue": "constant*r^i*V^j*E^basis*dE wedge dx/y"
+    },
+    {
+      "basis": 1,
+      "r_power": 2,
+      "V_power": 1,
+      "p0_padding": 6,
+      "total_L_degree": 14,
+      "local_residue": "constant*r^i*V^j*E^basis*dE wedge dx/y"
+    },
+    {
+      "basis": 1,
+      "r_power": 2,
+      "V_power": 2,
+      "p0_padding": 4,
+      "total_L_degree": 14,
+      "local_residue": "constant*r^i*V^j*E^basis*dE wedge dx/y"
+    },
+    {
+      "basis": 1,
+      "r_power": 3,
+      "V_power": 0,
+      "p0_padding": 7,
+      "total_L_degree": 14,
+      "local_residue": "constant*r^i*V^j*E^basis*dE wedge dx/y"
+    },
+    {
+      "basis": 1,
+      "r_power": 3,
+      "V_power": 1,
+      "p0_padding": 5,
+      "total_L_degree": 14,
+      "local_residue": "constant*r^i*V^j*E^basis*dE wedge dx/y"
+    },
+    {
+      "basis": 1,
+      "r_power": 3,
+      "V_power": 2,
+      "p0_padding": 3,
+      "total_L_degree": 14,
+      "local_residue": "constant*r^i*V^j*E^basis*dE wedge dx/y"
+    },
+    {
+      "basis": 1,
+      "r_power": 4,
+      "V_power": 0,
+      "p0_padding": 6,
+      "total_L_degree": 14,
+      "local_residue": "constant*r^i*V^j*E^basis*dE wedge dx/y"
+    },
+    {
+      "basis": 1,
+      "r_power": 4,
+      "V_power": 1,
+      "p0_padding": 4,
+      "total_L_degree": 14,
+      "local_residue": "constant*r^i*V^j*E^basis*dE wedge dx/y"
+    },
+    {
+      "basis": 1,
+      "r_power": 4,
+      "V_power": 2,
+      "p0_padding": 2,
+      "total_L_degree": 14,
+      "local_residue": "constant*r^i*V^j*E^basis*dE wedge dx/y"
+    },
+    {
+      "basis": 1,
+      "r_power": 5,
+      "V_power": 0,
+      "p0_padding": 5,
+      "total_L_degree": 14,
+      "local_residue": "constant*r^i*V^j*E^basis*dE wedge dx/y"
+    },
+    {
+      "basis": 1,
+      "r_power": 5,
+      "V_power": 1,
+      "p0_padding": 3,
+      "total_L_degree": 14,
+      "local_residue": "constant*r^i*V^j*E^basis*dE wedge dx/y"
+    },
+    {
+      "basis": 1,
+      "r_power": 5,
+      "V_power": 2,
+      "p0_padding": 1,
+      "total_L_degree": 14,
+      "local_residue": "constant*r^i*V^j*E^basis*dE wedge dx/y"
+    }
+  ],
+  "matrix_check": {
+    "prime": 13,
+    "sixth_roots_of_minus_one": [
+      2,
+      5,
+      6,
+      7,
+      8,
+      11
+    ],
+    "cube_roots_of_one": [
+      1,
+      3,
+      9
+    ],
+    "block_order": 18,
+    "block_determinant": 1,
+    "full_order": 36,
+    "full_determinant": 1
+  },
+  "characteristic_zero_reason": "Two Vandermonde tensor-product blocks, with nonzero row scalars.",
+  "checks": "PASS: volume order, differential conversion, degree-14 numerators, full residue-block rank",
+  "scope": "Prescribes local residues at the 18 displayed pg=2 surfaces. Other poles and residues of these global rational three-forms are uncontrolled. This does not yet prove that the forms fail to extend globally, or prove any target Gysin statement."
+}

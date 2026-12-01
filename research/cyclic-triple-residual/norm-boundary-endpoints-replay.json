@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-01",
+  "checks": [
+    {
+      "script": "norm_boundary_zero_endpoint.py",
+      "source_sha256": "fd16e4d677442ea8d9145f42a3ccd23137a1983829c4960956ecd9a0100b3db3",
+      "report_sha256": "e86df40b53e090f54837f1cd10577decd137f83bac08e76c41227e319c9fecd7",
+      "result": "PASS; exact replay",
+      "seconds": 0.852
+    },
+    {
+      "script": "norm_boundary_infinity_surface.py",
+      "source_sha256": "fab1143b1bd88c80455e4650143e8b6f2ae619ac54a2dc768dd024cfdb55f31a",
+      "report_sha256": "0a2093708c747d55bf575b514366ee8326278b66af6905dd2c4ed159a545227a",
+      "result": "PASS; exact replay",
+      "seconds": 1.076
+    }
+  ],
+  "scope": "Endpoint algebra and exceptional-surface audit only. No global Gysin result or Lean target certificate."
+}
