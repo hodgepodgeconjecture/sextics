@@ -1,0 +1,95 @@
+{
+  "status": "PASS",
+  "equation_reduction": {
+    "normal_equation_decomposition": "PASS",
+    "cleared_divergence_decomposition": "PASS",
+    "source_scales": [
+      7,
+      98
+    ],
+    "method": "Exact identities with arbitrary functions B,C7,D,U_i,V_i."
+  },
+  "minor_replays": [
+    {
+      "support": "H01",
+      "order": 551,
+      "prime": 13,
+      "determinant": 12,
+      "status": "PASS",
+      "elapsed_seconds": 0.315
+    },
+    {
+      "support": "H02",
+      "order": 548,
+      "prime": 13,
+      "determinant": 5,
+      "status": "PASS",
+      "elapsed_seconds": 0.166
+    },
+    {
+      "support": "H03",
+      "order": 548,
+      "prime": 13,
+      "determinant": 3,
+      "status": "PASS",
+      "elapsed_seconds": 0.162
+    },
+    {
+      "support": "H04",
+      "order": 574,
+      "prime": 13,
+      "determinant": 11,
+      "status": "PASS",
+      "elapsed_seconds": 0.147
+    },
+    {
+      "support": "H12",
+      "order": 574,
+      "prime": 13,
+      "determinant": 9,
+      "status": "PASS",
+      "elapsed_seconds": 0.161
+    },
+    {
+      "support": "H13",
+      "order": 574,
+      "prime": 13,
+      "determinant": 2,
+      "status": "PASS",
+      "elapsed_seconds": 0.156
+    },
+    {
+      "support": "H14",
+      "order": 549,
+      "prime": 13,
+      "determinant": 4,
+      "status": "PASS",
+      "elapsed_seconds": 0.142
+    },
+    {
+      "support": "H23",
+      "order": 579,
+      "prime": 13,
+      "determinant": 9,
+      "status": "PASS",
+      "elapsed_seconds": 0.152
+    },
+    {
+      "support": "H24",
+      "order": 550,
+      "prime": 13,
+      "determinant": 1,
+      "status": "PASS",
+      "elapsed_seconds": 0.146
+    },
+    {
+      "support": "H34",
+      "order": 550,
+      "prime": 13,
+      "determinant": 12,
+      "status": "PASS",
+      "elapsed_seconds": 0.149
+    }
+  ],
+  "seconds": 1.825
+}
