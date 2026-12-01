@@ -1,0 +1,94 @@
+{
+  "prime": 13,
+  "normalized_hessian": [
+    "-1587/12170",
+    "621/6085",
+    "2921/6085"
+  ],
+  "hessian_to_old_minor_ratio": "48680/23",
+  "exact_gradient_relation": [
+    "173/12170",
+    "-117/6085"
+  ],
+  "covariance_checks": {
+    "tested_points": 2,
+    "group_elements": 18,
+    "checked_transformations": 36,
+    "polynomial_density_character": "det(g)^17 = det(g)^(-1)",
+    "normal_projection_covariance": "PASS",
+    "scope": "Exact finite-field checks supporting the natural-operator derivation."
+  },
+  "representation_change_mod_13": [
+    [
+      1,
+      1
+    ],
+    [
+      4,
+      2
+    ]
+  ],
+  "seed": [
+    1,
+    0,
+    0,
+    1,
+    1,
+    8,
+    4,
+    10,
+    2,
+    7
+  ],
+  "jet_degree": 26,
+  "checked_incidence_jet_degree": 27,
+  "candidate": "U=Pi_h*l; l equivariant, polynomial coefficients",
+  "plucker_rows": null,
+  "target_diagonal_character": true,
+  "coefficient_degrees": [
+    1,
+    4,
+    7
+  ],
+  "coefficients_by_degree": {
+    "1": 4,
+    "4": 218,
+    "7": 3232
+  },
+  "unknowns": 3454,
+  "equations": 3654,
+  "coefficient_rank": 3426,
+  "augmented_rank": 3427,
+  "modular_nullity": 28,
+  "source_seed_value": 2,
+  "matrix_sha256": "d805af0f65f54c556fa9b45b299919e2f56125704370cd2a2000ae5a0fc5f346",
+  "checks": {
+    "protected_target_binding": "PASS",
+    "all_incidence_jet_equations": "PASS",
+    "normal_operator_JL_PI": "PASS",
+    "all_projection_columns_tangent": "PASS",
+    "all_18_matrices_fix_the_binary_cubic": "PASS",
+    "source_uses_full_deformation_of_P_over_m": "PASS"
+  },
+  "independent_product_rule_checks": [
+    [
+      0,
+      74
+    ],
+    [
+      1,
+      249
+    ],
+    [
+      3,
+      249
+    ],
+    [
+      4,
+      5
+    ]
+  ],
+  "seconds": 373.133,
+  "scope": "A bounded equivariant current family, not all rational currents.",
+  "conclusion": "Modular inconsistency only; nullity needs an exact characteristic-zero upper-rank bound."
+}
