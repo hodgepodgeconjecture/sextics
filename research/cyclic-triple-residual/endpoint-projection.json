@@ -1,0 +1,103 @@
+{
+  "coefficient_field": "Q(xi,delta)",
+  "curve_coordinate": "K",
+  "unknowns": [
+    "a",
+    "b",
+    "c",
+    "d",
+    "e",
+    "f",
+    "L",
+    "z"
+  ],
+  "equations": [
+    "7*K**6 + 5*K**3*z + 7*L**6 + 7*xi**6 + 7*z**2 + 7",
+    "42*K**5*b + 5*K**3*d + 5*K**3*xi + 5*K**2*L**2*xi + 15*K**2*b*z + 5*K*L*z + 42*L**5*c + 42*a*xi**5 + 14*d*z + 5*xi*z",
+    "105*K**4*b**2 + 5*K**3*a + 5*K**3*e + 5*K**2*L**2*a + 10*K**2*L*c*xi + 15*K**2*b*d + 15*K**2*b*xi + 10*K*L**2*b*xi + 5*K*L*d + 15*K*b**2*z + 5*K*c*z + 105*L**4*c**2 + 5*L*b*z + 105*a**2*xi**4 + 5*a*z + 7*d**2 + 5*d*xi + 14*e*z",
+    "140*K**3*b**3 + 5*K**3*f + 10*K**2*L*a*c + 15*K**2*a*b + 15*K**2*b*e + 5*K**2*c**2*xi + 10*K*L**2*a*b + 20*K*L*b*c*xi + 5*K*L*e + 5*K*L + 15*K*b**2*d + 15*K*b**2*xi + 5*K*c*d + 140*L**3*c**3 + 5*L**2*b**2*xi + 5*L*b*d + 140*a**3*xi**3 + 5*a*d + 5*b**3*z + 5*b*c*z + 14*d*e + 5*e*xi + 14*f*z",
+    "5*K**2*a*c**2 + 105*K**2*b**4 + 15*K**2*b*f + 20*K*L*a*b*c + 5*K*L*f + 15*K*a*b**2 + 15*K*b**2*e + 10*K*b*c**2*xi + 5*K*c*e + 5*K*c + 5*L**2*a*b**2 + 105*L**2*c**4 + 10*L*b**2*c*xi + 5*L*b*e + 5*L*b + 105*a**4*xi**2 + 5*a*e + 5*b**3*d + 5*b**3*xi + 5*b*c*d + 14*d*f + 7*e**2 + 5*f*xi",
+    "10*K*a*b*c**2 + 42*K*b**5 + 15*K*b**2*f + 5*K*c*f + 10*L*a*b**2*c + 5*L*b*f + 42*L*c**5 + 42*a**5*xi + 5*a*b**3 + 5*a*f + 5*b**3*e + 5*b**2*c**2*xi + 5*b*c*e + 5*b*c + 14*e*f",
+    "7*a**6 + 5*a*b**2*c**2 + 7*b**6 + 5*b**3*f + 5*b*c*f + 7*c**6 + 7*f**2 + 7",
+    "-4*d**3*f + d**2*e**2 + 18*d*e*f*z - delta - 4*e**3*z - 27*f**2*z**2"
+  ],
+  "source_vector": [
+    "7*K**3*xi**3",
+    "21*K**3*a*xi**2 + 21*K**2*b*xi**3",
+    "21*K**3*a**2*xi + 63*K**2*a*b*xi**2 + 21*K*b**2*xi**3",
+    "7*K**3*a**3 + 63*K**2*a**2*b*xi + 63*K*a*b**2*xi**2 + 7*b**3*xi**3",
+    "21*K**2*a**3*b + 63*K*a**2*b**2*xi + 21*a*b**3*xi**2",
+    "21*K*a**3*b**2 + 21*a**2*b**3*xi",
+    "7*a**3*b**3"
+  ],
+  "volume": "rho_K=-det(T)/det(J)",
+  "omega_K": "rho_K*K^3/(2*xi^3)-D_xi(rho_K*K^3/(6*xi^2))-D_delta(-S/det(J)), multiplied by dK",
+  "exact_transition": "V_K=V_beta+hW with h=-rho_K*V_beta(K); omega_K=omega_beta-dh. Thus g_K=g_beta-h.",
+  "binding": {
+    "prime": 1009,
+    "parameters": {
+      "xi": 1,
+      "delta": 469,
+      "K": 1
+    },
+    "unknown_values": [
+      100,
+      474,
+      850,
+      196,
+      649,
+      785,
+      2,
+      804
+    ],
+    "J_determinant": 890,
+    "T_determinant": 265,
+    "volume_density": 901,
+    "beta_K": 357,
+    "motion_transition_h": 187,
+    "checks": {
+      "curve_equations": "PASS",
+      "unit_projection_Jacobian": "PASS",
+      "negative_T_over_J_volume": "PASS",
+      "beta_to_K_volume_transition": "PASS",
+      "actual_source_binding": "PASS",
+      "motion_K_component_cancellation": "PASS"
+    },
+    "scope": "Exact modular binding for a nonempty projection chart; not a global exactness test."
+  },
+  "degree_bounds": {
+    "J_degree_bound": 32,
+    "T_degree_bound": 24,
+    "S_degree_bound": 32,
+    "source_numerator_degree_bounds": [
+      27,
+      32
+    ],
+    "implicit_velocity_numerator_degree_bounds": [
+      [
+        32,
+        32,
+        32,
+        34,
+        34,
+        34,
+        32,
+        34
+      ],
+      [
+        27,
+        27,
+        27,
+        29,
+        29,
+        29,
+        27,
+        29
+      ]
+    ],
+    "omega_numerator_degree_bound": 96,
+    "RR_multiple": 97,
+    "scope": "Same valuation proof as global-exactness-test.md, for the K-motion chart and its own affine compactification."
+  },
+  "global_class_status": "NOT_COMPUTED"
+}
