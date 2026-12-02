@@ -1,0 +1,37 @@
+{
+  "protected_target_binding": "PASS",
+  "norm_and_discriminant_factorizations": "PASS",
+  "smoothness_transfer_gradient_identities": "PASS",
+  "same_branch_surface_for_C_and_Delta": "PASS",
+  "local_models": [
+    {
+      "type": "x_zero",
+      "point": "X0=Y1=0, Y2=1, Y0=c, c^6=-1",
+      "C_gradient_in_solved_coordinate": "6*c**5",
+      "first_possible_coordinate_correction_order": 3,
+      "branch_three_jet": "X0**3 + Y1*(X0 + X1*c)",
+      "quadratic_rank": 2,
+      "cubic_on_kernel": "X0^3"
+    },
+    {
+      "type": "y_zero",
+      "point": "X0=Y1=0, Y2=1, X1=c, c^6=-1",
+      "C_gradient_in_solved_coordinate": "6*c**5",
+      "first_possible_coordinate_correction_order": 4,
+      "branch_three_jet": "X0**3 + Y1*(X0 + Y0*c)",
+      "quadratic_rank": 2,
+      "cubic_on_kernel": "X0^3"
+    }
+  ],
+  "coordinate_hyperplane_gradient_bounds": {
+    "X1": 5,
+    "X2": 15,
+    "Y0": 5,
+    "Y1": 5,
+    "Y2": 0
+  },
+  "diagonal_gradient_coefficient": 42,
+  "nonzero_degree_six_Jacobian_class": "PASS",
+  "source_parity": "odd numerator; invariant residue",
+  "scope": "Exact polynomial identities for the accompanying geometric proof, not a Lean certificate."
+}
