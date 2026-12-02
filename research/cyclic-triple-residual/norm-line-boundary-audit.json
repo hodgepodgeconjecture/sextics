@@ -1,0 +1,145 @@
+{
+  "protected_target_sha256": "79ca990e5f76fc799a64081cc8b610e51b4a7b1b27843e33f1456ac01c85d41d",
+  "protected_target_binding": "PASS",
+  "zero_cube_fiber": {
+    "hilbert_function": [
+      1,
+      3,
+      6,
+      3,
+      1,
+      0
+    ],
+    "length": 14,
+    "all_degree_five_monomials_vanish": true,
+    "degree_four_survivor": "u0^2*u2^2"
+  },
+  "fermat_line_ranks": [
+    {
+      "pairing": "x_y__a_b",
+      "number_of_lines": 36,
+      "rank": 5,
+      "nonzero_coefficient_rows": [
+        0,
+        1,
+        4,
+        5,
+        6
+      ],
+      "minor_columns": [
+        0,
+        1,
+        2,
+        3,
+        5
+      ],
+      "minor": "5400*r**12*s**11/49",
+      "full_incidence_tangent_dimension": 4
+    },
+    {
+      "pairing": "x_a__y_b",
+      "number_of_lines": 36,
+      "rank": 5,
+      "nonzero_coefficient_rows": [
+        0,
+        1,
+        2,
+        5,
+        6
+      ],
+      "minor_columns": [
+        0,
+        1,
+        2,
+        4,
+        5
+      ],
+      "minor": "5400*r**7*s**10/49",
+      "full_incidence_tangent_dimension": 4
+    },
+    {
+      "pairing": "x_b__y_a",
+      "number_of_lines": 36,
+      "rank": 6,
+      "nonzero_coefficient_rows": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        6
+      ],
+      "minor_columns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "minor": "32400*r**12*s**10/49",
+      "full_incidence_tangent_dimension": 3
+    }
+  ],
+  "weighted_norm_chart": {
+    "line_type": "X0=0, X1=r*T, Y0=s*S, Y1=S, Y2=T; r^6=s^6=-1",
+    "equation_valuations": [
+      3,
+      3,
+      3,
+      3,
+      6,
+      9,
+      12
+    ],
+    "initial_equations": [
+      "A**3 - 6*H*s**5",
+      "3*A**2 - 6*K*s**5",
+      "3*A - 5*E*r/7",
+      "-5*G*r/7 + 1",
+      "-5*G**2*s/7 + 3*N",
+      "-5*G**2*K/7 + 3*N**2 - 6*P*r**5",
+      "N**3 - 6*Q*r**5"
+    ],
+    "initial_solution": {
+      "H": "A**3/(6*s**5)",
+      "K": "A**2/(2*s**5)",
+      "E": "21*A/(5*r)",
+      "G": "7/(5*r)",
+      "N": "7*s/(15*r**2)",
+      "P": "(-105*A**2*r**2 + 98*s**7)/(900*r**9*s**5)",
+      "Q": "343*s**3/(20250*r**11)"
+    },
+    "jacobian_determinant": "97200*r**12*s**10/49",
+    "pointed_evaluation_minor_leading_term": "21*A*epsilon**5*(A + t)**2/(5*r*s**5)"
+  },
+  "exchange_boundary": {
+    "scaling": "S=epsilon^3*R, T=1, z=epsilon^2*Z",
+    "weighted_order": 6,
+    "exceptional_affine_equation": "5*R**2*r*s/7 + R*(5*A**2*r/(14*s**5) + 1/r) + Z**3 - Z*(3*R + 7*s/(5*r**2))",
+    "square_completion_cubic": "(25*A**4*r**4 - 420*A**2*Z*r**3*s**5 + 140*A**2*r**2*s**5 - 560*Z**3*r**3*s**11 + 1764*Z**2*r**2*s**10 + 784*Z*r*s**12 - 1176*Z*r*s**10 + 196*s**10)/(196*r**2*s**10)",
+    "generic_transverse_discrepancy": -1,
+    "old_relative_differential_order": -1,
+    "new_hodge_generator": "epsilon times the old relative differential",
+    "all_36_surfaces": "Weierstrass degrees (2,4), minimal everywhere, Hodge O(1), h20=0",
+    "general_short_a4": "300*A**2*r**2/(49*s**4) - 80*s**3/7 + 120*s/7 - 27",
+    "general_short_a6": "2500*A**4*r**4/(2401*s**8) + 2000*A**2*r**2/(343*s**3) - 900*A**2*r**2/(49*s**4) + 240*s**3/7 + 400*s**2/49 - 360*s/7 + 54"
+  },
+  "r_equals_s_equals_i": {
+    "short_weierstrass_a4": "-300*A**2/49 - 27 + 200*I/7",
+    "short_weierstrass_a6": "2500*A**4/2401 + 900*A**2/49 - 2000*I*A**2/343 + 2246/49 - 600*I/7",
+    "discriminant_without_factor_16": "-168750000*A**8/5764801 - 13500000*A**6/117649 + 270000000*I*A**6/823543 + 162000000*A**4/117649 - 5400000*I*A**4/2401 - 59760000*A**2/2401 - 233712000*I*A**2/16807 - 105926400/2401 + 2720000*I/49",
+    "finite_discriminant_degree": 8,
+    "finite_discriminant_squarefree": true,
+    "no_common_a4_a6_root": true,
+    "j_nonconstant": true,
+    "infinity_orders_a4_a6_discriminant": [
+      2,
+      2,
+      4
+    ],
+    "geometric_interpretation": "Minimal rational elliptic surface: 8 I1 and 1 IV; h20=0."
+  },
+  "checks": "PASS: exact symbolic identities over Q and Q(i)",
+  "scope": "One actual divisorial norm-line component and one explicit boundary chart. The global resolved H20 and Gysin image remain uncomputed. No identification with the earlier F11 component or target Lean certificate."
+}
