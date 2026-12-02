@@ -1,0 +1,31 @@
+{
+  "checks": [
+    {
+      "script": "norm_remaining_cancellations.py",
+      "script_sha256": "d7a5c06af9e58cbb5e5f15e3bd34531995a9088e9ec1049dae2bc83385b37c20",
+      "report": "norm-remaining-cancellations.json",
+      "report_sha256": "1b15908ab5761ebe82d9136eb47abe75c806cdaf24e4d1b5b6d4afa7d84b5dd2",
+      "initial_seconds": 1.834,
+      "replay_seconds": 1.803,
+      "exact_replay_matches": true,
+      "checks": "PASS: exact incidence, complete generic branches, pole repair, rank-36 residue preservation, prior-chart regularity"
+    },
+    {
+      "script": "norm_xy_zero_charts.py",
+      "script_sha256": "399499e98ca89527d6b3089c217bcb37c389eac97dc41be2c4a49d282aab3e00",
+      "report": "norm-xy-zero-charts.json",
+      "report_sha256": "c7d25ae144c5ae984ae8f6a96833588186ef9c31c352b4fb26144eb85c3b7f59",
+      "initial_seconds": 1.099,
+      "replay_seconds": 1.07,
+      "exact_replay_matches": true,
+      "checks": "PASS: exact two-variable divisibility, six simple crossing solutions times three roots, A2 exchange, all final forms regular"
+    }
+  ],
+  "dependency_sha256": {
+    "norm_boundary_residue_poles.py": "46d282e15ecf03bc68346f76f1613b32b1c918709cbd855ccc59c775f9e80b94",
+    "norm-boundary-residue-poles.json": "f04679d2e8920efbd5cf130b23d900e79622f20115049ea04472c1aaa99be8c9"
+  },
+  "python_version": "3.12.14",
+  "sympy_version": "1.14.0",
+  "formal_status": "Exact symbolic checks and written geometry; no new Lean proof or protected verifier run."
+}
