@@ -1,0 +1,26 @@
+{
+  "checks": {
+    "exact_row_weight_bounds": "PASS",
+    "original_T_binding": "PASS",
+    "sparse_first_row_expansion": "PASS",
+    "source_and_discriminant_gradient_weights": "PASS",
+    "explicit_parameter_derivative_bounds": "PASS",
+    "independent_bound_agreement": "PASS"
+  },
+  "H_bound": 150,
+  "T_bound": 96,
+  "S_first_row_cases": [
+    144,
+    150
+  ],
+  "P_term_bounds": [
+    405,
+    402,
+    402
+  ],
+  "primitive_multiplier": 450,
+  "primitive_pole_degree_bound": 4128768,
+  "stopping_index": 4826808,
+  "strict_margin": 698041,
+  "scope": "Independent degree-inequality certificate for the written monomial-cover and pole argument; not a characteristic-zero exactness verdict by itself."
+}
