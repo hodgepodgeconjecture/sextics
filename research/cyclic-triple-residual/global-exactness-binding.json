@@ -1,0 +1,32 @@
+{
+  "prime": 1009,
+  "point": [
+    1,
+    100,
+    474,
+    850,
+    196,
+    649,
+    785,
+    1,
+    1,
+    2,
+    804
+  ],
+  "volume_density": 483,
+  "source_motion": [
+    609,
+    308,
+    351
+  ],
+  "motion_divergence": 720,
+  "required_divergence": 505,
+  "omega_coefficient_from_global_recipe": 82,
+  "omega_coefficient_from_original_Hessians": 82,
+  "checks": {
+    "inverse_coordinate_volume": "PASS",
+    "fixed_endpoint_source": "PASS",
+    "global_differential_matches_actual_repair": "PASS"
+  },
+  "scope": "Exact binding at one unit-denominator modular point. A nonzero differential value does not imply a nonzero de Rham class; exact differentials can be nonzero."
+}
