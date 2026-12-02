@@ -1,0 +1,85 @@
+{
+  "prime": 13,
+  "precision_exponent": 4,
+  "modulus": 28561,
+  "source_splittings": "A7=S*a5+T*b5, from factoring either X0 or Y0; Euler splitting is their average",
+  "average_identity": "PASS",
+  "points": [
+    {
+      "point": [
+        25520,
+        10933,
+        24531,
+        26742,
+        3901,
+        26567,
+        18178,
+        10,
+        2,
+        7
+      ],
+      "free_va_increment": 0,
+      "checks": {
+        "incidence_equations": "PASS",
+        "unit_minor": "PASS"
+      },
+      "splittings": {
+        "X0": {
+          "polynomial_residual": 10041,
+          "normal_identity": "PASS",
+          "source_decomposition": "PASS"
+        },
+        "Y0": {
+          "polynomial_residual": 24166,
+          "normal_identity": "PASS",
+          "source_decomposition": "PASS"
+        }
+      }
+    },
+    {
+      "point": [
+        25143,
+        9295,
+        16393,
+        22010,
+        24766,
+        25384,
+        9871,
+        23,
+        2,
+        7
+      ],
+      "free_va_increment": 13,
+      "checks": {
+        "incidence_equations": "PASS",
+        "unit_minor": "PASS"
+      },
+      "splittings": {
+        "X0": {
+          "polynomial_residual": 17347,
+          "normal_identity": "PASS",
+          "source_decomposition": "PASS"
+        },
+        "Y0": {
+          "polynomial_residual": 20045,
+          "normal_identity": "PASS",
+          "source_decomposition": "PASS"
+        }
+      }
+    }
+  ],
+  "residual_matrix": [
+    [
+      10041,
+      24166
+    ],
+    [
+      17347,
+      20045
+    ]
+  ],
+  "residual_matrix_determinant_modulus": 13234,
+  "determinant_valuation": 1,
+  "conclusion": "No nonzero constant linear combination of these two polynomial remainders vanishes on this smooth formal branch. Thus no constant blend of these two explicit partial currents alone solves the source.",
+  "scope": "Two algebraic source splittings only. Variable coefficients create derivative terms; other polynomial or rational currents remain unrestricted."
+}
