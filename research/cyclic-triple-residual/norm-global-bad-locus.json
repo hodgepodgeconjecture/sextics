@@ -1,0 +1,615 @@
+{
+  "protected_target_sha256": "79ca990e5f76fc799a64081cc8b610e51b4a7b1b27843e33f1456ac01c85d41d",
+  "status": "PASS: exact symbolic rank identities, explicit characteristic-zero loci, and all census representatives; NOT an exhaustive characteristic-zero classification or a Lean proof.",
+  "quotient_basis_determinant": "u2**6",
+  "distinct_independent_singular_ideal": [
+    "b2*c1 - 1",
+    "b3",
+    "c3"
+  ],
+  "distinct_dependent_singular_ideal": [
+    "b2*c2",
+    "b2*c3",
+    "b3*c2",
+    "b3*c3"
+  ],
+  "double_root_reduced_matrix": [
+    [
+      "-b1*b2 + c2",
+      "b2",
+      "-b1*b3 + c3",
+      "b3"
+    ],
+    [
+      "-b2*c1 + d2",
+      "c2",
+      "-b3*c1 + d3",
+      "c3"
+    ]
+  ],
+  "off_hyperplane_curve": {
+    "equation": "c**6 - 5*c**3*e**3/7 + e**12 + e**6 + 1",
+    "line": [
+      [
+        "1",
+        "0"
+      ],
+      [
+        "-e**2",
+        "0"
+      ],
+      [
+        "0",
+        "1"
+      ],
+      [
+        "c",
+        "0"
+      ],
+      [
+        "e",
+        "0"
+      ]
+    ],
+    "norm": "T**2",
+    "rank_on_c_nonzero": 6,
+    "smoothness_unit": "124423/153664",
+    "transverse_quadratic_obstruction": "5*c*hh**2/7",
+    "weighted_compactification_genus": 25,
+    "prime_13_caution": "The smoothness unit vanishes modulo 13; off-hyperplane rank-five examples here do not lift within this curve to characteristic zero."
+  },
+  "fermat_square_norm_curves": [
+    {
+      "zero_coordinate": "X0",
+      "free_coordinate": "X1",
+      "line": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "r",
+          "0"
+        ],
+        [
+          "s",
+          "0"
+        ],
+        [
+          "1",
+          "0"
+        ]
+      ],
+      "curve": "r**6+s**6+1=0",
+      "projective_genus": 10,
+      "number_of_norm_copies": 3,
+      "generic_rank": 6,
+      "minor_rows": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6
+      ],
+      "minor_columns": [
+        0,
+        1,
+        2,
+        6,
+        7,
+        8
+      ],
+      "minor": "-4050*r**5*s**6/49"
+    },
+    {
+      "zero_coordinate": "X0",
+      "free_coordinate": "Y0",
+      "line": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "r",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "s",
+          "0"
+        ],
+        [
+          "1",
+          "0"
+        ]
+      ],
+      "curve": "r**6+s**6+1=0",
+      "projective_genus": 10,
+      "number_of_norm_copies": 3,
+      "generic_rank": 5,
+      "minor_rows": [
+        0,
+        1,
+        4,
+        5,
+        6
+      ],
+      "minor_columns": [
+        0,
+        1,
+        6,
+        7,
+        8
+      ],
+      "minor": "-675*r**2*s**6/49"
+    },
+    {
+      "zero_coordinate": "X0",
+      "free_coordinate": "Y1",
+      "line": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "r",
+          "0"
+        ],
+        [
+          "s",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "1",
+          "0"
+        ]
+      ],
+      "curve": "r**6+s**6+1=0",
+      "projective_genus": 10,
+      "number_of_norm_copies": 3,
+      "generic_rank": 6,
+      "minor_rows": [
+        0,
+        1,
+        3,
+        4,
+        5,
+        6
+      ],
+      "minor_columns": [
+        0,
+        1,
+        2,
+        3,
+        7,
+        8
+      ],
+      "minor": "8100*r**12/49"
+    },
+    {
+      "zero_coordinate": "X0",
+      "free_coordinate": "Y2",
+      "line": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "r",
+          "0"
+        ],
+        [
+          "s",
+          "0"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ],
+      "curve": "r**6+s**6+1=0",
+      "projective_genus": 10,
+      "number_of_norm_copies": 3,
+      "generic_rank": 6,
+      "minor_rows": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6
+      ],
+      "minor_columns": [
+        0,
+        1,
+        2,
+        6,
+        7,
+        8
+      ],
+      "minor": "-4050*r**7/49"
+    },
+    {
+      "zero_coordinate": "Y1",
+      "free_coordinate": "X0",
+      "line": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "r",
+          "0"
+        ],
+        [
+          "s",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "0"
+        ]
+      ],
+      "curve": "r**6+s**6+1=0",
+      "projective_genus": 10,
+      "number_of_norm_copies": 3,
+      "generic_rank": 7,
+      "minor_rows": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "minor_columns": [
+        0,
+        1,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "minor": "-24300*r**10*s**2/49"
+    },
+    {
+      "zero_coordinate": "Y1",
+      "free_coordinate": "X1",
+      "line": [
+        [
+          "r",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "s",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "0"
+        ]
+      ],
+      "curve": "r**6+s**6+1=0",
+      "projective_genus": 10,
+      "number_of_norm_copies": 3,
+      "generic_rank": 6,
+      "minor_rows": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6
+      ],
+      "minor_columns": [
+        0,
+        1,
+        5,
+        6,
+        7,
+        8
+      ],
+      "minor": "-4860*r**13*s/7"
+    },
+    {
+      "zero_coordinate": "Y1",
+      "free_coordinate": "Y0",
+      "line": [
+        [
+          "r",
+          "0"
+        ],
+        [
+          "s",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "0"
+        ]
+      ],
+      "curve": "r**6+s**6+1=0",
+      "projective_genus": 10,
+      "number_of_norm_copies": 3,
+      "generic_rank": 6,
+      "minor_rows": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6
+      ],
+      "minor_columns": [
+        0,
+        1,
+        5,
+        6,
+        7,
+        8
+      ],
+      "minor": "-4860*r**12*(r*s + 1)/7"
+    },
+    {
+      "zero_coordinate": "Y1",
+      "free_coordinate": "Y2",
+      "line": [
+        [
+          "r",
+          "0"
+        ],
+        [
+          "s",
+          "0"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ],
+      "curve": "r**6+s**6+1=0",
+      "projective_genus": 10,
+      "number_of_norm_copies": 3,
+      "generic_rank": 7,
+      "minor_rows": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "minor_columns": [
+        0,
+        1,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "minor": "-24300*r**14/49"
+    }
+  ],
+  "a_zero_zero_norm_lines": [
+    {
+      "label": "X-x_y-b",
+      "rank": 6,
+      "number": 36,
+      "minor_rows": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        6
+      ],
+      "minor": "-32400*r**11*s**12/49"
+    },
+    {
+      "label": "X-y_x-b",
+      "rank": 6,
+      "number": 36,
+      "minor_rows": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        6
+      ],
+      "minor": "32400*r**12*s**14/49"
+    },
+    {
+      "label": "X-b_x-y",
+      "rank": 6,
+      "number": 36,
+      "minor_rows": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        6
+      ],
+      "minor": "32400*r**10*s**12/49"
+    }
+  ],
+  "exchange_cusp_points": {
+    "number": 108,
+    "norm_rank": 7,
+    "minor_columns": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      7
+    ],
+    "minor": "-81000*r*v**2*(r**2*s + 1)**2/343",
+    "relations": [
+      "r**6+1",
+      "s**6+1",
+      "v**3-5*r*s**2/7"
+    ],
+    "line": [
+      [
+        "1",
+        "0"
+      ],
+      [
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "1"
+      ],
+      [
+        "r",
+        "0"
+      ],
+      [
+        "0",
+        "s"
+      ]
+    ],
+    "norm": "v*S*T",
+    "point": [
+      0,
+      1,
+      0
+    ]
+  },
+  "global_numerator_count": 72,
+  "census_source_sha256": "3bcd6b8c0d7e66ac571195a7ed9ef25a74628a37714512796c7f823a24c44148",
+  "census_sha256": "ea1b6003c962624b557c0ecb30b98aca057904be152fee31317194eefab8f77f",
+  "census_representatives": [
+    {
+      "label": "X0/square/rank5",
+      "rank": 5
+    },
+    {
+      "label": "X0/square/rank6",
+      "rank": 6
+    },
+    {
+      "label": "X0/zero/rank5",
+      "rank": 5
+    },
+    {
+      "label": "X0/zero/rank6",
+      "rank": 6
+    },
+    {
+      "label": "a0/square/rank5",
+      "rank": 5
+    },
+    {
+      "label": "a0/square/rank6",
+      "rank": 6
+    },
+    {
+      "label": "a0/square/rank7",
+      "rank": 7
+    },
+    {
+      "label": "a0/zero/rank6",
+      "rank": 6
+    },
+    {
+      "label": "off/distinct/rank7",
+      "rank": 7
+    },
+    {
+      "label": "off/square/rank5",
+      "rank": 5
+    },
+    {
+      "label": "off/square/rank6",
+      "rank": 6
+    },
+    {
+      "label": "off/square/rank7",
+      "rank": 7
+    },
+    {
+      "label": "a0/square/rank7/ambient-singular",
+      "rank": 7,
+      "augmented_rank": 7,
+      "u_at_point": 0
+    },
+    {
+      "label": "off/distinct/rank7/ambient-singular",
+      "rank": 7,
+      "augmented_rank": 7,
+      "u_at_point": 0
+    },
+    {
+      "label": "off/distinct/rank7/fiber-only",
+      "rank": 7,
+      "augmented_rank": 8,
+      "u_at_point": 4
+    },
+    {
+      "label": "off/square/rank7/ambient-singular",
+      "rank": 7,
+      "augmented_rank": 7,
+      "u_at_point": 0
+    }
+  ],
+  "limits": [
+    "No classification of all incidence components, ranks, or exchange critical points.",
+    "No local resolution or pole bound at the newly identified loci.",
+    "Global polar support is reduced to bad loci only on the expected smooth lci locus.",
+    "No completed supported-class construction or protected certificate."
+  ]
+}
