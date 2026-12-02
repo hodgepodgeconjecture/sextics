@@ -1,0 +1,15 @@
+{
+  "script": "research/cyclic-triple-residual/norm_xy_exception_curve.py",
+  "script_sha256": "47e3adeb9c6a48edfa0fff9c22c0cdac3561a9f3f61b19ec0a2861448eadc358",
+  "report": "research/cyclic-triple-residual/norm-xy-exception-curve.json",
+  "report_sha256": "b08839ebbb0b41151e2cab596deb68b455d3541dccf9f53c7df29ab82d66d606",
+  "initial_seconds": 2.096,
+  "replay_seconds": 2.037,
+  "exact_replay_matches": true,
+  "checks": "PASS: protected initial equations, resultant, exact singular ideal, ordinary nodes, infinity smoothness, node separation, missing-point list",
+  "dependency_sha256": {
+    "norm_xy_zero_charts.py": "399499e98ca89527d6b3089c217bcb37c389eac97dc41be2c4a49d282aab3e00",
+    "norm_boundary_residue_poles.py": "46d282e15ecf03bc68346f76f1613b32b1c918709cbd855ccc59c775f9e80b94"
+  },
+  "formal_status": "Exact symbolic checks and written geometry; no new Lean theorem or protected target-verifier run."
+}
