@@ -5,7 +5,7 @@ import numpy as np
 
 from octic_dyadic_model import (
     binary_echelon, geometric_cover, integral_model, polar_matrices,
-    row_basis, solve_linear, special_plane, substitute,
+    solve_linear, special_plane, substitute,
 )
 
 
