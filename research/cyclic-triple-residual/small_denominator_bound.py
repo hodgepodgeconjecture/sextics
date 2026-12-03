@@ -36,8 +36,8 @@ def basis_matrix(columns):
     keys=sorted(set().union(*columns))
     return np.array([[col.get(m,0) for col in columns] for m in keys],dtype=np.int64)
 
-def echelon(matrix,reduced=False):
-    M=np.asarray(matrix,dtype=np.int64).copy()%P
+def echelon(matrix,reduced=False,prime=P):
+    M=np.asarray(matrix,dtype=np.int64).copy()%prime
     pivots=[]
     for j in range(M.shape[1]):
         r=len(pivots)
@@ -45,9 +45,9 @@ def echelon(matrix,reduced=False):
         if not len(candidates):continue
         i=r+candidates[0]
         M[[r,i]]=M[[i,r]]
-        row=M[r]*pow(int(M[r,j]),-1,P)%P
+        row=M[r]*pow(int(M[r,j]),-1,prime)%prime
         tail=M if reduced else M[r+1:]
-        tail[:]=(tail-tail[:,j:j+1]*row)%P
+        tail[:]=(tail-tail[:,j:j+1]*row)%prime
         M[r]=row
         pivots.append(j)
     return M,pivots
@@ -56,14 +56,14 @@ def jacobian_columns(degree,h):
     return [shifted(gradient[i],m) for m in monomials(degree-5) for i in range(6)
             if weight(sub(m,units[i]))==h]
 
-def multiplication_rank(degree):
+def multiplication_rank(degree,prime=P):
     rank=0
     jac_rank=0
     for h in weights:
         cols=jacobian_columns(degree+6,h)
         split=len(cols)
         cols.extend({add(m,source):1} for m in monomials(degree) if weight(add(m,source))==h)
-        _,pivots=echelon(basis_matrix(cols))
+        _,pivots=echelon(basis_matrix(cols),prime=prime)
         rank+=sum(j>=split for j in pivots)
         jac_rank+=sum(j<split for j in pivots)
     # The six partials have Koszul Hilbert series over Q by smoothness.

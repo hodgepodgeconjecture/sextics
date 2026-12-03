@@ -28,10 +28,10 @@ def hessian_columns(fields, scale=1):
     return columns
 
 
-def quotient_columns(columns, degree, character):
+def quotient_columns(columns, degree, character, prime=P):
     """Eliminate the Jacobian columns, checking their full characteristic-zero rank."""
     jacobian = algebra.jacobian_columns(degree, character)
-    matrix = algebra.basis_matrix(jacobian + columns) % P
+    matrix = algebra.basis_matrix(jacobian + columns) % prime
     rank = 0
     for j in range(len(jacobian)):
         nonzero = np.flatnonzero(matrix[rank:, j])
@@ -39,10 +39,10 @@ def quotient_columns(columns, degree, character):
             continue
         pivot = rank + nonzero[0]
         matrix[[pivot, rank]] = matrix[[rank, pivot]]
-        row = matrix[rank, j:] * pow(int(matrix[rank, j]), -1, P) % P
+        row = matrix[rank, j:] * pow(int(matrix[rank, j]), -1, prime) % prime
         tail = matrix[rank + 1:, j:]
         active = np.flatnonzero(tail[:, 0])
-        tail[active] = (tail[active] - tail[active, :1] * row) % P
+        tail[active] = (tail[active] - tail[active, :1] * row) % prime
         rank += 1
     assert rank == jacobian_rank(degree, character)
     return matrix[rank:, len(jacobian):]
