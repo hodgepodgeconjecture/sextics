@@ -25,6 +25,8 @@ This is a polynomial correction with \(K_W(F)=0\). Also \(\operatorname{div}K_W\
 
 In degree nine this **excludes the whole weight-two sector** by the [unrestricted degree-seven exclusion](unrestricted-septic-and-octic-section.md). The nine first-equation directions in this sector cannot produce a certificate even after arbitrary Jacobian corrections. Weight one in degree nine is equivalent to the weight-zero degree-eight problem, with the converse given by multiplication by \(w\). In degree eight both nontrivial weights are excluded. These statements also cover linear combinations of the other two characters within a fixed \(w\)-weight.
 
+The [descent replay](nonic_descent.py) checks the pinned branch specialization and exercises both polynomial changes on a Fermat solution for which the \(w\)-component initially has a nonzero constant term in \(w\). It verifies the ordinary equations before and after cancellation.
+
 ## Exact first-equation dimensions
 
 Use the character order \((m_w\bmod3,(m_{X_0}+2m_{Y_2})\bmod3,\sum m_Y\bmod2)\). A class admits a first-equation lift exactly when it lies in \(\ker(A:R_9\to R_{15})\). Each table entry is its rational dimension. The last column gives the dimension of the linear multiples of the [known octic class](first-octic-direction.md), summed over the two parities.
@@ -99,6 +101,23 @@ The [global replay](nonic_global_test.py) passes a genuine degree-nine Fermat jo
 
 For this same class, the [sparse correction replay](nonic_sparse_corrections.py) allows the denominator to move. Among the 59 Euler-reduced monomial quartic fields in its character, choose any three, with arbitrary coefficients, together with the original first-equation lift. At 101 the degree-18 target Jacobian rank equals its rational ceiling. On each resulting projective 3-plane, reduce the ten coefficients of the curvature quadrics modulo that Jacobian ideal. In 31,836 of the 32,509 choices the quadrics span every quadric, in 672 more their variable multiples span every cubic, and in the last case their degree-four multiples span every quartic. Projective specialization excludes every one of these coordinate 3-planes over \(\mathbb C\), including all their subspaces. **Any repair of this representative needs at least four of the 59 monomial fields.** Five specified fields also give an empty projective 5-plane. The arbitrary-support Jacobian condition on this class does have solutions by the 5-adic argument above.
 
+## Eliminating the first equation for a moving denominator
+
+The first two double-cover identities determine \(d,e\) uniquely from \(a,b\). Their only compatibility condition is divisibility of both left sides by \(A=X_0^3Y_0^3\). This is linear: discard every coefficient whose monomial is divisible by \(A\) and require all remaining coefficients to vanish. The [joint chart](nonic_joint_chart.py) performs sparse rational elimination, retaining the pivot rows for back substitution. It recovers \(d,e\) by exact polynomial division and evaluates both remaining quadratic residuals with the same \(a,b\). A point is a certificate precisely when those residuals vanish and \((d,e)\ne(0,0)\).
+
+| Character | Field coefficients before elimination | Free parameters after elimination | Denominator parameters | Free numerator parameters for fixed denominator | Coefficients of the two residuals |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 000 | 1138 | 324 | 87 | 237 | 1902 |
+| 001 | 1135 | 325 | 88 | 237 | 1902 |
+| 010 | 1097 | 309 | 78 | 231 | 1842 |
+| 011 | 1094 | 309 | 77 | 232 | 1842 |
+| 020 | 1098 | 308 | 78 | 230 | 1842 |
+| 021 | 1093 | 310 | 77 | 233 | 1842 |
+
+The fixed-denominator dimension is the nullity when both full left sides are set to zero. The difference of the two nullities gives the dimension of the denominator image. The entries in the last column count coefficient equations, including possible dependencies. For example, a global search in 010 can work over 78 denominator parameters and eliminate 231 linear numerator unknowns. After this elimination the explicit failed representative has coefficient and augmented ranks 231 and 232, by rank additivity and consistency of its first equation. For a fixed nonzero class in 010, only its 59 Jacobian changes of representative remain as denominator variables.
+
+For direct rational evaluation, call `chart(character, c, beta)` to get the columns, pivot rows and ordered free positions. Feed the latter two and a rational parameter vector to `evaluate` to recover the denominator pair, the two fields and the two residuals. The replay tests these operations on all six charts. The zero-denominator subspace satisfies the homogeneous residual equations automatically and must be removed in a projective search.
+
 ## First-order deformations of Fermat joins
 
 Start with the Fermat sextic \(F_0\) and one of the twelve coordinate triples \(I\) containing exactly one of \(X_0,Y_0\). Multiply its denominator \(\sum_{i\in I}Z_i^6\) and its numerator \(A\sum_{i\in I}Z_i\partial_i/6\) by a monomial cubic. This gives 672 exact degree-nine seeds. On the deformation \(F_0+tM\), with \(M\) the sum of the six mixed monomials of \(F\), **none has a first-order ordinary lift over \(\mathbb Q\)**. None of the 672 reductions lifts to the pinned system modulo 25 either.
@@ -111,9 +130,11 @@ Run from the repository root with Python, NumPy, SymPy, PyYAML and a C++17 compi
 
 ~~~sh
 python research/cyclic-triple-residual/nonic_classes.py
+python research/cyclic-triple-residual/nonic_descent.py
 python research/cyclic-triple-residual/nonic_curvature.py
 python research/cyclic-triple-residual/nonic_ordinary.py
 python research/cyclic-triple-residual/nonic_sparse_corrections.py
 python research/cyclic-triple-residual/nonic_global_test.py
+python research/cyclic-triple-residual/nonic_joint_chart.py
 python research/cyclic-triple-residual/nonic_fermat_lifts.py
 ~~~

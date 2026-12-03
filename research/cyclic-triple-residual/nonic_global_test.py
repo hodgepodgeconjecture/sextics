@@ -55,22 +55,25 @@ def integral_column(polys):
     return {t: int(q*scale) for t, q in terms.items()}
 
 
-def fixed_matrix(d, e, c, beta, character=None):
-    """Columns for five components each of degrees ten and seven. None allows mixed weights."""
-    degree = (10, 7)
+def field_basis(character):
     required = algebra.add_weight(character, algebra.weight(algebra.source)) if character is not None else None
-    columns = []
-    zero = base_poly(0)
-    for block in range(2):
+    for block, degree in enumerate((10, 7)):
         for i, j in enumerate(BASE):
-            for exp in algebra.monomials(degree[block], n=5):
+            for exp in algebra.monomials(degree, n=5):
                 lifted = (*exp[:2], 0, *exp[2:])
                 if required is not None and algebra.weight(algebra.sub(lifted, algebra.units[j])) != required:
                     continue
-                term = sp.Poly.from_dict({exp: 1}, VARIABLES, domain=sp.QQ)
-                a, b = [zero]*5, [zero]*5
-                (a, b)[block][i] = term
-                columns.append(integral_column(equations(d, e, c, beta, a, b)))
+                yield block, i, sp.Poly.from_dict({exp: 1}, VARIABLES, domain=sp.QQ)
+
+
+def fixed_matrix(d, e, c, beta, character=None):
+    """Columns for five components each of degrees ten and seven. None allows mixed weights."""
+    columns = []
+    zero = base_poly(0)
+    for block, i, term in field_basis(character):
+        a, b = [zero]*5, [zero]*5
+        (a, b)[block][i] = term
+        columns.append(integral_column(equations(d, e, c, beta, a, b)))
     rhs = integral_column([base_poly(A)*d, base_poly(A)*e, zero, zero])
     return columns, rhs
 
