@@ -51,9 +51,8 @@ def divided_layers(digits, e, rounds):
     return forms, extra
 
 
-def rescale(digits, centers, e, precision):
+def rescale(digits, centers, e, precision, *, n=33):
     """Double the old exponents, scale transverse variables by the new root, divide by it."""
-    n = 33
     weights = np.array([sum(j not in centers for j in term) for term in monomials(n, 2)])
     assert precision <= 2 * len(digits) - 1
     new = np.zeros((precision, *digits.shape[1:]), dtype=np.uint8)
@@ -69,9 +68,8 @@ def rescale(digits, centers, e, precision):
     return forms
 
 
-def quadratic_and_cubic(forms, e, precision, rounds):
+def quadratic_and_cubic(forms, e, precision, rounds, *, n=33):
     """Form all variable multiples and retain each successive family of divided cubics."""
-    n = 33
     pairs, triples = monomials(n, 2), monomials(n, 3)
     index = {t: i for i, t in enumerate(triples)}
     assert precision <= len(forms)
@@ -168,9 +166,8 @@ def quartic_jets(sources, n, centers, e, order=2):
                      for v in jets.values()], dtype=np.int64)
 
 
-def cone_at_point(sources, point, e):
+def cone_at_point(sources, point, e, *, n=33):
     """Compute a geometric cover for the next leading projective vector [scale:normals]."""
-    n = 33
     pivot, *rest = point
     local = [(shear(f, t, pivot, rest, e), t) for f, t in sources]
     jets = quartic_jets(local, n, (pivot,), e)
