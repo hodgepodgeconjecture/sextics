@@ -38,6 +38,14 @@ The [quintic replay](nonic_varying_cubic_obstruction.py) proves that these quadr
 
 This excludes every certificate in the ordinary denominator construction whose generic transverse cubic over this line is smooth with nonconstant \(j\). The explicit surface retains both protected-character forms. The obstruction concerns the global identities required to produce the protected target from this construction. Smooth cubics with constant \(j\) and singular generic cubics require a test without the varying-fiber jet equations.
 
+### Complete exclusion for every generic fiber type on this line
+
+Return to the full 18-dimensional affine family with multiplicity at least three on the line. Keep all 231 independent numerator directions and impose both ordinary identities. In the integral homogeneous chart, two of the 1816 coefficient equations add to a nonzero multiple of \(v_0v_{18}\). Every actual denominator has \(v_0\ne0\), hence \(v_{18}=0\) for every solution, including isotrivial and generically singular cubics. This algebraic argument imposes no condition on the numerator jets. On that hyperplane the 4158 mixed products have rational rank 1783. Fraction-free elimination leaves 31 denominator quadrics that are independent modulo 101.
+
+The [unrestricted replay](nonic_triple_line_obstruction.py) computes the quartic dual, of dimension 1149, and tests its compatibility in degree five. For any quintic monomial having a quartic divisor that is a leading term, one quartic relation rewrites it in terms of lexicographically later quintics. The replay checks the strict ordering at every substitution. Only 3417 quintic monomials have no such divisor. Additional quartic relations on these remaining values have full rank 3417 at 101. Exact elimination of the mixed products before reduction therefore gives the characteristic-zero obstruction by the same maximal-minor argument as above.
+
+Consequently **no member of the 27-parameter ordinary base-denominator family with multiplicity at least three over the \((X_0,Y_0)\) line can give a certificate**. This includes a singular generic cubic, a constant-\(j\) smooth cubic, and vanishing cubic initial form. It settles this line independently of the character of the exceptional forms. Other centers and denominators of lower multiplicity along this line remain possible.
+
 ## The fixed surface and a completed multiplicity test
 
 Set \(Z=\{X=z=0\}\) in the five-variable base. All denominators contain \(Z\), and their only possibly nonzero first normal derivative there is \(h=\partial_X d|_Z\), an octic in \(x,y,a\). The linear combination of its coefficients at \(a^8,y^6a^2,x^2ya^5,x^6a^2\) with weights \(1,1,42/5,1\) is always 222139. Thus the geometrically irreducible base hypersurface is smooth at the generic point of \(Z\). Its local ring there is a discrete valuation ring. [Stacks Project, Lemma 10.119.7](https://stacks.math.columbia.edu/tag/00PD)
@@ -72,4 +80,5 @@ OPENBLAS_NUM_THREADS=1 python research/cyclic-triple-residual/nonic_transverse_c
 OPENBLAS_NUM_THREADS=1 python research/cyclic-triple-residual/nonic_fourfold_centers.py
 OPENBLAS_NUM_THREADS=1 python research/cyclic-triple-residual/nonic_target_elliptic.py
 OPENBLAS_NUM_THREADS=1 python research/cyclic-triple-residual/nonic_varying_cubic_obstruction.py
+OPENBLAS_NUM_THREADS=2 python research/cyclic-triple-residual/nonic_triple_line_obstruction.py
 ~~~
