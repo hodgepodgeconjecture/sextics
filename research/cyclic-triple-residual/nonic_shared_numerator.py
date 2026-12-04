@@ -126,6 +126,49 @@ def first_plane(generators):
     return point, np.insert(plane, anchor, 0, axis=1)
 
 
+def affine_scale(jets, jacobian, normal, free):
+    """The difference z[0]-z[7] vanishes through physical degree four."""
+    # In the centered chart z=p+t*d+t*y, these are the first digits of (t,w,y).
+    s = normal
+    coord = 2 + free.index(7)
+    unit = np.eye(25, dtype=np.uint8)[:, coord : coord + 1]
+    weights = right_solve(jacobian.T, unit)[:, 0]
+    # Treat (1,a,b) as homogeneous indeterminates. Accumulate coefficients of H(s),
+    # u*polar_H(s,.) and u*C3(s), where u*J picks out this coordinate.
+    from collections import defaultdict
+
+    quadratic = defaultdict(lambda: np.zeros(len(jets), np.uint8))
+    polar = np.zeros((3, 25), np.uint8)
+    cubic = defaultdict(int)
+    for row, (_, terms) in enumerate(jets):
+        for m in terms:
+            if len(m) == 2:
+                i, j = m
+                if weights[row]:
+                    polar[:, j] ^= s[i]
+                    polar[:, i] ^= s[j]
+                for a in np.flatnonzero(s[i]):
+                    for b in np.flatnonzero(s[j]):
+                        quadratic[tuple(sorted((a, b)))][row] ^= 1
+            elif len(m) == 3 and weights[row]:
+                i, j, k = m
+                for a in np.flatnonzero(s[i]):
+                    for b in np.flatnonzero(s[j]):
+                        for c in np.flatnonzero(s[k]):
+                            cubic[tuple(sorted((a, b, c)))] ^= 1
+    # u*H(s)=0 gives the cubic physical digit. Solve lambda(s) J=u*polar_H(s,.)
+    # and compare lambda(s)*H(s) with u*C3(s) for the fourth physical digit.
+    multiplier = right_solve(jacobian.T, polar.T).T
+    for pair, coeff in quadratic.items():
+        assert (weights @ coeff) % 2 == 0
+        for j in range(3):
+            cubic[tuple(sorted((*pair, j)))] ^= int(multiplier[j] @ coeff % 2)
+    assert not any(cubic.values())
+    print(
+        "The normalized affine scale z[0]-z[7] is divisible by t^5 at indices 8 through 12.", flush=True
+    )
+
+
 def second_coefficients(generators, point, direction, free):
     jets = centered_jets(generators, point, 0, [direction], 6, 3, bits=4)
     jacobian = np.array([[row.get((i,), 0) for i in range(25)] for _, row in jets], np.uint8)
@@ -146,6 +189,9 @@ def second_coefficients(generators, point, direction, free):
     normal = space @ np.column_stack((origin, kernel(constraints))) % 2
     h = np.zeros((25, 3), np.uint8)
     h[free] = normal[2:]
+    assert np.array_equal(h[:, 0], np.eye(25, dtype=np.uint8)[[4, 12, 14]].sum(axis=0))
+    assert not h[7].any() and point[0] == point[7] and direction[0] == direction[7]
+    affine_scale(jets, jacobian, normal, free)
     return h
 
 
@@ -330,6 +376,8 @@ def fifth_test(constant, first, derivative, polar, quad_value, direction, h_fami
 
 def check_source(generators, equations, width, change):
     assert width == 256
+    scale = [int(v) for v in change[0]]
+    assert scale[0] and {j for j, v in enumerate(scale) if v} == {0, 7} and scale[0] == -scale[7]
     linear, quad = source_tensor(equations, change)
     point, plane = first_plane(generators)
     d = plane[0] ^ plane[1]
