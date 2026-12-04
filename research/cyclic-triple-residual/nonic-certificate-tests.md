@@ -45,6 +45,8 @@ Use the character order \((m_w\bmod3,(m_{X_0}+2m_{Y_2})\bmod3,\sum m_Y\bmod2)\).
 
 The total is 120, with four inherited directions and 116 new ones. Of the latter, 107 have \(w\)-weight zero. The [rank replay](nonic_classes.py) uses a full-rank minor at 101 and the regular-sequence Hilbert series to choose a rational monomial basis of the domain. It computes the target quotient and the inherited ranks over the rationals.
 
+The [moving-representative calculation](nonic-moving-repair.md) identifies the two extra ordinary obstructions in character 010, proves product-relaxed existence for each rational class there, and tests the distinguished class with sparse and dense corrections.
+
 ## Corrections in the six weight-zero blocks
 
 Fix a rational lift \(N_0(F)=AD_0\) in character \(h=(0,b,c)\). Write

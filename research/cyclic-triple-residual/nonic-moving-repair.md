@@ -1,0 +1,80 @@
+# Moving the representative of the explicit degree-nine class
+
+Fix the 25-term denominator \(D_*\) and the 13-term numerator \(N_*\) in [character 010](nonic_sparse_corrections.py). They satisfy \(N_*(F)=A D_*\) for the pinned sextic. The whole projective family considered here is
+\[
+D=tD_*+V(7F),\qquad N=tN_*+7AV+K,\qquad K(F)=0.
+\]
+The 59 coefficients of the Euler-reduced quartic field \(V\) are free. The affine chart \(t=1\) is the specified class. The remaining certificate identity is \(B_D(N)=FC\), with \(B_D(N)=D\operatorname{div}N-N(D)\).
+
+## Four and five changes of representative
+
+On every coordinate support of four or five of the 59 fields, the necessary Jacobian equations have empty projective zero set, including the points at \(t=0\). The coefficients of the chosen fields can belong to any characteristic-zero extension. Consequently a repair of this class needs **at least six** of the specified monomial fields.
+
+| Fields | Supports | Full space of quadrics | First full in degree 3 | First full in degree 4 | First full in degree 5 |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 4 | 455,126 | 430,835 | 24,226 | 65 | 0 |
+| 5 | 5,006,386 | 4,403,748 | 600,545 | 2,088 | 5 |
+
+The [support replay](nonic_repair_supports.py) reconstructs the 21 obstruction quadrics at 101. The target Jacobian rank at this prime is its rational complete-intersection rank. For each support the [elimination](nonic_repair_supports.cpp) multiplies the restricted quadrics by all monomials of the indicated degree difference. Full row-space dimension in the monomial space proves geometric emptiness in that degree. A unit minor gives the same spanning assertion over the rationals.
+
+## The two extra ordinary obstructions
+
+The product relaxation allows independent coefficients for \(B_{D_i}(K_j)\), with \(D_i\) denominator directions and \(K_j\) numerator Koszul generators. Let \(U\) be their span together with the allowed \(F\)-multiples, initially using only the 59 Jacobian denominator directions. Previously its rank at 101 was 2267, two below the characteristic-zero dimension 2269 of \(J(7F)_{18,\gamma}\), where \(\gamma=(0,2,1)\).
+
+Both missing directions have an intrinsic description. Set \(Z=\{X_0=Y_2=0\}\), \(f=(7F)|_Z\), and \(T=\mathbb Q[X_1,X_2,Y_0,Y_1]/J(f)\). Use \(G_i=\partial_i(7F)\). There is a surjection
+\[
+J(7F)_{18,\gamma}\longrightarrow T_{13,(0,0,1)},\qquad
+\sum_i G_i P_i\longmapsto [P_{X_0}|_Z].
+\]
+The two normal partials restrict to zero, and the four tangential partials restrict to the derivatives of \(f\). Koszul generation of relations among the six partials therefore makes the map well defined. Multiplying \(G_{X_0}\) by a lift of a surface polynomial proves surjectivity. The restriction is smooth by its Fermat reduction at five. The regular-sequence character series gives dimension two in the indicated degree. A basis integral at five reduces to \(X_1^3X_2^3Y_0^3Y_1^4\) and \(X_1^3X_2^3Y_0^4Y_1^3\).
+
+Every denominator of character 010 vanishes on \(Z\). Its first partials other than \(\partial_{X_0}D\) also vanish there. Indeed, under the second cubic character the only normal linear term it can have is a multiple of \(X_0\). For a monomial Koszul field \(M(G_j\partial_i-G_i\partial_j)\), the \(G_j\) coefficient of \(B_D\) is \(D\,\partial_iM-M\,\partial_iD\); the \(G_i\) coefficient is its counterpart with the opposite sign. The \(G_{X_0}\) coefficient restricts to zero. Euler's identity gives the same vanishing for the allowed \(F\)-multiples. Thus \(U\) lies in the kernel of the surface map. Its previously attained rank 2267 proves **equality over \(\mathbb Q\)**. Adding any other denominator of this character leaves this span equal to the kernel. The full relaxed quotient has exactly **23** polynomial conditions before any dependencies upon restricting parameters.
+
+### Exact lifts and the common-numerator check
+
+The [5-adic replay](nonic_repair_padic.py) computes the 21 Jacobian coordinates and the two surface coordinates together. In the usual reduction of a fifth power by \(G_i\), retain the \(G_{X_0}\) term as its multiplier restricted to \(Z\) and reduced in \(T\). The other five gradient terms vanish in the quotient. Each substitution of a mixed monomial gains a factor of five, so eight iterations give the quotient table modulo \(5^8\). The replay multiplies the result against all the integral nuisance columns of the fixed family, including those for \(D_*\). Primitive row elimination on the resulting quadratic forms loses three base-five digits.
+
+Two specified vectors solve the 23 primitive equations modulo five. At \(t=1\) there are 49 nonzero correction coordinates; the derivative in the 59 correction variables has rank 23. Holding 36 free coordinates fixed and lifting a nonsingular minor gives a smooth **36-dimensional** local family of corrected representatives satisfying the full product relaxation. At \(t=0\) another vector has derivative rank 23 for the primitive homogeneous equations. For any rational first-equation lift in this 19-dimensional character block, scale the lift to make it integral at five. Taking \(t\ne0\) sufficiently divisible by five preserves the integral equations, residue and unit derivative minor after applying the homogeneous row operations. Hensel lifting and rescaling produce a representative of that class over \(\mathbb Q_5\). A rational polynomial system soluble over this field has a solution over \(\overline{\mathbb Q}\). Thus **every rational class in 010 passes the full product relaxation**.
+
+At each displayed residue, now hold \(D\) fixed and allow just the columns \(F S_{12}\) and \(B_D(K_j)\). Their rank is 679, the [uniform characteristic-zero ceiling](nonic-certificate-tests.md#restoring-a-single-numerator). Appending the required \(B_D(tN_*+7AV)\) raises it to 680 at five. The unit augmented minor excludes a common numerator on both residue neighborhoods, including the new affine family through the 49-field point. This exclusion permits nonintegral Koszul coefficients. It leaves other points of the relaxed locus available for the genuine equations.
+
+## Denominators independent of \(X_2\)
+
+In the [double-cover equations](nonic-certificate-tests.md#an-equivalent-global-test-on-the-surviving-invariant-sector), put \(u=X_2^3\), \(F=u^2+\beta u+C_0\) and write the denominator remainder as \(d+ue\). Imposing \(e=0\) on the full 60 projective parameters leaves a 28-dimensional vector space, with a nonempty \(t=1\) chart of affine dimension **27**. These ranks are rational. They allow dense changes of representative.
+
+In this chart the last of the four ordinary identities becomes
+\[
+H_d(b):=d\,\operatorname{div}b-b(d)=0,
+\]
+where \(b\) is a degree-seven field in the five base variables. Moreover \(b\ne0\) for every certificate in the affine family. If it vanished, the first two identities would require \(a(C_0)=Ad,\ a(\beta)=0\). Allow all 827 coefficients of \(a\) and all 27 changes of \(d\). Over the rationals the resulting matrix has rank 770, rising to 771 upon adjoining the right side for the selected class. The [base-family replay](nonic_base_denominators.py) constructs the entire affine space and verifies these ranks.
+
+The field map \(H_d\) has 270 columns and 645 rows. Its coefficients are linear in \(d\). At the explicit base representative \(d_0\) its rank is 270. For each of the 27 basis directions \(d_j\), the rank of the concatenated matrix \([H_{d_0},H_{d_j}]\) at 101 equals 270 plus the **exact rational rank** of \(H_{d_j}\). Its two rational images therefore intersect trivially. Every finite member \(d_0+s d_j\) has injective field map, eliminating all 27 whole pencils over \(\mathbb C\).
+
+There is also a projective four-plane on which \(H_d\) is injective at every geometric point. The replay multiplies its 645 linear rows by all quadratic monomials in five parameters. The resulting rows span all \(270\binom{7}{3}=9450\) cubic field-coordinate vectors at 101. For any point of that plane some cubic coordinate is nonzero, so a common kernel vector must vanish. This gives a separate test using the common-numerator equation.
+
+Confining the numerator further is unnecessary for a global dimension bound. Inside the projectivized 28-dimensional base family the replay specifies a projective 13-plane. The restrictions of the 21 necessary Jacobian quadrics, multiplied by cubic monomials, span all \(\binom{18}{5}=8568\) quintics on this plane at 101. The same rank holds over \(\mathbb Q\). Its disjointness from the closed obstruction locus bounds the dimension of that locus inside \(\mathbb P^{27}\) by **13**. Inside the full \(\mathbb P^{59}\) the same plane bounds the dimension by **45**. These are upper bounds on the loci of possible denominators; neither establishes existence.
+
+### Testing every base denominator against the same numerator field
+
+The allowable \(b\)-fields after the first two identities form a **single affine space of dimension 174**, independent of which of the 27 denominator parameters is chosen. The matrix of \(a\mapsto(a(C_0),a(\beta))\) already has rank 770 without any denominator changes. Adjoining the 27 homogeneous changes keeps that rank at 770, so each such change admits a lift with \(b=0\). For fixed \(d\) there are 231 first-equation numerator freedoms, of which \(827-770=57\) have \(b=0\). Their images in the \(b\)-space therefore have dimension 174. The [field replay](nonic_base_fields.py) constructs this exact space by reducing the ordinary Koszul fields in the double cover.
+
+In the ordered base variables \(X=X_0,\ x=X_1,\ y=Y_0,\ a=Y_1,\ b'=Y_2\), its reduced affine representative has three terms:
+\[
+1470X^2xy^3b'\,\partial_a
+-\left(12348Xy^3a^2b'+\tfrac{111307}{3}X^3y^3a\right)\partial_{b'}.
+\]
+For this fixed field, \(d\mapsto H_d(b)\) has rank 28 on all 28 homogeneous denominator coordinates. In a recorded projective 22-plane of fields through this representative, all \(28\cdot23=644\) bilinear coefficient columns are independent at 101, so every nonzero field on that plane fails for every nonzero base denominator, over \(\mathbb C\).
+
+Exact first-equation elimination also excludes every field with a single nonzero component. Among choices of two components only \((X_0,X_1)\), \((X_1,Y_1)\), and \((Y_1,Y_2)\) are initially possible. Their affine field spaces have dimensions 30, 27 and 31. Each still requires \(H_d(b)=0\) and the remaining ordinary identity with the same numerator.
+
+## Replay
+
+Run from the repository root with NumPy, SymPy, PyYAML and a C++17 compiler. The first command also supplies the modular lower bound used in identifying the surface map's kernel.
+
+~~~sh
+OPENBLAS_NUM_THREADS=1 python research/cyclic-triple-residual/nonic_ordinary.py
+OPENBLAS_NUM_THREADS=1 python research/cyclic-triple-residual/nonic_repair_supports.py
+OPENBLAS_NUM_THREADS=1 python research/cyclic-triple-residual/nonic_repair_padic.py
+OPENBLAS_NUM_THREADS=1 python research/cyclic-triple-residual/nonic_base_denominators.py
+OPENBLAS_NUM_THREADS=1 python research/cyclic-triple-residual/nonic_base_fields.py
+~~~
