@@ -87,3 +87,5 @@ OPENBLAS_NUM_THREADS=1 python research/cyclic-triple-residual/nonic_affine_nilpo
 ~~~
 
 The script reconstructs the physical quadrics from the protected polynomial. The rank calculation streams degree-five rows and retains binary pivots in memory.
+
+The subsequent [first-order calculation](nonic-first-order-parity.md) excludes the three indices in the table and the next even index, 14.
