@@ -112,7 +112,7 @@ For each possible monomial factor \(m\), impose divisibility on all five compone
 | 2 | 12 | 1 | \(Y_0^2,\ X_0Y_0\) |
 | 1 | 3 | 0 | \(Y_0,\ X_0\) |
 
-In particular the only open cubic **monomial factor** yields an explicit smaller system. Write \(s=X_0Y_0^2q_4\). The quartic field \(q_4\) has 23 affine parameters after source compatibility. With the 27 denominator parameters, rational linear consequences of \(q_4(d)=0\) remove three variables in the first pass and one in the second. The replay leaves 283 coefficient equations in 46 variables. Whether this system has a point satisfying the remaining ordinary identity is open. A degree-seven syzygy can also have no common monomial factor.
+In particular the only open cubic **monomial factor** yields an explicit smaller system. Write \(s=X_0Y_0^2q_4\). The quartic field \(q_4\) has 23 affine parameters after source compatibility. With the 27 denominator parameters, rational linear consequences of \(q_4(d)=0\) remove three variables in the first pass and one in the second. The replay leaves 283 coefficient equations in 46 variables. The [joint ordinary test](nonic-integral-support.md) subsequently excluded the entire case and both quadratic monomial factors. A degree-seven syzygy can also have no common monomial factor.
 
 ## Replay
 
