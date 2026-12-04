@@ -151,7 +151,7 @@ def multiples(quadrics, degree):
     return rows
 
 
-def additional_initials(rows, index, upper):
+def additional_initials(rows, index, upper, *, keep=1):
     """Divide binary dependencies over the DVR. Each emitted row is an integral consequence."""
     previous, added, pivots = [], [], {}
     for level in range(len(rows[0])):
@@ -164,14 +164,15 @@ def additional_initials(rows, index, upper):
                 if j not in pivots:
                     pivots[j] = (lead, used)
                     if level:
-                        added.append(row[0])
+                        assert len(row) >= keep
+                        added.append(row[:keep])
                     break
                 prior, combination = pivots[j]
                 lead ^= prior
                 used ^= combination
             else:
                 dependencies.append(used)
-        if len(pivots) == upper or len(rows[0]) == 1:
+        if len(pivots) == upper or len(rows[0]) == keep:
             break
         next_rows = []
         for mask in dependencies:
@@ -222,7 +223,7 @@ def test_chart(basis, point, directions, squares, index, case, singular, refinem
         for d, upper in ((3, 700), (4, 8722)):
             extra, rank = additional_initials(multiples(qs, d), index, upper)
             terms = monomials(25, d)
-            eqs.extend(polynomial(r, terms, n) for r in extra)
+            eqs.extend(polynomial(r, terms, n) for (r,) in extra)
             ranks.append(rank)
         s, v, ww, z1, a, b = [
             leading(f, h, w, n, T, point, index)
@@ -297,7 +298,7 @@ def main():
                     args.refine,
                     order,
                 )
-                if e <= 26 and args.refine >= 2:
+                if (e <= 26 and args.refine >= 2) or (e == 28 and c == "equal" and args.refine >= 3):
                     assert excluded
 
 
