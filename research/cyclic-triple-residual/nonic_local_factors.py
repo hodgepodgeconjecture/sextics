@@ -8,6 +8,7 @@ from nonic_common_field import coefficient_system
 from nonic_dyadic_denominators import primitive_basis, transform_quadrics
 from nonic_eight_strata import branch_chart
 from nonic_local_curve import first_binary_test
+from nonic_local_pencil import pencil_test
 from nonic_local_series import filtered_relations
 from nonic_three_factor_finite import physical_coordinates
 from nonic_three_factor_lifts import PRODUCT, echelon, force_squares, kernel, matmul
@@ -102,7 +103,7 @@ def binary_tests(generators, extra, full):
         if a == 1081344:
             first_binary_test(full, physical_residue(a), directions, tangent_directions)
         else:
-            print(f'Binary point {a}: first directions lie in a {k}-dimensional vector space.', flush=True)
+            pencil_test(full, physical_residue(a), directions, tangent_directions)
 
     equations = translated_equations(physical_residue(4902984), extra)
     directions = tangent_directions(equations, 24)
@@ -130,10 +131,10 @@ def binary_tests(generators, extra, full):
 
 
 def factor_test(basis):
-    quadrics = np.array([[c % 64 for c in r] for r in basis], dtype=np.uint8)
-    cubics = lift_coefficients(basis, 3, (690, 698, 700), range(690, 700))
+    quadrics = np.array([[c % 256 for c in r] for r in basis], dtype=np.uint8)
+    cubics = lift_coefficients(basis, 3, (690, 698, 700), range(690, 700), bits=8)
     quartics = lift_coefficients(basis, 4, (8485, 8659, 8722),
-                                 range(8485, 8722))
+                                 range(8485, 8722), bits=8)
     generators = [(2, quadrics), (3, cubics), (4, quartics[[208, 222]])]
     conjugate_test(generators)
     binary_tests(generators, [(2, quadrics), (3, cubics), (4, quartics[[191, 193, 224]])],
@@ -141,6 +142,12 @@ def factor_test(basis):
 
 
 def main():
+    # The explicit ramified point x^6=2, y=x+x^2 must survive the sixth-order test.
+    line = np.ones((2, 1), dtype=np.uint8)
+    control = [(0, {(0,): 1, (1,): 1, (1, 1): 1}), (1, {(1,)*6: 1})]
+    assert np.array_equal(filtered_relations(control, line, 6), [[1, 1]])
+    incompatible = control+[(0, {(1,)*6: 1})]
+    assert np.array_equal(filtered_relations(incompatible, line, 6), np.eye(2, dtype=np.uint8))
     third, fourth, _, n, _ = coefficient_system((0,)*5)
     _, chart, _ = branch_chart(7)
     global_quadrics = rational_quadrics(third+fourth, n, (6468, 1813, 28))
