@@ -1,12 +1,12 @@
 # Two local factors of the three-hyperplane denominator model have zero generic rank
 
-The [finite model](nonic-finite-three-factor.md) for the ordinary degree-nine construction has four closed points above 2. The local factor at the conjugate pair and the factor at the binary point with mask 1081344 both vanish after inverting 2. Every characteristic-zero denominator on these three hyperplanes must specialize to one of the two remaining binary points and have absolute ramification index at least seven at every place above 2. In particular its projective field of definition has degree at least seven over the rationals. All statements concern the 28 necessary denominator quadrics. A surviving denominator still has to satisfy the original affine condition and admit a common numerator for the protected source.
+The [finite model](nonic-finite-three-factor.md) for the ordinary degree-nine construction has four closed points above 2. The local factor at the conjugate pair and the factor at the binary point with mask 1081344 both vanish after inverting 2. Every characteristic-zero denominator on these three hyperplanes must specialize to one of the two remaining binary points and have absolute ramification index at least eight at every place above 2. In particular its projective field of definition has degree at least eight over the rationals. All statements concern the 28 necessary denominator quadrics. A surviving denominator still has to satisfy the original affine condition and admit a common numerator for the protected source.
 
 | Residue point in the physical coordinates | Characteristic-zero result |
 | --- | --- |
 | Binary mask 1081344 | Rank zero |
-| Binary mask 573520 | Rank open. Two possible projective first directions, both requiring absolute ramification index at least seven |
-| Binary mask 4902984 | Rank open. Absolute ramification index at least seven for any lift |
+| Binary mask 573520 | Rank open. Two possible projective first directions, both requiring absolute ramification index at least eight |
+| Binary mask 4902984 | Rank open. Absolute ramification index at least eight for any lift. Indices eight through twelve require a single first direction |
 | Conjugate masks (1724488, 1724496) and (24, 1724496) | Rank zero |
 
 ## The local test
@@ -60,11 +60,28 @@ At \(u^2+u+1=0\), first eliminate the linear terms over the localization of \(\m
 
 At each of these ratios \(c\), use the chart with fixed first coefficient \(d_0+c d_1\). This keeps the displacement of the ratio as a variable. Eight coefficient bits and a cutoff of 15 powers of \(t\) suffice after the divisions. The quadratic tests leave respectively one and two independent leading coordinates. In both cases the degree-six space contains the row \((0,1)\). Thus some nonzero displacement in this chart has valuation strictly between zero and \(1/6\). Every chart coordinate belongs to the original local field, so its absolute ramification index is at least seven.
 
+At ratio one a degree-seven pure divided constant improves the strict inequality to \(r<1/7\). At ratio zero let \(s\) be coordinate 6 of the first chart. The only possible leading vector has ones at coordinates 6 and 20, so \(v(s)=r<1/6\). Introduce \(b=2/s^6\), write coordinate 20 as \(s(1+Y_{20})\), and write each remaining displacement except coordinate 6 as \(sY_i\). All the new coordinates have positive valuation. Through order seven in \(s\), the recorded integral monomials in the preceding chart suffice. The degree-two equations in the new chart leave a plane whose two independent leading coordinates are \(s,b\). In degree four the rows are \((s^3b,0)\) and \((0,1)\), where the letters in the top form denote leading coordinates. If the absolute ramification index were seven, both \(s\) and \(b\) would have valuation \(1/7\). Since no positive valuation could be smaller, both leading coordinates would be nonzero, contradicting \(s^3b=0\). This excludes index seven at both ratios. [Second chart](nonic_local_seventh.py)
+
 ## Binary point 4902984
 
 At 4902984 the quadratic test leaves four direction coordinates. A degree-four pure divided constant forces \(r<1/4\). Fourth powers successively impose \(s_0=0\) and \(s_1=s_2\). On the resulting plane the degree-six calculation gives a pure divided constant, so \(0<r<1/6\). The value group of a field with absolute ramification index \(e\) is \(\tfrac1e\mathbb Z\), which implies \(e\geq7\).
 
+To test the endpoint \(e=7\), parameterize this last plane by a row-reduced binary basis as at 573520. Take \(t\) to be the pivot displacement and use \(w=2/t^6\). The inequality above would force \(v(t)=v(w)=1/7\), so both must appear with nonzero coordinates in the leading vector. Over the rational function field of the direction ratio, the linear equations leave ten coordinates. Two rounds of square equations reduce this to four and then three. The \(t\) coordinate vanishes on all three. The exceptional polynomials are again supported at \(u=0,1\) and \(u^2+u+1=0\). The localized tests at zero, the quadratic roots, and infinity also force the \(t\) coordinate to vanish.
+
+At the sole remaining ratio, one, fix the first coefficient and allow the displacement of the ratio as a variable. The quadratic equations leave five leading coordinates. The degree-five row space on these coordinates contains \((t^4w,0)\). At index seven the smallest chart valuation is \(1/7<1/5\), so this form must vanish, contradicting the two required nonzero coordinates. Consequently every lift at 4902984 requires \(e\geq8\). More generally, for \(8\leq e\leq12\), the inequality \(0<v(t)<1/6\) still forces \(v(t)=1/e\). The \(t\) coordinate must therefore occur in the leading vector, so only ratio one can occur at these indices. The same necessary equations allow higher ramification elsewhere in the pencil.
+
 A nonzero finite algebra over \(\mathbb Q_2\) has a maximal ideal with a finite residue extension. Thus absence of all finite-extension points above a given special point proves zero rank for its completed local factor after inverting 2. The two remaining ranks, the original numerator equations, and the full certificate remain open.
+
+## A finite computation for the two remaining factors
+
+Let \(B\) be either completed local factor, \(C=B/2B\), and \(\mathfrak n\) the maximal ideal of \(C\). For this calculation use all 28 original quadrics, the ten divided cubics, and all 237 added quartics. On the full Jacobian kernel, eliminate lower-degree terms and include all monomial multiples through degree four. With zero divided-constant tags this gives the full degree-\(d\) space of relations of \(\operatorname{gr}_{\mathfrak n} C\) at each tested degree. Indeed every formal coefficient multiplying a generator may be truncated to the tested degree. The residue fields of these two points are binary.
+
+| Mask | Dimensions in degrees 0, 1, 2, 3, 4 | Dimension of \(C/\mathfrak n^5\) |
+| --- | --- | ---: |
+| 573520 | 1, 14, 87, 313, 727 | 1142 |
+| 4902984 | 1, 10, 48, 151, 356 | 566 |
+
+These dimensions measure the truncated special fiber. To test for zero generic rank directly, seek an exponent \(k\) for which \(2^kB/2^{k+1}B=0\). Nakayama's lemma then gives \(2^kB=0\); conversely such an exponent exists whenever the finite \(\mathbb Z_2\)-module \(B\) has rank zero. To make a computation modulo \(2^{k+1}\) finite in the chart coordinates, first obtain \(H\) with \(\mathfrak n^H=0\). The maximal ideal \(\mathfrak m\) of \(B\) then satisfies \(\mathfrak m^{H(k+1)}\subseteq 2^{k+1}B\). The index \(H\) and the mixed-characteristic quotient remain to be calculated. [Stacks Project, Nakayama’s lemma](https://stacks.math.columbia.edu/tag/00DV)
 
 From the repository root run
 
