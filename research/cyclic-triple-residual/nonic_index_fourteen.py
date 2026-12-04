@@ -68,12 +68,12 @@ def check_bounds(basis, point, directions, chart):
     return np.array(forms)
 
 
-def add_pi(left, right):
-    # Bit planes are pi-digits, where pi^14=2. A carry crosses fourteen planes.
-    carry = [0] * INDEX
+def add_pi(left, right, index=INDEX):
+    # Bit planes are pi-digits. A carry crosses index planes since pi^index=2.
+    carry = [0] * index
     result = []
     for j, (a, b) in enumerate(zip(left, right)):
-        lane = j % INDEX
+        lane = j % index
         old = carry[lane]
         result.append(a ^ b ^ old)
         carry[lane] = (a & b) | ((a ^ b) & old)
