@@ -101,6 +101,8 @@ with \(\lambda(s)\) linear in \((1,a,b)\). It checks coefficientwise that \(\lam
 
 This identifies a global test specific to the target chart. Test whether multiplication by \(S\) is nilpotent on \(B[1/2]\). If it is, every geometric point of this factor has \(v_0=0\), closing the factor for the protected source even if its projective denominator algebra has positive rank. Equivalently, one can test whether its localization at \(S\) is zero.
 
+The first two global homogeneous identities already fail. In degrees two and three, adjoin the coefficient row of \(S^d\) to all monomial multiples of the 28 quadrics of degree \(d\). The augmented ranks modulo 101 are 29 and 701, respectively, equal to the total numbers of rows. The same full row ranks hold over the rationals. Thus neither \(S^2\) nor \(S^3\) belongs to the original homogeneous quadratic ideal. A relation after localization at this factor, or in higher degree, remains possible.
+
 ## Replay
 
 Run from the repository root. The default checks the decisive lower bound of eight, the finite upper bound and all the numerator tests from the original polynomial. Use the second command for the substantially more expensive order-18 lower bound.
