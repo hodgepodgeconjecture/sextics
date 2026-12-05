@@ -44,8 +44,25 @@ There is a projective test for sparse corrections. Homogenize with $t$, giving $
 
 The full 35-parameter invariant system, arbitrary mixed-character corrections, and the degree-eight branch with $D\in J(F)$ remain open. An actual zero of the displayed obstruction would be a specific denominator to test in the **full linear** system for $N,C$. It would take exact verification of both equations to give a certificate.
 
+## Exact equations on all 35 invariant parameters
+
+The [equation exporter and fixed-parameter checker](octic_equations.py) performs fraction-free integer elimination. It can reconstruct both the 59 independent Jacobian-quotient quadrics and a stronger set of **62 independent rational quadrics** on the same chart. Each output records the 35 monomial vector fields, the homogenizing coordinate $t$, and the order of the 666 degree-two monomials. Setting $t=1$ covers the invariant degree-eight class outside the Jacobian ideal. The generated integer rows can be large, so the reproducible exporter is stored on the branch.
+
+For the stronger system write the 36 basic denominators as $D_i$ and their first-equation lifts as $N_i$, including $(D_*,N_*)$. Let $q=(t,v_1,\ldots,v_{35})$. A first-equation numerator for a denominator in this chart may be chosen in the source character by averaging. Every such numerator is $\sum q_i N_i+\sum k_j K_j$, where the 162 degree-nine fields $K_j$ are the homogeneous Koszul generators in the required character with quartic multipliers. In the second equation, treat all $q_i k_j$ temporarily as independent variables. The 249 degree-ten multiples of $F$ account for the arbitrary right side. The resulting 6,081 nuisance columns have exact rank 1,420. Projecting the 666 symmetric quadratic columns gives 62 nonzero integer rows. Their reductions at 107 are independent, proving exact rank 62. Every genuine solution satisfies all 62 quadrics. The product relaxation means a common zero still requires a check in the original system.
+
+For a proposed rational adjustment, the checker fixes $q$, restores the shared 162 coefficients $k_j$ and tests the ordinary equation by exact linear algebra. At the zero adjustment the coefficient and augmented ranks are 378 and 379. Export or test from the repository root with
+
+```sh
+python research/cyclic-triple-residual/octic_equations.py --ordinary --output octic-quadrics.json
+python research/cyclic-triple-residual/octic_equations.py --test parameters.json
+```
+
+The input for the second command is a JSON array of 35 integers or rational strings in the export order. The first equation is already exact on the chart; the second command decides the full ordinary system for that denominator.
+
+We also [searched the full chart numerically](octic_numerical_search.py), using 24 real and 24 complex initializations on the 59 necessary equations, with their coefficient rows orthonormalized and the denominator scale specified in the code. The smallest observed residual norm was about 0.0493 in this normalization. This search produced no point for exact recovery and gives no lower bound on the residual at other parameter values. The rank computations, degree bounds and sparse exclusions above are independent of the numerical search.
+
 ## Control on the Fermat fiber
 
 On $F_0=\sum_i Z_i^6$, let $I$ contain three coordinates and separate $X_0$ from $Y_0$. Then $D_I=\sum_{i\in I}Z_i^6$ and $N_i=AZ_i/6$ on $I$, zero otherwise, satisfy both strict equations. There are 12 oriented choices. The [Fermat deformation replay](fermat_join_deformation.py) allows arbitrary homogeneous first-order changes of $D,N$ and the full multiple $F_0 C_1$ in the ordinary second equation. It separates the six distinct Fermat characters of the mixed monomials in $F-F_0$. For all 12 displayed tuples, individually, the coupled direction is obstructed already at first order. This concerns these particular numerator-denominator tuples at the Fermat fiber.
 
-Run the three linked Python programs from the repository root. All ranks and polynomial identities are exact. Prepared with OpenAI Codex assistance for the research branch.
+Run the linked Python programs from the repository root. The algebraic ranks and polynomial identities use exact arithmetic. Prepared with OpenAI Codex assistance for the research branch.
