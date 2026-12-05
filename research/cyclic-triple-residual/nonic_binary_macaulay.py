@@ -19,11 +19,12 @@ def integer_products(quadrics, n, degree, precision):
     terms = monomials(n, degree)
     positions = {term: i for i, term in enumerate(terms)}
     pairs = monomials(n, 2)
-    values = np.array([[c % (1 << precision) for c in row] for row in quadrics], dtype=np.uint8)
+    dtype = np.min_scalar_type((1 << precision)-1)
+    values = np.array([[c % (1 << precision) for c in row] for row in quadrics], dtype=dtype)
     rows = []
     for multiplier in monomials(n, degree-2):
         indices = [positions[tuple(sorted(multiplier + pair))] for pair in pairs]
-        product_rows = np.zeros((len(values), len(terms)), dtype=np.uint8)
+        product_rows = np.zeros((len(values), len(terms)), dtype=dtype)
         product_rows[:, indices] = values
         for row in product_rows:
             rows.append(tuple(bitmask((row >> j) & 1) for j in range(precision)))
