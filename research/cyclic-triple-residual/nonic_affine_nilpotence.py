@@ -173,12 +173,27 @@ def check_rescaled_identities(basis):
     }
     for i, (indices, residue) in squares.items():
         check(2, [(i, i)], [((), j) for j in indices], residue)
-    groups = {8: [0, 1, 2, 3, 5, 6, 7, 8, 25], 11: [0, 5], 17: [0, 5]}
-    products = [((i,), j) for i, indices in groups.items() for j in indices]
-    check(3, [(0, 6, 8), (0, 8, 12)], products, 1)
-    groups = {8: [1, 2, 5, 6, 9, 14, 17, 25], 23: [0, 5]}
-    products = [((i,), j) for i, indices in groups.items() for j in indices]
-    check(3, [(0, 8, 23)], products, 0)
+
+    def cubic(target, groups, residue):
+        products = [((i,), j) for i, indices in groups.items() for j in indices]
+        check(3, target, products, residue)
+
+    cubic([(0, 6, 8), (0, 8, 12)], {8: [0, 1, 2, 3, 5, 6, 7, 8, 25], 11: [0, 5], 17: [0, 5]}, 1)
+    cubic([(0, 8, 23)], {8: [1, 2, 5, 6, 9, 14, 17, 25], 23: [0, 5]}, 0)
+    cubic(
+        [(0, 0, i) for i in (6, 7, 12, 13)],
+        {
+            0: [0, 1, 5, 7, 8, 9, 10, 14, 25],
+            7: [0, 5],
+            8: [1, 3, 5, 10, 17, 25],
+            11: [0, 5],
+            13: [0, 5],
+            17: [0, 5],
+        },
+        1,
+    )
+    indices = [1, 2, 5, 6, 9, 14, 17, 25]
+    cubic([(0, 0, 23)], {0: indices, 8: indices, 23: [0, 5]}, 0)
     print("z8^2 = 2J and (S/2) z8 (z6+z12) = 2G, with both residues one.", flush=True)
 
 
