@@ -14,6 +14,8 @@ PAIRS = monomials(N, 2)
 
 def family(model, endpoint, powers):
     """Keep the center displacements as two independent homogeneous variables."""
+    if not __debug__:
+        raise RuntimeError('The octic verifiers require Python assertions to be enabled.')
     inclusion = np.zeros((36, N), dtype=int)
     inclusion[endpoint, 0] = 1
     inclusion[4:, 1:33] = np.eye(32, dtype=int)
