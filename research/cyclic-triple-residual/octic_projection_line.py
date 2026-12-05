@@ -18,14 +18,14 @@ TRIPLES = list(combinations_with_replacement(range(N), 3))
 CUBIC_INDEX = {term: j for j, term in enumerate(TRIPLES)}
 
 
-def normal_degree(terms):
-    return np.count_nonzero(np.asarray(terms) >= 2, axis=1)
+def normal_degree(terms, centers=2):
+    return np.count_nonzero(np.asarray(terms) >= centers, axis=1)
 
 
-def multiply_quadrics(forms, coordinate):
+def multiply_quadrics(forms, coordinate, pairs=PAIRS, index=CUBIC_INDEX):
     """Multiply each form by one variable in the full cubic monomial basis."""
-    columns = [CUBIC_INDEX[tuple(sorted((*term, coordinate)))] for term in PAIRS]
-    cubics = np.zeros((*forms.shape[:-1], len(TRIPLES)), dtype=forms.dtype)
+    columns = [index[tuple(sorted((*term, coordinate)))] for term in pairs]
+    cubics = np.zeros((*forms.shape[:-1], len(index)), dtype=forms.dtype)
     cubics[..., columns] = forms
     return cubics
 
@@ -50,14 +50,14 @@ def leading_system(digits, orders, critical):
     return np.vstack((row_basis(first), combined[rank:len(pivots), width:]))
 
 
-def scaled_model(digits, translation):
+def scaled_model(digits, translation, *, pairs=PAIRS, centers=2, expected_rank=31):
     """Set z = rho (Y(a,b) + u), rho^2 = 2, retaining three rho-digits."""
-    order = normal_degree(PAIRS)
+    order = normal_degree(pairs, centers)
     mixed = digits[0][:, order == 1]
     identity = np.eye(len(mixed), dtype=np.int64)
     echelon, pivots = binary_echelon(np.column_stack((mixed, identity)))
     rank = sum(j < mixed.shape[1] for j in pivots)
-    assert rank == 31
+    assert rank == expected_rank
     lifted_rows = echelon[:, mixed.shape[1]:]
     transformed = carry(np.stack([lifted_rows @ part for part in digits]), 1)
     result = np.zeros_like(digits)
@@ -73,10 +73,11 @@ def scaled_model(digits, translation):
     return change_variables(result, translation, 2)
 
 
-def divided_cubics(digits):
+def divided_cubics(digits, *, pairs=PAIRS, index=CUBIC_INDEX, expected_count=239):
     """Lift binary relations on all variable multiples and divide each by rho."""
-    rows = np.stack([multiply_quadrics(digits, j) for j in range(N)], axis=2)
-    rows = rows.reshape(len(digits), -1, len(TRIPLES)).astype(np.uint8)
+    size = pairs[-1][-1] + 1
+    rows = np.stack([multiply_quadrics(digits, j, pairs, index) for j in range(size)], axis=2)
+    rows = rows.reshape(len(digits), -1, len(index)).astype(np.uint8)
     pivots = {}
     cubics = []
     for i, packed in enumerate(np.packbits(rows[0], axis=1, bitorder='little')):
@@ -96,11 +97,11 @@ def divided_cubics(digits):
                 bit = relation & -relation
                 indices.append(bit.bit_length() - 1)
                 relation ^= bit
-            # At most 2108 binary summands in each of three digits.
+            # The digit sums fit in int32 for both the line and plane computations.
             lifted = carry(rows[:, indices].sum(axis=1, dtype=np.int32), 2)
             assert not lifted[0].any()
             cubics.append(lifted[1:])
-    assert len(cubics) == 239
+    assert len(cubics) == expected_count
     return np.stack(cubics, axis=1)
 
 
