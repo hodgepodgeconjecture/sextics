@@ -1,12 +1,12 @@
 # Two local factors of the three-hyperplane denominator model have zero generic rank
 
-The [finite model](nonic-finite-three-factor.md) for the ordinary degree-nine construction has four closed points above 2. The local factor at the conjugate pair and the factor at the binary point with mask 1081344 both vanish after inverting 2. Every characteristic-zero denominator on these three hyperplanes must specialize to one of the other two binary points. All statements concern the 28 necessary denominator quadrics. A surviving denominator still has to satisfy the original affine condition and admit a common numerator for the protected source.
+The [finite model](nonic-finite-three-factor.md) for the ordinary degree-nine construction has four closed points above 2. The local factor at the conjugate pair and the factor at the binary point with mask 1081344 both vanish after inverting 2. Every characteristic-zero denominator on these three hyperplanes must specialize to one of the two remaining binary points and have absolute ramification index at least seven at every place above 2. In particular its projective field of definition has degree at least seven over the rationals. All statements concern the 28 necessary denominator quadrics. A surviving denominator still has to satisfy the original affine condition and admit a common numerator for the protected source.
 
 | Residue point in the physical coordinates | Characteristic-zero result |
 | --- | --- |
 | Binary mask 1081344 | Rank zero |
-| Binary mask 573520 | Rank open; first direction lies in a two-dimensional vector space |
-| Binary mask 4902984 | Rank open; absolute ramification index at least seven for any lift |
+| Binary mask 573520 | Rank open. Two possible projective first directions, both requiring absolute ramification index at least seven |
+| Binary mask 4902984 | Rank open. Absolute ramification index at least seven for any lift |
 | Conjugate masks (1724488, 1724496) and (24, 1724496) | Rank zero |
 
 ## The local test
@@ -48,9 +48,21 @@ For each original polynomial the computation substitutes this expression, uses \
 
 Each displayed coefficient has value one at the listed indices. In the last three charts, \(v(w)=1-4v(t)>v(t)\), so \(w\) has zero leading coordinate. When the remaining direction is a line with nonzero \(t\)-coordinate, all ratios \(y_i/t\) are integral and their residues are the entries of the next coefficient. This justifies passing to the next chart even for arbitrarily ramified lifts. The last chart contradicts the existence of a leading vector.
 
-## Remaining binary points
+## Binary point 573520
 
-At 4902984 the quadratic test leaves four direction coordinates. A degree-four pure divided constant forces \(r<1/4\). Fourth powers successively impose \(s_0=0\) and \(s_1=s_2\). On the resulting plane the degree-six calculation gives a pure divided constant, so \(0<r<1/6\). The value group of a field with absolute ramification index \(e\) is \(\tfrac1e\mathbb Z\), which implies \(e\geq7\). At 573520 the first-direction space has dimension two; the preceding index-three exclusion still applies.
+The quadratic conditions give a two-dimensional space of possible first directions. Take the unique row-reduced binary basis \(d_0,d_1\) and use the displacement in the first pivot coordinate as \(t\). The displacement in the other pivot coordinate is exactly \(tu\). On this chart write the remaining displacements as \(t(d_0+u d_1+Z)\), with every normal coordinate of \(Z\) of positive valuation. Since \(v(t)<1/2\), the auxiliary coordinate \(w=2/t^2\) also has positive valuation. The variables of positive valuation are therefore \(t,w,Z\). The parameter \(u\) is integral and its residue may belong to any finite extension.
+
+Use the divided equations from the curve calculation and translate the normal coordinates along this whole line. Their constant terms vanish as polynomials in \(u\) modulo two. Any even coefficient in the translated polynomial contributes a factor \(t^2w\), which has normal degree three. Through normal degree two the Jacobian and the quadrics can therefore be calculated over \(\mathbb F_2[u]\). The smallest valuation of the normal variables is at most \(v(t)<1/2\), so their nonzero leading vector satisfies the linear equations. An identity cancelling the polynomial linear terms gives a necessary quadratic equation on that vector. This cancellation takes account of possible higher digits of the ratio \(u\).
+
+Over \(\mathbb F_2(u)\) the Jacobian kernel has dimension ten. Restrict to this kernel and eliminate the linear parts. In the resulting quadrics, combinations consisting only of squares first cut the dimension to one and then to zero. Before extracting square roots of coefficients, substitute \(u=v^2\). Over the geometric residue field this covers every parameter value. The replay records every polynomial inverted during the reductions. Their only possible irreducible factors are \(u\), \(u+1\), and \(u^2+u+1\). Thus only their roots and the missing point of the projective chart require separate tests.
+
+At \(u^2+u+1=0\), first eliminate the linear terms over the localization of \(\mathbb F_2[u]\) at this prime, dividing only by units. Then evaluate the resulting quadratic identities at the quadratic residue and restrict them to the full specialized Jacobian kernel. Successive square equations leave zero tangent directions. The reciprocal parameter chart gives the same contradiction at infinity. Thus only the two binary ratios \(u=0,1\) remain. [Parameter calculation](nonic_local_pencil.py) · [Polynomial row operations](nonic_binary_polynomial_rows.py)
+
+At each of these ratios \(c\), use the chart with fixed first coefficient \(d_0+c d_1\). This keeps the displacement of the ratio as a variable. Eight coefficient bits and a cutoff of 15 powers of \(t\) suffice after the divisions. The quadratic tests leave respectively one and two independent leading coordinates. In both cases the degree-six space contains the row \((0,1)\). Thus some nonzero displacement in this chart has valuation strictly between zero and \(1/6\). Every chart coordinate belongs to the original local field, so its absolute ramification index is at least seven.
+
+## Binary point 4902984
+
+At 4902984 the quadratic test leaves four direction coordinates. A degree-four pure divided constant forces \(r<1/4\). Fourth powers successively impose \(s_0=0\) and \(s_1=s_2\). On the resulting plane the degree-six calculation gives a pure divided constant, so \(0<r<1/6\). The value group of a field with absolute ramification index \(e\) is \(\tfrac1e\mathbb Z\), which implies \(e\geq7\).
 
 A nonzero finite algebra over \(\mathbb Q_2\) has a maximal ideal with a finite residue extension. Thus absence of all finite-extension points above a given special point proves zero rank for its completed local factor after inverting 2. The two remaining ranks, the original numerator equations, and the full certificate remain open.
 
