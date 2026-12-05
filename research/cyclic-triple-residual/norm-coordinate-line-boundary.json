@@ -1,0 +1,839 @@
+{
+  "protected_target_sha256": "79ca990e5f76fc799a64081cc8b610e51b4a7b1b27843e33f1456ac01c85d41d",
+  "chart": {
+    "line": [
+      [
+        "l",
+        "h*l**2"
+      ],
+      [
+        "H*h**5*l**11",
+        "Q*h**6*l**12 + r"
+      ],
+      [
+        "0",
+        "1"
+      ],
+      [
+        "B*h**2*l**5",
+        "A*h**3*l**6"
+      ],
+      [
+        "1",
+        "0"
+      ]
+    ],
+    "norm_coefficients": [
+      "V",
+      "M*h*l**7",
+      "N*h**2*l**8"
+    ],
+    "root_equation": "-B**6*h**12*l**30 - 5*B**3*H*h**11*l**27/7 - H**6*h**30*l**66 + V**3 - l**6 - 1",
+    "divisors_l_h": [
+      [
+        7,
+        1
+      ],
+      [
+        8,
+        2
+      ],
+      [
+        9,
+        3
+      ],
+      [
+        10,
+        4
+      ],
+      [
+        11,
+        5
+      ],
+      [
+        12,
+        6
+      ]
+    ],
+    "initial_equations": [
+      "3*(M*V**2 - 2)",
+      "-(5*B*r - 21*M**2*V*l**6 - 21*N*V**2 + 105)/7",
+      "-(5*A*r + 15*B*r - 7*M**3*l**12 - 42*M*N*V*l**6 + 140)/7",
+      "-3*(5*A*r + 5*B*r - 7*M**2*N*l**12 - 7*N**2*V*l**6 + 35)/7",
+      "-(15*A*r + 5*B*r + 42*H*r**5 - 21*M*N**2*l**12 + 42)/7",
+      "-(5*A*r - 7*N**3*l**12 + 42*Q*r**5 + 7)/7"
+    ],
+    "normal_solution": {
+      "M": "2/V**2",
+      "N": "n/V**2",
+      "B": "7*(3*n + 12*theta - 15)/(5*r)",
+      "A": "7*(n*(12*theta - 9) + 8*theta**2 - 36*theta + 25)/(5*r)",
+      "H": "(-5*r*(7*(3*n + 12*theta - 15)/(5*r) + 21*(n*(12*theta - 9) + 8*theta**2 - 36*theta + 25)/(5*r)) - 42 + 42*l**12*n**2/V**6)/(42*r**5)",
+      "Q": "(-7*n*(12*theta - 9) - 56*theta**2 + 252*theta - 182 + 7*l**12*n**3/V**6)/(42*r**5)"
+    },
+    "normal_jacobian": "-16200*V**4*r**12*(n*theta + 2*theta**2 - 6*theta + 3)/49",
+    "ambient_volume": "-h**19*l**51",
+    "canonical_before_inverse_normal_jacobian": "-1/(3*V**2*h**2*l**6)",
+    "old_section_orders": {
+      "p0": [
+        0
+      ],
+      "c0": [
+        3
+      ],
+      "d": [
+        5
+      ],
+      "U0": [
+        2
+      ],
+      "U2": [
+        0
+      ],
+      "Hay": [
+        3
+      ],
+      "HXy": [
+        1
+      ]
+    },
+    "new_section_orders": {
+      "a": [
+        0
+      ],
+      "e": [
+        1
+      ],
+      "b": [
+        0
+      ],
+      "p0": [
+        0
+      ],
+      "U2": [
+        0
+      ]
+    },
+    "54_form_orders_after_exchange_blowup": [
+      8,
+      3,
+      0
+    ],
+    "actual_exceptional_cubic_T_one": "-3*V*z*(S**2 + 2*S*theta + n*theta) + l**3*(S*(3*n + 12*theta - 15) + n*(12*theta - 9) + 8*theta**2 - 36*theta + 5*(S + 1)**3/7 + 25) + z**3",
+    "scope": "Generic l*V*Hc != 0; at simple Hc=0 use n as base coordinate. This is not an ambient resolution at the remote endpoints or singular elliptic fibers."
+  },
+  "curves": {
+    "normalization": [
+      "V^3=1+l^6",
+      "Hc^2=5*l^18+15*l^12+15*l^6+9"
+    ],
+    "n": "(Hc + l**12 - 3)/(l**6*(l**6 + 1))",
+    "D_quartic": "4*theta**4 - 16*theta**3 + 24*theta**2 - 21*theta + 9",
+    "D_coordinates": [
+      "theta=l^6/(1+l^6)",
+      "hbar=Hc/V^6"
+    ],
+    "genera": {
+      "superelliptic_base": 4,
+      "C": 34,
+      "B": 8,
+      "D": 1
+    },
+    "degrees": {
+      "C_to_D": 18,
+      "B_to_D": 6,
+      "C_to_B": 3
+    },
+    "reciprocal_old_curve": "l=1/s, V=l^2*v_old, Hc=l^9*H_old. An abstract curve isomorphism, not an identification of embedded boundary components."
+  },
+  "invariants": {
+    "I": "1296*theta*(2*n**2*theta + 7*n**2 + 26*n*theta**2 - 29*n*theta - 15*n + 47*theta**3 - 128*theta**2 + 90*theta)/7",
+    "J": "-46656*theta*(25*n**3*theta**3 - 203*n**3*theta**2 + 259*n**3*theta + 399*n**2*theta**3 + 5277*n**2*theta**2 - 9888*n**2*theta + 3969*n**2 - 1494*n*theta**4 + 2799*n*theta**3 - 27549*n*theta**2 + 49167*n*theta - 22680*n - 1702*theta**5 + 7040*theta**4 - 6238*theta**3 + 32364*theta**2 - 63945*theta + 32400)/49",
+    "I_reduced": "1296*(theta - 1)*(18*n*theta**2 - 15*n*theta + 42*n + 47*theta**3 - 65*theta**2 + 33*theta - 105)/7",
+    "J_reduced": "-46656*(theta - 1)*(400*n*theta**5 - 8138*n*theta**4 + 4549*n*theta**3 + 17361*n*theta**2 - 29067*n*theta + 14490*n - 2502*theta**5 + 19026*theta**4 - 11736*theta**3 - 40923*theta**2 + 72765*theta - 36225)/49",
+    "discriminant_reduced": "2176782336*(theta - 1)**3*(640000*n*theta**12 - 25320000*n*theta**11 + 278122560*n*theta**10 - 500924512*n*theta**9 - 726602328*n*theta**8 + 3387382908*n*theta**7 - 3360246624*n*theta**6 - 2366618364*n*theta**5 + 9231936552*n*theta**4 - 10245301092*n*theta**3 + 5780131812*n*theta**2 - 1514030616*n*theta + 74680704*n - 1280000*theta**12 + 51290240*theta**11 - 581043648*theta**10 + 1266258608*theta**9 + 1255979152*theta**8 - 7838832276*theta**7 + 8874324549*theta**6 + 4448094318*theta**5 - 21914010513*theta**4 + 25307040978*theta**3 - 14484890259*theta**2 + 3788188236*theta - 186701760)/(2401*theta**2)",
+    "discriminant_numerator_norm": "-2961488336451010560000*theta**4*(theta - 1)**6*(41943040*theta**21 - 2884108288*theta**20 + 139197415424*theta**19 - 3629227016192*theta**18 + 40209484808192*theta**17 - 142318783661056*theta**16 + 85922429664256*theta**15 + 614943944940032*theta**14 - 1612719984031360*theta**13 + 1022781972935232*theta**12 + 2187622616434848*theta**11 - 5364244499498280*theta**10 + 4738128453179631*theta**9 - 799011837657396*theta**8 - 2259031965660810*theta**7 + 2262248648366688*theta**6 - 853515208008387*theta**5 + 19190071655928*theta**4 + 78359343439158*theta**3 - 12838117745124*theta**2 - 2422236187665*theta + 183742537104)",
+    "P21": "41943040*theta**21 - 2884108288*theta**20 + 139197415424*theta**19 - 3629227016192*theta**18 + 40209484808192*theta**17 - 142318783661056*theta**16 + 85922429664256*theta**15 + 614943944940032*theta**14 - 1612719984031360*theta**13 + 1022781972935232*theta**12 + 2187622616434848*theta**11 - 5364244499498280*theta**10 + 4738128453179631*theta**9 - 799011837657396*theta**8 - 2259031965660810*theta**7 + 2262248648366688*theta**6 - 853515208008387*theta**5 + 19190071655928*theta**4 + 78359343439158*theta**3 - 12838117745124*theta**2 - 2422236187665*theta + 183742537104",
+    "ordinary_nodal_fibers_on_D": 21,
+    "actual_cubic_scaling": [
+      "I_actual=V^4*I",
+      "J_actual=V^6*J"
+    ],
+    "Jacobian_model_up_to_constant_isomorphism": "y^2=x^3-27*I*x-27*J",
+    "differential": "omega_D=V*omega_actual; no quadratic twist remains on C."
+  },
+  "fibers": {
+    "endpoint_expansions": [
+      {
+        "point": "zero_plus",
+        "uniformizer_theta": "t",
+        "n_series": "-372469615*t**9/5159780352 - 15383245*t**8/429981696 + 932785*t**7/23887872 + 3755*t**6/55296 - 2455*t**5/82944 - 4945*t**4/20736 - 1445*t**3/3456 - 55*t**2/144 - t/24 + 5/2",
+        "I_J_Delta_leading": [
+          [
+            1,
+            "8100/7"
+          ],
+          [
+            1,
+            "-23619600/49"
+          ],
+          [
+            2,
+            "-557885504160000/2401"
+          ]
+        ]
+      },
+      {
+        "point": "zero_minus",
+        "uniformizer_theta": "t",
+        "n_series": "372469615*t**9/5159780352 + 15383245*t**8/429981696 - 932785*t**7/23887872 - 3755*t**6/55296 + 2455*t**5/82944 + 4945*t**4/20736 + 1445*t**3/3456 + 55*t**2/144 - 95*t/24 + 19/2 - 6/t",
+        "I_J_Delta_leading": [
+          [
+            -1,
+            "46656"
+          ],
+          [
+            -1,
+            "-579467520/7"
+          ],
+          [
+            -3,
+            "406239826673664"
+          ]
+        ]
+      },
+      {
+        "point": "one",
+        "uniformizer_theta": "1 - t**2",
+        "n_series": "7*sqrt(5)*t**9/5 - 3*t**8 + 7*sqrt(5)*t**7/5 - 3*t**6 + sqrt(5)*t**5 - 3*t**4 + sqrt(5)*t**3 - t**2 + sqrt(5)*t + 1",
+        "I_J_Delta_leading": [
+          [
+            2,
+            "58320/7"
+          ],
+          [
+            3,
+            "-18895680*sqrt(5)/49"
+          ],
+          [
+            6,
+            "3768826516992000/2401"
+          ]
+        ]
+      },
+      {
+        "point": "infinity_plus",
+        "uniformizer_theta": "1/t",
+        "n_series": "-8515*t**9/512 - 4765*t**8/512 - 165*t**7/32 - 45*t**6/16 - 105*t**5/64 - 5*t**4/4 - 5*t**3/4 - 5*t**2/4 - t + 2",
+        "I_J_Delta_leading": [
+          [
+            -4,
+            "60912/7"
+          ],
+          [
+            -6,
+            "79408512/49"
+          ],
+          [
+            -12,
+            "22290251120640/2401"
+          ]
+        ]
+      },
+      {
+        "point": "infinity_minus",
+        "uniformizer_theta": "1/t",
+        "n_series": "8515*t**9/512 + 4765*t**8/512 + 165*t**7/32 + 45*t**6/16 + 105*t**5/64 + 5*t**4/4 + 5*t**3/4 + 5*t**2/4 - 5*t + 10 - 4/t",
+        "I_J_Delta_leading": [
+          [
+            -4,
+            "-32400/7"
+          ],
+          [
+            -7,
+            "74649600/49"
+          ],
+          [
+            -14,
+            "-5572562780160000/2401"
+          ]
+        ]
+      }
+    ],
+    "base_changes": {
+      "D": {
+        "special_fibers": [
+          {
+            "point": "zero_plus",
+            "ramification": 1,
+            "number": 1,
+            "Weierstrass_scale": 0,
+            "minimal_orders": [
+              1,
+              1,
+              2
+            ],
+            "fiber": "II"
+          },
+          {
+            "point": "zero_minus",
+            "ramification": 1,
+            "number": 1,
+            "Weierstrass_scale": 1,
+            "minimal_orders": [
+              3,
+              5,
+              9
+            ],
+            "fiber": "III*"
+          },
+          {
+            "point": "one",
+            "ramification": 1,
+            "number": 1,
+            "Weierstrass_scale": 0,
+            "minimal_orders": [
+              2,
+              3,
+              6
+            ],
+            "fiber": "I0*"
+          },
+          {
+            "point": "infinity_plus",
+            "ramification": 1,
+            "number": 1,
+            "Weierstrass_scale": 1,
+            "minimal_orders": [
+              0,
+              0,
+              0
+            ],
+            "fiber": "I0"
+          },
+          {
+            "point": "infinity_minus",
+            "ramification": 1,
+            "number": 1,
+            "Weierstrass_scale": 2,
+            "minimal_orders": [
+              4,
+              5,
+              10
+            ],
+            "fiber": "II*"
+          }
+        ],
+        "I1_count": 21,
+        "euler": 48,
+        "chi": 4,
+        "base_genus": 1,
+        "pg_of_minimal_Jacobian_surface": 4
+      },
+      "B": {
+        "special_fibers": [
+          {
+            "point": "zero_plus",
+            "ramification": 6,
+            "number": 1,
+            "Weierstrass_scale": -1,
+            "minimal_orders": [
+              2,
+              0,
+              0
+            ],
+            "fiber": "I0"
+          },
+          {
+            "point": "zero_minus",
+            "ramification": 6,
+            "number": 1,
+            "Weierstrass_scale": 2,
+            "minimal_orders": [
+              2,
+              6,
+              6
+            ],
+            "fiber": "I0*"
+          },
+          {
+            "point": "one",
+            "ramification": 3,
+            "number": 2,
+            "Weierstrass_scale": -1,
+            "minimal_orders": [
+              2,
+              3,
+              6
+            ],
+            "fiber": "I0*"
+          },
+          {
+            "point": "infinity_plus",
+            "ramification": 1,
+            "number": 6,
+            "Weierstrass_scale": 1,
+            "minimal_orders": [
+              0,
+              0,
+              0
+            ],
+            "fiber": "I0"
+          },
+          {
+            "point": "infinity_minus",
+            "ramification": 1,
+            "number": 6,
+            "Weierstrass_scale": 2,
+            "minimal_orders": [
+              4,
+              5,
+              10
+            ],
+            "fiber": "II*"
+          }
+        ],
+        "I1_count": 126,
+        "euler": 204,
+        "chi": 17,
+        "base_genus": 8,
+        "pg_of_minimal_Jacobian_surface": 24
+      },
+      "C": {
+        "special_fibers": [
+          {
+            "point": "zero_plus",
+            "ramification": 6,
+            "number": 3,
+            "Weierstrass_scale": -1,
+            "minimal_orders": [
+              2,
+              0,
+              0
+            ],
+            "fiber": "I0"
+          },
+          {
+            "point": "zero_minus",
+            "ramification": 6,
+            "number": 3,
+            "Weierstrass_scale": 2,
+            "minimal_orders": [
+              2,
+              6,
+              6
+            ],
+            "fiber": "I0*"
+          },
+          {
+            "point": "one",
+            "ramification": 3,
+            "number": 6,
+            "Weierstrass_scale": -1,
+            "minimal_orders": [
+              2,
+              3,
+              6
+            ],
+            "fiber": "I0*"
+          },
+          {
+            "point": "infinity_plus",
+            "ramification": 3,
+            "number": 6,
+            "Weierstrass_scale": 3,
+            "minimal_orders": [
+              0,
+              0,
+              0
+            ],
+            "fiber": "I0"
+          },
+          {
+            "point": "infinity_minus",
+            "ramification": 3,
+            "number": 6,
+            "Weierstrass_scale": 4,
+            "minimal_orders": [
+              4,
+              3,
+              6
+            ],
+            "fiber": "I0*"
+          }
+        ],
+        "I1_count": 378,
+        "euler": 468,
+        "chi": 39,
+        "base_genus": 34,
+        "pg_of_minimal_Jacobian_surface": 72
+      }
+    }
+  },
+  "characters": {
+    "G18_projective_diagonal_weights": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        4,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        5,
+        1,
+        2,
+        2,
+        0
+      ],
+      [
+        1,
+        5,
+        3,
+        2,
+        2,
+        0
+      ],
+      [
+        1,
+        5,
+        5,
+        2,
+        2,
+        0
+      ],
+      [
+        2,
+        4,
+        0,
+        4,
+        4,
+        0
+      ],
+      [
+        2,
+        4,
+        2,
+        4,
+        4,
+        0
+      ],
+      [
+        2,
+        4,
+        4,
+        4,
+        4,
+        0
+      ],
+      [
+        3,
+        3,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        3,
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        3,
+        5,
+        0,
+        0,
+        0
+      ],
+      [
+        4,
+        2,
+        0,
+        2,
+        2,
+        0
+      ],
+      [
+        4,
+        2,
+        2,
+        2,
+        2,
+        0
+      ],
+      [
+        4,
+        2,
+        4,
+        2,
+        2,
+        0
+      ],
+      [
+        5,
+        1,
+        1,
+        4,
+        4,
+        0
+      ],
+      [
+        5,
+        1,
+        3,
+        4,
+        4,
+        0
+      ],
+      [
+        5,
+        1,
+        5,
+        4,
+        4,
+        0
+      ]
+    ],
+    "target_character": "zeta6^(g0+g2)=zeta6^(4*g0)*omega^(2*(g2 mod 3))",
+    "actions": {
+      "l": "zeta6^g0*l",
+      "V": "omega^(g2 mod 3)*V",
+      "r": "(-1)^g0*r",
+      "Hc": "fixed",
+      "omega_D": "fixed"
+    },
+    "Hodge_line_on_B": "2P0minus-P0plus+2Zbad+Zgood-I_infinity",
+    "cubic_eigenspace_degrees": [
+      31,
+      33,
+      29
+    ],
+    "cubic_eigenspace_dimensions": [
+      24,
+      26,
+      22
+    ],
+    "j2_basis_P": [
+      [
+        "power",
+        1
+      ],
+      [
+        "power",
+        2
+      ],
+      [
+        "power",
+        3
+      ],
+      [
+        "power",
+        4
+      ],
+      [
+        "power",
+        5
+      ],
+      [
+        "power",
+        6
+      ],
+      [
+        "power",
+        7
+      ],
+      [
+        "power",
+        8
+      ],
+      [
+        "power",
+        9
+      ],
+      [
+        "power",
+        10
+      ],
+      [
+        "power",
+        11
+      ],
+      [
+        "power",
+        12
+      ],
+      [
+        "power",
+        13
+      ],
+      [
+        "power",
+        14
+      ],
+      [
+        "Hc_minus_3",
+        -2
+      ],
+      [
+        "Hc_minus_3",
+        -1
+      ],
+      [
+        "Hc_minus_3",
+        0
+      ],
+      [
+        "Hc_minus_3",
+        1
+      ],
+      [
+        "Hc_minus_3",
+        2
+      ],
+      [
+        "Hc_minus_3",
+        3
+      ],
+      [
+        "Hc_minus_3",
+        4
+      ],
+      [
+        "Hc_minus_3",
+        5
+      ]
+    ],
+    "j2_six_rotation_dimensions": [
+      4,
+      3,
+      4,
+      4,
+      3,
+      4
+    ],
+    "target_basis_P_times_r_power": [
+      [
+        "power",
+        3,
+        0
+      ],
+      [
+        "power",
+        3,
+        2
+      ],
+      [
+        "power",
+        3,
+        4
+      ],
+      [
+        "power",
+        6,
+        1
+      ],
+      [
+        "power",
+        6,
+        3
+      ],
+      [
+        "power",
+        6,
+        5
+      ],
+      [
+        "power",
+        9,
+        0
+      ],
+      [
+        "power",
+        9,
+        2
+      ],
+      [
+        "power",
+        9,
+        4
+      ],
+      [
+        "power",
+        12,
+        1
+      ],
+      [
+        "power",
+        12,
+        3
+      ],
+      [
+        "power",
+        12,
+        5
+      ],
+      [
+        "Hc_minus_3",
+        0,
+        1
+      ],
+      [
+        "Hc_minus_3",
+        0,
+        3
+      ],
+      [
+        "Hc_minus_3",
+        0,
+        5
+      ],
+      [
+        "Hc_minus_3",
+        3,
+        0
+      ],
+      [
+        "Hc_minus_3",
+        3,
+        2
+      ],
+      [
+        "Hc_minus_3",
+        3,
+        4
+      ]
+    ],
+    "target_character_dimension_all_six_components": 18,
+    "scope": "Jacobian boundary H20, with the natural invariant differential. No assertion that these local classes survive on the resolved threefold or map to the protected class."
+  },
+  "dependencies": {
+    "norm_k3_parameter_ends.py": "32a58236c3aa8dc5202d32b08ae7f0be2547cc75e5e9e031a6d5c18d0faa0cb1",
+    "norm_boundary_residue_poles.py": "46d282e15ecf03bc68346f76f1613b32b1c918709cbd855ccc59c775f9e80b94",
+    "norm-genus4-tail-closure.json": "c45d48e2b22ad00e19edfee58b3b09a932c2b51d57400d717c2c7d4fc3cccaa6"
+  },
+  "checks": "PASS: full original incidence divisions, Jacobian, genus normalization, exact binary-quartic invariants, untwisted actual-cubic scaling, five endpoint expansions, squarefree nodal discriminant, minimal base-change fibers, divisor degrees, and G18 target character.",
+  "scope": "Local generic coordinate-line boundary and the complete minimal Jacobian surface over its normalized curve. Ambient remote-point resolutions, global residue exactness, target Gysin, and Lean remain unproved."
+}
