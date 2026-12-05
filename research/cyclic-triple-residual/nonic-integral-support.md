@@ -29,6 +29,22 @@ To include factors permuted by symmetry, let the effective diagonal group \(G=\m
 
 The [exceptional-surface calculation](nonic-exceptional-forms.md) lifts integrality to the protected sextic and finds two holomorphic forms in the target character.
 
+## A global bound without prescribing a singular center
+
+The [full-family replay](nonic_global_base_quadrics.py) expands both ordinary identities on the 28 homogeneous denominator coordinates and all 231 first-equation numerator freedoms. The 1842 coefficient equations are linear in the 6468 mixed products when these are allowed to vary independently. Their mixed-product matrix has exact rational rank 1813. Fraction-free elimination produces 28 rational denominator quadrics whose primitive representatives remain independent modulo 101. Every ordinary certificate in the affine base family satisfies them.
+
+On a specified rational projective 16-plane in \(\mathbb P^{27}\), the degree-four quotient of these quadrics has dimension 939 modulo 101. The triangular quintic calculation gives full rank 2722 on the remaining quintic monomials. All quintics on this plane are in the restricted ideal, by an integral maximal minor nonzero modulo 101. Thus the complex projective quadric locus misses the plane. The projective dimension theorem gives **dimension at most ten** for the entire base-denominator candidate locus, improving the earlier bound of thirteen. This test imposes no common monomial factor or singular-center condition. The 28 equations are necessary conditions. Recovering a numerator at a point requires the mixed products to come from the same numerator vector.
+
+Three original coefficient rows retain a simple product structure. In the ordered integral first-equation chart let \(v_0,\ldots,v_{27}\) be the denominator coordinates and \(u_j\) the numerator coordinate with full-chart index \(j\). The equations include
+\[
+\begin{aligned}
+u_{29}(-1556473v_0+2v_{15}+2v_{26})&=0,\\
+u_{37}(-3v_5+v_{11})&=0,\\
+u_{240}(-7875v_0+v_8+v_{14}-v_{19})&=0.
+\end{aligned}
+\]
+Off the union of these three explicit hyperplanes all three numerator coordinates must vanish. On each hyperplane the corresponding numerator coordinate remains available. This gives an exhaustive eight-case split of the original equations for a subsequent numerator test.
+
 ## Replay
 
 Run from the repository root with NumPy and SymPy and the original project dependencies.
@@ -36,4 +52,5 @@ Run from the repository root with NumPy and SymPy and the original project depen
 ~~~sh
 OPENBLAS_NUM_THREADS=1 python research/cyclic-triple-residual/nonic_common_field.py
 OPENBLAS_NUM_THREADS=1 python research/cyclic-triple-residual/nonic_base_irreducibility.py
+OPENBLAS_NUM_THREADS=2 python research/cyclic-triple-residual/nonic_global_base_quadrics.py
 ~~~
