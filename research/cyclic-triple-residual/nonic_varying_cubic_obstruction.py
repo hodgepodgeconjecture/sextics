@@ -40,7 +40,7 @@ def chart_equations(embedding):
     return equations
 
 
-def eliminate_mixed(equations, n, expected):
+def rational_quadrics(equations, n, expected):
     columns = defaultdict(dict)
     for i, row in enumerate(equations):
         for key, value in row.items():
@@ -54,11 +54,16 @@ def eliminate_mixed(equations, n, expected):
     pairs = list(combinations_with_replacement(range(n), 2))
     rows, rank = residual_rows([*nuisance, *(columns.get(k, {}) for k in pairs)], len(nuisance))
     assert (len(nuisance), rank, len(rows)) == expected
+    return rows
+
+
+def eliminate_mixed(equations, n, expected):
+    rows = rational_quadrics(equations, n, expected)
     # Every row is an integer polynomial consequence obtained over Q before reduction.
     forms = np.array([[v % 101 for v in row] for row in rows], dtype=np.int64)
     forms, pivots = algebra.echelon(forms, True)
     assert len(pivots) == len(rows)
-    print(f'Exact nuisance rank {rank}; {len(pivots)} independent rational quadrics at 101.', flush=True)
+    print(f'Exact nuisance rank {expected[1]}; {len(pivots)} independent rational quadrics at 101.', flush=True)
     return forms[:len(pivots)]
 
 
