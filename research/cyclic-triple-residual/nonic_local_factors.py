@@ -1,5 +1,6 @@
 """Test whether the local factors of the three-hyperplane denominator model survive at 2."""
 from functools import lru_cache
+from math import comb
 
 import numpy as np
 
@@ -8,7 +9,7 @@ from nonic_common_field import coefficient_system
 from nonic_dyadic_denominators import primitive_basis, transform_quadrics
 from nonic_eight_strata import branch_chart
 from nonic_local_curve import first_binary_test
-from nonic_local_pencil import pencil_test
+from nonic_local_pencil import index_seven_pencil, pencil_test
 from nonic_local_series import filtered_relations
 from nonic_three_factor_finite import physical_coordinates
 from nonic_three_factor_lifts import PRODUCT, echelon, force_squares, kernel, matmul
@@ -81,6 +82,24 @@ def physical_residue(a, b=0):
     return np.array([((a >> i) & 1) + 2*((b >> i) & 1) for i in range(25)], dtype=np.uint8)
 
 
+def special_fiber_lengths(generators):
+    for mask, expected in ((573520, [1, 14, 87, 313, 727]), (4902984, [1, 10, 48, 151, 356])):
+        rows = translated_equations(physical_residue(mask), generators)
+        # In the special fiber the divided constant is discarded. Use the full
+        # Jacobian kernel at every degree, retaining the complete initial forms.
+        rows = [(0, poly) for _, poly in rows]
+        jac = np.array([[poly.get((i,), 0) for i in range(24)] for _, poly in rows], dtype=np.uint8)
+        tangent = kernel(jac)
+        n = tangent.shape[1]
+        dimensions = [1, n]
+        for degree in (2, 3, 4):
+            forms = filtered_relations(rows, tangent, degree)
+            assert not forms[:, -1].any()
+            dimensions.append(comb(n+degree-1, degree)-len(forms))
+        assert dimensions == expected
+        print(f'Binary point {mask}: special-fiber length modulo the fifth power is {sum(dimensions)}.', flush=True)
+
+
 def conjugate_test(generators):
     # The residue point and its conjugate form one closed point. Check the representative
     # with w in physical coordinate 4. The residue field embeds in its unramified lift.
@@ -125,9 +144,11 @@ def binary_tests(generators, extra, full):
         rows = matmul(rows, restriction(smaller, 4))
         change = matmul(change, smaller)
     assert change.shape == (4, 2)
-    sixth = filtered_relations(equations, matmul(directions, change), 6)
+    plane = matmul(directions, change)
+    sixth = filtered_relations(equations, plane, 6)
     assert np.array_equal(sixth, np.eye(8, dtype=np.uint8)[[-1]])
     print('Binary point 4902984: every lift requires ramification index at least seven.', flush=True)
+    index_seven_pencil(full, physical_residue(4902984), plane)
 
 
 def factor_test(basis):
@@ -137,8 +158,9 @@ def factor_test(basis):
                                  range(8485, 8722), bits=8)
     generators = [(2, quadrics), (3, cubics), (4, quartics[[208, 222]])]
     conjugate_test(generators)
-    binary_tests(generators, [(2, quadrics), (3, cubics), (4, quartics[[191, 193, 224]])],
-                 [(2, quadrics), (3, cubics), (4, quartics)])
+    full = [(2, quadrics), (3, cubics), (4, quartics)]
+    binary_tests(generators, [(2, quadrics), (3, cubics), (4, quartics[[191, 193, 224]])], full)
+    special_fiber_lengths(full)
 
 
 def main():

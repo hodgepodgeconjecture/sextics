@@ -95,11 +95,9 @@ def initial_rows(rows, exponent, cutoff, stride):
     return list(pivots.values())
 
 
-def centered_jets(generators, point, parameter, curve, exponent, degree, bits=6):
-    cutoff = bits*exponent-1
-    rows, terms = cylinder_rows(generators, point, parameter, curve, exponent, cutoff, bits)
-    pivots = initial_rows(rows, exponent, cutoff, len(terms))
-    assert len(pivots) == len(rows)
+def divided_jets(pivots, terms, exponent, cutoff, degree):
+    # Each retained monomial has integral coefficient one after dyadic carries.
+    # The last equation is the exact relation t^exponent*w = 2.
     equations = []
     for h, row in pivots:
         assert cutoff-h >= degree
@@ -117,6 +115,14 @@ def centered_jets(generators, point, parameter, curve, exponent, degree, bits=6)
         equations.append((0, poly))
     equations.append((1, {(0,)*exponent+(1,): 1}))
     return equations
+
+
+def centered_jets(generators, point, parameter, curve, exponent, degree, bits=6):
+    cutoff = bits*exponent-1
+    rows, terms = cylinder_rows(generators, point, parameter, curve, exponent, cutoff, bits)
+    pivots = initial_rows(rows, exponent, cutoff, len(terms))
+    assert len(pivots) == len(rows)
+    return divided_jets(pivots, terms, exponent, cutoff, degree)
 
 
 def first_binary_test(generators, point, directions, tangent_directions):
