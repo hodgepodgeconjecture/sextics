@@ -30,6 +30,11 @@ def weights(s, r, mu):
 def initial_rows(forms, s, r, mu):
     """Use integral row operations in the original variables and select least-weight terms."""
     scale, monomial_weights = weights(s, r, mu)
+    yield from weighted_initial_rows(forms, scale, monomial_weights)
+
+
+def weighted_initial_rows(forms, scale, monomial_weights):
+    """Choose integral pivots for the specified monomial ordering."""
     rows = forms.copy()
     for i in range(len(rows)):
         orders = scale * ORDERS[rows[i:]] + monomial_weights
@@ -81,18 +86,20 @@ def clip(polygon, line, sign):
     return result
 
 
-def strata():
+def strata(types=None, max_offset=2):
     low, high, top = Fraction(11, 16), Fraction(3, 4), Fraction(1)
     rectangle = [(low, high), (high, high), (high, top), (low, top)]
     # Affine weights in (r,mu) of h, z_27, z_6, and each other variable.
     axes = [(0, 0, 0), (2, 0, -1), (1, 0, 0), (0, 1, 0)]
-    types = {tuple(i + j for i, j in zip(x, y)) for x in axes for y in axes}
+    ordinary = types is None
+    if ordinary:
+        types = {tuple(i + j for i, j in zip(x, y)) for x in axes for y in axes}
     lines = set()
     for left, right in combinations(types, 2):
         a, b, c = (x - y for x, y in zip(left, right))
         if a == b == 0:
             continue
-        for offset in range(-2, 3):  # Every monomial weight belongs to [0,2] on the rectangle.
+        for offset in range(-max_offset, max_offset + 1):
             d = a or b
             line = (Fraction(a, d), Fraction(b, d), Fraction(c + offset, d))
             vals = [evaluate(line, p) for p in rectangle]
@@ -122,7 +129,8 @@ def strata():
             values = [evaluate(line, point) for line in lines]
             signature = tuple((v > 0) - (v < 0) for v in values) + (mu == top,)
             representatives[signature] = point
-    assert (len(lines), len(polygons), len(representatives)) == (6, 5, 12)
+    if ordinary:
+        assert (len(lines), len(polygons), len(representatives)) == (6, 5, 12)
     return representatives.values()
 
 
