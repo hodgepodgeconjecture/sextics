@@ -1,0 +1,1945 @@
+{
+  "prime": 67,
+  "fixed_K_L": [
+    1,
+    2
+  ],
+  "random_seed": 17,
+  "maximum_fibers": 84,
+  "eligible_endpoints": 84,
+  "fibers": [
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 61,
+        "K": 1,
+        "L": 2,
+        "z": 60
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 23,
+        "K": 1,
+        "L": 2,
+        "z": 16
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 29,
+        "K": 1,
+        "L": 2,
+        "z": 0
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 36,
+        "K": 1,
+        "L": 2,
+        "z": 45
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 27,
+        "K": 1,
+        "L": 2,
+        "z": 60
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 49,
+        "K": 1,
+        "L": 2,
+        "z": 25
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 64,
+        "K": 1,
+        "L": 2,
+        "z": 12
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 59,
+        "K": 1,
+        "L": 2,
+        "z": 45
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 16,
+        "K": 1,
+        "L": 2,
+        "z": 7
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 8,
+        "K": 1,
+        "L": 2,
+        "z": 45
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 44,
+        "K": 1,
+        "L": 2,
+        "z": 16
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 12,
+        "K": 1,
+        "L": 2,
+        "z": 15
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 31,
+        "K": 1,
+        "L": 2,
+        "z": 50
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 39,
+        "K": 1,
+        "L": 2,
+        "z": 45
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 23,
+        "K": 1,
+        "L": 2,
+        "z": 12
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 47,
+        "K": 1,
+        "L": 2,
+        "z": 12
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 3,
+        "K": 1,
+        "L": 2,
+        "z": 12
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 6,
+        "K": 1,
+        "L": 2,
+        "z": 35
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 63,
+        "K": 1,
+        "L": 2,
+        "z": 25
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 59,
+        "K": 1,
+        "L": 2,
+        "z": 50
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 13,
+        "K": 1,
+        "L": 2,
+        "z": 13
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 51,
+        "K": 1,
+        "L": 2,
+        "z": 21
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 5,
+        "K": 1,
+        "L": 2,
+        "z": 7
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 62,
+        "K": 1,
+        "L": 2,
+        "z": 21
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 30,
+        "K": 1,
+        "L": 2,
+        "z": 28
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 42,
+        "K": 1,
+        "L": 2,
+        "z": 13
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 11,
+        "K": 1,
+        "L": 2,
+        "z": 7
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 1,
+        "K": 1,
+        "L": 2,
+        "z": 0
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 20,
+        "K": 1,
+        "L": 2,
+        "z": 12
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 14,
+        "K": 1,
+        "L": 2,
+        "z": 3
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 8,
+        "K": 1,
+        "L": 2,
+        "z": 50
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 37,
+        "K": 1,
+        "L": 2,
+        "z": 0
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 56,
+        "K": 1,
+        "L": 2,
+        "z": 21
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 63,
+        "K": 1,
+        "L": 2,
+        "z": 3
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 61,
+        "K": 1,
+        "L": 2,
+        "z": 35
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 18,
+        "K": 1,
+        "L": 2,
+        "z": 25
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 21,
+        "K": 1,
+        "L": 2,
+        "z": 60
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 1,
+        "K": 1,
+        "L": 2,
+        "z": 28
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 44,
+        "K": 1,
+        "L": 2,
+        "z": 12
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 46,
+        "K": 1,
+        "L": 2,
+        "z": 60
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 38,
+        "K": 1,
+        "L": 2,
+        "z": 28
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 51,
+        "K": 1,
+        "L": 2,
+        "z": 7
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 64,
+        "K": 1,
+        "L": 2,
+        "z": 16
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 40,
+        "K": 1,
+        "L": 2,
+        "z": 35
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 25,
+        "K": 1,
+        "L": 2,
+        "z": 13
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 56,
+        "K": 1,
+        "L": 2,
+        "z": 7
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 4,
+        "K": 1,
+        "L": 2,
+        "z": 25
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 21,
+        "K": 1,
+        "L": 2,
+        "z": 35
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 14,
+        "K": 1,
+        "L": 2,
+        "z": 25
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 4,
+        "K": 1,
+        "L": 2,
+        "z": 3
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 55,
+        "K": 1,
+        "L": 2,
+        "z": 13
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 49,
+        "K": 1,
+        "L": 2,
+        "z": 3
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 53,
+        "K": 1,
+        "L": 2,
+        "z": 25
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 47,
+        "K": 1,
+        "L": 2,
+        "z": 16
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 16,
+        "K": 1,
+        "L": 2,
+        "z": 21
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 11,
+        "K": 1,
+        "L": 2,
+        "z": 21
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 36,
+        "K": 1,
+        "L": 2,
+        "z": 50
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 54,
+        "K": 1,
+        "L": 2,
+        "z": 15
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 62,
+        "K": 1,
+        "L": 2,
+        "z": 7
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 28,
+        "K": 1,
+        "L": 2,
+        "z": 45
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 37,
+        "K": 1,
+        "L": 2,
+        "z": 28
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 46,
+        "K": 1,
+        "L": 2,
+        "z": 35
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 6,
+        "K": 1,
+        "L": 2,
+        "z": 60
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 20,
+        "K": 1,
+        "L": 2,
+        "z": 16
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 66,
+        "K": 1,
+        "L": 2,
+        "z": 28
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 5,
+        "K": 1,
+        "L": 2,
+        "z": 21
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 13,
+        "K": 1,
+        "L": 2,
+        "z": 15
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 40,
+        "K": 1,
+        "L": 2,
+        "z": 60
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 31,
+        "K": 1,
+        "L": 2,
+        "z": 45
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 53,
+        "K": 1,
+        "L": 2,
+        "z": 3
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 27,
+        "K": 1,
+        "L": 2,
+        "z": 35
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 66,
+        "K": 1,
+        "L": 2,
+        "z": 0
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 39,
+        "K": 1,
+        "L": 2,
+        "z": 50
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 25,
+        "K": 1,
+        "L": 2,
+        "z": 15
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 3,
+        "K": 1,
+        "L": 2,
+        "z": 16
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 12,
+        "K": 1,
+        "L": 2,
+        "z": 13
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 28,
+        "K": 1,
+        "L": 2,
+        "z": 50
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 55,
+        "K": 1,
+        "L": 2,
+        "z": 15
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 18,
+        "K": 1,
+        "L": 2,
+        "z": 3
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 29,
+        "K": 1,
+        "L": 2,
+        "z": 28
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 38,
+        "K": 1,
+        "L": 2,
+        "z": 0
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 30,
+        "K": 1,
+        "L": 2,
+        "z": 0
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 42,
+        "K": 1,
+        "L": 2,
+        "z": 15
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 54,
+        "K": 1,
+        "L": 2,
+        "z": 13
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    }
+  ],
+  "scope": "Finite modular rational endpoint-fiber screen only. Extension-field endpoints and a characteristic-zero discriminant divisor have not been analyzed."
+}
