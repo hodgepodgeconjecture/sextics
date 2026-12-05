@@ -23,11 +23,11 @@ def term_weights(terms, s, r, mu):
     return scale, np.array([sum(w[j] for j in t) for t in terms])
 
 
-def center_multiples(forms):
-    products = [[tuple(sorted((j,) + t)) for t in PAIRS] for j in MULTIPLIERS]
+def center_multiples(forms, multipliers=MULTIPLIERS):
+    products = [[tuple(sorted((j,) + t)) for t in PAIRS] for j in multipliers]
     terms = sorted({t for group in products for t in group})
     index = {t: i for i, t in enumerate(terms)}
-    cubics = np.zeros((3 * len(forms), len(terms)), dtype=np.int64)
+    cubics = np.zeros((len(multipliers) * len(forms), len(terms)), dtype=forms.dtype)
     for i, group in enumerate(products):
         cubics[i * len(forms):(i + 1) * len(forms), [index[t] for t in group]] = forms
     return cubics, terms

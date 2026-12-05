@@ -58,4 +58,4 @@ Run from the repository root with NumPy, SymPy and the dependencies of the earli
 OPENBLAS_NUM_THREADS=1 python research/cyclic-triple-residual/octic_moving_centers.py
 ```
 
-The general finite octic section, the existence of a supported class for the protected source, and the target certificate remain open. Prepared with OpenAI Codex assistance for `hodgepodgeconjecture`.
+The [index-three calculation](octic-third-index.md) also excludes the second residue when $v(a)\ge2/3$ and $v(b)=2/3$. The general finite octic section, the existence of a supported class for the protected source, and the target certificate remain open. Prepared with OpenAI Codex assistance for `hodgepodgeconjecture`.
