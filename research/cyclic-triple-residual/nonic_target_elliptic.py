@@ -109,7 +109,12 @@ def necessary_normal_jets(denominators, chart):
     annihilator = sp.Matrix.hstack(*projection.T.nullspace()).T
     remaining, pivots = (annihilator*chart).rref()
     assert pivots == (18,) and list(remaining[0, :]) == [0]*18+[1]
+    anchor = next(j for j in range(kernel.cols) if kernel[0, j])
+    origin = kernel[:, anchor]/kernel[0, anchor]
+    anchored = sp.Matrix.hstack(origin, *(kernel[:, j]-kernel[0, j]*origin
+                                          for j in range(kernel.cols) if j != anchor))
     print('Necessary normal jets give the hyperplane v18=0 for varying smooth cubics.', flush=True)
+    return anchored
 
 
 def main():
