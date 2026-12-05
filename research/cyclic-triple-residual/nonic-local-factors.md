@@ -88,3 +88,5 @@ From the repository root run
 ~~~sh
 OPENBLAS_NUM_THREADS=1 python research/cyclic-triple-residual/nonic_local_factors.py
 ~~~
+
+The [modulo-four and shared-numerator calculation](nonic-mod-four-target.md) bounds the doubled layer at 4902984 and imposes a third-coefficient condition directly from the protected identities.
