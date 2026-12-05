@@ -1,8 +1,8 @@
 # A field-degree bound on the finite octic section
 
-Every closed point of the finite section $l_1=0$ of the 62 necessary invariant octic quadrics has residue field of degree at least 17 over $\mathbb Q$. More precisely, at each dyadic place of its field of definition the absolute ramification index must be at least 17. This is an arithmetic restriction on points of this section. The polynomial degree of the denominator under study is eight.
+Every closed point of the finite section $l_1=0$ of the 62 necessary invariant octic quadrics has residue field of degree at least 19 over $\mathbb Q$. More precisely, at each dyadic place of its field of definition the absolute ramification index must be at least 19. This is an arithmetic restriction on points of this section. The polynomial degree of the denominator under study is eight.
 
-There is a consequence for the full projective zero set of the 62 quadrics. Every projective integral curve defined over $\mathbb Q$ in that zero set has degree at least 17 in the given projective coordinates. The [finite-section result](octic-projection-line.md#a-finite-section-for-the-next-search) ensures that such a curve cannot be contained in $l_1=0$. Its hyperplane section has length over $\mathbb Q$ equal to the degree of the curve. Indeed multiplication by $l_1$ is injective on the homogeneous coordinate ring, so the Hilbert polynomial of the section is the first difference of the curve's Hilbert polynomial. Every point in the section contributes a positive local length times its field degree. This gives the claim, including nonreduced hyperplane intersections.
+There is a consequence for the full projective zero set of the 62 quadrics. Every projective integral curve defined over $\mathbb Q$ in that zero set has degree at least 19 in the given projective coordinates. The [finite-section result](octic-projection-line.md#a-finite-section-for-the-next-search) ensures that such a curve cannot be contained in $l_1=0$. Its hyperplane section has length over $\mathbb Q$ equal to the degree of the curve. Indeed multiplication by $l_1$ is injective on the homogeneous coordinate ring, so the Hilbert polynomial of the section is the first difference of the curve's Hilbert polynomial. Every point in the section contributes a positive local length times its field degree. This gives the claim, including nonreduced hyperplane intersections.
 
 ## Raising valuation bounds
 
@@ -16,7 +16,7 @@ There are two successful exits. Empty charts rule out the point. Alternatively t
 
 At $P$ with $e=16$ the unrestricted leading equations eventually allow every remaining coordinate to attain its lower bound. Split by the smaller actual center valuation $m/16$. Values at least $1/2$ have already been excluded. For $m=1,\dots,7$, assign both centers a lower bound $m/16$ and invert the normalized coordinate of one center attaining the minimum. Either center can do so, giving 14 charts. The intersection of the two choices when both attain the minimum causes no problem. The same valuation argument eliminates every chart.
 
-The script checks both residues for $e=9,10,\ldots,16$. Every $1\le d\le16$ divides at least one of those eight integers. This proves the local claim without any restriction on residue degree. If a point were defined over a number field of degree at most 16, completion at a place above two would provide a local field of ramification index at most 16. This proves the global field-degree bound.
+The script checks both residues for $e=9,10,\ldots,18$. Every $1\le d\le18$ divides at least one of those ten integers. At indices 17 and 18 both endpoints terminate with an empty leading system. This proves the local claim without any restriction on residue degree. If a point were defined over a number field of degree at most 18, completion at a place above two would provide a local field of ramification index at most 18. This proves the global field-degree bound.
 
 ## Replay
 
@@ -28,7 +28,7 @@ OPENBLAS_NUM_THREADS=1 python research/cyclic-triple-residual/octic_section_degr
 
 ## A global test for emptiness
 
-A scheme-length upper bound of 16 would now exclude the entire finite section, since a single closed point contributes at least 17. There is also a test that avoids determining the degree at which the Hilbert function stabilizes. It suffices to bound the dimension of the degree-16 piece of the homogeneous coordinate ring by 16.
+A scheme-length upper bound of 18 would now exclude the entire finite section, since a single closed point contributes at least 19. There is also a test that avoids determining the degree at which the Hilbert function stabilizes. It suffices to bound the dimension of the degree-16 piece of the homogeneous coordinate ring by 16.
 
 To see this, take a putative point and divide all its homogeneous coordinates by a nonzero coordinate. Let $V_n$ be the rational span in its residue field of all products of at most $n$ of these ratios. Then $V_0=\mathbb Q$. If $V_{n+1}=V_n$, multiplication by every ratio preserves $V_n$, so it already contains the algebra they generate. That algebra is the residue field, since the ratios are algebraic and generate it. Otherwise the dimension increases by at least one. A point of field degree at least 17 therefore gives $\dim V_{16}\ge17$. Evaluation of degree-16 forms surjects onto $V_{16}$ by homogenizing with the chosen nonzero coordinate.
 

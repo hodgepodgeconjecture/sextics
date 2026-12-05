@@ -99,7 +99,7 @@ def main():
         raw, _ = family(integral_model(), endpoint, (1, 1))
         forms = substitute(raw, change, 256)
         products, terms = center_multiples(forms.astype(np.uint8), MULTIPLIERS)
-        for index in range(9, 17):
+        for index in range(9, 19):
             reason = check_index(forms, products, terms, endpoint, index)
             print(f'Endpoint {endpoint}, index {index}: {reason}.', flush=True)
 
