@@ -37,4 +37,4 @@ OPENBLAS_NUM_THREADS=1 python research/cyclic-triple-residual/octic_moving_cente
 OPENBLAS_NUM_THREADS=1 python research/cyclic-triple-residual/octic_third_index.py
 ```
 
-Centers with a displacement of valuation $1/3$ remain open, as do the full geometric section and the protected certificate.
+Centers with a displacement of valuation $1/3$ remain open with arbitrary normal extensions. The [field-degree calculation](octic-section-degree.md) gives a separate obstruction when all coordinates lie in the same local field. The full geometric section and the protected certificate remain open.
