@@ -95,7 +95,24 @@ A lower-degree syzygy can generate degree-seven ones by multiplication. The [low
 * All 25 linear-field charts are empty. This also excludes constant syzygies by multiplication by a variable.
 * Of the 75 quadratic-field charts, 70 are empty. The five unresolved charts all have character 001. In their common order the first five coefficients multiply \(X_0Y_1\partial_{X_0}, X_0Y_0\partial_{X_0}, X_1Y_1\partial_{X_1}, X_1Y_0\partial_{X_1}, X_0Y_2\partial_{X_1}\). At least one must occur in a quadratic syzygy. Later coefficients remain free on each chart.
 
-The outstanding constructive question is to find an actual syzygy whose associated \(b\) belongs to the 174-dimensional affine field space for a particular \(d\). The five quadratic charts give a smaller starting point. Degree-seven syzygies may also arise independently of every quadratic one.
+### A quintic multiple of one quadratic syzygy cannot supply the numerator
+
+Suppose \(s=hq\), where \(q(d)=0\), \(q\) has degree two and \(h\) has degree five. The preceding calculation forces \(q\) into character 001. Since \(s\) has a fixed character and the polynomial ring is a domain, \(h\) also has a fixed character. This leaves 16 coefficients of \(q\) and 19 of \(h\).
+
+Project \(2hq-E\operatorname{div}(hq)\) to the quotient by the 174 homogeneous allowed field directions. It must equal twice the affine origin there. Allow independent coefficients for all products except those using the multiplier monomial \(X_0^2X_1Y_0Y_2\). Their exact rank is 86, rising to 87 upon appending the required origin. Its coefficient in \(h\) must therefore be nonzero. Normalize it to one and absorb its scalar in \(q\). The [factor replay](nonic_factored_fields.py) eliminates the resulting 34 variables over the rationals and reaches \(1=0\). This contradiction uses only the affine field requirement, so it applies simultaneously to every denominator in the family. A sum built from several independent quadratic syzygies is a separate possibility.
+
+### Common monomial factors of the degree-seven syzygy
+
+For each possible monomial factor \(m\), impose divisibility on all five components of \(9s=9b-E\operatorname{div}b\) in the full affine field space. This is exact linear algebra. If the resulting space is nonempty, impose \((s/m)(d)=0\) with all 27 denominator parameters free.
+
+| Degree of \(m\) | Fail divisibility in the affine field space | Fail the joint equation | Factors still open |
+| ---: | ---: | ---: | --- |
+| 4 | 68 | 2 | None |
+| 3 | 32 | 2 | \(X_0Y_0^2\) |
+| 2 | 12 | 1 | \(Y_0^2,\ X_0Y_0\) |
+| 1 | 3 | 0 | \(Y_0,\ X_0\) |
+
+In particular the only open cubic **monomial factor** yields an explicit smaller system. Write \(s=X_0Y_0^2q_4\). The quartic field \(q_4\) has 23 affine parameters after source compatibility. With the 27 denominator parameters, rational linear consequences of \(q_4(d)=0\) remove three variables in the first pass and one in the second. The replay leaves 283 coefficient equations in 46 variables. Whether this system has a point satisfying the remaining ordinary identity is open. A degree-seven syzygy can also have no common monomial factor.
 
 ## Replay
 
@@ -109,4 +126,5 @@ OPENBLAS_NUM_THREADS=1 python research/cyclic-triple-residual/nonic_base_denomin
 OPENBLAS_NUM_THREADS=1 python research/cyclic-triple-residual/nonic_base_fields.py
 OPENBLAS_NUM_THREADS=1 python research/cyclic-triple-residual/nonic_field_elimination.py
 OPENBLAS_NUM_THREADS=1 python research/cyclic-triple-residual/nonic_gradient_syzygies.py
+OPENBLAS_NUM_THREADS=1 python research/cyclic-triple-residual/nonic_factored_fields.py
 ~~~
