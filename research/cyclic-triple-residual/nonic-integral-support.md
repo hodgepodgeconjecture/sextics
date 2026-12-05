@@ -43,7 +43,7 @@ u_{37}(-3v_5+v_{11})&=0,\\
 u_{240}(-7875v_0+v_8+v_{14}-v_{19})&=0.
 \end{aligned}
 \]
-Off the union of these three explicit hyperplanes all three numerator coordinates must vanish. On each hyperplane the corresponding numerator coordinate remains available. This gives an exhaustive eight-case split of the original equations for a subsequent numerator test.
+Off the union of these three explicit hyperplanes all three numerator coordinates must vanish. On each hyperplane the corresponding numerator coordinate remains available. The [eight-case test](nonic-eight-strata.md) bounds the full complex locus by dimension nine and excludes rational and quadratic-field denominators in all eight cases.
 
 ## Replay
 
