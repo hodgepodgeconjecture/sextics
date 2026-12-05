@@ -1,0 +1,410 @@
+{
+  "protected_target_sha256": "79ca990e5f76fc799a64081cc8b610e51b4a7b1b27843e33f1456ac01c85d41d",
+  "four_lambda_zero_points": {
+    "line": [
+      [
+        "E*s**5",
+        "G*s**13"
+      ],
+      [
+        "H*s**40",
+        "Q*s**48 + r"
+      ],
+      [
+        "0",
+        "1"
+      ],
+      [
+        "s",
+        "s**9*tau"
+      ],
+      [
+        "1",
+        "0"
+      ]
+    ],
+    "norm_coefficients": [
+      "U*s**48 + V",
+      "M*s**8",
+      "N*s**16"
+    ],
+    "root_equation": "-E**6*s**30 + V**3 - s**6 - 1",
+    "incidence_orders_s": [
+      48,
+      8,
+      16,
+      24,
+      32,
+      40,
+      48
+    ],
+    "initial_equations": [
+      "-(5*E*H - 21*U*V**2)/7",
+      "-(5*E*r - 21*M*V**2)/7",
+      "-(5*E**3*r + 5*G*r - 21*M**2*V - 21*N*V**2)/7",
+      "-(15*E**2*G*r - 7*M**3 - 42*M*N*V)/7",
+      "-3*(5*E*G**2*r - 7*M**2*N - 7*N**2*V)/7",
+      "-(5*G**3*r + 42*H*r**5 - 21*M*N**2)/7",
+      "N**3 - 6*Q*r**5"
+    ],
+    "center_quartic": "c**4 + c**3 - 2*c**2 + 2*c - 1",
+    "quartic_discriminant": -475,
+    "centers": {
+      "E": "5*r*(c + 2)/63",
+      "M": "25*V*r**2*(c + 2)/1323",
+      "N": "625*V*r**4*(c + 2)**2*(c**2 + c - 1)/(5250987*c)",
+      "G": "125*r**3*(c + 2)**2*(2*c - 1)/(250047*c)",
+      "H": "(9765625*V**3*r**10*(c + 2)**5*(c**2 + c - 1)**2/(12159633233108529*c**2) - 9765625*r**10*(c + 2)**6*(2*c - 1)**3/(109436699097976761*c**3))/(6*r**5)",
+      "Q": "244140625*V**3*r**7*(c + 2)**6*(c**2 + c - 1)**3/(868708517439739528818*c**3)",
+      "U": "25*(c + 2)*(9765625*V**3*r**10*(c + 2)**5*(c**2 + c - 1)**2/(12159633233108529*c**2) - 9765625*r**10*(c + 2)**6*(2*c - 1)**3/(109436699097976761*c**3))/(7938*V**2*r**4)"
+    },
+    "normal_jacobian_on_centers": "39062500*V**6*r**20*(c + 2)**4*(6*c**5 + 9*c**4 - 6*c**3 + 6*c**2 - 6*c + 4)/(5559960326067*c**2)",
+    "normal_jacobian_reduced_numerator": "-39062500*r**20*(17*c**3 + 25*c**2 - 99*c - 152)",
+    "normal_jacobian_numerator_and_denominator_coprime_to_quartic": true,
+    "ambient_volume": "s**187",
+    "canonical_coefficient": "s^-29 times a unit",
+    "old_section_orders": {
+      "p0": [
+        0
+      ],
+      "c0": [
+        9
+      ],
+      "d": [
+        40
+      ],
+      "U0": [
+        16
+      ],
+      "U2": [
+        0
+      ],
+      "Hay": [
+        9
+      ],
+      "HXy": [
+        13
+      ]
+    },
+    "new_section_orders": {
+      "a": [
+        5
+      ],
+      "e": [
+        13
+      ],
+      "b": [
+        0
+      ],
+      "p0": [
+        0
+      ],
+      "U2": [
+        0
+      ]
+    },
+    "all_three_family_bounds": [
+      [
+        14
+      ],
+      [
+        9
+      ],
+      [
+        15
+      ]
+    ],
+    "coordinate_change": "E=tau*E_old, G=tau^2*G_old, H=tau^5*H_old, Q=tau^6*Q_old, U=tau^6*U_old, M=tau*M_old, N=tau^2*N_old; s and tau unchanged.",
+    "point_identification": "c=delta/eta at the four projective infinity points; lambda*eta tends to (c+2)/3, and nu/eta^2 tends to (c^2+c-1)/(3c). These yield exactly the displayed rescaled centers.",
+    "exchange_resolution": "Exact parametric A2: critical section s=S=0, kernel z^3, Hessian determinant -(kr)^2. Its crepant resolution preserves the bounds.",
+    "scope": "Closes all four lambda=0 projective infinity points. No additional parameter component is introduced. The zero solution of the rescaled initial system is not covered by this unit-Jacobian assertion."
+  },
+  "last_lambda_infinity_point": {
+    "line": [
+      [
+        "D*L**5*h**3",
+        "D**2*G*L**13*h**8"
+      ],
+      [
+        "D**5*H*L**40*h**25",
+        "D**6*L**48*Q*h**30 + r"
+      ],
+      [
+        "0",
+        "1"
+      ],
+      [
+        "L*h",
+        "D*L**9*h**6"
+      ],
+      [
+        "1",
+        "0"
+      ]
+    ],
+    "norm_coefficients": [
+      "D**6*L**48*U*h**31 + V",
+      "D*L**8*M*h**6",
+      "D**2*L**16*N*h**10"
+    ],
+    "root_equation": "-D**6*L**30*h**18 - L**6*h**6 + V**3 - 1",
+    "incidence_divisors_h_L_D": [
+      [
+        31,
+        48,
+        6
+      ],
+      [
+        6,
+        8,
+        1
+      ],
+      [
+        10,
+        16,
+        2
+      ],
+      [
+        15,
+        24,
+        3
+      ],
+      [
+        20,
+        32,
+        4
+      ],
+      [
+        25,
+        40,
+        5
+      ],
+      [
+        30,
+        48,
+        6
+      ]
+    ],
+    "initial_equations": [
+      "-(5*H - 21*U*V**2)/7",
+      "-(-21*M*V**2 + 5*r)/7",
+      "-(5*D*r - 21*N*V**2)/7",
+      "-5*D*r*(3*G + 1)/7",
+      "-3*(5*D*G**2*r + 5*D*G*r - 7*N**2*V)/7",
+      "-r*(5*D*G**3 + 15*D*G**2 + 42*H*r**4)/7",
+      "-(5*D*G**3*r - 7*N**3 + 42*Q*r**5)/7"
+    ],
+    "center": {
+      "D": "-14*V**3/(5*r)",
+      "G": "-1/3",
+      "H": "8*V**3/(81*r**5)",
+      "Q": "-5*V**3/(81*r**5)",
+      "M": "5*r/(21*V**2)",
+      "N": "-2*V/3",
+      "U": "40*V/(1701*r**5)"
+    },
+    "normal_jacobian": "19440*V**9*r**11/7",
+    "ambient_volume": "D**23*L**187*h**119",
+    "canonical_coefficient": "1/(D**4*L**29*h**18)",
+    "old_section_orders": {
+      "p0": [
+        0,
+        0
+      ],
+      "c0": [
+        6,
+        9
+      ],
+      "d": [
+        25,
+        40
+      ],
+      "U0": [
+        10,
+        16
+      ],
+      "U2": [
+        0,
+        0
+      ],
+      "Hay": [
+        6,
+        9
+      ],
+      "HXy": [
+        8,
+        13
+      ]
+    },
+    "new_section_orders": {
+      "a": [
+        3,
+        5
+      ],
+      "e": [
+        8,
+        13
+      ],
+      "b": [
+        0,
+        0
+      ],
+      "p0": [
+        0,
+        0
+      ],
+      "U2": [
+        0,
+        0
+      ]
+    },
+    "all_three_family_bounds": [
+      [
+        10,
+        14
+      ],
+      [
+        6,
+        9
+      ],
+      [
+        9,
+        15
+      ]
+    ],
+    "coordinate_change": "h=E_old, L=s_old/h, D=tau_old*h^3, G=G_old/h, M=M_old/h, U=U_old/h; H,Q,N unchanged.",
+    "point_identification": "At the fifth projective infinity point lambda*eta^3 tends to -2/3; D=3*lambda*eta^3/(kr) tends to -2/(kr), selecting the unit-D solution. V^3=1 on the component.",
+    "exchange_tangent": "5*L*S*h*r/7 - 3*S**2*V0*z + z**3",
+    "exchange_resolution": "Crepant ordinary cubic blowup in (h,L,S,z), followed by exact A2 resolutions in its only two singular charts. All other exceptional points are smooth.",
+    "new_rational_component": "h=0, parameter L. The initial normal equations and their Jacobian are independent of L, so every finite L is controlled. The next chart closes L=infinity.",
+    "tail_infinity": {
+      "coordinate_change": "epsilon=h_old*L_old^3, p=1/L_old; thus h_old=epsilon*p^3.",
+      "line": [
+        [
+          "D*epsilon**3*p**4",
+          "D**2*G*epsilon**8*p**11"
+        ],
+        [
+          "D**5*H*epsilon**25*p**35",
+          "D**6*Q*epsilon**30*p**42 + r"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "epsilon*p**2",
+          "D*epsilon**6*p**9"
+        ],
+        [
+          "1",
+          "0"
+        ]
+      ],
+      "norm_coefficients": [
+        "D**6*U*epsilon**31*p**45 + V",
+        "D*M*epsilon**6*p**10",
+        "D**2*N*epsilon**10*p**14"
+      ],
+      "initial_equations_p_zero": [
+        "-(5*H - 21*U*V**2)/7",
+        "-(5*D*epsilon - 21*M*V**2 + 5*r)/7",
+        "-(5*D*r - 21*N*V**2)/7",
+        "-5*D*r*(3*G + 1)/7",
+        "-3*(5*D*G**2*r + 5*D*G*r - 7*N**2*V)/7",
+        "-r*(5*D*G**3 + 15*D*G**2 + 42*H*r**4)/7",
+        "-(5*D*G**3*r - 7*N**3 + 42*Q*r**5)/7"
+      ],
+      "component": {
+        "D": "-14*V**3/(5*r)",
+        "G": "-1/3",
+        "H": "8*V**3/(81*r**5)",
+        "Q": "-5*V**3/(81*r**5)",
+        "M": "(-2*V**3*epsilon/r + 5*r/7)/(3*V**2)",
+        "N": "-2*V/3",
+        "U": "40*V/(1701*r**5)"
+      },
+      "normal_jacobian_all_finite_epsilon": "19440*V**9*r**11/7",
+      "canonical_coefficient": "-1/(D**4*epsilon**18*p**24)",
+      "old_section_orders": {
+        "p0": [
+          0,
+          0
+        ],
+        "c0": [
+          6,
+          9
+        ],
+        "d": [
+          25,
+          35
+        ],
+        "U0": [
+          10,
+          14
+        ],
+        "U2": [
+          0,
+          0
+        ],
+        "Hay": [
+          6,
+          9
+        ],
+        "HXy": [
+          8,
+          11
+        ]
+      },
+      "new_section_orders": {
+        "a": [
+          3,
+          4
+        ],
+        "e": [
+          8,
+          11
+        ],
+        "b": [
+          0,
+          0
+        ],
+        "p0": [
+          0,
+          0
+        ],
+        "U2": [
+          0,
+          0
+        ]
+      },
+      "all_three_family_bounds": [
+        [
+          10,
+          17
+        ],
+        [
+          6,
+          10
+        ],
+        [
+          9,
+          13
+        ]
+      ],
+      "exchange_tangent": "-3*S**2*V0*z + 5*S*epsilon*p**2*r/7 + z**3",
+      "weighted_resolution": "Weights (2,1,2,2) in (epsilon,p,S,z), discrepancy zero. The p chart is an exact A2 family. The epsilon chart is an ordinary cone over the displayed smooth plane cubic, discrepancy -1. Finite quotient charts add no poles for invariant holomorphic forms.",
+      "smooth_cone_cubic": "-3*V0*cc**2*z + 5*cc*d**2*r/7 + z**3",
+      "finite_epsilon_nonzero": "The ordinary (p,S,z) cone has tangent z^3-3VS^2z+kr*epsilon*p^2*S, smooth projectively for epsilon nonzero. Its -1 discrepancy is absorbed by all three displayed p orders.",
+      "scope": "Closes L_old=infinity on the first added component and every finite epsilon of a second rational component p=0. Only epsilon=infinity remains on this new component."
+    },
+    "scope": "Closes the fifth lambda=infinity point and the entire first added rational component. A second rational component is controlled for finite epsilon; its infinity and the separate old affine-line infinity remain open."
+  },
+  "dependencies": {
+    "norm-xy-exception-curve.json": "b08839ebbb0b41151e2cab596deb68b455d3541dccf9f53c7df29ab82d66d606",
+    "norm_k3_parameter_ends.py": "32a58236c3aa8dc5202d32b08ae7f0be2547cc75e5e9e031a6d5c18d0faa0cb1",
+    "norm_boundary_residue_poles.py": "46d282e15ecf03bc68346f76f1613b32b1c918709cbd855ccc59c775f9e80b94"
+  },
+  "checks": "PASS: full original-polynomial divisions, four simple quartic centers and unit normal Jacobians, infinity and rational-tail crossing charts, canonical determinants, exact crepant/A2 and weighted elliptic-cone exchange resolutions, all 54 form bounds.",
+  "scope": "Together with the preceding finite and return charts, every point of the displayed genus-four parameter curve is controlled, as is the first added rational component. A second added component is controlled only for finite epsilon. Its infinity, the separate affine-line infinity, and other boundary/global/target-specific steps remain open; no Lean certificate is asserted."
+}
