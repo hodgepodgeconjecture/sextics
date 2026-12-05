@@ -1,0 +1,84 @@
+{
+  "prime": 13,
+  "point": [
+    9,
+    10,
+    12,
+    3,
+    6,
+    8,
+    3,
+    1,
+    1,
+    2,
+    1
+  ],
+  "source": "X0^3*Y0^3",
+  "endpoint_order": [
+    "k0",
+    "k2",
+    "k3"
+  ],
+  "source_motion_rhs": [
+    8,
+    10
+  ],
+  "tangent_direction": [
+    3,
+    6,
+    12
+  ],
+  "checks": {
+    "explicit_density_variation": "PASS",
+    "cross_gradient_preserves_xi_and_discriminant": "PASS",
+    "cross_gradient_divergence_zero": "PASS"
+  },
+  "results": [
+    {
+      "endpoint_indices": [
+        7,
+        9
+      ],
+      "determinant": 12,
+      "motion": [
+        8,
+        1
+      ],
+      "divergence": 0,
+      "required_divergence": 7,
+      "regular_residual": 10,
+      "status": "tested"
+    },
+    {
+      "endpoint_indices": [
+        7,
+        10
+      ],
+      "determinant": 7,
+      "motion": [
+        1,
+        11
+      ],
+      "divergence": 12,
+      "required_divergence": 7,
+      "regular_residual": 4,
+      "status": "tested"
+    },
+    {
+      "endpoint_indices": [
+        9,
+        10
+      ],
+      "determinant": 3,
+      "motion": [
+        11,
+        7
+      ],
+      "divergence": 4,
+      "required_divergence": 7,
+      "regular_residual": 8,
+      "status": "tested"
+    }
+  ],
+  "scope": "Tests only the specified motions with a zero third component. A nonzero residual rejects that candidate at this point, not arbitrary three-component currents. No Lean or target certificate."
+}
