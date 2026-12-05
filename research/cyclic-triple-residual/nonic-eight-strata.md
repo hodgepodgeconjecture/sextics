@@ -2,6 +2,8 @@
 
 The 27-parameter ordinary base-denominator family admits no certificate whose projective denominator coordinates are rational or lie in a quadratic number field. The numerator may have arbitrary complex coefficients. The complex candidate locus has dimension at most nine, improving the previous upper bound of ten. Existence over a higher-degree number field is open.
 
+The [three-factor calculation](nonic-finite-three-factor.md) sharpens the last case to a finite complex denominator locus and identifies all five geometric residue points of its necessary equations through degree four.
+
 ## Direct test in the eight cases
 
 Use the three linear forms \(L_1,L_2,L_3\) in the order of the [three product identities](nonic-integral-support.md). A case specifies exactly which forms vanish. When a form is nonzero its corresponding numerator coordinate must vanish. The two ordinary identities always use the same remaining numerator coordinates.
