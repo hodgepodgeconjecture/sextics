@@ -1,6 +1,6 @@
 # No homogeneous support of degree at most six for the protected class
 
-For the fixed cyclic-triple-residual sextic over the complex numbers, any homogeneous certificate denominator has degree at least seven. This includes arbitrary coefficients and denominators with no diagonal symmetry. Equivalently, the target cannot be supported on the intersection with any ambient hypersurface of degree at most six, by the repository's [prescribed-support theorem](../../docs/01-certificates.md#prescribed-support-and-pole-multiplicity). The bound concerns the degree of the ambient equation. It does not bound the degree of a resolution of a divisor.
+For the fixed cyclic-triple-residual sextic over the complex numbers, any homogeneous certificate denominator has degree at least seven. This includes arbitrary coefficients and denominators with no diagonal symmetry. Equivalently, the target cannot be supported on the intersection with any ambient hypersurface of degree at most six meeting the sextic properly, by the repository's [prescribed-support theorem](../../docs/01-certificates.md#prescribed-support-and-pole-multiplicity). The bound concerns the degree of the ambient equation. It does not bound the degree of a resolution of a divisor.
 
 ## Reduction to a projective system in 35 variables
 
