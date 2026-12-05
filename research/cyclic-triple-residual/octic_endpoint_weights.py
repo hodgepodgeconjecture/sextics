@@ -94,7 +94,21 @@ def strata(types=None, max_offset=2):
     ordinary = types is None
     if ordinary:
         types = {tuple(i + j for i, j in zip(x, y)) for x in axes for y in axes}
-    lines = set()
+    points = valuation_faces(rectangle, types, max_offset)
+    selected = [(r, mu) for r, mu in points if low < r < high and high < mu <= top]
+    if ordinary:
+        assert len(selected) == 12
+    return selected
+
+
+def valuation_faces(corners, types, max_offset, cuts=()):
+    """Represent each face of the affine weight arrangement on a closed convex polygon."""
+    # Include the polygon edges to distinguish boundary faces from their interiors.
+    lines = set(cuts)
+    for p, q in zip(corners, corners[1:] + corners[:1]):
+        a, b, c = p[1] - q[1], q[0] - p[0], p[0] * q[1] - q[0] * p[1]
+        d = a or b
+        lines.add((Fraction(a, d), Fraction(b, d), Fraction(c, d)))
     for left, right in combinations(types, 2):
         a, b, c = (x - y for x, y in zip(left, right))
         if a == b == 0:
@@ -102,11 +116,11 @@ def strata(types=None, max_offset=2):
         for offset in range(-max_offset, max_offset + 1):
             d = a or b
             line = (Fraction(a, d), Fraction(b, d), Fraction(c + offset, d))
-            vals = [evaluate(line, p) for p in rectangle]
+            vals = [evaluate(line, p) for p in corners]
             if min(vals) <= 0 <= max(vals):
                 lines.add(line)
     lines = sorted(lines)
-    polygons = [rectangle]
+    polygons = [corners]
     for line in lines:
         pieces = []
         for polygon in polygons:
@@ -124,13 +138,9 @@ def strata(types=None, max_offset=2):
             points.add(tuple((a + b) / 2 for a, b in zip(p, q)))
     representatives = {}
     for point in sorted(points):
-        r, mu = point
-        if low < r < high and high < mu <= top:
-            values = [evaluate(line, point) for line in lines]
-            signature = tuple((v > 0) - (v < 0) for v in values) + (mu == top,)
-            representatives[signature] = point
-    if ordinary:
-        assert (len(lines), len(polygons), len(representatives)) == (6, 5, 12)
+        values = [evaluate(line, point) for line in lines]
+        signature = tuple((v > 0) - (v < 0) for v in values)
+        representatives[signature] = point
     return representatives.values()
 
 
