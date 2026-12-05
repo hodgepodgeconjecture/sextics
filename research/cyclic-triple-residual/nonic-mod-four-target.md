@@ -112,4 +112,4 @@ OPENBLAS_NUM_THREADS=1 python research/cyclic-triple-residual/nonic_mod_four.py
 OPENBLAS_NUM_THREADS=1 python research/cyclic-triple-residual/nonic_mod_four.py --test layer --depth 18
 ~~~
 
-The next coefficient test is on the surviving loci in the table. The ordinary locus with \(k_1=0\) and \(k_2\ne0\) leaves one column after the displayed two-by-two matrix; the cases where both entries vanish keep two. Higher ramification also remains open. The denominator factor at 4902984 and the other remaining factor at 573520 are both open.
+The subsequent [global affine-scale test](nonic-affine-nilpotence.md) proves that \(S\) is a unit of \(B[1/2]\). Any characteristic-zero lift has even ramification index and \(1<v_2(S)<3/2\) with \(v_2(2)=1\). In the range \(8\le e\le12\), the denominator equations force \(k_1=k_2=0\), excluding both explicit third coefficients with \(k_2=1\) studied above. Whether the factor at 4902984 has any characteristic-zero denominator remains open. The other factor at 573520 also remains open.
