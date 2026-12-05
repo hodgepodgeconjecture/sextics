@@ -115,6 +115,11 @@ def ordinary_blocks(fields, D, N):
     for i, m in fields:
         denominators.append(algebra.shifted(algebra.gradient[i], m, 5))
         numerators.append([{algebra.add(algebra.source, m): 35} if k == i else {} for k in range(6)])
+    koszul, multiples = ordinary_freedom()
+    return denominators, numerators, koszul, multiples
+
+
+def ordinary_freedom():
     koszul = []
     for i, j in combinations(range(6), 2):
         weight = algebra.weight(algebra.add(algebra.source, algebra.add(algebra.units[i], algebra.units[j])))
@@ -126,7 +131,7 @@ def ordinary_blocks(fields, D, N):
                 koszul.append(field)
     multiples = [algebra.shifted(algebra.polynomial, m) for m in algebra.monomials(10)
                  if algebra.weight(m) == algebra.weight(algebra.source)]
-    return denominators, numerators, koszul, multiples
+    return koszul, multiples
 
 
 def ordinary_columns(blocks):

@@ -15,7 +15,7 @@ from octic_source_lift import algebra, axes, load_lift
 from low_degree_corrections import monomial_fields
 
 
-def subspaces():
+def subspaces(max_pair_dimension=9):
     kernel_ds, kernel_ns, syzygies, multiples = cover_slice()
     grad = algebra.jacobian_columns(14, algebra.weight(algebra.source))
     kernel_dim = len(grad) - len(algebra.echelon(algebra.basis_matrix(grad), prime=101)[1])
@@ -39,7 +39,7 @@ def subspaces():
             for pair in combinations(range(6), 2):
                 indices = [k for k, (i, _) in enumerate(fields) if i in pair]
                 pair_dims[pair] = matrix[:, indices].rank()
-                if pair_dims[pair] == 9:
+                if pair_dims[pair] <= max_pair_dimension:
                     choices.append(('component pair', pair, indices))
             assert min(pair_dims.values()) == 9
             assert [pair for pair, d in pair_dims.items() if d == 9] == [(0, 2), (0, 5)]
