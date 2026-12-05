@@ -1,0 +1,63 @@
+{
+  "toolchain": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mathlib_revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "source_sha256": "39bbbbd4245e3af9e4c0d0f297ce4d146f33d632741eb332f87f6d3c38844699",
+  "compile": "PASS; no warnings",
+  "kernel_replay": "PASS",
+  "axioms": {
+    "DiscriminantFreeCurrent.root_derivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DiscriminantFreeCurrent.profileQ_derivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DiscriminantFreeCurrent.profileP_derivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DiscriminantFreeCurrent.density_two_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DiscriminantFreeCurrent.partial_current": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DiscriminantFreeCurrent.jacobian_frame_values": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DiscriminantFreeCurrent.jacobian_frame_divergence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DiscriminantFreeCurrent.weighted_is_density": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DiscriminantFreeCurrent.second_weighted_derivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DiscriminantFreeCurrent.weighted_partial_current": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "compile_seconds": 2.162,
+  "kernel_replay_seconds": 2.096,
+  "peak_child_rss_kib": 2254320,
+  "scope": "Universal root derivative, rational profiles, exact partial-current identity, Jacobian frame, divergence correction, and second weighted derivative. The remainder is retained. No target HasCertificate theorem or protected instance verification."
+}
