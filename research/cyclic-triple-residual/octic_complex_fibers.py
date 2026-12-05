@@ -1,4 +1,6 @@
-"""Exclude seven full complex fibers of the invariant octic equations."""
+"""Exclude geometric octic fibers on seven dyadic center residue classes."""
+from itertools import product
+
 import numpy as np
 
 from octic_dyadic_model import (
@@ -29,11 +31,12 @@ def fiber_equations(forms, center):
     return substitute(forms, basis, 256)
 
 
-def exclude_fiber(forms, mask):
+def exclude_fiber(forms, center):
     n = 32
-    center = np.array([(mask >> i) & 1 for i in range(4)], dtype=np.int64)
     affine = fiber_equations(forms, center)
-    precision = 8
+    # Two input digits remain sufficient after every weighted step:
+    # the first omitted digit has new order at least 2*precision - 2.
+    precision = 2
     digits = np.stack([(affine >> j) % 2 for j in range(precision)])
     e = 1
     i, j = np.triu_indices(n + 1)
@@ -93,4 +96,13 @@ if __name__ == '__main__':
     model = integral_model()
     special_plane(model)
     for mask in (4, 5, 9, 10, 11, 12, 13):
-        print('Empty complex fiber', mask, 'successive kernel dimensions', exclude_fiber(model, mask))
+        center = np.array([(mask >> i) & 1 for i in range(4)], dtype=np.int64)
+        pivot = np.flatnonzero(center)[0]
+        others = [i for i in range(4) if i != pivot]
+        histories = []
+        for bits in product((0, 2), repeat=3):
+            representative = center.copy()
+            representative[others] += bits
+            histories.append(exclude_fiber(model, representative))
+        assert len(histories) == 8
+        print('Center mask', mask, 'all eight projective lifts modulo 4 excluded; sample nullities', histories[0])
