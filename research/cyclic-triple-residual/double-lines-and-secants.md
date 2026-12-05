@@ -44,7 +44,7 @@ $$
 $$
 identically on any extending plane, at each endpoint. Both $E_i$ are therefore proportional to $W_0$ there. The branch traces involve only $W_0$ wedged with the binary $a$ motion, so the pairing vanishes on that plane. This treats **648 characteristic-zero seeds**, separate from the constant-slope rank-four family in the earlier note.
 
-The extension-field search checks all 12,090 unordered pairs of the 156 affine points of $\Gamma(\mathbf F_{169})$ with $s=1$. Of these, 8,325 satisfy the generic nonzero-trace and nonzero-$C_2$ test, 762 have zero trace in the ordinary chart, 2,412 have one cubic root, and 108 have two cubic roots. The remaining 375 constant-slope pairs and 108 nonsimple selected-root pairs are outside this chart's tests. No ordinary trace-positive pair in this sample satisfies the exceptional identity. This last census is over a quadratic field and a specific endpoint family, not a geometric emptiness proof for the exceptional locus.
+The extension-field search checks all 12,090 unordered pairs of the 156 affine points of $\Gamma(\mathbf F_{169})$ with $s=1$. Of these, 8,325 satisfy the generic nonzero-trace and nonzero-$C_2$ test, 762 have zero trace in the ordinary chart, 2,412 have one cubic root, and 108 have two cubic roots. The [exceptional secant calculation](exceptional-secants.md) treats the remaining 375 constant-slope pairs and 108 nonsimple selected-root pairs. No ordinary trace-positive pair in this sample satisfies the exceptional identity. This last census is over a quadratic field and a specific endpoint family, not a geometric emptiness proof for the exceptional locus.
 
 ## Reproduction
 
