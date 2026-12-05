@@ -1,6 +1,9 @@
 """Replay the local layer and common-numerator tests at physical mask 4902984."""
 
 import argparse
+from math import comb
+from nonic_base_denominators import algebra
+from nonic_binary_macaulay import monomials
 import numpy as np
 from nonic_local_factors import (
     coefficient_system,
@@ -19,6 +22,24 @@ from nonic_field_elimination import substitute
 MASK = 4902984
 
 
+def small_scale_powers(basis):
+    """Test the two lowest possible homogeneous identities for S=z0-z7 over Q."""
+    values = np.array([[c % 101 for c in row] for row in basis], np.int64)
+    for degree in (2, 3):
+        powers = monomials(25, degree - 2)
+        terms = monomials(25, degree)
+        positions = {m: i for i, m in enumerate(terms)}
+        matrix = np.zeros((len(basis) * len(powers) + 1, len(terms)), np.int64)
+        for j, m in enumerate(powers):
+            targets = [positions[tuple(sorted(m + pair))] for pair in monomials(25, 2)]
+            matrix[j * len(basis) : (j + 1) * len(basis), targets] = values
+        for j in range(degree + 1):
+            matrix[-1, positions[(0,) * (degree - j) + (7,) * j]] = ((-1) ** j * comb(degree, j)) % 101
+        rank = len(algebra.echelon(matrix, prime=101)[1])
+        print("scale power", degree, "augmented rank", rank, flush=True)
+        assert rank == len(matrix)
+
+
 def input_data():
     third, fourth, _, n, _ = coefficient_system((0,) * 5)
     embedding, chart, width = branch_chart(7)
@@ -27,6 +48,7 @@ def input_data():
     local = primitive_basis(transform_quadrics(quadrics, chart))
     change = physical_coordinates(chart)
     basis = primitive_basis(transform_quadrics(local, change))
+    small_scale_powers(basis)
     generators = [
         (2, np.array([[v % 16 for v in row] for row in basis], np.uint8)),
         (3, lift_coefficients(basis, 3, (690, 698, 700), range(690, 700), 4)),
