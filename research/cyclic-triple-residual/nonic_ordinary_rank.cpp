@@ -12,7 +12,7 @@ int main(int argc, char** argv) {
     uint32_t header[3];
     if (!input.read(reinterpret_cast<char*>(header), sizeof(header))) return 2;
     const auto [width, prime, target] = header;
-    if (width > 4000 || (prime != 5 && prime != 101) || target > width) return 3;
+    if (width > 10000 || (prime != 5 && prime != 101) || target > width) return 3;
     std::vector<std::vector<uint8_t>> pivots(width);
     std::vector<unsigned> row(width), inverse(prime);
     for (unsigned i = 1; i < prime; ++i)
