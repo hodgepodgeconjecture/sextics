@@ -6,7 +6,7 @@ On the section $l_1=0$ of the 62 invariant octic quadrics for the protected sour
 
 The proof excludes a neighborhood of each of 32 representatives. In the $P$ chart $a=1$ use the two coordinates $(b,c)$, and in the $Q$ chart $c=1$ use $(a,b)$. If both coordinates differ from a pair in $\{0,2,4,6\}^2$ by elements of valuation strictly greater than $5/2$, the geometric fiber is empty. All pairs of even dyadic integers satisfy this condition. The [previous result](octic-two-residue-points.md) excludes every other residue. At $P$, even with unrestricted moving center digits, at most three first scaled projective directions survive.
 
-A center over a proper extension can reduce to $P$ or $Q$ while lying outside all these neighborhoods. Its fiber and the geometric emptiness of the full finite section remain open. These are necessary octic equations for the protected source. Existence of a denominator satisfying the original shared-numerator equations is still open.
+A center over a proper extension can reduce to $P$ or $Q$ while lying outside all these neighborhoods. The [moving-center calculation](octic-moving-centers.md) extends the exclusion to every center of absolute ramification index at most two, with arbitrary residue degree. Its fiber and the geometric emptiness of the full finite section remain open. These are necessary octic equations for the protected source. Existence of a denominator satisfying the original shared-numerator equations is still open.
 
 ## Integral quartic identities and their leading equations
 
