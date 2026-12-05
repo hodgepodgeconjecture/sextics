@@ -7,7 +7,7 @@
 #include <vector>
 
 int main(int argc, char** argv) {
-    if (argc != 2) return 1;
+    if (argc != 2 && argc != 3) return 1;
     std::ifstream input(argv[1], std::ios::binary);
     uint32_t header[3];
     if (!input.read(reinterpret_cast<char*>(header), sizeof(header))) return 2;
@@ -45,6 +45,25 @@ int main(int argc, char** argv) {
             for (unsigned k = j + 1; k < width; ++k)
                 row[k] += (prime - a) * pivot[k-j];
         }
+    }
+    // Optionally emit a basis of the annihilator, one byte per coefficient.
+    if (argc == 3) {
+        if (target != width) return 7;
+        std::ofstream dual(argv[2], std::ios::binary);
+        for (unsigned free = 0; free < width; ++free) {
+            if (!pivots[free].empty()) continue;
+            std::vector<uint8_t> vector(width, 0);
+            vector[free] = 1;
+            for (unsigned j = width; j-- > 0;) {
+                if (pivots[j].empty()) continue;
+                unsigned sum = 0;
+                for (unsigned k = j + 1; k < width; ++k)
+                    sum += pivots[j][k-j] * vector[k];
+                vector[j] = (prime - sum % prime) % prime;
+            }
+            dual.write(reinterpret_cast<const char*>(vector.data()), width);
+        }
+        if (!dual) return 8;
     }
     std::cout << rank << '\n';
 }

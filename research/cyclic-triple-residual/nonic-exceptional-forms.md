@@ -28,7 +28,15 @@ For a nonconstant \(j\)-invariant and smooth generic transverse cubic, a necessa
 
 The replay imposes these linear restrictions on the entire first-equation solution space. The resulting matrix has rank 41 on 259 homogeneous coordinates; its denominator projection has vector dimension 18. In the ordered triple chart the only additional linear condition on the denominator is \(v_{18}=0\). The explicit example already satisfies it.
 
-The example fails the global Jacobian test modulo 101. A projective 13-plane through it inside \(v_{18}=0\) has no common zero of the 21 necessary quadrics: their cubic multiples span all 8568 quintics. A nonzero minor proves the same statement in characteristic zero. Projective intersection dimension bounds the possible denominator locus by **three** inside this hyperplane and by **four** in the whole triple family. These are upper bounds. A global candidate in the nonconstant-\(j\) family remains to be found.
+The explicit example fails the global Jacobian test modulo 101. The earlier 21 necessary quadrics have no common zero on a projective 13-plane through it. Their cubic multiples span all 8568 quintics there. This bounds the candidate dimension by four in the full triple family.
+
+### Complete exclusion when the elliptic fibers vary
+
+Impose the two remaining ordinary identities on the same numerator, including all numerator directions allowed by the linear jet equations. The resulting space has 18 homogeneous denominator coordinates and 200 further numerator coordinates. Expanding the two identities gives 1737 coefficient equations. Treat the 3600 mixed products of denominator and numerator coordinates as independent unknowns. Their coefficient matrix has rank 1696 over the rationals. Fraction-free elimination gives 37 independent necessary quadrics involving only the denominator. Their primitive integer rows retain rank 37 at 101.
+
+The [quintic replay](nonic_varying_cubic_obstruction.py) proves that these quadrics have no common projective zero. Modulo 101 the dual of the degree-four quotient has dimension 324. A linear functional on degree five annihilating the ideal gives 18 elements of this dual by multiplying quartics by the 18 coordinate functions. The resulting functionals must agree on every way of writing the same quintic monomial as a coordinate times a quartic. These compatibility equations have rank \(18\cdot324=5832\), their full column count. Hence the cubic multiples of the 37 quadrics span all quintics. Since the quadrics are integer consequences obtained over the rationals before reduction, a nonzero maximal minor at 101 proves the same spanning statement over the rationals and over the complex numbers.
+
+This excludes every certificate in the ordinary denominator construction whose generic transverse cubic over this line is smooth with nonconstant \(j\). The explicit surface retains both protected-character forms. The obstruction concerns the global identities required to produce the protected target from this construction. Smooth cubics with constant \(j\) and singular generic cubics require a test without the varying-fiber jet equations.
 
 ## The fixed surface and a completed multiplicity test
 
@@ -63,4 +71,5 @@ Run from the repository root with NumPy, SymPy, the project dependencies and a C
 OPENBLAS_NUM_THREADS=1 python research/cyclic-triple-residual/nonic_transverse_cubic.py
 OPENBLAS_NUM_THREADS=1 python research/cyclic-triple-residual/nonic_fourfold_centers.py
 OPENBLAS_NUM_THREADS=1 python research/cyclic-triple-residual/nonic_target_elliptic.py
+OPENBLAS_NUM_THREADS=1 python research/cyclic-triple-residual/nonic_varying_cubic_obstruction.py
 ~~~
