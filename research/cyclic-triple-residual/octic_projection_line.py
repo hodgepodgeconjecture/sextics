@@ -73,8 +73,8 @@ def scaled_model(digits, translation, *, pairs=PAIRS, centers=2, expected_rank=3
     return change_variables(result, translation, 2)
 
 
-def divided_cubics(digits, *, pairs=PAIRS, index=CUBIC_INDEX, expected_count=239):
-    """Lift binary relations on all variable multiples and divide each by rho."""
+def divided_cubics(digits, *, pairs=PAIRS, index=CUBIC_INDEX, expected_count=239, ramification=2):
+    """Lift binary relations on all variable multiples and divide by the uniformizer."""
     size = pairs[-1][-1] + 1
     rows = np.stack([multiply_quadrics(digits, j, pairs, index) for j in range(size)], axis=2)
     rows = rows.reshape(len(digits), -1, len(index)).astype(np.uint8)
@@ -98,7 +98,7 @@ def divided_cubics(digits, *, pairs=PAIRS, index=CUBIC_INDEX, expected_count=239
                 indices.append(bit.bit_length() - 1)
                 relation ^= bit
             # The digit sums fit in int32 for both the line and plane computations.
-            lifted = carry(rows[:, indices].sum(axis=1, dtype=np.int32), 2)
+            lifted = carry(rows[:, indices].sum(axis=1, dtype=np.int32), ramification)
             assert not lifted[0].any()
             cubics.append(lifted[1:])
     assert len(cubics) == expected_count
