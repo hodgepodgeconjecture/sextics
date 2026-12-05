@@ -1,0 +1,23 @@
+{
+  "prime": 67,
+  "endpoint": {
+    "xi": 1,
+    "K": 1,
+    "L": 2,
+    "z": 0
+  },
+  "dimension": 120,
+  "macaulay_ranks": [
+    335,
+    440
+  ],
+  "discriminant_rank": 120,
+  "discriminant_squared_rank": 120,
+  "trace_pairing_rank": 120,
+  "checks": {
+    "commuting_multiplication_matrices": "PASS",
+    "original_reduced_equations": "PASS",
+    "basis_cyclicity": "PASS"
+  },
+  "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+}
