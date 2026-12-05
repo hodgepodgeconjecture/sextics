@@ -1,0 +1,121 @@
+{
+  "protected_target_sha256": "79ca990e5f76fc799a64081cc8b610e51b4a7b1b27843e33f1456ac01c85d41d",
+  "toric_relation": "h*n=s^3",
+  "relation_to_previous_chart": "h=1/N_old, n=s^3/h; G_old=n*G/s^3 and H_old,Q_old,U_old=n^3*(H,Q,U)/s^9",
+  "incidence_monomial_divisors_s_tau_n": [
+    [
+      39,
+      6,
+      3
+    ],
+    [
+      8,
+      1,
+      0
+    ],
+    [
+      13,
+      2,
+      1
+    ],
+    [
+      21,
+      3,
+      1
+    ],
+    [
+      26,
+      4,
+      2
+    ],
+    [
+      31,
+      5,
+      3
+    ],
+    [
+      39,
+      6,
+      3
+    ]
+  ],
+  "center_initial_equations": [
+    "-5*E*H/7 + 3*U*V**2",
+    "-5*E*r/7 + 3*M*V**2",
+    "-5*G*r/7 + 3*V**2",
+    "-15*E**2*G*r*tau/7 - 15*G*r/7 + 6*M*V",
+    "-15*E*G**2*r*tau/7 + 3*V",
+    "-5*G**3*r*tau/7 - 6*H*r**5",
+    "-5*G**3*r*tau/7 - 6*Q*r**5 + 1"
+  ],
+  "center_values": {
+    "E": "63*V**3/(5*r)",
+    "tau": "25*r**2/(3969*V**6)",
+    "M": "3*V",
+    "G": "21*V**2/(5*r)",
+    "H": "-1/(18*r**5)",
+    "Q": "1/(9*r**5)",
+    "U": "-1/(6*V**2*r**6)"
+  },
+  "center_normal_jacobian": "78732*V**10*r**10",
+  "finite_pole_identification": "eta=3, lambda=1/9, tau=k^2*r^2/81, V^3=1",
+  "new_rational_exceptional_component": {
+    "M": "5*E*r/(21*V**2)",
+    "G": "21*V**2/(5*r)",
+    "tau": "5*r/(63*E*V**3)",
+    "n": "(5*E**2*r**2/7 - 9*E*V**3*r)/V**2",
+    "H": "-7*V**3/(10*E*r**6)",
+    "Q": "(1 - 21*V**3/(5*E*r))/(6*r**5)",
+    "U": "-V/(6*r**6)"
+  },
+  "new_exceptional_curve_jacobian": "-8748*V**9*r**9",
+  "ambient_volume": "-n**10*s**154*tau**23",
+  "toric_dualizing_coefficient": "-s^-23*tau^-4*n^-2 times a unit",
+  "cyclic_cover": "h=A^3,n=B^3,s=A*B; mu3 acts as (A,B)->(omega*A,omega^2*B)",
+  "cover_numerator_orders": {
+    "p0": [
+      0,
+      0
+    ],
+    "c0": [
+      9,
+      9
+    ],
+    "d": [
+      31,
+      40
+    ],
+    "U0": [
+      13,
+      16
+    ],
+    "U2": [
+      0,
+      0
+    ],
+    "Hay": [
+      9,
+      9
+    ],
+    "HXy": [
+      10,
+      13
+    ]
+  },
+  "final_form_coefficient_lower_bounds_A_B": [
+    [
+      17,
+      14
+    ],
+    [
+      9,
+      9
+    ]
+  ],
+  "cover_exchange_tangent_cubic": "5*A*B*S*r/7 - 3*S**2*V0*z + z**3",
+  "cover_exchange_remainder": "Divisible by A^6*B^6; total ordinary degree at least 15.",
+  "blowup_charts": "At both singular cubic points the remainder is divisible by q^12*d^6. The critical section d=c=0 is exact, with kernel z^3 and nonzero Hessian.",
+  "resolution_argument": "Crepant cubic blowup, then the two parametric A2 resolutions; invariant forms descend through the remaining order-three SL quotients.",
+  "checks": "PASS: exact binomial divisibility, unit normal Jacobian, rational exceptional component, cyclic-cover pole bounds, full exchange remainder and blowup charts",
+  "scope": "The finite pole crossing and the finite E!=0 part of its new rational exceptional component are controlled. The new component ends E=0,infinity and the other missing projective points remain. This does not complete the global pole theorem, target Gysin calculation, or Lean certificate."
+}
