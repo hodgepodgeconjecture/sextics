@@ -30,10 +30,11 @@ def integer_products(quadrics, n, degree, precision):
     return rows, len(terms)
 
 
-def divided_span(rows, expected):
+def divided_span(rows, expected, keep_mod_four=False):
     """Reduce modulo 2 and divide integral dependencies by 2, preserving their provenance."""
     pivots = {}
     previous = []
+    lifts = []
     for level, rank in enumerate(expected):
         sources = previous + rows
         dependencies = []
@@ -43,6 +44,9 @@ def divided_span(rows, expected):
                 pivot = coeffs.bit_length()-1
                 if pivot not in pivots:
                     pivots[pivot] = coeffs, combination
+                    if keep_mod_four:
+                        assert len(row) >= 2
+                        lifts.append(row[:2])
                     break
                 other, used = pivots[pivot]
                 coeffs ^= other
@@ -51,7 +55,7 @@ def divided_span(rows, expected):
                 dependencies.append(combination)
         assert len(pivots) == rank
         if level+1 == len(expected):
-            return [row for row, _ in pivots.values()]
+            return lifts if keep_mod_four else [row for row, _ in pivots.values()]
         precision = len(rows[0])
         rows = []
         for combination in dependencies:
