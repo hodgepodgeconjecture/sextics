@@ -1,0 +1,30 @@
+{
+  "python": "3.12.16",
+  "sympy": "1.14.0",
+  "pyyaml": "6.0.3",
+  "protected_target_sha256": "79ca990e5f76fc799a64081cc8b610e51b4a7b1b27843e33f1456ac01c85d41d",
+  "runs": [
+    {
+      "source": "norm_k3_parameter_ends.py",
+      "source_sha256": "32a58236c3aa8dc5202d32b08ae7f0be2547cc75e5e9e031a6d5c18d0faa0cb1",
+      "report": "norm-k3-parameter-ends.json",
+      "report_sha256": "32a76bf52301c248e979c0a1d34097c549c6950008273c7d2d382c6d32611223",
+      "first_seconds": 3.678,
+      "replay_seconds": 2.922,
+      "independent_replay_identical": true,
+      "checks": "PASS: exact original-polynomial incidence divisions, four unit normal Jacobians, ambient canonical determinants, full-polynomial weighted exchange charts, and all 54 numerator bounds."
+    },
+    {
+      "source": "norm_k3_special_poles.py",
+      "source_sha256": "1034f1fa93aee72c25ed8d824232a24655d35799c993f1928bbdbeecd5a1b8d7",
+      "report": "norm-k3-special-poles.json",
+      "report_sha256": "3212e22ea2ce85d8f660d35eff6a5f56a5fa69df6191a63096bc137ca16a17ce",
+      "first_seconds": 1.222,
+      "replay_seconds": 0.701,
+      "independent_replay_identical": true,
+      "checks": "PASS: exact valuations of all eighteen global L14 numerators on twelve previously controlled special chart types; only the intended K3 logarithmic pole occurs after the stated resolutions."
+    }
+  ],
+  "unchanged_helper_sha256": "46d282e15ecf03bc68346f76f1613b32b1c918709cbd855ccc59c775f9e80b94",
+  "scope": "Completes the displayed K3 parameter component and its new rational tail locally; audits the new eighteen numerators on twelve earlier special chart types. The complete global pole, residue/duality, target Gysin, and Lean certificate steps remain open."
+}
