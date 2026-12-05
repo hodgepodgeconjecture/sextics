@@ -1,0 +1,112 @@
+{
+  "protected_target_sha256": "79ca990e5f76fc799a64081cc8b610e51b4a7b1b27843e33f1456ac01c85d41d",
+  "descended_cubic_T_one": "Y*(3*n + 12*theta - 15) + Z**3*theta - Z*(3*Y**2 + 6*Y*theta + 3*n*theta) + n*(12*theta - 9) + 8*theta**2 - 36*theta + 5*(Y + 1)**3/7 + 25",
+  "actual_coordinate_change": "W=l^3*Z/V, F_actual=l^3*F",
+  "invariant_scaling_check": "The descended cubic has exactly the recorded I,J, without a twist.",
+  "P21_degree": 21,
+  "critical_elimination_polynomials": [
+    "225*Y**4*theta/49 - 36*Y**4 - 6156*Y**3*theta/49 - 162*Y**2*n*theta/7 - 900*Y**2*theta**2/7 - 1800*Y**2*theta/49 - 72*Y*n*theta**2 + 180*Y*n*theta/7 - 72*Y*theta**3 + 720*Y*theta**2/7 - 5400*Y*theta/49 + 9*n**2*theta - 36*n*theta**3 + 72*n*theta**2 - 540*n*theta/7 + 144*theta**3 - 2160*theta**2/7 + 8100*theta/49",
+    "-30*Y**3*theta/7 + 30*Y**3/7 - 30*Y**2*n*theta/7 + 12*Y**2*n + 306*Y**2*theta/7 - 360*Y**2/7 + 486*Y*n*theta/7 - 54*Y*n + 72*Y*theta**2 - 1692*Y*theta/7 + 1080*Y/7 - 6*n**2*theta + 48*n*theta**2 - 198*n*theta/7 + 48*theta**3 - 216*theta**2 + 1080*theta/7"
+  ],
+  "subresultant_degrees": [
+    4,
+    3,
+    2,
+    1,
+    0
+  ],
+  "node_linear_relation_constant_and_Y_coefficient": [
+    "69984*(theta - 1)**2*(200000*n*theta**11 - 6112000*n*theta**10 + 27595200*n*theta**9 + 388506925*n*theta**8 - 1378007219*n*theta**7 + 1290836571*n*theta**6 + 1829871534*n*theta**5 - 5616261390*n*theta**4 + 5808242790*n*theta**3 - 2772432936*n*theta**2 + 270273024*n*theta + 174254976*n - 400000*theta**11 + 12628800*theta**10 - 73198800*theta**9 - 650188376*theta**8 + 3079459974*theta**7 - 3546991794*theta**6 - 3665159115*theta**5 + 13382079165*theta**4 - 14460037389*theta**3 + 7008899436*theta**2 - 668421936*theta - 435637440)/(16807*theta**3)",
+    "69984*(theta - 1)**2*(250000*n*theta**9 - 9261500*n*theta**8 + 76862325*n*theta**7 + 204717845*n*theta**6 - 920792599*n*theta**5 + 665859705*n*theta**4 + 1613287245*n*theta**3 - 3570428925*n*theta**2 + 2957751720*n*theta - 998854416*n - 508000*theta**9 + 18789800*theta**8 - 188193870*theta**7 - 272877221*theta**6 + 2128364035*theta**5 - 1974570840*theta**4 - 3461570745*theta**3 + 8670037635*theta**2 - 7435998234*theta + 2497136040)/(16807*theta**2)"
+  ],
+  "n_on_nodal_locus": "(2786281390080000*theta**15 - 120006532611440640*theta**14 + 1608107458905243648*theta**13 - 6888515365650235392*theta**12 + 9441179216324591616*theta**11 + 15731497669118607360*theta**10 - 75953378148656025600*theta**9 + 102194173758547021824*theta**8 + 1733780016623222784*theta**7 - 207924139262847393792*theta**6 + 349582838713839820800*theta**5 - 315803211329269186560*theta**4 + 174823872347379068928*theta**3 - 57487864247197396992*theta**2 + 9465288517372133376*theta - 406409093268111360)/(1393140695040000*theta**15 - 59295550832640000*theta**14 + 774940084178780160*theta**13 - 3073381983881920512*theta**12 + 3560908731587002368*theta**11 + 8241937454039187456*theta**10 - 33089873043204587520*theta**9 + 40494404387467100160*theta**8 + 6233583799308386304*theta**7 - 90729853341164568576*theta**6 + 144926822451522060288*theta**5 - 128043269331079495680*theta**4 + 70097765868930170880*theta**3 - 22956925043251003392*theta**2 + 3783406012993732608*theta - 162563637307244544)",
+  "node_coordinate_pair_degrees": {
+    "Y": [
+      20,
+      20
+    ],
+    "Z": [
+      20,
+      20
+    ]
+  },
+  "exact_zero_checks": [
+    {
+      "equation": "curve",
+      "remainder": "0",
+      "denominator_gcd_degree": 0
+    },
+    {
+      "equation": "F",
+      "remainder": "0",
+      "denominator_gcd_degree": 0
+    },
+    {
+      "equation": "Fy",
+      "remainder": "0",
+      "denominator_gcd_degree": 0
+    },
+    {
+      "equation": "Fz",
+      "remainder": "0",
+      "denominator_gcd_degree": 0
+    },
+    {
+      "equation": "last_subresultant",
+      "remainder": "0",
+      "denominator_gcd_degree": 0
+    }
+  ],
+  "exact_unit_checks": [
+    {
+      "quantity": "node_Hessian",
+      "numerator_gcd_degree": 0,
+      "denominator_gcd_degree": 0,
+      "numerator_remainder_sha256": "ae7f73647001dd2e36c9fe63abfa69b083790c1108f4226c161933213a5b2185"
+    },
+    {
+      "quantity": "base_derivative_times_Qn",
+      "numerator_gcd_degree": 0,
+      "denominator_gcd_degree": 0,
+      "numerator_remainder_sha256": "5e004f81178e474c91d25f5bb4ad85ef2a75ee8c594ee23ef345928d08224ef4"
+    },
+    {
+      "quantity": "Qn",
+      "numerator_gcd_degree": 0,
+      "denominator_gcd_degree": 0,
+      "numerator_remainder_sha256": "445e55df18679b5b2c4dc20b6dacf1b429e4906473f8cc2c9e08417b8b3126ed"
+    },
+    {
+      "quantity": "excluded_Y_plus_theta_zero",
+      "numerator_gcd_degree": 0,
+      "denominator_gcd_degree": 0,
+      "numerator_remainder_sha256": "be4e3c2b153712e9a74de3269538e3474c21b7534d4e68f99b4ce4528a44f256"
+    },
+    {
+      "quantity": "p1_leading_coefficient",
+      "numerator_gcd_degree": 0,
+      "denominator_gcd_degree": 0,
+      "numerator_remainder_sha256": "3bd9d7e30df7be42568c48d8b36682246cfe149b1ead24a05db14c5993b88895"
+    },
+    {
+      "quantity": "p2_leading_coefficient",
+      "numerator_gcd_degree": 0,
+      "denominator_gcd_degree": 0,
+      "numerator_remainder_sha256": "21095484f56f8e200e9b88b17d0216dd794eef6d0a88d0db0b5a6a06a5de8c1a"
+    }
+  ],
+  "nodes_per_D": 21,
+  "nodes_per_C_component": 378,
+  "nodes_across_six_r_components": 2268,
+  "finite_normalization_branch_points_per_C": 54,
+  "ambient_conclusion": "Every node is ordinary and transverse to the base direction. In the ordinary exchange blowup, the base partial derivative is a unit at h=0. The total threefold is smooth there. At Hc=0 the norm normalization uses n as coordinate and the exchange fiber is smooth.",
+  "pole_conclusion": "The old 54 forms remain regular and the new 18 have at most the intended simple h-pole. No further exceptional divisor or residue is introduced at these finite points.",
+  "dependencies": {
+    "norm-coordinate-line-boundary.json": "4079fda3a6d29d435947df4e1ce0f42f17eeff985e568dcd83e3976e892e890e",
+    "norm_coordinate_line_boundary.py": "75c04a194bf36dfb8e53a2f44c7a21f534678c240250ee5c7586928eacc5fe2a",
+    "norm-coordinate-target-residues.json": "3f7b4b31df0f04fd2b0f7bd242dbd16f3a3eee2e0a15fd9a5e9827a76d1f9291",
+    "norm-coordinate-target-poles.json": "2382957a4ef0d83dcdc75cf5a7a34ba3702b79e809866fdbf2882b8377cf6d1c"
+  },
+  "checks": "PASS: actual cubic descent, independent invariant pair, exact nodes modulo P21, unique-node subresultants, nonzero Hessian and base derivative, excluded projective/denominator cases, and finite normalization-branch separation.",
+  "scope": "Completes the coordinate-line ordinary exchange blowup at finite l with V nonzero, together with the already controlled l=0 ends. The 12 V=0 and six l=infinity endpoints per r remain. Other boundary families and global residue/target/Lean steps remain unresolved."
+}
