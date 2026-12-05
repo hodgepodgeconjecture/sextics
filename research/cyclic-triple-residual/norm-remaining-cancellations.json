@@ -1,0 +1,301 @@
+{
+  "protected_target_sha256": "79ca990e5f76fc799a64081cc8b610e51b4a7b1b27843e33f1456ac01c85d41d",
+  "remaining_family_audits": [
+    {
+      "family": "Y1,Y2",
+      "incidence_orders": [
+        6,
+        1,
+        2,
+        3,
+        2,
+        1,
+        2
+      ],
+      "initial_equations": [
+        "-H**6 + 3*U*v**2",
+        "-6*K*s**5 + 3*M*v**2",
+        "-15*K**2*s**4 + 3*M**2*v + 3*N*v**2",
+        "-15*E*H*r**2*s/7 - 20*H**3*r**3 - 15*H**2*r*s/7 - 20*K**3*s**3 + M**3 + 6*M*N*v",
+        "-5*E*r**3*s/7 - 15*H**2*r**4 - 15*H*r**2*s/7",
+        "-6*H*r**5 - 5*r**3*s/7",
+        "-5*K*r**3/7 - 6*Q*r**5"
+      ],
+      "solved_initial_coefficients": {
+        "H": "-5*s/(42*r**2)",
+        "E": "5*s/(84*r**3)",
+        "M": "2*K*s**5/v**2",
+        "N": "K**2*s**4*(s**6 + 5)/v**5",
+        "Q": "-5*K/(42*r**2)",
+        "U": "15625*s**6/(16467095232*r**12*v**2)"
+      },
+      "additional_relation": "K**3 + 275*v**6/(296352*r**3*(s**6 - 1))",
+      "initial_jacobian_on_branch": "291600*K**2*r**13*s**4*(s**6 - 1)/7",
+      "normalization": "Three smooth branches; squarefree cubic normal cone.",
+      "exchange": "Total exchange smooth at cusp: epsilon derivative k*r.",
+      "ambient_volume_jacobian": "-epsilon**15",
+      "canonical_three_form_order": -2,
+      "section_order_lower_bounds": {
+        "p0": 0,
+        "c0": 1,
+        "d": 1,
+        "U0": 0,
+        "U2": 2,
+        "Hay": 1,
+        "HXy": 2
+      },
+      "first_repair_form_lower_bounds": [
+        1,
+        1
+      ],
+      "final_repair_form_lower_bounds": [
+        1,
+        1
+      ]
+    },
+    {
+      "family": "X1,Y1",
+      "incidence_orders": [
+        18,
+        2,
+        4,
+        6,
+        6,
+        3,
+        11
+      ],
+      "initial_equations": [
+        "-H**6 + 3*U*v**2",
+        "3*M*v**2 - 6*s**5",
+        "3*M**2*v + 3*N*v**2 - 15*s**4",
+        "-5*E**2*s/7 + M**3 + 6*M*N*v - 20*s**3",
+        "-5*E*H/7 - 5*G*r/7 - 15*H**2*r**4",
+        "-5*E*r/7 - 6*H*r**5",
+        "-5*E**3*r/7 - 6*Q*r**5"
+      ],
+      "solved_initial_coefficients": {
+        "M": "2*s**5/v**2",
+        "N": "s**4*(s**6 + 5)/v**5",
+        "H": "-5*E/(42*r**4)",
+        "G": "-5*E**2/(28*r**5)",
+        "Q": "-5*E**3/(42*r**4)",
+        "U": "15625*E**6/(16467095232*r**24*v**2)"
+      },
+      "additional_relation": "E**2 - 28*s**2*(s**6 - 1)/v**6",
+      "initial_jacobian_on_branch": "48600*E*r**11*s*v**6/49",
+      "normalization": "One cusp branch of multiplicity two; the E signs are the same branch.",
+      "exchange": "Smooth central elliptic fiber z^3-3*v*S^2*z+k*r*s*S*T^2.",
+      "ambient_volume_jacobian": "2*epsilon**48",
+      "canonical_three_form_order": -2,
+      "section_order_lower_bounds": {
+        "p0": 2,
+        "c0": 0,
+        "d": 0,
+        "U0": 4,
+        "U2": 4,
+        "Hay": 2,
+        "HXy": 5
+      },
+      "first_repair_form_lower_bounds": [
+        10,
+        15
+      ],
+      "final_repair_form_lower_bounds": [
+        8,
+        13
+      ]
+    },
+    {
+      "family": "X1,Y0",
+      "incidence_orders": [
+        6,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "initial_equations": [
+        "-E**6 - 5*E*H*s**3/7 + 3*U*v**2",
+        "-5*E*r*s**3/7 + 3*M*v**2 - 6*s**5",
+        "-15*E*r*s**2/7 - 5*G*r*s**3/7 + 3*M**2*v + 3*N*v**2 - 15*s**4",
+        "-15*E*r*s/7 - 15*G*r*s**2/7 + M**3 + 6*M*N*v - 20*s**3",
+        "-5*E*r/7 - 15*G*r*s/7 + 3*M**2*N + 3*N**2*v - 15*s**2",
+        "-5*G*r/7 - 6*H*r**5 + 3*M*N**2 - 6*s",
+        "N**3 - 6*Q*r**5 - 1"
+      ],
+      "solved_initial_coefficients": {
+        "M": "eta*v/s",
+        "N": "nu*v/s**2",
+        "E": "21*v**3*(eta - 2*s**6/v**3)/(5*r*s**4)",
+        "G": "21*v**3*(eta**2 - 3*eta + nu + s**6/v**3)/(5*r*s**5)",
+        "H": "(3*eta*nu**2*v**3/s**5 - 6*s - 3*v**3*(eta**2 - 3*eta + nu + s**6/v**3)/s**5)/(6*r**5)",
+        "Q": "(nu**3*v**3/s**6 - 1)/(6*r**5)",
+        "U": "(v**3*(eta - 2*s**6/v**3)*(3*eta*nu**2*v**3/s**5 - 6*s - 3*v**3*(eta**2 - 3*eta + nu + s**6/v**3)/s**5)/(2*r**6*s) + 85766121*v**18*(eta - 2*s**6/v**3)**6/(15625*r**6*s**24))/(3*v**2)"
+      },
+      "additional_relation": [
+        "f(eta,nu,theta)=0",
+        "g(eta,nu,theta)=0"
+      ],
+      "initial_jacobian_on_branch": "24300*r**12*s**2*v**6*(eta**4 - 6*eta**3 + 15*eta**2 - 6*eta*nu - 16*eta + 4*nu**2 + 6*nu + 6)/49",
+      "normalization": "Six smooth branches for generic theta; squarefree degree-six resultant.",
+      "exchange": "Smooth central elliptic fiber z^3-3*v*S^2*z+k*r*s*S*T^2.",
+      "ambient_volume_jacobian": "epsilon**23",
+      "canonical_three_form_order": -4,
+      "section_order_lower_bounds": {
+        "p0": 0,
+        "c0": 1,
+        "d": 5,
+        "U0": 2,
+        "U2": 0,
+        "Hay": 1,
+        "HXy": 2
+      },
+      "first_repair_form_lower_bounds": [
+        -1,
+        -1
+      ],
+      "final_repair_form_lower_bounds": [
+        1,
+        1
+      ]
+    }
+  ],
+  "X1_Y0_dimensionless_equations": [
+    "eta**3 - 9*eta**2 + 18*eta + nu*(6*eta - 9) - 11*theta",
+    "-3*eta**2 + 8*eta + nu**2 + nu*(eta**2 - 3) - 6*theta"
+  ],
+  "X1_Y0_theta": "s^6/(s^6+1)",
+  "X1_Y0_resultant": "-5*eta**6 + 45*eta**5 - 162*eta**4 + 44*eta**3*theta + 261*eta**3 - 117*eta**2*theta - 216*eta**2 + 54*eta*theta + 162*eta + 121*theta**2 - 189*theta",
+  "X1_Y0_resultant_discriminant": "2657205*(theta - 1)*(88*theta - 81)**2*(1071794405*theta**7 - 6101270725*theta**6 + 14650548806*theta**5 - 19243061838*theta**4 + 15012244593*theta**3 - 7076396601*theta**2 + 1941006240*theta - 254858400)",
+  "X1_Y0_reduced_plane_equation": "-6*eta**3 + 11*eta**2*nu + 21*eta**2 - 36*eta*nu - 20*eta + 11*nu**2 + 21*nu",
+  "X1_Y0_quartic_discriminant": "121*eta**4 - 528*eta**3 + 834*eta**2 - 632*eta + 441",
+  "X1_Y0_auxiliary_curve_genus": 1,
+  "X1_Y0_normalized_boundary_genus": 82,
+  "X1_Y0_norm_deck_quotient_genus": 28,
+  "X1_Y0_norm_deck": "Connected unramified cubic cover; H10 character dimensions (28,27,27).",
+  "X1_Y0_finite_ramification_points": {
+    "count_per_r": 126,
+    "status": "Smooth normalized parameter charts after replacing s by a normalization coordinate; smooth exchange fiber; final forms regular.",
+    "reason": "The genus-four cover is unramified at the seven p7 values, so its fiber product with the smooth elliptic curve is smooth there. The initial incidence Jacobian has full rank when s is allowed among the dependent variables."
+  },
+  "X1_Y0_unresolved_endpoint_counts_per_r": {
+    "s=0": 18,
+    "v=0": 36,
+    "s=infinity": 18
+  },
+  "X1_Y0_ramification": {
+    "elliptic_curve_to_theta_degree": 6,
+    "finite_simple_branch_values": "theta=1 and the seven roots of p7",
+    "infinity_inertia": [
+      3,
+      3
+    ],
+    "genus4_curve_to_theta_degree": 18,
+    "genus4_cover_inertia_at_0_1_infinity": [
+      6,
+      6,
+      3
+    ],
+    "relative_simple_branch_points_after_base_change": 126,
+    "connectedness": "The common subfield is Galois because the degree-18 cover is abelian. It is unramified at 0 and 1, hence could branch only at infinity; therefore it is trivial."
+  },
+  "apparent_collision_theta": "81/88; two distinct unramified normalization points",
+  "X1_Y0_slice_standard_monomials": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      0
+    ]
+  ],
+  "X1_Y0_slice_length": 6,
+  "final_basis_change": [
+    "(family 0,i=0,j=0): -Hay*c0^2*d^6*p0^4",
+    "(family 1,i=0,j=0): -HXy*c0*d^6*p0^5",
+    "All other 34 sections are unchanged from the first polarization repair."
+  ],
+  "infinity_difference_numerator_order": 46,
+  "preserved_local_residue_rank": 36,
+  "earlier_chart_rechecks": [
+    {
+      "chart": "ordinary",
+      "final_lower_bounds": [
+        1,
+        3
+      ]
+    },
+    {
+      "chart": "second_smooth",
+      "final_lower_bounds": [
+        2,
+        7
+      ]
+    },
+    {
+      "chart": "cuspidal",
+      "final_lower_bounds": [
+        7,
+        20
+      ]
+    },
+    {
+      "chart": "genus34",
+      "final_lower_bounds": [
+        0,
+        2
+      ]
+    },
+    {
+      "chart": "fermat_rank6",
+      "final_lower_bounds": [
+        2,
+        2
+      ]
+    },
+    {
+      "chart": "fermat_rank5a",
+      "final_lower_bounds": [
+        1,
+        1
+      ]
+    },
+    {
+      "chart": "fermat_rank5b_small",
+      "final_lower_bounds": [
+        13,
+        28
+      ]
+    },
+    {
+      "chart": "fermat_rank5b_large",
+      "final_lower_bounds": [
+        8,
+        17
+      ]
+    }
+  ],
+  "resolved_zero_endpoint_multiplier": "-(r+epsilon^6*(Q-P))^6, a unit",
+  "Y0_Y1_family": "Generic norm-incidence rank seven; smooth central exchange elliptic fiber.",
+  "checks": "PASS: exact incidence, complete generic branches, pole repair, rank-36 residue preservation, prior-chart regularity",
+  "scope": "All six displayed pair-cancellation families are covered generically. Excluded parameter values, infinitely near points, special infinity-extraction points, and possible other norm-line singularities remain unaudited. No global residue theorem, nonextension, target Gysin result, or Lean certificate is claimed."
+}
