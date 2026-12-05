@@ -21,6 +21,19 @@ Include the known first lift, a rational basis of the 14-dimensional kernel of $
 | $Y_1$ | 8 | 23 | 782, 4, 0 |
 | $Y_2$ | 6 | 21 | 224, 7, 0 |
 
+## The two smallest mixed-component images
+
+For each pair of coordinates, concatenate all monomial columns on both components and take their rank over the rationals. Among the 15 pair images the smallest dimension is nine. Exactly two pairs have that dimension. Both sums are excluded in their entirety, again allowing arbitrary kernel corrections and $t$.
+
+| Cover-coefficient image | Homogeneous parameters | Quotient dimensions in degrees 3, 4, 5 at 101 |
+| --- | ---: | --- |
+| $U_{X_0}+U_{X_2}$ | 24 | 872, 61, 0 |
+| $U_{X_0}+U_{Y_2}$ | 24 | 848, 40, 0 |
+
+Here the coordinate names in the subscripts specify the corresponding $U_i$. Both degree-five tests span all 98,280 quintic monomials in the 24 parameters. The unique pair of dimension ten is $U_{X_2}+U_{Y_2}$. Its full preimage has 25 homogeneous parameters.
+
+## Additional mixed subspaces
+
 We also checked seven subspaces that allow three specified cover directions at a time with all 14 kernel corrections and arbitrary $t$. Choose the first 21 independent columns in the ordered, Euler-reduced monomial basis and partition them into consecutive triples. In this order the dimensions of the degree-three quotients are 12, 5, 39, 13, 72, 0, 0. The third triple has degree-four dimension 3 and degree-five dimension zero. Every other triple already has degree-four dimension zero.
 
 There is a mixed test guided by the explicit [coprime Fermat pair](octic-fermat-shears.md). Allow $V=P\partial_{X_1}+Q\partial_{Y_1}$ with both cubics independent of $X_1,Y_1$ and with the required weights. This gives three monomials for $P$ and two for $Q$. Their cover coefficients are independent. With the entire kernel and $t$ included, the resulting 20-parameter system has quotient dimensions 80 and 0 in degrees three and four at 101. Thus no complex certificate can have its cover correction in this particular mixed image either. This concerns the coefficient subspace defined over the rationals. The separate result at five follows the residue pairs through the first infinitesimal lift.

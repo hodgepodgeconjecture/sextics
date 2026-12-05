@@ -1,5 +1,5 @@
 """Test invariant octic cover-coefficient subspaces with all 14 kernel corrections."""
-from itertools import combinations_with_replacement
+from itertools import combinations, combinations_with_replacement
 from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
@@ -35,6 +35,15 @@ def subspaces():
             groups = [('triple', i//3, pivots[i:i+3]) for i in range(0, 21, 3)]
         else:
             choices = [('component', j, [k for k, (i, _) in enumerate(fields) if i == j]) for j in range(6)]
+            pair_dims = {}
+            for pair in combinations(range(6), 2):
+                indices = [k for k, (i, _) in enumerate(fields) if i in pair]
+                pair_dims[pair] = matrix[:, indices].rank()
+                if pair_dims[pair] == 9:
+                    choices.append(('component pair', pair, indices))
+            assert min(pair_dims.values()) == 9
+            assert [pair for pair, d in pair_dims.items() if d == 9] == [(0, 2), (0, 5)]
+            assert [pair for pair, d in pair_dims.items() if d == 10] == [(2, 5)]
             # Include the mixed family containing the coprime Fermat seed.
             mixed = [k for k, (i, m) in enumerate(fields) if i in (1, 4) and m[1] == m[4] == 0]
             choices.append(('mixed Fermat', (1, 4), mixed))
