@@ -1,0 +1,176 @@
+{
+  "prime": 11,
+  "seed": [
+    1,
+    2,
+    0,
+    6,
+    3,
+    9,
+    3,
+    8,
+    7
+  ],
+  "variables": [
+    "p0",
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "u0",
+    "u1",
+    "u2"
+  ],
+  "incidence_rank": 7,
+  "incidence_minor_columns": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "incidence_minor": 9,
+  "free_columns": [
+    7,
+    8
+  ],
+  "tangent_kernel": [
+    [
+      8,
+      2,
+      5,
+      0,
+      0,
+      2,
+      2,
+      1,
+      0
+    ],
+    [
+      1,
+      4,
+      1,
+      3,
+      5,
+      4,
+      7,
+      0,
+      1
+    ]
+  ],
+  "point_parameter": 5,
+  "base_point": [
+    1,
+    0,
+    8,
+    4,
+    5
+  ],
+  "point_w": 2,
+  "point_v": 10,
+  "norm_u_at_point": 9,
+  "beta_at_point": 4,
+  "C_at_point": 3,
+  "Delta_at_point": 4,
+  "H7_at_point": 4,
+  "pointed_evaluation_parameter_matrix": [
+    [
+      7,
+      10
+    ],
+    [
+      5,
+      5
+    ],
+    [
+      10,
+      3
+    ]
+  ],
+  "evaluation_minor_rows": [
+    0,
+    1
+  ],
+  "evaluation_minor": 7,
+  "pointed_evaluation_rank": 3,
+  "u2": [
+    3,
+    8,
+    7
+  ],
+  "beta3": [
+    7,
+    4,
+    0,
+    8
+  ],
+  "branch_sextic": [
+    7,
+    6,
+    3,
+    5,
+    8,
+    4,
+    1
+  ],
+  "branch_discriminant_resultant": 10,
+  "curve_genera": {
+    "splitting": 4,
+    "exchange": 1,
+    "double_discriminant": 2
+  },
+  "exchange_elliptic_point_count": 10,
+  "exchange_elliptic_frobenius_trace": 2,
+  "source_coefficients": [
+    0,
+    0,
+    0,
+    7,
+    0,
+    0,
+    0
+  ],
+  "source_deformation_lift": [
+    8,
+    1,
+    4,
+    3,
+    6,
+    4,
+    5,
+    0,
+    0
+  ],
+  "source_base_velocity": [
+    2,
+    8,
+    4,
+    0
+  ],
+  "image_normal_covector": [
+    6,
+    5,
+    1,
+    4
+  ],
+  "source_normal_velocity": 1,
+  "source_incidence_obstruction": "zero: J*motion+source=0",
+  "primitive_cylinder_gate": "fails: the complete lifted curve cycle is a plane section of X",
+  "random_seed": 20261130,
+  "candidate_ordinal": 2,
+  "candidate_sample_index": 8333,
+  "checks": {
+    "protected_target_binding": "PASS",
+    "seven_incidence_equations": "PASS",
+    "direct_original_polynomial_evaluations": "PASS",
+    "all_derivatives_mod_121": "PASS",
+    "etale_incidence_minor": "PASS",
+    "evaluation_rank_three": "PASS",
+    "six_simple_branch_points": "PASS",
+    "point_outside_C_Delta_H": "PASS"
+  },
+  "scope": "An actual new divisor locus, but its ordinary base-surface cylinder annihilates primitive H4. The full H2 of its resolved total space is not computed."
+}

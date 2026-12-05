@@ -1,0 +1,7 @@
+{
+  "exact_kernel_vectors": 12,
+  "independence": "diagonal nonzero free-coordinate submatrix",
+  "six_component_normal_equations": "PASS",
+  "six_component_divergence_equations": "PASS",
+  "coefficient_rank_upper_bound": 3722
+}
