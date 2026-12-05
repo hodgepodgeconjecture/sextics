@@ -1,0 +1,20 @@
+{
+  "python": "3.12.16",
+  "sympy": "1.14.0",
+  "pyyaml": "6.0.3",
+  "source": "norm_genus4_tail_closure.py",
+  "source_sha256": "47e474330bf51708270587ba964c81e50748e8bc0eddf50e1f7aac4503ee97f7",
+  "report": "norm-genus4-tail-closure.json",
+  "report_sha256": "c45d48e2b22ad00e19edfee58b3b09a932c2b51d57400d717c2c7d4fc3cccaa6",
+  "protected_target_sha256": "79ca990e5f76fc799a64081cc8b610e51b4a7b1b27843e33f1456ac01c85d41d",
+  "dependencies": {
+    "norm-genus4-projective-ends.json": "a90fb576e21823d7816c989468fbf58b8f14838c12281fdffdf034abad9610eb",
+    "norm_k3_parameter_ends.py": "32a58236c3aa8dc5202d32b08ae7f0be2547cc75e5e9e031a6d5c18d0faa0cb1",
+    "norm_boundary_residue_poles.py": "46d282e15ecf03bc68346f76f1613b32b1c918709cbd855ccc59c775f9e80b94"
+  },
+  "first_seconds": 7.06,
+  "replay_seconds": 6.22,
+  "independent_replay_identical": true,
+  "checks": "PASS: full incidence division, two unit normal Jacobians, exact norm-coefficient elimination, canonical determinants, weighted exchange/A2/elliptic-cone checks, all 54 form bounds.",
+  "scope": "Closes the remaining rational tail after the genus-four calculation and the entire last added rational component. The separate affine-line end, other old tails, remote coordinate-line geometry, and global residue/target/Lean steps remain open."
+}
