@@ -1,0 +1,160 @@
+{
+  "fixed_cubic_coefficients": [
+    1,
+    9,
+    4,
+    10
+  ],
+  "fixed_cubic_discriminant": -24340,
+  "framed_row_order": [
+    "X1",
+    "Y1",
+    "X0",
+    "Y0",
+    "Y2"
+  ],
+  "variables": [
+    "u1",
+    "v1",
+    "uy",
+    "vy",
+    "u0",
+    "v0",
+    "ua",
+    "va",
+    "u2",
+    "v2"
+  ],
+  "equation_degrees": [
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6
+  ],
+  "equation_term_counts": [
+    12,
+    28,
+    45,
+    52,
+    45,
+    28,
+    12
+  ],
+  "seed": {
+    "prime": 13,
+    "values": [
+      1,
+      0,
+      0,
+      1,
+      1,
+      8,
+      4,
+      10,
+      2,
+      7
+    ],
+    "pivot_columns": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "free_columns": [
+      7,
+      8,
+      9
+    ],
+    "minor_determinant": 8,
+    "source_normal": [
+      6,
+      5,
+      3,
+      2,
+      10,
+      3,
+      4,
+      0,
+      0,
+      0
+    ],
+    "plucker": 1,
+    "plucker_source_derivative": 8
+  },
+  "orbit_jacobian_over_discriminant": -3,
+  "normalized_residue_orientation": 1,
+  "nonidentity_orbit_samples": [
+    {
+      "matrix": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "determinant": 1,
+      "orbit_jacobian": 73020
+    },
+    {
+      "matrix": [
+        2,
+        1,
+        1,
+        2
+      ],
+      "determinant": 3,
+      "orbit_jacobian": 5914620
+    }
+  ],
+  "density_identity": "eta = -21*Delta0^(5/6)*p^11*det(N_s)*Omega_frame_s; N_s is the lower-right 6x6 normalized incidence Jacobian",
+  "source_density_seed_audit": {
+    "cofactor_density_without_Delta0_five_sixths": 9,
+    "endpoint_density_without_Delta0_five_sixths": 9,
+    "cofactor_density_source_derivative": 5,
+    "endpoint_density_source_derivative": 5,
+    "source_three_form_coefficient": 6,
+    "free_coordinates": [
+      "va",
+      "u2",
+      "v2"
+    ],
+    "endpoint_coordinate_jacobian_determinant": 11,
+    "normalized_coordinate_source_velocity": {
+      "K": 6,
+      "b": 8,
+      "xi": 2,
+      "a": 12,
+      "L": 6,
+      "c": 2,
+      "z": 7,
+      "d": 4,
+      "e": 1,
+      "f": 11
+    },
+    "scope": "Exact mod-13 seed binding of the full moving-frame source, not an exactness test."
+  },
+  "stabilizer_order": 18,
+  "determinant_image_order": 6,
+  "determinant_kernel_order": 3,
+  "residue_form_character_mod_6": 2,
+  "target_density_character_mod_6": 1,
+  "checks": {
+    "fixed_target_and_source_binding": "PASS",
+    "framed_incidence_seed": "PASS",
+    "rank_seven_minor": "PASS",
+    "source_normal_at_seed": "PASS",
+    "Sym3_determinant": "PASS",
+    "orbit_discriminant_identity": "PASS",
+    "nonidentity_orbit_and_discriminant": "PASS",
+    "deformed_endpoint_density_cancellation": "PASS",
+    "independent_density_and_source_derivative": "PASS",
+    "eighteen_stabilizer_elements": "PASS",
+    "density_character_balance": "PASS"
+  },
+  "scope": "A finite fixed-cubic presentation and source-density audit; no rational primitive, source-support theorem, or target certificate."
+}
