@@ -1,0 +1,69 @@
+{
+  "source": "X0^3*Y0^3",
+  "weights": {
+    "x": 4,
+    "u": 4,
+    "b": 1,
+    "h": 2,
+    "K": 1
+  },
+  "blowup": "K=b*T, h=b^2*H, x=b^4*X, u=b^4*U; w=2*sigma*rho^3; sigma=+/-1",
+  "initial_D1_to_D6": [
+    "-20*K**2*L**3*h*rho/7 - 24*L**5*rho**5*u - 120*L**4*rho**5*x",
+    "-60*K**2*L**2*h*rho/7 - 40*K*L**3*b*h*rho/7 - 120*L**4*rho**5*u - 240*L**3*rho**5*x + 25*L**2*h**2*rho**2/49",
+    "-60*K**2*L*h*rho/7 - 120*K*L**2*b*h*rho/7 - 20*L**3*b**2*h*rho/7 - 240*L**3*rho**5*u - 240*L**2*rho**5*x + 50*L*h**2*rho**2/49",
+    "-20*K**2*h*rho/7 - 120*K*L*b*h*rho/7 - 60*L**2*b**2*h*rho/7 - 240*L**2*rho**5*u - 120*L*rho**5*x + 25*h**2*rho**2/49",
+    "-40*K*b*h*rho/7 - 60*L*b**2*h*rho/7 - 120*L*rho**5*u - 24*rho**5*x",
+    "-20*b**2*h*rho/7 - 24*rho**5*u"
+  ],
+  "eliminated_incidence_initial": "-5*h*rho*(28*K**2 - 112*K*L*b + 84*L**2*b**2 - 5*h*rho)/49",
+  "H": "7*(12*L**2 - 16*L*T + 4*T**2)/(5*rho)",
+  "X": "4*(L - T)**2*(3*L - T)/(3*rho**5)",
+  "U": "-2*(L - T)*(3*L - T)/(3*rho**5)",
+  "Y_4X_minus_T_XT": "4*(L - T)*(12*L**2 - 9*L*T + T**2)/(3*rho**5)",
+  "discriminant_selector": "10*H**3*sigma - 189*(H + 1)**2",
+  "scaled_source_derivatives": {
+    "x_s/b^3": "-(12*L**2 - 23*L*T + 9*T**2)/(6*rho**2*(3*L - T))",
+    "u_s/b^3": "(3*L - 2*T)/(3*rho**2*(3*L - T))",
+    "h_s/b": "-21*rho**2*(L - T)/(5*(3*L - T))"
+  },
+  "fixed_endpoint_b_source_leading": "rho**3*(L - T)*(3*L + T)*(4*L - T)/(8*L**2*(3*L - T)*(12*L**2 - 9*L*T + T**2))",
+  "repair_coefficient_N": "-(L - T)**2*(237*L**4 - 205*L**3*T + 14*L**2*T**2 + 25*L*T**3 - 5*T**4)/(3*L**2*rho**2*(2*L - T)**2*(3*L - T))",
+  "generic_coprimality_degrees": {
+    "-1": {
+      "nonzero_direction": 0,
+      "H_nonzero": 0,
+      "simple_T_lift": 0,
+      "endpoint_volume_unit": 0,
+      "nonzero_repair_coefficient": 0
+    },
+    "1": {
+      "nonzero_direction": 0,
+      "H_nonzero": 0,
+      "simple_T_lift": 0,
+      "endpoint_volume_unit": 0,
+      "nonzero_repair_coefficient": 0
+    }
+  },
+  "constructed_branch_count": 72,
+  "orders": {
+    "h": 2,
+    "x": 4,
+    "generic_Delta": -6,
+    "volume_density": 10,
+    "source_Delta_generic": -7,
+    "repair_differential_exact": 9,
+    "primitive_first_nonconstant_term": 10
+  },
+  "repair_differential_leading": "-6*xi^5*N/(rho*w*f_H*H_T) * b^9 db, where f=raw6/H^6",
+  "primitive_jet": "g=g0-3*xi^5*N/(5*rho*w*f_H*H_T)*b^10+O(b^11)",
+  "checks": {
+    "fixed_target_binding": "PASS",
+    "weighted_incidence_equations": "PASS",
+    "source_linear_system": "PASS",
+    "simple_branch_roots": "PASS",
+    "generic_volume_and_repair_coefficient_units": "PASS",
+    "leading_divergence_identity": "PASS"
+  },
+  "scope": "Constructs 72 branches in this balanced K=0 chart for generic xi and finite Delta, with exact local jets. Does not exclude other weight regimes, treat w=0, compute the global class, or prove a rational primitive or HasCertificate."
+}
