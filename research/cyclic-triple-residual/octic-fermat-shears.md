@@ -44,6 +44,10 @@ The result concerns lifts of the prescribed shared pairs in this integral model.
 
 The [denominator lifting tests](octic-denominator-lifts.md) vary the residue numerator as well and follow the whole projective $X_1,Y_1$ shear family in the characteristic-zero denominator model.
 
+The [unramified denominator tests across all eight families](octic-unramified-shear-families.md) vary the residue numerator and distinguish geometric residue loci from the finite-field census.
+
+All eight families are [excluded over the five-adic rationals, allowing numerator poles](octic-rational-shear-exclusion.md).
+
 ## Replay
 
 From the repository root run

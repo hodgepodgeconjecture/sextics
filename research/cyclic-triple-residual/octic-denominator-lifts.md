@@ -61,7 +61,7 @@ The two surviving jets are explicit. Write $e_j$ for the standard vectors of the
 | 6 | 1 | $e_2$ | $2e_{11}+2e_{13}$ |
 | 13 | 2 | $2e_5+2e_{10}+e_{17}+e_{24}+e_{31}$ | $4e_6$ |
 
-Neither specified first digit admits an integral ordinary numerator even modulo $\pi^2$. For the fixed denominator use the exact first-equation lift $AV$ and add all compatible syzygies. The gradient modulo $\pi$ is a unit multiple of the regular sequence of fifth powers, so the same columns span the first-equation corrections at this precision. If $M_0,M_1$ denote the constant and linear terms of the second-equation matrix and $K_0$ spans $\ker M_0$, the divided residual must belong to the column span of $[M_0,M_1K_0]$ in the residue field. In each case adjoining it increases rank. Other first digits at the two points, numerators with poles in this normalization, and larger ramification indices remain open.
+Neither specified first digit admits an integral ordinary numerator even modulo $\pi^2$. For the fixed denominator use the exact first-equation lift $AV$ and add all compatible syzygies. The gradient modulo $\pi$ is a unit multiple of the regular sequence of fifth powers, so the same columns span the first-equation corrections at this precision. If $M_0,M_1$ denote the constant and linear terms of the second-equation matrix and $K_0$ spans $\ker M_0$, the divided residual must belong to the column span of $[M_0,M_1K_0]$ in the residue field. In each case adjoining it increases rank. The [joint lifting calculation](octic-shared-shear-lifts.md) excludes every first digit at both points for integral numerators at index two and gives a valuation bound at higher indices. Numerators with poles in this normalization remain open at index two.
 
 ## Replay
 
