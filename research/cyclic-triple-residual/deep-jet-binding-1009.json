@@ -1,0 +1,42 @@
+{
+  "prime": 1009,
+  "parameters": {
+    "xi": 1,
+    "delta": 469,
+    "K": 1
+  },
+  "point": [
+    100,
+    474,
+    850,
+    196,
+    649,
+    785,
+    2,
+    804
+  ],
+  "precision": 1009,
+  "coefficients_at_p_power_minus_one": {
+    "1": 767
+  },
+  "omega_first_coefficients": [
+    850,
+    428,
+    995,
+    163,
+    389,
+    945,
+    262,
+    600
+  ],
+  "checks": {
+    "exact_target_equations_at_center": "PASS",
+    "unit_J_and_T": "PASS",
+    "implicit_equations_at_every_Newton_step": "PASS",
+    "all_five_linear_solve_residuals": "PASS",
+    "source_deformation_coordinate_volume": "PASS"
+  },
+  "elapsed_seconds": 1.237,
+  "peak_RSS_KiB": 66440,
+  "scope": "Exact local coefficients. Characteristic-zero use requires the degree/denominator argument and a nonzero coefficient at p^r greater than its certified pole-degree bound."
+}
