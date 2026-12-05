@@ -1,0 +1,11 @@
+{
+  "source_sha256": "b06fc0f49153e16cec4cab98b002d17b01ce5427510926323cb0bf648de54696",
+  "report_sha256": "18fe6335867a51bcf932991f3b43fda347bb7f4f8be1c67e81cebf51bebd09eb",
+  "elapsed_seconds": 1.335,
+  "independent_fresh_process": true,
+  "exact_report_match": true,
+  "protected_target_sha256": "79ca990e5f76fc799a64081cc8b610e51b4a7b1b27843e33f1456ac01c85d41d",
+  "python": "3.12.16",
+  "sympy": "1.14.0",
+  "all_assertions": "PASS"
+}
