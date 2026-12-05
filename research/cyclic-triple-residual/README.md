@@ -8,6 +8,18 @@ claimed. Nine universal reduction lemmas now compile and pass independent
 kernel replay under the pinned Lean 4.36.0 toolchain; target binding and the
 scalar primitive remain open.
 
+**Double-root trace and a certified boundary exclusion (2026-11-28):**
+[the double-root presentation](double-root-trace.md) replaces the larger
+critical-point system by seven equations of degree six and verifies the
+source-derivative correction caused by endpoint motion. Rescaling the root
+to one gives a second exact presentation. Its omitted root-at-zero stratum
+is [excluded in characteristic zero](zero-root-exclusion.md) by a verified
+105-by-105 rank minor, with determinant 63 modulo 67, and a generic-parameter
+norm argument. This is not yet Lean-formalized. A prime audit finds a
+degenerate boundary at 13; global trace experiments have moved to 1009.
+The trace and target primitive remain uncomputed. All solver timeouts and
+uncertified boundary outputs are retained with their limitations.
+
 **Reduced equations and sparse solver (2026-11-28):**
 [the implementation audit](reduced-critical.md) constructs the five-variable
 critical system over F13 and checks its derivative against both saved
