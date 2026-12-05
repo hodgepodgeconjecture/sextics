@@ -1,0 +1,20 @@
+{
+  "python": "3.12.16",
+  "sympy": "1.14.0",
+  "pyyaml": "6.0.3",
+  "source": "norm_genus4_projective_ends.py",
+  "source_sha256": "4f40a8e9682f5922a1487aff18bbd1927d66d6c3960d316c07ee9df742506bf4",
+  "report": "norm-genus4-projective-ends.json",
+  "report_sha256": "a90fb576e21823d7816c989468fbf58b8f14838c12281fdffdf034abad9610eb",
+  "protected_target_sha256": "79ca990e5f76fc799a64081cc8b610e51b4a7b1b27843e33f1456ac01c85d41d",
+  "dependencies": {
+    "norm-xy-exception-curve.json": "b08839ebbb0b41151e2cab596deb68b455d3541dccf9f53c7df29ab82d66d606",
+    "norm_k3_parameter_ends.py": "32a58236c3aa8dc5202d32b08ae7f0be2547cc75e5e9e031a6d5c18d0faa0cb1",
+    "norm_boundary_residue_poles.py": "46d282e15ecf03bc68346f76f1613b32b1c918709cbd855ccc59c775f9e80b94"
+  },
+  "initial_seconds": 3.953,
+  "replay_seconds": 3.727,
+  "independent_replay_identical": true,
+  "checks": "PASS: full original-polynomial divisions, four simple quartic centers and unit normal Jacobians, infinity and rational-tail crossing charts, canonical determinants, exact crepant/A2 and weighted elliptic-cone exchange resolutions, all 54 form bounds.",
+  "scope": "Together with the preceding finite and return charts, every point of the displayed genus-four parameter curve is controlled, as is the first added rational component. A second added component is controlled only for finite epsilon. Its infinity, the separate affine-line infinity, and other boundary/global/target-specific steps remain open; no Lean certificate is asserted."
+}
