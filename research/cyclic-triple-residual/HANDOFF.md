@@ -20,9 +20,9 @@ For an existing checkout on the research branch, fetch and inspect `git status -
 
 ## Active checkpoint and next calculation
 
-The [component-support calculation](octic-component-support.md) is over the complex numbers. Write $D=tD_*+V(F)$ modulo $F$. Every cubic field representing a certificate needs at least four nonzero components, and at least one entire triple $X_0,X_1,X_2$ or $Y_0,Y_1,Y_2$. In the original Euler gauge, its dyadic residue is $Q E_X$ with $Q$ a nonzero invariant quadratic. The scalar $t$ and the ordinary numerator are free in the proof. The preceding five-adic checkpoint is [15650feb](https://github.com/hodgepodgeconjecture/sextics/commit/15650febe344506ede0fbf39b8be49c19266374e).
+The [component-support calculation](octic-component-support.md) concerns fully diagonal-invariant octic denominators over the complex numbers. Write $D=tD_*+V(F)$ modulo $F$. Every cubic field representing a certificate needs at least four nonzero components, and at least one entire triple $X_0,X_1,X_2$ or $Y_0,Y_1,Y_2$. In the original Euler gauge, its dyadic residue is $Q E_X$ with $Q$ a nonzero invariant quadratic. The scalar $t$ and the ordinary numerator are free in the proof. The preceding five-adic checkpoint is [15650feb](https://github.com/hodgepodgeconjecture/sextics/commit/15650febe344506ede0fbf39b8be49c19266374e).
 
-From the repository root, with Python 3, NumPy, SciPy, SymPy and a C++17 compiler, replay the support theorem:
+From the repository root, with Python 3, NumPy, SciPy, SymPy, PyYAML and a C++17 compiler, replay the support theorem:
 
 ```sh
 export OPENBLAS_NUM_THREADS=1
@@ -36,15 +36,18 @@ The terminal quotient dimensions are zero for both unmixed triples and for $X_0,
 OPENBLAS_NUM_THREADS=1 python -u research/cyclic-triple-residual/octic_local_length.py
 ```
 
-The [graded quotient proof](octic-graded-support.md) excludes supports `0124` and `2345` over the complex numbers. Their degree-five pieces vanish at 101. Only two of the 15 four-component supports remain open here: `0345` and `1345`. Both contain the full $Y$ triple. A four-component field containing the full $X$ triple is now excluded in every case. Five- and six-component searches remain open.
+The [graded quotient proof](octic-graded-support.md) excludes supports `0124`, `2345`, and `0345` over the complex numbers. Their degree-five pieces vanish at 101. **Only `1345` remains among the 15 fully invariant four-component supports.** Its components are $X_1,Y_0,Y_1,Y_2$. Five- and six-component searches remain open.
 
-**Resume with `0345`**, the full $Y$ triple and $X_0$. Its 28 parameters yield 66 quadrics and a 2,212-dimensional cubic quotient. Support `1345` ($X_1$ with the $Y$ triple) has 31 parameters, 63 quadrics and cubic quotient dimension 3,503. From the repository root:
+**Resume with `1345`.** Any certificate on this support needs at least three transverse components, and must satisfy the [shared-numerator equation](octic-1345-shared-numerator.md). The earlier 63 quadrics alone leave at least 41,447 dimensions in degree five, even in characteristic zero. At $t=0$ use the 66 specialized quadrics. At $t\ne0$ use the strengthened 64-quadric chart. A further 1,290-term quartic holds on both charts. It is independent of all quadratic multiples of the 64 quadrics on the nonzero chart in homogeneous degree four. The exporters below give primitive integer equations and parameter labels.
 
 ```sh
-OPENBLAS_NUM_THREADS=1 python -u research/cyclic-triple-residual/octic_support_grevlex.py 0345
+export OPENBLAS_NUM_THREADS=1
+d=research/cyclic-triple-residual
+python -u "$d/octic_shared_cubic.py" --output shared-equations.json
+python -u "$d/octic_shared_quartic.py" --output shared-quartic.json
 ```
 
-On `1345`, all six possible pairs of transverse coordinates have been excluded. Any field uses at least three transverse components. The [shared-numerator replay](octic-1345-shared-numerator.md) exports an integral cubic and an extra quadric for $t\ne0$. Analyze the 66 quadrics on $t=0$ separately from the strengthened 64-quadric chart on $t\ne0$. The earlier 63 quadrics alone leave at least 41,447 dimensions in degree five, even in characteristic zero.
+The case with $Y_1$ tangent is excluded (dimensions 1,548, 924, 4, 0). Thus at least one of $x_{17},x_{21},x_{23},x_{24}$ is nonzero. Use these affine charts to search for actual denominators, with the shared-numerator constraints above. If continuing component elimination, the open three-transverse choices are `145` and `345` (both cubic quotient dimensions 1,818) and `134` (2,668). For example, run `octic_support_grevlex.py 1345 --allow-transverse 145 --through 6`. A field transverse on all four coordinates is also possible.
 
 A zero graded piece excludes a whole family. If the quotient persists, test for finiteness and recover any geometric point before testing the original identities with one common numerator.
 
@@ -54,7 +57,7 @@ A zero graded piece excludes a whole family. If the quotient persists, test for 
 
 - If $X_2\mapsto\zeta_3X_2$ scales a denominator by $\zeta_3^r$ for $r=1,2$, a certificate would descend to an invariant denominator under this rotation in degree $d-r$. Thus both nontrivial cyclic classes are excluded in degree eight, including mixtures of the other symmetry characters within each class. [Cyclic descent proof](octic-cyclic-descent.md)
 
-- Across all component supports, $Z_i$ must fail to divide $V_i$ for at least two indices. All six single-exception families have zero degree-six quotient at 101. The dyadic residue preserves every coordinate hyperplane, so at least two of its tangencies have to disappear in a characteristic-zero lift. [Coordinate tangency proof and replay](octic-coordinate-tangency.md)
+- For fully diagonal-invariant octics on any component support, $Z_i$ must fail to divide $V_i$ for at least two indices. All six single-exception families have zero degree-six quotient at 101. The dyadic residue preserves every coordinate hyperplane, so at least two of its tangencies have to disappear in a characteristic-zero lift. [Coordinate tangency proof and replay](octic-coordinate-tangency.md)
 
 - Every homogeneous certificate denominator over the complex numbers has degree at least eight, including denominators mixing symmetry characters. [Unrestricted lower bound](unrestricted-septic-and-octic-section.md)
 - In the invariant octic search, the first identity admits a known lift $D_*,N_*$ and cubic Jacobian adjustments. A fixed rational denominator can be tested by solving a linear system for a common numerator in the two ordinary identities. [Parametrization and fixed-denominator test](first-octic-direction.md)

@@ -43,3 +43,23 @@ for pair in 13 14 15 34 35 45; do
   python -u research/cyclic-triple-residual/octic_support_grevlex.py 1345 --allow-transverse "$pair" --through 6 || exit 1
 done
 ```
+
+The case allowing all transverse components except $Y_1$ also has empty projective complex locus. Its 27 parameters and 78 quadrics give dimensions 1,548, 924, 4 and 0 in degrees three through six. Therefore **$Y_1$ must be transverse**. In denominator parameter order, at least one of $x_{17},x_{21},x_{23},x_{24}$ must be nonzero. They multiply the terms $Y_2^3$, $Y_0^3$, $X_1^2Y_0$ and $X_0X_1Y_2$ in $V_{Y_1}$ respectively. Along with $Y_1$, at least two of $X_1,Y_0,Y_2$ are transverse.
+
+```sh
+OPENBLAS_NUM_THREADS=1 python -u research/cyclic-triple-residual/octic_support_grevlex.py 1345 --allow-transverse 135 --through 6
+```
+
+## A second constraint from the same numerator
+
+The [quartic replay](octic_shared_quartic.py) retains products of the same numerator vector $k$ with denominator coordinates $x_0=t$, $x_9$, and $x_{10}$ in turn. This recovers five, three and one linear forms on $k$. Exact rational row reduction gives one dependency across the nine forms. Write the corresponding equations as $x_a L_a(k)+P_a(x)=0$, with the linear combinations chosen so that $L_0+L_9+L_{10}=0$. Multiplying out gives
+$$
+ H=x_9x_{10}P_0+t x_{10}P_9+t x_9P_{10}=0.
+$$
+This identity also holds when any of the three coordinates vanishes. Its primitive integer representative has 1,290 terms.
+
+On the nonzero-$t$ chart, $H$ is independent of all homogeneous quadratic multiples of the strengthened system of 64 quadrics. The verifier substitutes a fixed integer matrix with 24 columns and computes the restricted quartic quotient at 101. It has dimension 366 on 17,550 monomials. Thus the multiples have rank 17,184. This attains the characteristic-zero upper bound $64\binom{25}{2}-\binom{64}{2}$ from the independent commutation relations. The restricted $H$ has nonzero remainder. The augmented rank is consequently at least 17,185 over the rationals, proving the claimed homogeneous independence before restriction as well. Whether $H$ removes geometric points from the remaining locus is open.
+
+```sh
+OPENBLAS_NUM_THREADS=1 python -u research/cyclic-triple-residual/octic_shared_quartic.py --output shared-quartic.json
+```

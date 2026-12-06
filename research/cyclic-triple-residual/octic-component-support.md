@@ -11,7 +11,7 @@ $$
  Z_jV_i-Z_iV_j\ne 0
  \quad (Z_i\in\{X_0,X_1,X_2\},\quad Z_j\in\{Y_0,Y_1,Y_2\}).
 $$
-In particular a support must contain the entire $X$ triple or the entire $Y$ triple. Of the 15 four-component supports, nine omit a coordinate on each side and hence fail this test. An independent calculation below also excludes $X_0,X_1,X_2,Y_2$. The [local length calculation](octic-local-length.md) also excludes $X_0,X_1,X_2,Y_0$. The [larger graded tests](octic-graded-support.md) exclude $0124$ and $2345$ as well. The scalar $t$ and the common numerator are unrestricted throughout these tests. The conclusion concerns the denominator correction field $V$; the certificate numerator has its own components and freedom.
+In particular a support must contain the entire $X$ triple or the entire $Y$ triple. Of the 15 four-component supports, nine omit a coordinate on each side and hence fail this test. An independent calculation below also excludes $X_0,X_1,X_2,Y_2$. The [local length calculation](octic-local-length.md) also excludes $X_0,X_1,X_2,Y_0$. The [larger graded tests](octic-graded-support.md) exclude $0124$, $2345$ and $0345$ as well. Only $1345$ remains among the 15 four-component supports. The scalar $t$ and the common numerator are unrestricted throughout these tests. The conclusion concerns the denominator correction field $V$; the certificate numerator has its own components and freedom.
 
 ## A common quadratic in the dyadic reduction
 

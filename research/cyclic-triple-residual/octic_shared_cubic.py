@@ -26,6 +26,20 @@ def mod101(matrix):
     return np.asarray([[reduce(value) for value in row] for row in matrix], dtype=np.int64)
 
 
+def recovered_forms(products, multiples, quadratic, k, anchor):
+    """Solve for constant numerator linear forms multiplied by one denominator coordinate."""
+    start = anchor*k
+    keep = products[start:start+k]
+    eliminate = multiples + products[:start] + products[start+k:]
+    exact, _ = residual_rows(eliminate + keep + quadratic, len(eliminate))
+    rows = primitive(exact)
+    coefficients = np.array([[v % 101 for v in row[:k]] for row in rows], dtype=np.int64)
+    _, selected = algebra.echelon(coefficients.T, prime=101)
+    _, pivots = algebra.echelon(coefficients[selected], prime=101)
+    matrix = sp.Matrix([rows[i] for i in selected])
+    return matrix[:, pivots].inv() * matrix, pivots
+
+
 def cubic_consequences(fields):
     denominator, numerator, _ = load_lift()
     blocks = ordinary_blocks(fields, denominator, numerator)
@@ -35,16 +49,8 @@ def cubic_consequences(fields):
     n, k = 1 + len(fields), len(syzygies)
     assert (n, k) == (31, 162)
 
-    # Preserve the first block t*k while eliminating all other denominator-numerator products.
-    eliminate = multiples + products[k:]
-    exact, _ = residual_rows(eliminate + products[:k] + quadratic, len(eliminate))
-    rows = primitive(exact)
-    coefficients = np.array([[v % 101 for v in row[:k]] for row in rows], dtype=np.int64)
-    _, selected = algebra.echelon(coefficients.T, prime=101)
-    _, pivots = algebra.echelon(coefficients[selected], prime=101)
+    solved, pivots = recovered_forms(products, multiples, quadratic, k, 0)
     assert pivots == [23, 34, 49, 89, 118]
-    matrix = sp.Matrix([rows[i] for i in selected])
-    solved = matrix[:, pivots].inv() * matrix
     free = sorted(set(range(k)) - set(pivots))
     rank = len(pivots)
 
@@ -148,6 +154,8 @@ def verify(output=None):
                                       'quadratic_on_nonzero_t': quadratic}) + '\n')
     print(f'The nonzero-t chart gains a primitive {len(quadratic)}-term quadric. At t=0 there are 66 quadrics.')
     print(f'Five numerator directions yield a primitive {len(sparse)}-term cubic independent of all 1953 multiples.')
+
+    return fields, quadrics, quadratic
 
 
 if __name__ == '__main__':
