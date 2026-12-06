@@ -106,8 +106,8 @@ def verify_divided_quartic(model, line):
     assert len(bits) == 8*((count+7)//8) and not bits[count:].any()
     selected = bits[:count].astype(np.int64).reshape(len(pairs), len(model))
     assert selected.sum() == witness['selected'] == 8635
-    # Retain the divided quartic modulo eight for the ramified test.
-    sums = selected @ (model % 16)
+    # Retain the divided quartic modulo sixteen for the local length test.
+    sums = selected @ (model % 32)
     total = np.zeros(len(terms), dtype=np.int64)
     for multiplier, row in zip(pairs, sums, strict=True):
         columns = [index[tuple(sorted(multiplier + m))] for m in pairs]
@@ -115,7 +115,7 @@ def verify_divided_quartic(model, line):
     assert not (total % 2).any()
     restricted = (total // 2 % 2) @ restriction(line, 4) % 2
     assert restricted.tolist() == [1, 0, 0, 0, 0]
-    return dict(zip(terms, (total // 2) % 8, strict=True))
+    return dict(zip(terms, (total // 2) % 16, strict=True))
 
 
 def first_lifts(model, point, quartic):

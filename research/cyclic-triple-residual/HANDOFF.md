@@ -30,15 +30,19 @@ d=research/cyclic-triple-residual
 python -u "$d/octic_component_support.py"
 ```
 
-The terminal quotient dimensions are zero for both unmixed triples and for $X_0,X_1,X_2,Y_2$ (872, 34, 0 in degrees 3, 4, 5). Indices $0,1,2,3,4,5$ mean $X_0,X_1,X_2,Y_0,Y_1,Y_2$. Exactly five of the 15 four-component supports are still open: `0123`, `0124`, `0345`, `1345`, `2345`. Five- and six-component searches remain available as well.
-
-**Resume with `0123`.** Its necessary denominator locus over the complex numbers is finite and could be empty. In its dyadic model the only possible residue is $p=e_3$, giving $Q=X_1^2$. Every lift within $v_2(x-p)\ge1$ and every lift at absolute ramification index two has been excluded. The next untested index is three. Start from $x=p+\pi u+\pi^2v+\cdots$ with $v_2(\pi)=1/3$. Keep the unit $2/\pi^3$ free, include the divided quartic in the equations, and use the full numerator system on any surviving denominator. A residue vector is only a necessary condition.
+The terminal quotient dimensions are zero for both unmixed triples and for $X_0,X_1,X_2,Y_2$ (872, 34, 0 in degrees 3, 4, 5). Indices $0,1,2,3,4,5$ mean $X_0,X_1,X_2,Y_0,Y_1,Y_2$. The [local length proof](octic-local-length.md) excludes the entire support `0123` over the complex numbers. Its unique possible dyadic residue is $p=e_3$. At displacement orders six and seven the chart modulo sixteen has the same additive layers $(59,5,2,0)$ and length 66. The local ring is killed by eight. This covers all ramification indices.
 
 ```sh
-OPENBLAS_NUM_THREADS=1 python -u research/cyclic-triple-residual/octic_component_support.py --dyadic-point
+OPENBLAS_NUM_THREADS=1 python -u research/cyclic-triple-residual/octic_local_length.py
 ```
 
-The replay reconstructs the integral quadrics, the point and the coefficientwise divided quartic in `four_component_point(special_field())`. These are the inputs for the next valuation calculation. For an independent characteristic-zero route, run the same program with `--support 0123 --through 4` to extend the verified 1,508-dimensional cubic quotient at 101. The quartic dimension on this support is unverified at this checkpoint.
+**Resume with `0124`**, the three $X$ components and $Y_1$. Its 26 parameters give 68 necessary quadrics and a cubic quotient of dimension 1,508 at 101. Compute the higher graded pieces:
+
+```sh
+OPENBLAS_NUM_THREADS=1 python -u research/cyclic-triple-residual/octic_component_support.py --support 0124 --through 5
+```
+
+A zero graded piece excludes the entire projective family over the complex numbers. A positive graded piece alone does not produce a point. Any recovered denominator requires both original identities with a shared numerator. Four of the 15 four-component supports are open at this checkpoint: `0124`, `0345`, `1345`, and `2345`. Five- and six-component searches remain open.
 
 ## What is established
 
