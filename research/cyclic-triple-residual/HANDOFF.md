@@ -22,7 +22,7 @@ For an existing checkout on the research branch, fetch and inspect `git status -
 
 The [component-support calculation](octic-component-support.md) is over the complex numbers. Write $D=tD_*+V(F)$ modulo $F$. Every cubic field representing a certificate needs at least four nonzero components, and at least one entire triple $X_0,X_1,X_2$ or $Y_0,Y_1,Y_2$. In the original Euler gauge, its dyadic residue is $Q E_X$ with $Q$ a nonzero invariant quadratic. The scalar $t$ and the ordinary numerator are free in the proof. The preceding five-adic checkpoint is [15650feb](https://github.com/hodgepodgeconjecture/sextics/commit/15650febe344506ede0fbf39b8be49c19266374e).
 
-From the repository root, with Python 3, NumPy, SymPy and a C++17 compiler, replay the support theorem:
+From the repository root, with Python 3, NumPy, SciPy, SymPy and a C++17 compiler, replay the support theorem:
 
 ```sh
 export OPENBLAS_NUM_THREADS=1
@@ -45,6 +45,8 @@ OPENBLAS_NUM_THREADS=1 python -u research/cyclic-triple-residual/octic_component
 A zero graded piece excludes the entire projective family over the complex numbers. A positive graded piece alone does not produce a point. Any recovered denominator requires both original identities with a shared numerator. Four of the 15 four-component supports are open at this checkpoint: `0124`, `0345`, `1345`, and `2345`. Five- and six-component searches remain open.
 
 ## What is established
+
+- Across all component supports, $Z_i$ must fail to divide $V_i$ for at least two indices. All six single-exception families have zero degree-six quotient at 101. The dyadic residue preserves every coordinate hyperplane, so at least two of its tangencies have to disappear in a characteristic-zero lift. [Coordinate tangency proof and replay](octic-coordinate-tangency.md)
 
 - Every homogeneous certificate denominator over the complex numbers has degree at least eight, including denominators mixing symmetry characters. [Unrestricted lower bound](unrestricted-septic-and-octic-section.md)
 - In the invariant octic search, the first identity admits a known lift $D_*,N_*$ and cubic Jacobian adjustments. A fixed rational denominator can be tested by solving a linear system for a common numerator in the two ordinary identities. [Parametrization and fixed-denominator test](first-octic-direction.md)
