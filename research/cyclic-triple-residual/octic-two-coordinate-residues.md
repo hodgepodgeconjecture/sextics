@@ -1,5 +1,7 @@
 # Fifteen remaining sparse octic residues over the five-adic rationals
 
+The [subsequent binary-plane test](octic-binary-residue-plane.md) excludes all 15 points over $\mathbb Q_5$. The [three-coordinate census](octic-three-coordinate-residues.md) extends the support bound to four.
+
 Consider the **full** 36 homogeneous coordinates for a diagonal-invariant octic denominator. If a certificate over $\mathbb Q_5$ has at most two nonzero coordinates **after projective reduction modulo five**, its residue denominator must be among the 15 points below. Higher digits may involve all 36 coordinates. Every surviving residue requires a numerator with a pole in this normalization.
 
 Let $(L_1,L_2,L_3)=(Y_1^2,Y_0Y_1,Y_0^2)$. The possible residues are $Y_0^6L_i$ for $1\le i\le3$ and
