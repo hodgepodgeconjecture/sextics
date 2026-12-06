@@ -12,7 +12,9 @@ int main(int argc, char** argv) {
     uint32_t header[3];
     if (!input.read(reinterpret_cast<char*>(header), sizeof(header))) return 2;
     const auto [width, prime, target] = header;
-    if (width > 10000 || (prime != 5 && prime != 101) || target > width) return 3;
+    // At this bound both the elimination accumulator and the dual dot products
+    // fit in uint32_t even at prime 101 (32768 * 101^2 < 2^32).
+    if (width > 32768 || (prime != 5 && prime != 101) || target > width) return 3;
     std::vector<std::vector<uint8_t>> pivots(width);
     std::vector<unsigned> row(width), inverse(prime);
     for (unsigned i = 1; i < prime; ++i)

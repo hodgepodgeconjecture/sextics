@@ -36,13 +36,15 @@ The terminal quotient dimensions are zero for both unmixed triples and for $X_0,
 OPENBLAS_NUM_THREADS=1 python -u research/cyclic-triple-residual/octic_local_length.py
 ```
 
-**Resume with `0124`**, the three $X$ components and $Y_1$. Its 26 parameters give 68 necessary quadrics and a cubic quotient of dimension 1,508 at 101. Compute the higher graded pieces:
+The [graded quotient proof](octic-graded-support.md) excludes supports `0124` and `2345` over the complex numbers. Their degree-five pieces vanish at 101. Only two of the 15 four-component supports remain open here: `0345` and `1345`. Both contain the full $Y$ triple. A four-component field containing the full $X$ triple is now excluded in every case. Five- and six-component searches remain open.
+
+**Resume with `0345`**, the full $Y$ triple and $X_0$. Its 28 parameters yield 66 quadrics and a 2,212-dimensional cubic quotient. Support `1345` ($X_1$ with the $Y$ triple) has 31 parameters, 63 quadrics and cubic quotient dimension 3,503. From the repository root:
 
 ```sh
-OPENBLAS_NUM_THREADS=1 python -u research/cyclic-triple-residual/octic_component_support.py --support 0124 --through 5
+OPENBLAS_NUM_THREADS=1 python -u research/cyclic-triple-residual/octic_support_grevlex.py 0345
 ```
 
-A zero graded piece excludes the entire projective family over the complex numbers. A positive graded piece alone does not produce a point. Any recovered denominator requires both original identities with a shared numerator. Four of the 15 four-component supports are open at this checkpoint: `0124`, `0345`, `1345`, and `2345`. Five- and six-component searches remain open.
+A zero graded piece excludes a whole family. If the quotient persists, test for finiteness and recover any geometric point before testing the original identities with one common numerator.
 
 ## What is established
 
