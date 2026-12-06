@@ -32,7 +32,7 @@ python -u "$p/octic_1345_difference_fibers.py" --direction 0 0 1 0 0 0 0 0 --dir
 
 This calculation uses the strengthened 64 quadrics and assumes $t\ne0$. Change the original 31 denominator coordinates by a matrix $W$. Its first four columns put the same basis quadratic into $L_0,L_1,L_2$, with all other parameters zero. Complete them by twice the complementary coordinate vectors, in the order specified by the verifier. Write the coordinates in this basis as $(c,z)$ with four center coordinates and 27 normal coordinates. The normalized point has a unit in $c$ and all entries of $z$ in the maximal ideal. The exact finite projection excludes $z=0$. Normalize the valuation by $v(2)=1$ and put $h=\min_j v(z_j)$.
 
-**Every candidate has $0<h<1$.** The coordinates $t$, $x_{23}$ and all four entries of $e$ have valuation strictly greater than $1+h$ in the original tuple $W(c,z)$ with this normalization. Thus these quantities enter later than the first normal displacement. The possible first coefficients of $d$ at order $1+h$ satisfy the following restrictions.
+The leading quadrics force $0<h<1$. The divided quartic below strengthens this to **$0<h\le1/2$**. The coordinates $t$, $x_{23}$ and all four entries of $e$ have valuation strictly greater than $1+h$ in the original tuple $W(c,z)$ with this normalization. Thus these quantities enter later than the first normal displacement. The possible first coefficients of $d$ at order $1+h$ satisfy the following restrictions.
 
 | Displacement order | Allowed leading coefficients of $d$ |
 | --- | --- |
@@ -57,6 +57,18 @@ For degree three the comparisons in weighted Gaussian elimination can change at 
 
 ```sh
 OPENBLAS_NUM_THREADS=1 python -u research/cyclic-triple-residual/octic_1345_dyadic_directions.py
+```
+
+## The quartic removes the branch above one half
+
+On the nonzero-$t$ chart every possible point now satisfies **$0<h\le 1/2$**. In particular neither of the two quadratic normal spaces for $h>1/2$ can lift. This conclusion allows arbitrary ramification and arbitrary residue field extension.
+
+Put $\rho^2=2$ and substitute $z=\rho u$. The quadrics with their minimum row weights divided out are integral on this chart. For $h>1/2$ the coordinates $u$ reduce to zero, and the center calculation above makes the projective residue $e_3$. The [quartic witness](octic-1345-divided-quartic.json) uses 12,026 nonzero coefficients in $(\mathbb Z/8)[\rho]/(\rho^2-2)$ on the 31,744 products of these 64 quadrics by quadratic monomials. Lift the coefficients to integers in $\mathbb Z[\rho]$. Their sum is divisible coefficientwise by $\rho^5=4\rho$. Its divided reduction has coefficient one on the fourth power of coordinate 3, so it takes the value one at $e_3$. It must vanish on the residue of any integral lift. This contradiction excludes every $h>1/2$.
+
+The [independent replay](octic_1345_divided_quartic.py) groups the products by their multipliers and recomputes all 46,376 quartic coefficients modulo $\rho^6=8$. Their ordinary parts all vanish modulo eight, their $\rho$ parts all vanish modulo four, and the $\rho$ coefficient at $e_3^4$ is four modulo eight. The earlier cubic plane remains a verified intermediate step. The remaining alternatives are an actual nonzero normal at $h=1/2$ and $0<h<1/2$.
+
+```sh
+OPENBLAS_NUM_THREADS=1 python -u research/cyclic-triple-residual/octic_1345_divided_quartic.py
 ```
 
 ## The common numerator on the two-anchor chart
