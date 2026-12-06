@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 
 import numpy as np
 
-from octic_component_support import independent_equations
+from octic_component_support import independent_equations, independent_rows, monomial_fields
 from octic_cover_slices import cubic_forms, normal_forms
 from octic_dyadic_model import integral_basis
 
@@ -131,8 +131,14 @@ def next_piece(monomials, forms, n, directory):
     return terms, result
 
 
-def run_case(group, directory, through):
-    fields, rows = independent_equations(group)
+def run_case(group, directory, through, transverse=None):
+    if transverse is None:
+        fields, rows = independent_equations(group)
+    else:
+        fields = [(i, m) for i, m in monomial_fields(3, (0, 0, 0))
+                  if i in group and (m[i] or i in transverse)]
+        rows = independent_rows(fields, 107)
+        print('Allowed transverse components:', transverse, flush=True)
     n = len(fields) + 1
     quadrics = integral_basis(rows, 50, 1, prime=101)
     terms, forms = cubic_forms(quadrics, n, directory, reverse_lex=True)
@@ -151,12 +157,22 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('support', choices=['0124', '0125', '0345', '1345', '2345'])
     parser.add_argument('--through', type=int, choices=range(3, 7), default=5)
+    parser.add_argument('--allow-transverse', help='Only these components may be transverse, e.g. 13 on 1345.')
     args = parser.parse_args()
+    transverse = args.allow_transverse
+    if transverse is not None:
+        if any(i not in args.support for i in transverse) or list(transverse) != sorted(set(transverse)):
+            parser.error('--allow-transverse must be an ordered subset of the support.')
+        transverse = tuple(map(int, transverse))
     with TemporaryDirectory() as temp:
         directory = Path(temp)
         source = Path(__file__).with_name('nonic_ordinary_rank.cpp')
         subprocess.run(['c++', '-O3', '-std=c++17', str(source), '-o', directory / 'rank'], check=True)
-        dimensions = run_case(tuple(map(int, args.support)), directory, args.through)
+        dimensions = run_case(tuple(map(int, args.support)), directory, args.through, transverse)
         expected = {'0125': [872, 34, 0], '0124': [1508, 2161, 0], '2345': [1845, 4290, 0]}
+        if transverse is not None:
+            pairs = {'13': [925, 410, 4, 0], '14': [1225, 653, 0], '15': [652, 241, 0],
+                     '34': [1225, 653, 14, 0], '35': [414, 209, 4, 0], '45': [575, 163, 0]}
+            expected = {'1345': pairs[args.allow_transverse]} if args.allow_transverse in pairs else {}
         if args.support in expected:
             assert dimensions == expected[args.support][:args.through-2]
