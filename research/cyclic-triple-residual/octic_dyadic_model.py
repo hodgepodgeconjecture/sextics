@@ -88,6 +88,19 @@ def integral_basis(rows, precision, keep, prime=2):
     return np.asarray(matrix % prime**keep, dtype=np.int64)
 
 
+def lattice_change():
+    """Map the integral-model coordinates to ordinary coordinates, with the special plane ordered first."""
+    triples = [(0, 14, 31), (2, 7, 14), (3, 8, 15), (4, 9, 16), (5, 10, 17)]
+    basis = np.zeros((36, 5), dtype=np.int64)
+    for j, triple in enumerate(triples):
+        basis[list(triple), j] = 1
+    complement = sorted(set(range(36)) - {t[0] for t in triples})
+    change = np.column_stack((basis, 2 * np.eye(36, dtype=np.int64)[:, complement]))
+    # Put the four coordinates of the special plane first.
+    order = [1, 2, 3, 4, 0, *range(5, 36)]
+    return change, order
+
+
 @lru_cache(maxsize=1)
 def integral_model():
     D, N, _ = load_lift()
@@ -95,15 +108,8 @@ def integral_model():
     rows, rank = ordinary_equations(ordinary_blocks(fields, D, N))
     assert rank == 1420 and len(rows) == 62
     first = integral_basis(rows, 300, 10)
-    triples = [(0, 14, 31), (2, 7, 14), (3, 8, 15), (4, 9, 16), (5, 10, 17)]
-    basis = np.zeros((36, 5), dtype=np.int64)
-    for j, triple in enumerate(triples):
-        basis[list(triple), j] = 1
-    complement = sorted(set(range(36)) - {t[0] for t in triples})
-    change = np.column_stack((basis, 2 * np.eye(36, dtype=np.int64)[:, complement]))
+    change, order = lattice_change()
     second = integral_basis(substitute(first, change, 1024), 10, 8)
-    # Put the four coordinates of the special plane first.
-    order = [1, 2, 3, 4, 0, *range(5, 36)]
     return substitute(second, np.eye(36, dtype=np.int64)[:, order], 256)
 
 
