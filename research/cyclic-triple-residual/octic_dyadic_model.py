@@ -148,12 +148,14 @@ def find_split(rows, n):
     return None
 
 
-def geometric_cover(forms, n, *, keep=(), nonzero=(), first_order=None):
+def geometric_cover(forms, n, *, keep=(), nonzero=(), first_order=None, first_order_extra=None):
     """Bound the geometric zero set by binary linear subspaces.
 
     Optionally require a first-order lift. On x=Bv, every derivative times
     a correction lies in the span of the coefficient vectors of v_i z_j.
     Projecting out these columns gives necessary quadratic equations on v.
+    An optional extra quadratic vector may occur with an unknown scalar in
+    the lifting equation. Its restricted monomial columns can also be eliminated.
     The returned spaces overbound any terminal nonlinear residual equations.
     """
     allowed = set(keep)
@@ -174,6 +176,8 @@ def geometric_cover(forms, n, *, keep=(), nonzero=(), first_order=None):
         quadrics = substitute(forms, basis, 2)
         if first_order is not None:
             columns = (polar @ basis % 2).reshape(len(forms), -1)
+            if first_order_extra is not None:
+                columns = np.column_stack((columns, substitute(first_order_extra, basis, 2)))
             rhs = substitute(first_order, basis, 2)
             reduced, pivots = binary_echelon(np.column_stack((columns, rhs)))
             r = sum(i < columns.shape[1] for i in pivots)
