@@ -71,6 +71,15 @@ The [independent replay](octic_1345_divided_quartic.py) groups the products by t
 OPENBLAS_NUM_THREADS=1 python -u research/cyclic-triple-residual/octic_1345_divided_quartic.py
 ```
 
+### What the quadratic multiples still allow at the boundary
+
+At $h=1/2$, saturating all degree-four multiples of the 64 quadrics gives 29,728 independent leading quartics. This fills the characteristic-zero upper bound $64\cdot496-\binom{64}{2}$ from the independent pairwise commutations. Restrict these rows on each space of the geometric quadratic cover. On each space set the first nonzero center coordinate to one and the preceding ones to zero. Exact Gröbner calculations over $\mathbb F_2$ give two empty, fifteen finite and fifteen positive-dimensional affine charts. Different covering spaces may overlap. These counts concern the boundary equations and do not count characteristic-zero denominators. Before scaling the normals, the saturated quartic multiples all vanish on the four-coordinate center. The independent 1,290-term shared-numerator quartic, normalized separately at $h=1/2$, has weight 11 and leading monomial $w_2w_4w_{14}w_{17}$ in the scaled coordinates. This monomial vanishes on every quadratic covering space. The next elimination should include that quartic before dividing out powers of the uniformizer.
+
+```sh
+OPENBLAS_NUM_THREADS=1 python -u research/cyclic-triple-residual/octic_1345_critical_quartics.py
+# Optional: --unscaled, or --shared-quartic shared-quartic.json from octic_shared_quartic.py
+```
+
 ## No local denominator at ramification indices one, two or three
 
 On support 1345 with $t\ne0$, any number field defining the denominator must have **absolute ramification index at least four at every place above two**. The residue degree is unrestricted. In a finite dyadic field of index $E$ the positive orders $h$ are multiples of $1/E$. Since $h\le1/2$, index one is impossible and indices two and three allow only $h=1/E$.

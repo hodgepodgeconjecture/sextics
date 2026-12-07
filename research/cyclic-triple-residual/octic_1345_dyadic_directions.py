@@ -73,11 +73,11 @@ def digits(forms, degrees, a, b, count):
     return np.asarray(rows)
 
 
-def leading_cubics(model, degrees, a, b):
+def leading_multiples(model, degrees, a, b, degree, precision):
     n = 31
     pairs = list(combinations_with_replacement(range(n), 2))
-    indices = {m: i for i, m in enumerate(combinations_with_replacement(range(n), 3))}
-    coefficients = digits(model, degrees, a, b, 16)
+    indices = {m: i for i, m in enumerate(combinations_with_replacement(range(n), degree))}
+    coefficients = digits(model, degrees, a, b, precision)
     pivots = {}
     pending = []
 
@@ -97,9 +97,9 @@ def leading_cubics(model, degrees, a, b):
         if any(row[1:]):
             pending.append(row[1:])
 
-    for j in range(n):
-        cols = [indices[tuple(sorted((j,)+m))] for m in pairs]
-        lifted = np.zeros((len(model), 16, len(indices)), dtype=np.uint8)
+    for monomial in combinations_with_replacement(range(n), degree-2):
+        cols = [indices[tuple(sorted(monomial+m))] for m in pairs]
+        lifted = np.zeros((len(model), precision, len(indices)), dtype=np.uint8)
         lifted[:, :, cols] = coefficients
         for row in np.packbits(lifted, axis=2, bitorder='little'):
             insert([int.from_bytes(layer, 'little') for layer in row])
@@ -107,13 +107,13 @@ def leading_cubics(model, degrees, a, b):
         work, pending = pending, []
         for row in work:
             insert(row)
-    assert len(pivots) == 64*n
     return [row[0] for row in pivots.values()], indices
 
 
 def deep_branches(model, degrees):
     for a, b in ((3, 5), (2, 3), (3, 4)):
-        rows, indices = leading_cubics(model, degrees, a, b)
+        rows, indices = leading_multiples(model, degrees, a, b, 3, 16)
+        assert len(rows) == 64*31
         # Each active original coordinate maps to a single parameter of the leaf.
         for group in ((10, 14), (18,)):
             coordinates = {3: 0, 19: 2, 22: 3, **dict.fromkeys(group, 1)}
