@@ -25,9 +25,10 @@ def possible_children(model, weights, first, pairs, e, all_supports):
             for support in supports}
 
 
-def exclude(model, first, e, all_supports=False):
+def exclude(model, first, e, all_supports=False, *, root=None):
     pairs = np.array(list(combinations_with_replacement(range(31), 2)))
-    root = (0,)*4 + (first,)*27
+    if root is None:
+        root = (0,)*4 + (first,)*27
     frontier = {root}
     seen = set()
     widths = []

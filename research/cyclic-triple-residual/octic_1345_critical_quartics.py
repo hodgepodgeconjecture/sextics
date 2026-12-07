@@ -41,20 +41,37 @@ def pullback(rows, indices, basis):
     return small, pivots.values()
 
 
-def shared_leading_term(path, W, spaces):
+def shared_quartic_planes(path, W, precision):
+    """Expand the normalized quartic on the half-weight chart, with rho squared equal to two."""
     data = json.loads(path.read_text())
     assert len(data['quartic']) == 1290
     changed = defaultdict(int)
     for monomial, coefficient in data['quartic']:
         for term in product(*(np.flatnonzero(W[i]) for i in monomial)):
             factor = prod(int(W[i, j]) for i, j in zip(monomial, term, strict=True))
-            changed[tuple(sorted(term))] += coefficient*factor
+            changed[tuple(sorted(map(int, term)))] += coefficient*factor
     def weight(m, value):
         return 2*((value & -value).bit_length()-1) + sum(i >= 4 for i in m)
     orders = {m: weight(m, v) for m, v in changed.items() if v}
     minimum = min(orders.values())
     support = [m for m, order in orders.items() if order == minimum]
     assert minimum == 11 and support == [(2, 4, 14, 17)]
+    terms = list(combinations_with_replacement(range(len(W)), 4))
+    indices = {m: i for i, m in enumerate(terms)}
+    planes = np.zeros((precision, len(terms)), dtype=np.uint8)
+    for m, order in orders.items():
+        shift = order-minimum
+        value = changed[m]
+        odd = value // (value & -value)
+        for k in range(shift, precision, 2):
+            planes[k, indices[m]] = (odd >> ((k-shift)//2)) & 1
+    return planes
+
+
+def shared_leading_term(path, W, spaces):
+    planes = shared_quartic_planes(path, W, 1)
+    terms = list(combinations_with_replacement(range(len(W)), 4))
+    support = [terms[i] for i in np.flatnonzero(planes[0])]
     for basis, _ in spaces:
         assert any(not basis[i].any() for i in support[0])
     print('The separately normalized shared quartic vanishes on every quadratic covering space.')
