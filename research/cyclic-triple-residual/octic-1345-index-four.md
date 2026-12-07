@@ -42,4 +42,4 @@ OPENBLAS_NUM_THREADS=1 python -u "$p/octic_1345_index_four.py" --all-supports
 
 The second run also visits contained coordinate supports. Both runs rebuild the integral equations from the fixed target.
 
-A number field defining any candidate denominator on this support must now have ramification index **at least five at every place above two**. A degree-five field would therefore have a single place above two with index five and residue degree one. At index five the first orders on the nonzero-$t$ chart are $1/5$ and $2/5$ by the earlier divided quartic. On the unrestricted 63-quadric model also test $3/5$ and $4/5$. A surviving residue still needs a lift and an exact common numerator.
+The [index-five calculation](octic-1345-index-five.md) extends this exclusion to all four possible first normal orders at index five, including $t=0$.
