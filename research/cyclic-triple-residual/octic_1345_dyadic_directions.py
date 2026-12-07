@@ -9,6 +9,21 @@ from octic_shared_cubic import verify as verify_shared
 from octic_source_lift import algebra
 
 
+def chart_basis(fields):
+    n = len(fields) + 1
+    center = np.zeros((n, 4), dtype=np.int64)
+    quadratics = [m for m in algebra.monomials(2) if algebra.weight(m) == (0, 0, 0)]
+    for j, m in enumerate(quadratics):
+        for i in (3, 4, 5):
+            center[1+fields.index((i, algebra.add(m, algebra.units[i]))), j] = 1
+    assert quadratics[-1] == (0, 2, 0, 0, 0, 0)
+    _, pivots = binary_echelon(center.T)
+    rest = [i for i in range(n) if i not in pivots]
+    W = np.column_stack((center, 2*np.eye(n, dtype=np.int64)[:, rest]))
+    assert n == 31 and len(rest) == 27
+    return W
+
+
 def chart(*, nonzero_t=True):
     if nonzero_t:
         fields, _, extra = verify_shared()
@@ -20,16 +35,7 @@ def chart(*, nonzero_t=True):
     if nonzero_t:
         polynomial = dict(extra)
         rows.append([polynomial.get(m, 0) for m in pairs])
-    center = np.zeros((n, 4), dtype=np.int64)
-    quadratics = [m for m in algebra.monomials(2) if algebra.weight(m) == (0, 0, 0)]
-    for j, m in enumerate(quadratics):
-        for i in (3, 4, 5):
-            center[1+fields.index((i, algebra.add(m, algebra.units[i]))), j] = 1
-    assert quadratics[-1] == (0, 2, 0, 0, 0, 0)
-    _, pivots = binary_echelon(center.T)
-    rest = [i for i in range(n) if i not in pivots]
-    W = np.column_stack((center, 2*np.eye(n, dtype=np.int64)[:, rest]))
-    assert n == 31 and len(rest) == 27
+    W = chart_basis(fields)
     model = integral_basis(rows, 300, 30)
     model = integral_basis(substitute(model, W, 2**30), 30, 24)
     assert not geometric_cover(model, n, keep=range(4))
