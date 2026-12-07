@@ -6,20 +6,25 @@ from octic_1345_divided_quartic import verify as quartic
 from octic_1345_dyadic_directions import chart, digits, geometric_cover, weighted_rows
 
 
+def first_lift_cover(model, degrees, e):
+    """Necessary residue spaces after one lift with arbitrary unit 2/pi**e."""
+    layers = digits(model, degrees, 1, e, 2)
+    twist = np.zeros_like(layers[:, 0])
+    for i, (_, order) in enumerate(weighted_rows(model, degrees, 1, e)):
+        # With 2/pi**e = 1 + pi*s modulo pi**2, a minimum-weight
+        # term of binary valuation k acquires the correction k*s.
+        twist[i] = (((order-degrees)//e) % 2)*layers[i, 0]
+    return geometric_cover(layers[:, 0], 31, nonzero=range(4),
+                           first_order=layers[:, 1], first_order_extra=twist)
+
+
 def verify():
     model, _, degrees = chart()
     quartic(model, degrees)
     n = 31
     for e in (2, 3):
         # h <= 1/2 and h in (1/e)*Z force min v_pi(z) = 1.
-        layers = digits(model, degrees, 1, e, 2)
-        twist = np.zeros_like(layers[:, 0])
-        for i, (_, order) in enumerate(weighted_rows(model, degrees, 1, e)):
-            # 2/pi^e = 1 + pi*s modulo pi^2 after residue-unit normalization.
-            # Minimum-weight terms with binary valuation k acquire k*s.
-            twist[i] = (((order-degrees)//e) % 2)*layers[i, 0]
-        leaves = geometric_cover(layers[:, 0], n, nonzero=range(4),
-                                 first_order=layers[:, 1], first_order_extra=twist)
+        leaves = first_lift_cover(model, degrees, e)
         assert len(leaves) == 1
         basis, residual = leaves[0]
         expected = [3] if e == 2 else [3, 22]
