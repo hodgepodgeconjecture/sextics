@@ -46,7 +46,7 @@ def exclude(model, first, e, all_supports=False):
 
 
 def verify(all_supports=False, through=4):
-    index_name = {4: 'four', 5: 'five'}[through]
+    index_name = {4: 'four', 5: 'five', 6: 'six'}[through]
     model, _, degrees = chart(nonzero_t=False)
     assert model.shape == (63, 496)
     # If v_2(z_i) >= 1 for every normal, write z=2u with integral u.
@@ -55,8 +55,11 @@ def verify(all_supports=False, through=4):
     assert not geometric_cover(at_one, 31, nonzero=range(4))
     expected = {(2, 1): [1], (3, 1): [1, 1], (3, 2): [1],
                 (4, 1): [1, 2], (4, 2): [1, 3, 2, 2, 2, 2], (4, 3): [1]}
-    if through == 5:
+    if through >= 5:
         expected.update({(5, 1): [1, 2], (5, 2): [1, 1], (5, 3): [1, 1], (5, 4): [1]})
+    if through >= 6:
+        expected.update({(6, 1): [1, 2], (6, 2): [1, 4, 4], (6, 3): [1, 3],
+                         (6, 4): [1, 2], (6, 5): [1]})
     for (e, first), reference in expected.items():
         widths = exclude(model, first, e, all_supports)
         if not all_supports:
@@ -69,7 +72,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--all-supports', action='store_true',
                         help='Also replay charts contained in a larger coordinate support.')
-    parser.add_argument('--through', type=int, choices=(4, 5), default=4,
+    parser.add_argument('--through', type=int, choices=(4, 5, 6), default=4,
                         help='Largest ramification index to verify.')
     args = parser.parse_args()
     verify(args.all_supports, through=args.through)

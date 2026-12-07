@@ -14,12 +14,13 @@ from octic_1345_dyadic_directions import chart, digits, geometric_cover, leading
 
 def pullback(rows, indices, basis):
     dimension = basis.shape[1]
-    small = list(combinations_with_replacement(range(dimension), 4))
+    degree = len(next(iter(indices)))
+    small = list(combinations_with_replacement(range(dimension), degree))
     small_index = {m: i for i, m in enumerate(small)}
     masks = [0]*len(small)
     coordinates = [np.flatnonzero(r).tolist() for r in basis]
     active = [i for i, entries in enumerate(coordinates) if entries]
-    for m in combinations_with_replacement(active, 4):
+    for m in combinations_with_replacement(active, degree):
         for value in product(*(coordinates[i] for i in m)):
             masks[small_index[tuple(sorted(value))]] ^= 1 << indices[m]
     total = 0
@@ -70,6 +71,7 @@ def verify(unscaled=False, shared=None):
         return
     rows, indices = leading_multiples(model, degrees, 1, 2, 4, 6)
     assert len(rows) == 64*496-comb(64, 2) == 29728
+    assert not any(row & (1 << indices[(22,)*4]) for row in rows)
     leading = digits(model, degrees, 1, 2, 1)[:, 0]
     spaces = geometric_cover(leading, 31, nonzero=range(4))
     if shared is not None:
