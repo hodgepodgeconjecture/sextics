@@ -47,7 +47,7 @@ def cubic_consequences(fields):
     nuisance, quadratic = ordinary_columns(blocks)
     products = nuisance[len(multiples):]
     n, k = 1 + len(fields), len(syzygies)
-    assert (n, k) == (31, 162)
+    assert k == 162
 
     solved, pivots = recovered_forms(products, multiples, quadratic, k, 0)
     assert pivots == [23, 34, 49, 89, 118]

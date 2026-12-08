@@ -35,13 +35,13 @@ The [full-system search](octic_1345_fit.py) also varied the tangential terms fre
 
 No fit produced a candidate. The norms use chart-dependent row weights. They give no lower bound on attainable residuals. The supports `01345` and `012345` describe the same denominator classes in different coordinates. Indeed every allowable $V_2$ is divisible by $X_2$, so subtracting $(V_2/X_2)E$ sets that component to zero. Euler addition changes $D$ by a multiple of $F$ and preserves the equations after the matching first-identity change to $N$. The support `12345` is a proper subfamily since $V_0$ can contain transverse monomials.
 
-## Next construction
+## Follow-up construction
 
-On `12345` try
+The [five-component follow-up](octic-five-component-section.md) tests the family on `12345` given by
 $$
 V=Q E_Y+P X_2\partial_{X_2}+R Y_0\partial_{Y_0}+T,\qquad T_0=0.
 $$
-Here $E_Y$ is the Euler field on the three $Y$ coordinates, $P,Q,R$ are independent invariant quadratics, and the remaining $T_i$ range over their transverse monomials. The two exceptional coordinates put a tangential difference on each triple. The coefficients of $P$ and $R$ vary freely, so proportional choices are included. Work first on $t=0$ and normalize one nonzero coefficient of $P$, keeping $R$ free and nonzero. Cover the four choices of coefficient of $P$. Seek an exact point or a finite algebra from which the denominator coordinates can be recovered. At each recovered denominator restore the common numerator and verify both identities against the pinned target. The general larger-support search remains open.
+Here $E_Y$ is the Euler field on the three $Y$ coordinates, $P,Q,R$ are independent invariant quadratics, and the remaining $T_i$ range over their transverse monomials. The two exceptional coordinates put a tangential difference on each triple. The coefficients of $P$ and $R$ vary freely, so proportional choices are included. The follow-up excludes this whole family with $t$ arbitrary and gives a finite system on the larger five-component support.
 
 ## Replay
 
