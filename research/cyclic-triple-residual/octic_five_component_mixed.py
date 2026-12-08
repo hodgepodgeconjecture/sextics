@@ -34,8 +34,9 @@ def check_pencil(nuisance, constant, slope):
     return len(pencil), width
 
 
-def denominator_digits(section, change):
-    blocks = denominator_rows(section, change)
+def denominator_digits(section, change, *, blocks=None):
+    if blocks is None:
+        blocks = denominator_rows(section, change)
     for planes, terms in zip(blocks, (PAIRS, TRIPLES)):
         width = len(terms)
         packed, next_digit = [], []

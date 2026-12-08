@@ -24,11 +24,9 @@ For an existing checkout on the research branch, fetch and inspect `git status -
 
 The [larger-support calculation and replay](octic-transverse-construction.md) rules out matching each triple to a common tangential quadratic with only one exceptional coordinate, even with all transverse terms free. Twenty full-system fits yielded no candidate. The [two-exception follow-up](octic-five-component-section.md) excludes the proposed $X_2,Y_0$ construction on `12345` for every $t$. A separate calculation on the global 62 quadrics gives a finite projection of the full invariant octic locus of necessary equations, with every fiber of length at most 8,184. The `01345` chart already spans the full invariant family modulo Euler. The proper five-component chart `12345` is a useful smaller search space.
 
-**The [five-component endpoint replay](octic-five-component-endpoints.md) excludes the entire residue $[0:0:1]$ on the finite section for every ramification index.** Any certificate there reduces to $[1:0:0]$. In the center $(1,b,c)$ write $m=\min(v(b),v(c))$ and let $h$ be the least normal order. Then $0<m<h<1/2$, the leading normal is proportional to $e_{11}+e_{30}$, and the reduced numerator has a pole. When $v(c)=m$ its leading direction is unique. When $v(c)>m$ the leading pole space has dimension three.
+**The [finite five-component proof](octic-five-component-finite.md) excludes the entire section $q_1=q_3=0$.** A quartic fixes the second normal displacement to $\sqrt{2}\,e_{23}$ to leading order. After translation a second quartic has a unique least term. All 63 required quadrics extend from the full proper support $q_1=0$. Its joint projective locus with the common-numerator rank condition is finite, possibly empty. All candidates are isolated and have $q_3\ne0$. A separate full-support test excludes $\mathbb Q_2$ and every finite unramified extension. The earlier endpoint and mixed-order results are incorporated in the proof.
 
-**The [mixed-order proof and replay](octic-five-component-mixed.md) exclude the entire $v(c)=m$ branch.** Every candidate on the finite section now has $v(b)=m<v(c)$, and $0<m<h<1/2$. For the normalized normal $U=z/y$ with $y=z_{11}$, put $n=e_{11}+e_{30}$. Every candidate must leave the line $n$ at relative order $r$ with $0<2r<m$. Its next leading direction is in $\langle e_0,e_{23}\rangle$ in the original normal numbering. When $v(c)\le h$ the pole is still unique. For $v(c)>h$ the three-dimensional pole space remains open. A constant-pole construction at $c=0$ satisfies the binary equations to first normal order over the entire $b$-line, and its fixed first jet is obstructed at second order.
-
-**Next calculation.** Start on $m<v(c)\le h$, where the pole is unique. Test the two remaining second normal directions and their mixtures in the ordinary equations, keeping higher normal and numerator corrections free. The other chart $v(c)>h$ still has a three-dimensional possible pole space. The generic binary straight-line first jet has already been tested. From the repo root run
+**Next calculation.** Use $q_3=1$ on the full proper support. The affine export has 63 exact quadrics and 1,234 polynomial rows in 130 projective numerator coordinates, with 34 free denominator variables. Find the isolated algebraic denominators or certify emptiness. For each recovered point solve with the last numerator coordinate set to one, then verify the protected identities. From the repo root run
 
 ```sh
 export OPENBLAS_NUM_THREADS=1
@@ -36,6 +34,7 @@ d=research/cyclic-triple-residual
 python "$d/octic_five_component_section.py" --output five-component-section.json
 python "$d/octic_five_component_endpoints.py" five-component-section.json
 python "$d/octic_five_component_mixed.py" five-component-section.json
+python "$d/octic_five_component_finite.py" five-component-section.json --output five-component-affine.json
 ```
 
 ## Earlier support checkpoints

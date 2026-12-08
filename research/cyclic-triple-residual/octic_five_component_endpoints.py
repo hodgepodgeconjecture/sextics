@@ -74,8 +74,9 @@ def geometric_test(rows, n, vanish, empty=False, power=2):
         assert all(basis.reduce(sp.sympify(values[i])**power)[1] == 0 for i in vanish)
 
 
-def verify_denominators(section, change):
-    blocks = denominator_rows(section, change)
+def verify_denominators(section, change, *, blocks=None):
+    if blocks is None:
+        blocks = denominator_rows(section, change)
     tests = [Fraction(1,5), Fraction(1,3), Fraction(2,5), Fraction(1,2),
              Fraction(3,5), Fraction(2,3), Fraction(3,4), Fraction(1)]
     for order in tests:
