@@ -26,11 +26,17 @@ The [larger-support calculation and replay](octic-transverse-construction.md) ru
 
 **The [finite five-component proof](octic-five-component-finite.md) excludes the entire section $q_1=q_3=0$.** A quartic fixes the second normal displacement to $\sqrt{2}\,e_{23}$ to leading order. After translation a second quartic has a unique least term. All 63 required quadrics extend from the full proper support $q_1=0$. Its joint projective locus with the common-numerator rank condition is finite, possibly empty. All candidates are isolated and have $q_3\ne0$. A separate full-support test excludes $\mathbb Q_2$ and every finite unramified extension. The earlier endpoint and mixed-order results are incorporated in the proof.
 
-**Next calculation.** Use $q_3=1$ on the full proper support. The affine export has 63 exact quadrics and 1,234 polynomial rows in 130 projective numerator coordinates, with 34 free denominator variables. Find the isolated algebraic denominators or certify emptiness. For each recovered point solve with the last numerator coordinate set to one, then verify the protected identities. From the repo root run
+**The [full-support residue proof](octic-five-component-residues.md) leaves one line and one point at two.** In the four primitive center coordinates the only possible residues are $[a:0:c:0]$ and $[1:1:0:0]$, for any ramification and residue degree. At $ac(a+c)\ne0$ on the line the first normal is $e_{10}+e_{29}$ and the leading reduced numerator pole is uniquely specified in the proof. Separately, the original ordinary equations give a new shared cubic and an explicit 64th quadric for $t\ne0$. There are 66 independent quadrics at $t=0$.
+
+**Next calculation.** On the $q_3=1$ affine chart start with $[1:1:0:0]$, the sole residue with $q_3$ a primitive unit. Retain both scalar charts. Fit or eliminate the successive denominator and numerator corrections together, and accept an algebraic candidate only after solving with scalar one and checking the protected identities. On the remaining residue line, start with the explicit first direction and pole on its open part; its three exceptional slopes still require separate treatment. The existing finite-locus proof permits isolated algebraic solutions in both neighborhoods.
+
+Run the following from the repository root.
 
 ```sh
 export OPENBLAS_NUM_THREADS=1
 d=research/cyclic-triple-residual
+python "$d/octic_five_component_residues.py"
+python "$d/octic_five_component_scalar.py" --output five-component-additional.json
 python "$d/octic_five_component_section.py" --output five-component-section.json
 python "$d/octic_five_component_endpoints.py" five-component-section.json
 python "$d/octic_five_component_mixed.py" five-component-section.json

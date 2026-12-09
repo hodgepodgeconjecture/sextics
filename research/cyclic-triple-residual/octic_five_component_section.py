@@ -17,20 +17,22 @@ from octic_equations import algebra, load_lift, monomial_fields, ordinary_blocks
 
 
 def shared_cubic(fields, rows):
+    n = len(fields) + 1
+    assert n in (34, 35)
     terms, consequences, exact = cubic_consequences(fields)
     quadrics = integral_basis(rows, 100, 1, prime=101)
     with TemporaryDirectory() as temp:
         directory = Path(temp)
         subprocess.run(['c++', '-O3', '-std=c++17', Path(__file__).with_name('nonic_ordinary_rank.cpp'),
                         '-o', directory/'rank'], check=True)
-        reference, quotient = cubic_forms(quadrics, 34, directory, reverse_lex=True)
-    assert terms == reference and quotient.shape == (7140, 4998)
-    # All 34*63 variable multiples are independent. The selected cubic
+        reference, quotient = cubic_forms(quadrics, n, directory, reverse_lex=True)
+    assert terms == reference and quotient.shape == (len(terms), len(terms)-n*len(rows))
+    # All variable multiples are independent. The selected cubic
     # therefore raises their rank over Q if it raises their rank at 101.
     _, selected = algebra.echelon(product_mod_101(consequences, quotient).T, prime=101)
     assert len(selected) == 1
     cubic = exact(selected[0])
-    assert sum(bool(c) for c in cubic) == 1063
+    assert sum(bool(c) for c in cubic) == {34:1063, 35:1154}[n]
     assert np.any(np.array([c % 101 for c in cubic]) @ quotient % 101)
     return terms, cubic
 
