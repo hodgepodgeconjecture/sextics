@@ -1,4 +1,4 @@
-"""Exclude absolute dyadic ramification through index four on the full invariant support 1345."""
+"""Replay the dyadic ramification exclusions on the full invariant support 1345."""
 import argparse
 from itertools import combinations_with_replacement
 
@@ -45,7 +45,8 @@ def exclude(model, first, e, all_supports=False):
     return widths
 
 
-def verify(all_supports=False):
+def verify(all_supports=False, through=4):
+    index_name = {4: 'four', 5: 'five'}[through]
     model, _, degrees = chart(nonzero_t=False)
     assert model.shape == (63, 496)
     # If v_2(z_i) >= 1 for every normal, write z=2u with integral u.
@@ -54,16 +55,21 @@ def verify(all_supports=False):
     assert not geometric_cover(at_one, 31, nonzero=range(4))
     expected = {(2, 1): [1], (3, 1): [1, 1], (3, 2): [1],
                 (4, 1): [1, 2], (4, 2): [1, 3, 2, 2, 2, 2], (4, 3): [1]}
+    if through == 5:
+        expected.update({(5, 1): [1, 2], (5, 2): [1, 1], (5, 3): [1, 1], (5, 4): [1]})
     for (e, first), reference in expected.items():
         widths = exclude(model, first, e, all_supports)
         if not all_supports:
             assert widths == reference
         print(f'Ramification {e}, normal order {first}/{e}, charts by depth {widths}.', flush=True)
-    print('No support-1345 point through index four, for arbitrary t and residue degree.')
+    print(f'No support-1345 point through index {index_name}, for arbitrary t and residue degree.')
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--all-supports', action='store_true',
                         help='Also replay charts contained in a larger coordinate support.')
-    verify(parser.parse_args().all_supports)
+    parser.add_argument('--through', type=int, choices=(4, 5), default=4,
+                        help='Largest ramification index to verify.')
+    args = parser.parse_args()
+    verify(args.all_supports, through=args.through)
