@@ -65,7 +65,37 @@ In the ordered base variables \(X=X_0,\ x=X_1,\ y=Y_0,\ a=Y_1,\ b'=Y_2\), its re
 \]
 For this fixed field, \(d\mapsto H_d(b)\) has rank 28 on all 28 homogeneous denominator coordinates. In a recorded projective 22-plane of fields through this representative, all \(28\cdot23=644\) bilinear coefficient columns are independent at 101, so every nonzero field on that plane fails for every nonzero base denominator, over \(\mathbb C\).
 
-Exact first-equation elimination also excludes every field with a single nonzero component. Among choices of two components only \((X_0,X_1)\), \((X_1,Y_1)\), and \((Y_1,Y_2)\) are initially possible. Their affine field spaces have dimensions 30, 27 and 31. Each still requires \(H_d(b)=0\) and the remaining ordinary identity with the same numerator.
+Exact first-equation elimination also excludes every field with a single nonzero component. Among choices of two components only \((X_0,X_1)\), \((X_1,Y_1)\), and \((Y_1,Y_2)\) are initially possible. Their affine field spaces have dimensions 30, 27 and 31. The common-field equation eliminates all three, as detailed below.
+
+### Removing every two-component numerator
+
+For each surviving support, write the denominator and field as affine linear functions of two independent lists of scalars. The 645 coefficient equations of \(H_d(b)=0\) are then bilinear. Eliminate their quadratic monomials by rational row operations. Every remaining affine linear equation holds on the whole solution set. Parametrize these linear equations, substitute into the original polynomials and repeat. A row equal to the nonzero constant one proves emptiness over every characteristic-zero extension. The [exact elimination](nonic_field_elimination.py) records the equation subsets that suffice.
+
+| Allowed nonzero components of \(b\) | Field parameters after the first two identities | Outcome with all 27 denominator parameters |
+| --- | ---: | --- |
+| \(X_0,X_1\) | 30 | Rational contradiction |
+| \(X_1,Y_1\) | 27 | Rational contradiction |
+| \(Y_1,Y_2\) | 31 | Rational contradiction |
+| \(X_0,X_1,Y_0\) | 73 | Rational contradiction |
+| \(X_1,Y_0,Y_2\) | — | First two identities already inconsistent |
+
+Thus any certificate in this affine denominator family needs at least three nonzero components of \(b\). Of the ten choices with three components, two are excluded here. This calculation imposes the same field across all coefficients of the ordinary equation.
+
+### A test directly on the five partial derivatives of the denominator
+
+Let \(E=\sum x_i\partial_i\) be the Euler field on the five base variables. A degree-seven field solving \(H_d(b)=0\) gives a degree-seven gradient syzygy, meaning a polynomial vector field \(s\) with \(s(d)=0\). The following maps are inverse:
+\[
+s=b-\tfrac19(\operatorname{div} b)E,\qquad
+b=s-\tfrac12(\operatorname{div}s)E.
+\]
+Indeed \(E(d)=9d\) and \(\operatorname{div}(hE)=11h\) for homogeneous \(h\) of degree six. Thus a gradient syzygy supplies a candidate for the common-field equation, and that candidate can be checked against the known affine field space and the remaining identity. This reformulation retains the full degree-seven field space.
+
+A lower-degree syzygy can generate degree-seven ones by multiplication. The [low-degree replay](nonic_gradient_syzygies.py) tests all linear and quadratic fields against all 27 denominator parameters. Since each denominator has a fixed character, each character component of a syzygy is again a syzygy. Within each such block, split projective field space by the first nonzero coefficient and normalize it to one. The resulting bilinear systems admit the same rational elimination as above. The prime 101 only chooses which equations to try. Each reported exclusion ends in the exact rational row \(1=0\).
+
+* All 25 linear-field charts are empty. This also excludes constant syzygies by multiplication by a variable.
+* Of the 75 quadratic-field charts, 70 are empty. The five unresolved charts all have character 001. In their common order the first five coefficients multiply \(X_0Y_1\partial_{X_0}, X_0Y_0\partial_{X_0}, X_1Y_1\partial_{X_1}, X_1Y_0\partial_{X_1}, X_0Y_2\partial_{X_1}\). At least one must occur in a quadratic syzygy. Later coefficients remain free on each chart.
+
+The outstanding constructive question is to find an actual syzygy whose associated \(b\) belongs to the 174-dimensional affine field space for a particular \(d\). The five quadratic charts give a smaller starting point. Degree-seven syzygies may also arise independently of every quadratic one.
 
 ## Replay
 
@@ -77,4 +107,6 @@ OPENBLAS_NUM_THREADS=1 python research/cyclic-triple-residual/nonic_repair_suppo
 OPENBLAS_NUM_THREADS=1 python research/cyclic-triple-residual/nonic_repair_padic.py
 OPENBLAS_NUM_THREADS=1 python research/cyclic-triple-residual/nonic_base_denominators.py
 OPENBLAS_NUM_THREADS=1 python research/cyclic-triple-residual/nonic_base_fields.py
+OPENBLAS_NUM_THREADS=1 python research/cyclic-triple-residual/nonic_field_elimination.py
+OPENBLAS_NUM_THREADS=1 python research/cyclic-triple-residual/nonic_gradient_syzygies.py
 ~~~
