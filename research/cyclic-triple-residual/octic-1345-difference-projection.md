@@ -71,6 +71,24 @@ The [independent replay](octic_1345_divided_quartic.py) groups the products by t
 OPENBLAS_NUM_THREADS=1 python -u research/cyclic-triple-residual/octic_1345_divided_quartic.py
 ```
 
+## No local denominator at ramification indices one, two or three
+
+On support 1345 with $t\ne0$, any number field defining the denominator must have **absolute ramification index at least four at every place above two**. The residue degree is unrestricted. In a finite dyadic field of index $E$ the positive orders $h$ are multiples of $1/E$. Since $h\le1/2$, index one is impossible and indices two and three allow only $h=1/E$.
+
+Choose a uniformizer $\pi$ and write $z=\pi u$. After an unramified extension and rescaling $\pi$ by a residue unit we can arrange $2/\pi^E=1+\pi s$ modulo $\pi^2$ for an unknown residue scalar $s$. Let $F_0,F_1$ be the first two planes of the weighted rows, calculated initially with $\pi^E=2$. A minimum-weight coefficient of binary valuation $k$ actually picks up the factor $(1+\pi s)^k$. Thus at a putative first residue $p$ a necessary equation for the next digit $y$ is
+$$
+ J_{F_0}(p)y+F_1(p)+sG(p)=0 .
+$$
+In $G$ the coefficient of each minimum-weight monomial is its leading coefficient times $k$ modulo two. All higher-weight terms of order one already have the correct first coefficient. Residue representatives can be taken in the maximal unramified subring. A leading polynomial vanishing on the residue produces a multiple of two there, which contributes zero modulo $\pi^2$.
+
+On a binary linear space $p=Bv$ eliminate the columns of the terms $v_i y_j$ and of $s v_i v_j$. Treating those products independently gives necessary quadrics on $v$. The geometric cover can then split or reduce the space and repeat. At $E=2$ only the center vector $e_3$ remains, with every normal zero. This contradicts $h=1/2$. At $E=3$ the only possible space is spanned by $e_3,e_{22}$. Its coefficient on $e_{22}$ must be nonzero. In the original $W$ chart, scale the three other centers and normal 22 by $\pi$, the other normals by $\pi^2$, and keep the unit coordinate 3. The leading quadrics give no space where both 3 and 22 can be nonzero. This closes index three for arbitrary residue extension as well.
+
+The [ramification replay](octic_1345_small_ramification.py) rebuilds the divided quartic, allows the unknown uniformizer unit, and checks both cases. At index four the first normal orders still to test are $1/4$ and $1/2$.
+
+```sh
+OPENBLAS_NUM_THREADS=1 python -u research/cyclic-triple-residual/octic_1345_small_ramification.py
+```
+
 ## The common numerator on the two-anchor chart
 
 On $t x_{23}\ne0$ a consistent denominator has an affine space of effective numerator corrections of dimension at most **107**, after the 33 universal Euler relations are removed. Start with the 129 retained coordinates from the [universal numerator calculation](octic-shear-pole-tests.md). The difference of any two common numerators lies in the homogeneous kernel of the ordinary coefficient matrix $M(x)$ modulo $F$. Eliminate the multiples of $F$ and every product $x_i k_j$ with $i\notin\{0,23\}$ by exact integer operations. The remaining rows have the form $(tA+x_{23}B)k=0$. Linear combinations killing $A$ or $B$ individually yield constant linear equations on $k$. Substitute a rational basis of their kernel and repeat. Five passes remove $8,2,3,4,1$ directions. The final four-row pencil has a minor equal to a nonzero rational multiple of $t^4$. This imposes four more independent conditions and gives the bound. For each fixed denominator, the original inhomogeneous system still decides consistency.
