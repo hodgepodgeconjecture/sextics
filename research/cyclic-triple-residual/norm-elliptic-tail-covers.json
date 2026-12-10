@@ -1,0 +1,345 @@
+{
+  "protected_target_sha256": "79ca990e5f76fc799a64081cc8b610e51b4a7b1b27843e33f1456ac01c85d41d",
+  "normalized_toric_base": "t=1/D_old=A^3, s=A^2*B, v=A*B^2, q=B^3=s^3*D_old^2; quotient mu3(1,1).",
+  "R3_t_minus_half": {
+    "line": [
+      [
+        "A**4*B**2*n",
+        "A**5*B**4*G"
+      ],
+      [
+        "A**14*B**13*H",
+        "A**18*B**15*Q + r"
+      ],
+      [
+        "0",
+        "1"
+      ],
+      [
+        "A**2*B",
+        "A**3*B**3"
+      ],
+      [
+        "1",
+        "0"
+      ]
+    ],
+    "norm_coefficients": [
+      "A**24*B**18*U*n + V",
+      "A**10*B**5*M*n",
+      "A**11*B**7*N"
+    ],
+    "root_equation": "-A**24*B**12*n**6 - A**12*B**6 + V**3 - 1",
+    "divisors_A_B": [
+      [
+        24,
+        18
+      ],
+      [
+        10,
+        5
+      ],
+      [
+        11,
+        7
+      ],
+      [
+        12,
+        9
+      ],
+      [
+        13,
+        11
+      ],
+      [
+        14,
+        13
+      ],
+      [
+        18,
+        15
+      ]
+    ],
+    "initial_equations_A_zero": [
+      "-n*(5*H - 21*U*V**2)/7",
+      "-n*(-21*M*V**2 + 5*n + 5*r)/7",
+      "-(10*G*n + 5*G*r - 21*N*V**2 + 5*n**2 + 15*n*r)/7",
+      "-5*(G**2 + 2*G*n + 3*G*r + 3*n*r)/7",
+      "10*n*(G + r)/7",
+      "-r*(5*G + 42*H*r**4)/7",
+      "-(7*B**3 + 5*G**3*r + 42*Q*r**5)/7"
+    ],
+    "centers": [
+      {
+        "values": {
+          "n": "2*r",
+          "G": "-r",
+          "H": "5/(42*r**3)",
+          "Q": "(-B**3 + 5*r**4/7)/(6*r**5)",
+          "U": "25/(882*V**2*r**3)",
+          "M": "5*r/(7*V**2)",
+          "N": "25*r**2/(21*V**2)"
+        },
+        "normal_jacobian": "-388800*V**6*r**14/49"
+      }
+    ],
+    "ambient_volume": "3*A**90*B**67*n**2",
+    "canonical_coefficient": "3*n**2/(A**12*B**11)",
+    "section_orders": {
+      "p0": [
+        0,
+        0
+      ],
+      "c0": [
+        3,
+        3
+      ],
+      "d": [
+        14,
+        13
+      ],
+      "U0": [
+        11,
+        7
+      ],
+      "U2": [
+        0,
+        0
+      ],
+      "Hay": [
+        3,
+        3
+      ],
+      "HXy": [
+        5,
+        4
+      ]
+    },
+    "final_form_coefficient_bounds": [
+      [
+        8,
+        5
+      ],
+      [
+        7,
+        3
+      ]
+    ],
+    "resolution": {
+      "weighted_blowup_weights": [
+        2,
+        2,
+        3,
+        3
+      ],
+      "weighted_degree": 9,
+      "first_discrepancy": 0,
+      "A_chart": "Exact A2 critical section d=c=0, kernel z^3, Hessian -(kr)^2.",
+      "B_chart_exceptional_cubic": "-3*V0*c**2*z + 5*c*d**2*r/7 + 5*d**3*q**3*r/7 + z**3",
+      "B_chart_higher_total_degree_d_c_z": 9,
+      "B_chart_second_blowup_discrepancy": -1,
+      "remaining_normal_orders_after_cone_blowup": [
+        7,
+        6
+      ],
+      "quotients": "The local chart and deck stabilizers are finite abelian. The invariant-top-form toric argument in the note handles descent; no SL assumption is used."
+    }
+  },
+  "R2_infinity_and_extra_branch": {
+    "line": [
+      [
+        "A**7*B**5*E",
+        "A**5*B**4*G"
+      ],
+      [
+        "A**14*B**13*H",
+        "A**18*B**15*Q + r"
+      ],
+      [
+        "0",
+        "1"
+      ],
+      [
+        "A**2*B",
+        "A**3*B**3"
+      ],
+      [
+        "1",
+        "0"
+      ]
+    ],
+    "norm_coefficients": [
+      "A**27*B**21*U + V",
+      "A**13*B**8*M",
+      "A**11*B**7*N"
+    ],
+    "root_equation": "-A**42*B**30*E**6 - A**12*B**6 + V**3 - 1",
+    "divisors_A_B": [
+      [
+        27,
+        21
+      ],
+      [
+        13,
+        8
+      ],
+      [
+        11,
+        7
+      ],
+      [
+        12,
+        9
+      ],
+      [
+        16,
+        14
+      ],
+      [
+        14,
+        13
+      ],
+      [
+        18,
+        15
+      ]
+    ],
+    "initial_equations_A_zero": [
+      "-(5*E*H - 21*U*V**2)/7",
+      "-(5*E*r - 21*M*V**2 + 42)/7",
+      "-(5*G*r - 21*N*V**2)/7",
+      "-5*G*(G + 3*r)/7",
+      "5*(2*E*G + 2*E*r + 7)/7",
+      "-r*(5*G + 42*H*r**4)/7",
+      "-(7*B**3 + 5*G**3*r + 42*Q*r**5)/7"
+    ],
+    "centers": [
+      {
+        "values": {
+          "G": "-3*r",
+          "E": "7/(4*r)",
+          "H": "5/(14*r**3)",
+          "N": "-5*r**2/(7*V**2)",
+          "Q": "(-B**3 + 135*r**4/7)/(6*r**5)",
+          "M": "29/(12*V**2)",
+          "U": "25/(168*V**2*r**4)"
+        },
+        "normal_jacobian": "291600*V**6*r**12/49"
+      },
+      {
+        "values": {
+          "G": "0",
+          "E": "-7/(2*r)",
+          "H": "0",
+          "N": "0",
+          "Q": "-B**3/(6*r**5)",
+          "M": "7/(6*V**2)",
+          "U": "0"
+        },
+        "normal_jacobian": "145800*V**6*r**12/49"
+      }
+    ],
+    "ambient_volume": "3*A**99*B**76",
+    "canonical_coefficient": "3/(A**12*B**11)",
+    "section_orders": {
+      "p0": [
+        0,
+        0
+      ],
+      "c0": [
+        3,
+        3
+      ],
+      "d": [
+        14,
+        13
+      ],
+      "U0": [
+        11,
+        7
+      ],
+      "U2": [
+        0,
+        0
+      ],
+      "Hay": [
+        3,
+        3
+      ],
+      "HXy": [
+        5,
+        4
+      ]
+    },
+    "final_form_coefficient_bounds": [
+      [
+        8,
+        5
+      ],
+      [
+        7,
+        3
+      ]
+    ],
+    "resolution": {
+      "weighted_blowup_weights": [
+        2,
+        2,
+        3,
+        3
+      ],
+      "weighted_degree": 9,
+      "first_discrepancy": 0,
+      "A_chart": "Exact A2 critical section d=c=0, kernel z^3, Hessian -(kr)^2.",
+      "B_chart_exceptional_cubic": "-3*V0*c**2*z + 5*c*d**2*r/7 + 5*d**3*q**3*r/7 + z**3",
+      "B_chart_higher_total_degree_d_c_z": 9,
+      "B_chart_second_blowup_discrepancy": -1,
+      "remaining_normal_orders_after_cone_blowup": [
+        7,
+        6
+      ],
+      "quotients": "The local chart and deck stabilizers are finite abelian. The invariant-top-form toric argument in the note handles descent; no SL assumption is used."
+    }
+  },
+  "elliptic_surface": {
+    "cover_plane_cubic": "B**3*K + B*K*S - 3*S**2*V*z + z**3",
+    "nodal_condition": "729*B**6*V**3 - 4*K**2",
+    "base_derivative_at_node": "3*K*B^2/2, a unit for B!=0",
+    "quotient_coordinates": "q=B^3, u=B*S, w=B*z",
+    "quotient_cubic": "K*q**2 + K*q*u - 3*V*u**2*w + w**3",
+    "quartic": "-K**2*q**2 - 12*K*V*q**2*w - 12*V*w**4 + v**2",
+    "quartic_to_Weierstrass": "X=(2e(v+e)+d*w)/w^2; Y=((X^2-4ae^2)w-Xd)/(2e); then x=X/4,y=Y/8.",
+    "Weierstrass_f": "-3*K**2*V*q**2",
+    "Weierstrass_g": "27*K**2*q**4",
+    "discriminant": "-432*K**4*q**6*(-2*K + 27*q)*(2*K + 27*q)",
+    "fiber_orders": {
+      "q=0": [
+        2,
+        4,
+        6
+      ],
+      "q=infinity": [
+        2,
+        2,
+        4
+      ],
+      "q=+/-2K/27": [
+        0,
+        0,
+        1
+      ]
+    },
+    "fiber_types": [
+      "I0*",
+      "IV",
+      "I1",
+      "I1"
+    ],
+    "minimal_Hodge_line_degree": 1,
+    "chi_O": 1,
+    "geometric_genus": 0,
+    "meaning": "Each displayed exceptional elliptic surface has rational smooth minimal model. This does not resolve the q=infinity locus of the surrounding threefold."
+  },
+  "checks": "PASS: exact incidence division, three unit normal Jacobians, actual canonical volumes, all 36 bounds, full weighted-blowup inputs, exact elliptic birational map",
+  "scope": "Closes R3(t=-1/2) and R2(D=infinity), with all finite q on their new components. Also controls the finite-q G=0 branch without identifying its other attachment. Each new q=infinity end is unresolved. No global pole theorem, target Gysin result, or Lean certificate."
+}
