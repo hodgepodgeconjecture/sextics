@@ -43,6 +43,11 @@ This supplies a second proof that \(S=2u\) is a generic unit.
 
 On every lift, \(v_2(z_8)=1/2\) forces even absolute ramification index. Since \(z_6,z_{12}\) both reduce to one, \(V\) reduces to zero. Taking valuations in the product gives \(v_2(u)+v_2(V)=1/2\). Both summands are positive, and \(v_2(S)=3/2-v_2(V)\). A third checked cubic gives \(u z_8 z_{23}=2H\) with \(H(p)=0\bmod 2\). Dividing by the preceding unit identity gives \(z_{23}/V=H/G\), hence \(v_2(z_{23})>v_2(V)\), allowing \(z_{23}=0\).
 
+Two further cubic identities control the second power of \(V\). Put \(W=z_6+z_7+z_{12}+z_{13}\). The replay checks \(u^2 W=2D\) and \(u^2 z_{23}=2E\), with \(D(p)=1\) and \(E(p)=0\) modulo two. Squaring the product identity gives \(u^2V^2=2G^2/J\). Therefore \(W/V^2=DJ/G^2\) has residue one and \(z_{23}/V^2=EJ/G^2\) has residue zero. In particular,
+\[
+ v_2(W)=2v_2(V),\qquad v_2(z_{23})>2v_2(V).
+\]
+
 For \(8\le e\le12\) the established first direction with uniformizer \(t=z_0\) has coefficient one in coordinate 6 and zero in coordinate 12. Their constant sum is 2, so \(v_2(V)=1/e\). The following orders are necessary.
 
 | Absolute ramification index \(e\) | \(\operatorname{ord}_t(z_8)\) | \(\operatorname{ord}_t(u)\) | \(\operatorname{ord}_t(S)\) |
