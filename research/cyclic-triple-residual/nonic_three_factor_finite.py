@@ -7,6 +7,7 @@ from nonic_common_field import coefficient_system, first_equation_chart
 from nonic_dyadic_denominators import binary_echelon, primitive_basis, transform_quadrics
 from nonic_eight_strata import branch_chart
 from nonic_field_elimination import integer_vector, substitute
+from nonic_three_factor_lifts import exclude_near_lifts
 from nonic_three_factor_residues import check_residue_field
 from nonic_unramified_denominators import bits, linear_kernel, restrict_mod_two, square_restrictions
 from nonic_varying_cubic_obstruction import rational_quadrics
@@ -125,6 +126,7 @@ def finite_test(basis):
     assert pairs == {(1081344, 0), (573520, 0), (4902984, 0),
                      (1724488, 1724496), (24, 1724496)}
     print('Finite complex denominator locus; exactly five geometric residue points, three binary and two conjugate.')
+    exclude_near_lifts(basis, points)
 
 
 def main():

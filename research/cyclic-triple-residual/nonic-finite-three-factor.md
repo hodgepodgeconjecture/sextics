@@ -46,6 +46,16 @@ Here \(\omega^2+\omega+1=0\). The pair of bitmasks \((a,b)\) represents the vect
 
 The last two rows are conjugate. Different characteristic-zero points may specialize to the same row, and a row may have no characteristic-zero lift. The next existence test is to isolate or rule out a lift above each orbit, enforce \(v_0\ne 0\), and solve the original two identities for a common numerator. The other seven denominator cases retain their previous bounds.
 
+## An obstruction with arbitrary residue degree
+
+Every algebraic denominator in this case requires **absolute ramification index at least three at every place above 2** in its projective field of definition. The earlier obstruction excluded all unramified completions and all quadratic completions. The new calculation also excludes index two when the residue degree is arbitrarily large.
+
+Normalize the valuation by \(v(2)=1\). Normalize a putative denominator vector by the first coordinate that is nonzero at its residue point. Let \(p\) denote the coordinatewise lift of that residue with entries \(a+b\omega\), where \(a,b\in\{0,1\}\) and \(\omega^2+\omega+1=0\). We can adjoin the unramified quadratic field for this comparison. Suppose every coordinate of the difference has valuation at least one half. In an extension containing \(t=\sqrt 2\), write the normalized denominator as \(p+t y\) with integral \(y\). Its anchor coordinate has \(y_i=0\).
+
+Use each integral quadratic and 700 integral cubic consequences with independent binary reductions. Write \(J\) for their Jacobian at \(p\) modulo two, \(H(y)\) for the quadratic terms of their Taylor expansions, and \(b=F(p)/2\bmod 2\) for their constant terms after division. Reducing the equations divided by \(t\) first gives \(J\bar y=0\). For any row combination \(\lambda J=0\) over \(\mathbb F_4\), lift its coefficients to the unramified ring. The combined integral linear coefficient is divisible by two. Divide that combined equation by \(t^2=2\) and reduce. The surviving equation is \(\lambda(H(\bar y)+b)=0\). All cubic and higher Taylor terms vanish in this reduction.
+
+Parametrize the tangent kernel with the anchor fixed, introduce a homogenizing variable \(h\), and impose \(\lambda(H(\bar y)+b h^2)=0\). On each of the five systems, repeated extraction of squares of linear forms forces \(h=0\) over the entire algebraic closure. The proposed lift requires \(h=1\). Consequently some normalized coordinate differs from its lift by valuation strictly between zero and one half. An extension with value group \(\tfrac1e\mathbb Z\) and \(e\leq2\) has no such valuation. This result leaves higher ramification open. [Exact lifting test](nonic_three_factor_lifts.py)
+
 ## Replay
 
 From the repository root, run the following command. It reconstructs the inputs from the protected polynomial.
