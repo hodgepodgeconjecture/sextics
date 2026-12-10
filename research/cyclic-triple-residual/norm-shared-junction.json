@@ -1,0 +1,2094 @@
+{
+  "protected_target_sha256": "79ca990e5f76fc799a64081cc8b610e51b4a7b1b27843e33f1456ac01c85d41d",
+  "status": "PASS: three full incidence charts, exceptional-curve equations, all 72 numerator bounds, cusp attachment, and target characters. The shared junction is NOT completely resolved.",
+  "charts": [
+    {
+      "name": "first",
+      "line": [
+        [
+          "p*t**2",
+          "q*t**5"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "r",
+          "h*t**6"
+        ],
+        [
+          "t",
+          "d*t**4"
+        ]
+      ],
+      "norm_coefficients": [
+        "U*t**15",
+        "M*t**18",
+        "N*t**24 + v"
+      ],
+      "division_orders": [
+        0,
+        6,
+        9,
+        12,
+        15,
+        18,
+        24
+      ],
+      "initial_equations": [
+        "r**6 + 1",
+        "5*d*p*r**3/7 + 6*h*r**5 + 5*p**3*r/7 + 5*p**2*r/7 + 5*q*r**3/7",
+        "10*d*p**2*r/7 + 5*d*q*r**3/7 + 15*p**2*q*r/7 + 10*p*q*r/7",
+        "5*d**2*p**2*r/7 + 20*d*p*q*r/7 + 15*p*q**2*r/7 + 5*q**2*r/7",
+        "-3*U*v**2 + 10*d**2*p*q*r/7 + 10*d*q**2*r/7 + 5*q**3*r/7",
+        "-3*M*v**2 + 5*d**2*q**2*r/7",
+        "-3*N*v**2 + d**6 + 5*d**2*h*q**2/7"
+      ],
+      "ambient_determinant": "t**74",
+      "canonical_order": -10,
+      "pole_audit": {
+        "canonical_order": -10,
+        "old_generator_orders": {
+          "p0": 1,
+          "c0": 4,
+          "d": 0,
+          "U0": 2,
+          "U2": 15,
+          "Hay": 18,
+          "HXy": 20
+        },
+        "K3_generator_orders": {
+          "a": 2,
+          "e": 6,
+          "b": 4,
+          "Uyy": 15,
+          "p0": 1
+        },
+        "coordinate_generator_orders": {
+          "a": 2,
+          "e": 6,
+          "b": 4,
+          "f": 0,
+          "p0": 1,
+          "HXy": 20,
+          "UXX": 4,
+          "UXb": 3,
+          "U0": 2,
+          "Uyy": 15,
+          "Uxy": 18,
+          "Uxx": 0
+        },
+        "rows": [
+          {
+            "family": "old_0",
+            "label": "0_0",
+            "numerator_order_lower_bound": 30,
+            "form_order_lower_bound": 20
+          },
+          {
+            "family": "old_0",
+            "label": "0_1",
+            "numerator_order_lower_bound": 36,
+            "form_order_lower_bound": 26
+          },
+          {
+            "family": "old_0",
+            "label": "0_2",
+            "numerator_order_lower_bound": 36,
+            "form_order_lower_bound": 26
+          },
+          {
+            "family": "old_0",
+            "label": "1_0",
+            "numerator_order_lower_bound": 35,
+            "form_order_lower_bound": 25
+          },
+          {
+            "family": "old_0",
+            "label": "1_1",
+            "numerator_order_lower_bound": 35,
+            "form_order_lower_bound": 25
+          },
+          {
+            "family": "old_0",
+            "label": "1_2",
+            "numerator_order_lower_bound": 35,
+            "form_order_lower_bound": 25
+          },
+          {
+            "family": "old_0",
+            "label": "2_0",
+            "numerator_order_lower_bound": 34,
+            "form_order_lower_bound": 24
+          },
+          {
+            "family": "old_0",
+            "label": "2_1",
+            "numerator_order_lower_bound": 34,
+            "form_order_lower_bound": 24
+          },
+          {
+            "family": "old_0",
+            "label": "2_2",
+            "numerator_order_lower_bound": 34,
+            "form_order_lower_bound": 24
+          },
+          {
+            "family": "old_0",
+            "label": "3_0",
+            "numerator_order_lower_bound": 33,
+            "form_order_lower_bound": 23
+          },
+          {
+            "family": "old_0",
+            "label": "3_1",
+            "numerator_order_lower_bound": 33,
+            "form_order_lower_bound": 23
+          },
+          {
+            "family": "old_0",
+            "label": "3_2",
+            "numerator_order_lower_bound": 33,
+            "form_order_lower_bound": 23
+          },
+          {
+            "family": "old_0",
+            "label": "4_0",
+            "numerator_order_lower_bound": 32,
+            "form_order_lower_bound": 22
+          },
+          {
+            "family": "old_0",
+            "label": "4_1",
+            "numerator_order_lower_bound": 32,
+            "form_order_lower_bound": 22
+          },
+          {
+            "family": "old_0",
+            "label": "4_2",
+            "numerator_order_lower_bound": 32,
+            "form_order_lower_bound": 22
+          },
+          {
+            "family": "old_0",
+            "label": "5_0",
+            "numerator_order_lower_bound": 31,
+            "form_order_lower_bound": 21
+          },
+          {
+            "family": "old_0",
+            "label": "5_1",
+            "numerator_order_lower_bound": 31,
+            "form_order_lower_bound": 21
+          },
+          {
+            "family": "old_0",
+            "label": "5_2",
+            "numerator_order_lower_bound": 31,
+            "form_order_lower_bound": 21
+          },
+          {
+            "family": "old_1",
+            "label": "0_0",
+            "numerator_order_lower_bound": 29,
+            "form_order_lower_bound": 19
+          },
+          {
+            "family": "old_1",
+            "label": "0_1",
+            "numerator_order_lower_bound": 35,
+            "form_order_lower_bound": 25
+          },
+          {
+            "family": "old_1",
+            "label": "0_2",
+            "numerator_order_lower_bound": 35,
+            "form_order_lower_bound": 25
+          },
+          {
+            "family": "old_1",
+            "label": "1_0",
+            "numerator_order_lower_bound": 34,
+            "form_order_lower_bound": 24
+          },
+          {
+            "family": "old_1",
+            "label": "1_1",
+            "numerator_order_lower_bound": 34,
+            "form_order_lower_bound": 24
+          },
+          {
+            "family": "old_1",
+            "label": "1_2",
+            "numerator_order_lower_bound": 34,
+            "form_order_lower_bound": 24
+          },
+          {
+            "family": "old_1",
+            "label": "2_0",
+            "numerator_order_lower_bound": 33,
+            "form_order_lower_bound": 23
+          },
+          {
+            "family": "old_1",
+            "label": "2_1",
+            "numerator_order_lower_bound": 33,
+            "form_order_lower_bound": 23
+          },
+          {
+            "family": "old_1",
+            "label": "2_2",
+            "numerator_order_lower_bound": 33,
+            "form_order_lower_bound": 23
+          },
+          {
+            "family": "old_1",
+            "label": "3_0",
+            "numerator_order_lower_bound": 32,
+            "form_order_lower_bound": 22
+          },
+          {
+            "family": "old_1",
+            "label": "3_1",
+            "numerator_order_lower_bound": 32,
+            "form_order_lower_bound": 22
+          },
+          {
+            "family": "old_1",
+            "label": "3_2",
+            "numerator_order_lower_bound": 32,
+            "form_order_lower_bound": 22
+          },
+          {
+            "family": "old_1",
+            "label": "4_0",
+            "numerator_order_lower_bound": 31,
+            "form_order_lower_bound": 21
+          },
+          {
+            "family": "old_1",
+            "label": "4_1",
+            "numerator_order_lower_bound": 31,
+            "form_order_lower_bound": 21
+          },
+          {
+            "family": "old_1",
+            "label": "4_2",
+            "numerator_order_lower_bound": 31,
+            "form_order_lower_bound": 21
+          },
+          {
+            "family": "old_1",
+            "label": "5_0",
+            "numerator_order_lower_bound": 30,
+            "form_order_lower_bound": 20
+          },
+          {
+            "family": "old_1",
+            "label": "5_1",
+            "numerator_order_lower_bound": 30,
+            "form_order_lower_bound": 20
+          },
+          {
+            "family": "old_1",
+            "label": "5_2",
+            "numerator_order_lower_bound": 30,
+            "form_order_lower_bound": 20
+          },
+          {
+            "family": "K3",
+            "label": "0_0",
+            "numerator_order_lower_bound": 30,
+            "form_order_lower_bound": 20
+          },
+          {
+            "family": "K3",
+            "label": "0_1",
+            "numerator_order_lower_bound": 43,
+            "form_order_lower_bound": 33
+          },
+          {
+            "family": "K3",
+            "label": "0_2",
+            "numerator_order_lower_bound": 56,
+            "form_order_lower_bound": 46
+          },
+          {
+            "family": "K3",
+            "label": "1_0",
+            "numerator_order_lower_bound": 33,
+            "form_order_lower_bound": 23
+          },
+          {
+            "family": "K3",
+            "label": "1_1",
+            "numerator_order_lower_bound": 46,
+            "form_order_lower_bound": 36
+          },
+          {
+            "family": "K3",
+            "label": "1_2",
+            "numerator_order_lower_bound": 59,
+            "form_order_lower_bound": 49
+          },
+          {
+            "family": "K3",
+            "label": "2_0",
+            "numerator_order_lower_bound": 36,
+            "form_order_lower_bound": 26
+          },
+          {
+            "family": "K3",
+            "label": "2_1",
+            "numerator_order_lower_bound": 49,
+            "form_order_lower_bound": 39
+          },
+          {
+            "family": "K3",
+            "label": "2_2",
+            "numerator_order_lower_bound": 62,
+            "form_order_lower_bound": 52
+          },
+          {
+            "family": "K3",
+            "label": "3_0",
+            "numerator_order_lower_bound": 39,
+            "form_order_lower_bound": 29
+          },
+          {
+            "family": "K3",
+            "label": "3_1",
+            "numerator_order_lower_bound": 52,
+            "form_order_lower_bound": 42
+          },
+          {
+            "family": "K3",
+            "label": "3_2",
+            "numerator_order_lower_bound": 65,
+            "form_order_lower_bound": 55
+          },
+          {
+            "family": "K3",
+            "label": "4_0",
+            "numerator_order_lower_bound": 42,
+            "form_order_lower_bound": 32
+          },
+          {
+            "family": "K3",
+            "label": "4_1",
+            "numerator_order_lower_bound": 55,
+            "form_order_lower_bound": 45
+          },
+          {
+            "family": "K3",
+            "label": "4_2",
+            "numerator_order_lower_bound": 68,
+            "form_order_lower_bound": 58
+          },
+          {
+            "family": "K3",
+            "label": "5_0",
+            "numerator_order_lower_bound": 45,
+            "form_order_lower_bound": 35
+          },
+          {
+            "family": "K3",
+            "label": "5_1",
+            "numerator_order_lower_bound": 58,
+            "form_order_lower_bound": 48
+          },
+          {
+            "family": "K3",
+            "label": "5_2",
+            "numerator_order_lower_bound": 71,
+            "form_order_lower_bound": 61
+          },
+          {
+            "family": "coordinate",
+            "label": "even_HXy_0",
+            "numerator_order_lower_bound": 69,
+            "form_order_lower_bound": 59
+          },
+          {
+            "family": "coordinate",
+            "label": "even_HXy_2",
+            "numerator_order_lower_bound": 54,
+            "form_order_lower_bound": 44
+          },
+          {
+            "family": "coordinate",
+            "label": "even_HXy_4",
+            "numerator_order_lower_bound": 60,
+            "form_order_lower_bound": 50
+          },
+          {
+            "family": "coordinate",
+            "label": "even_UXX_0",
+            "numerator_order_lower_bound": 48,
+            "form_order_lower_bound": 38
+          },
+          {
+            "family": "coordinate",
+            "label": "even_UXX_2",
+            "numerator_order_lower_bound": 33,
+            "form_order_lower_bound": 23
+          },
+          {
+            "family": "coordinate",
+            "label": "even_UXX_4",
+            "numerator_order_lower_bound": 18,
+            "form_order_lower_bound": 8
+          },
+          {
+            "family": "coordinate",
+            "label": "even_e_0",
+            "numerator_order_lower_bound": 30,
+            "form_order_lower_bound": 20
+          },
+          {
+            "family": "coordinate",
+            "label": "even_e_2",
+            "numerator_order_lower_bound": 36,
+            "form_order_lower_bound": 26
+          },
+          {
+            "family": "coordinate",
+            "label": "even_e_4",
+            "numerator_order_lower_bound": 42,
+            "form_order_lower_bound": 32
+          },
+          {
+            "family": "coordinate",
+            "label": "odd_f_0",
+            "numerator_order_lower_bound": 21,
+            "form_order_lower_bound": 11
+          },
+          {
+            "family": "coordinate",
+            "label": "odd_f_2",
+            "numerator_order_lower_bound": 27,
+            "form_order_lower_bound": 17
+          },
+          {
+            "family": "coordinate",
+            "label": "odd_f_4",
+            "numerator_order_lower_bound": 33,
+            "form_order_lower_bound": 23
+          },
+          {
+            "family": "coordinate",
+            "label": "odd_UXb_1",
+            "numerator_order_lower_bound": 48,
+            "form_order_lower_bound": 38
+          },
+          {
+            "family": "coordinate",
+            "label": "odd_U0_1",
+            "numerator_order_lower_bound": 48,
+            "form_order_lower_bound": 38
+          },
+          {
+            "family": "coordinate",
+            "label": "odd_UXb_3",
+            "numerator_order_lower_bound": 33,
+            "form_order_lower_bound": 23
+          },
+          {
+            "family": "coordinate",
+            "label": "odd_U0_3",
+            "numerator_order_lower_bound": 33,
+            "form_order_lower_bound": 23
+          },
+          {
+            "family": "coordinate",
+            "label": "odd_UXb_5",
+            "numerator_order_lower_bound": 18,
+            "form_order_lower_bound": 8
+          },
+          {
+            "family": "coordinate",
+            "label": "odd_U0_5",
+            "numerator_order_lower_bound": 18,
+            "form_order_lower_bound": 8
+          }
+        ],
+        "minima": {
+          "old_0": 20,
+          "old_1": 19,
+          "K3": 20,
+          "coordinate": 8
+        }
+      },
+      "residual_equations": [
+        "2*d*p**2 + d*q*r**2 + q*(3*p**2 + 2*p)",
+        "d**2*p**2 + 4*d*p*q + q**2*(3*p + 1)"
+      ],
+      "rational_component_parameterization": {
+        "p": "-(lam**2 - 12)/12",
+        "d": "-(lam**2 - 12)*(lam**2 + 4*lam - 4)/(48*r**2)",
+        "q": "-(lam**2 - 12)**2*(lam**2 + 4*lam - 4)/(288*r**2*(lam + 4))"
+      },
+      "axes": "q=d=0 and p=q=0; both repeated, not yet normalized by this first chart",
+      "rational_component_missing_parameters": [
+        "lam=+/-sqrt(12): common origin",
+        "lam=-2+/-2sqrt(2): intersections with p-axis",
+        "lam=-4 and infinity: outside first affine chart"
+      ],
+      "other_weighted_charts": {
+        "residual_equations": [
+          "q*(d*r**2 + 3*p**2)",
+          "p*(d**2*p + 3*q**2)"
+        ],
+        "support_points": [
+          "p-axis",
+          "q-axis",
+          "d-axis",
+          "d=-3p^2/r^2, q^2=-3p^5/r^4 with p nonzero"
+        ],
+        "scope": "Four weighted-projective support points, with quotient structure still to audit; no extra generic component."
+      }
+    },
+    {
+      "name": "p_axis",
+      "line": [
+        [
+          "p*t**2",
+          "q*t**8"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "r",
+          "h*t**6"
+        ],
+        [
+          "t",
+          "d*t**7"
+        ]
+      ],
+      "norm_coefficients": [
+        "U*t**24",
+        "M*t**30",
+        "N*t**36 + v"
+      ],
+      "division_orders": [
+        0,
+        6,
+        12,
+        18,
+        24,
+        30,
+        36
+      ],
+      "initial_equations": [
+        "r**6 + 1",
+        "6*h*r**5 + 5*p**3*r/7 + 5*p**2*r/7",
+        "10*d*p**2*r/7 + 15*h**2*r**4 + 5*h*p**3/7 + 5*h*p**2/7 + 15*p**2*q*r/7 + 10*p*q*r/7",
+        "5*d**2*p**2*r/7 + 10*d*h*p**2/7 + 20*d*p*q*r/7 + 20*h**3*r**3 + 15*h*p**2*q/7 + 10*h*p*q/7 + 15*p*q**2*r/7 + 5*q**2*r/7",
+        "-3*U*v**2 + 5*d**2*h*p**2/7 + 10*d**2*p*q*r/7 + 20*d*h*p*q/7 + 10*d*q**2*r/7 + 15*h**4*r**2 + 15*h*p*q**2/7 + 5*h*q**2/7 + 5*q**3*r/7",
+        "-3*M*v**2 + 10*d**2*h*p*q/7 + 5*d**2*q**2*r/7 + 10*d*h*q**2/7 + 6*h**5*r + 5*h*q**3/7",
+        "-3*N*v**2 + 5*d**2*h*q**2/7 + h**6"
+      ],
+      "ambient_determinant": "t**113",
+      "canonical_order": -13,
+      "pole_audit": {
+        "canonical_order": -13,
+        "old_generator_orders": {
+          "p0": 1,
+          "c0": 7,
+          "d": 0,
+          "U0": 2,
+          "U2": 24,
+          "Hay": 30,
+          "HXy": 32
+        },
+        "K3_generator_orders": {
+          "a": 2,
+          "e": 9,
+          "b": 7,
+          "Uyy": 24,
+          "p0": 1
+        },
+        "coordinate_generator_orders": {
+          "a": 2,
+          "e": 9,
+          "b": 7,
+          "f": 0,
+          "p0": 1,
+          "HXy": 32,
+          "UXX": 4,
+          "UXb": 3,
+          "U0": 2,
+          "Uyy": 24,
+          "Uxy": 30,
+          "Uxx": 0
+        },
+        "rows": [
+          {
+            "family": "old_0",
+            "label": "0_0",
+            "numerator_order_lower_bound": 48,
+            "form_order_lower_bound": 35
+          },
+          {
+            "family": "old_0",
+            "label": "0_1",
+            "numerator_order_lower_bound": 54,
+            "form_order_lower_bound": 41
+          },
+          {
+            "family": "old_0",
+            "label": "0_2",
+            "numerator_order_lower_bound": 54,
+            "form_order_lower_bound": 41
+          },
+          {
+            "family": "old_0",
+            "label": "1_0",
+            "numerator_order_lower_bound": 53,
+            "form_order_lower_bound": 40
+          },
+          {
+            "family": "old_0",
+            "label": "1_1",
+            "numerator_order_lower_bound": 53,
+            "form_order_lower_bound": 40
+          },
+          {
+            "family": "old_0",
+            "label": "1_2",
+            "numerator_order_lower_bound": 53,
+            "form_order_lower_bound": 40
+          },
+          {
+            "family": "old_0",
+            "label": "2_0",
+            "numerator_order_lower_bound": 52,
+            "form_order_lower_bound": 39
+          },
+          {
+            "family": "old_0",
+            "label": "2_1",
+            "numerator_order_lower_bound": 52,
+            "form_order_lower_bound": 39
+          },
+          {
+            "family": "old_0",
+            "label": "2_2",
+            "numerator_order_lower_bound": 52,
+            "form_order_lower_bound": 39
+          },
+          {
+            "family": "old_0",
+            "label": "3_0",
+            "numerator_order_lower_bound": 51,
+            "form_order_lower_bound": 38
+          },
+          {
+            "family": "old_0",
+            "label": "3_1",
+            "numerator_order_lower_bound": 51,
+            "form_order_lower_bound": 38
+          },
+          {
+            "family": "old_0",
+            "label": "3_2",
+            "numerator_order_lower_bound": 51,
+            "form_order_lower_bound": 38
+          },
+          {
+            "family": "old_0",
+            "label": "4_0",
+            "numerator_order_lower_bound": 50,
+            "form_order_lower_bound": 37
+          },
+          {
+            "family": "old_0",
+            "label": "4_1",
+            "numerator_order_lower_bound": 50,
+            "form_order_lower_bound": 37
+          },
+          {
+            "family": "old_0",
+            "label": "4_2",
+            "numerator_order_lower_bound": 50,
+            "form_order_lower_bound": 37
+          },
+          {
+            "family": "old_0",
+            "label": "5_0",
+            "numerator_order_lower_bound": 49,
+            "form_order_lower_bound": 36
+          },
+          {
+            "family": "old_0",
+            "label": "5_1",
+            "numerator_order_lower_bound": 49,
+            "form_order_lower_bound": 36
+          },
+          {
+            "family": "old_0",
+            "label": "5_2",
+            "numerator_order_lower_bound": 49,
+            "form_order_lower_bound": 36
+          },
+          {
+            "family": "old_1",
+            "label": "0_0",
+            "numerator_order_lower_bound": 44,
+            "form_order_lower_bound": 31
+          },
+          {
+            "family": "old_1",
+            "label": "0_1",
+            "numerator_order_lower_bound": 50,
+            "form_order_lower_bound": 37
+          },
+          {
+            "family": "old_1",
+            "label": "0_2",
+            "numerator_order_lower_bound": 50,
+            "form_order_lower_bound": 37
+          },
+          {
+            "family": "old_1",
+            "label": "1_0",
+            "numerator_order_lower_bound": 49,
+            "form_order_lower_bound": 36
+          },
+          {
+            "family": "old_1",
+            "label": "1_1",
+            "numerator_order_lower_bound": 49,
+            "form_order_lower_bound": 36
+          },
+          {
+            "family": "old_1",
+            "label": "1_2",
+            "numerator_order_lower_bound": 49,
+            "form_order_lower_bound": 36
+          },
+          {
+            "family": "old_1",
+            "label": "2_0",
+            "numerator_order_lower_bound": 48,
+            "form_order_lower_bound": 35
+          },
+          {
+            "family": "old_1",
+            "label": "2_1",
+            "numerator_order_lower_bound": 48,
+            "form_order_lower_bound": 35
+          },
+          {
+            "family": "old_1",
+            "label": "2_2",
+            "numerator_order_lower_bound": 48,
+            "form_order_lower_bound": 35
+          },
+          {
+            "family": "old_1",
+            "label": "3_0",
+            "numerator_order_lower_bound": 47,
+            "form_order_lower_bound": 34
+          },
+          {
+            "family": "old_1",
+            "label": "3_1",
+            "numerator_order_lower_bound": 47,
+            "form_order_lower_bound": 34
+          },
+          {
+            "family": "old_1",
+            "label": "3_2",
+            "numerator_order_lower_bound": 47,
+            "form_order_lower_bound": 34
+          },
+          {
+            "family": "old_1",
+            "label": "4_0",
+            "numerator_order_lower_bound": 46,
+            "form_order_lower_bound": 33
+          },
+          {
+            "family": "old_1",
+            "label": "4_1",
+            "numerator_order_lower_bound": 46,
+            "form_order_lower_bound": 33
+          },
+          {
+            "family": "old_1",
+            "label": "4_2",
+            "numerator_order_lower_bound": 46,
+            "form_order_lower_bound": 33
+          },
+          {
+            "family": "old_1",
+            "label": "5_0",
+            "numerator_order_lower_bound": 45,
+            "form_order_lower_bound": 32
+          },
+          {
+            "family": "old_1",
+            "label": "5_1",
+            "numerator_order_lower_bound": 45,
+            "form_order_lower_bound": 32
+          },
+          {
+            "family": "old_1",
+            "label": "5_2",
+            "numerator_order_lower_bound": 45,
+            "form_order_lower_bound": 32
+          },
+          {
+            "family": "K3",
+            "label": "0_0",
+            "numerator_order_lower_bound": 39,
+            "form_order_lower_bound": 26
+          },
+          {
+            "family": "K3",
+            "label": "0_1",
+            "numerator_order_lower_bound": 61,
+            "form_order_lower_bound": 48
+          },
+          {
+            "family": "K3",
+            "label": "0_2",
+            "numerator_order_lower_bound": 83,
+            "form_order_lower_bound": 70
+          },
+          {
+            "family": "K3",
+            "label": "1_0",
+            "numerator_order_lower_bound": 45,
+            "form_order_lower_bound": 32
+          },
+          {
+            "family": "K3",
+            "label": "1_1",
+            "numerator_order_lower_bound": 67,
+            "form_order_lower_bound": 54
+          },
+          {
+            "family": "K3",
+            "label": "1_2",
+            "numerator_order_lower_bound": 89,
+            "form_order_lower_bound": 76
+          },
+          {
+            "family": "K3",
+            "label": "2_0",
+            "numerator_order_lower_bound": 51,
+            "form_order_lower_bound": 38
+          },
+          {
+            "family": "K3",
+            "label": "2_1",
+            "numerator_order_lower_bound": 73,
+            "form_order_lower_bound": 60
+          },
+          {
+            "family": "K3",
+            "label": "2_2",
+            "numerator_order_lower_bound": 95,
+            "form_order_lower_bound": 82
+          },
+          {
+            "family": "K3",
+            "label": "3_0",
+            "numerator_order_lower_bound": 57,
+            "form_order_lower_bound": 44
+          },
+          {
+            "family": "K3",
+            "label": "3_1",
+            "numerator_order_lower_bound": 79,
+            "form_order_lower_bound": 66
+          },
+          {
+            "family": "K3",
+            "label": "3_2",
+            "numerator_order_lower_bound": 101,
+            "form_order_lower_bound": 88
+          },
+          {
+            "family": "K3",
+            "label": "4_0",
+            "numerator_order_lower_bound": 63,
+            "form_order_lower_bound": 50
+          },
+          {
+            "family": "K3",
+            "label": "4_1",
+            "numerator_order_lower_bound": 85,
+            "form_order_lower_bound": 72
+          },
+          {
+            "family": "K3",
+            "label": "4_2",
+            "numerator_order_lower_bound": 107,
+            "form_order_lower_bound": 94
+          },
+          {
+            "family": "K3",
+            "label": "5_0",
+            "numerator_order_lower_bound": 69,
+            "form_order_lower_bound": 56
+          },
+          {
+            "family": "K3",
+            "label": "5_1",
+            "numerator_order_lower_bound": 91,
+            "form_order_lower_bound": 78
+          },
+          {
+            "family": "K3",
+            "label": "5_2",
+            "numerator_order_lower_bound": 113,
+            "form_order_lower_bound": 100
+          },
+          {
+            "family": "coordinate",
+            "label": "even_HXy_0",
+            "numerator_order_lower_bound": 102,
+            "form_order_lower_bound": 89
+          },
+          {
+            "family": "coordinate",
+            "label": "even_HXy_2",
+            "numerator_order_lower_bound": 78,
+            "form_order_lower_bound": 65
+          },
+          {
+            "family": "coordinate",
+            "label": "even_HXy_4",
+            "numerator_order_lower_bound": 90,
+            "form_order_lower_bound": 77
+          },
+          {
+            "family": "coordinate",
+            "label": "even_UXX_0",
+            "numerator_order_lower_bound": 66,
+            "form_order_lower_bound": 53
+          },
+          {
+            "family": "coordinate",
+            "label": "even_UXX_2",
+            "numerator_order_lower_bound": 42,
+            "form_order_lower_bound": 29
+          },
+          {
+            "family": "coordinate",
+            "label": "even_UXX_4",
+            "numerator_order_lower_bound": 18,
+            "form_order_lower_bound": 5
+          },
+          {
+            "family": "coordinate",
+            "label": "even_e_0",
+            "numerator_order_lower_bound": 36,
+            "form_order_lower_bound": 23
+          },
+          {
+            "family": "coordinate",
+            "label": "even_e_2",
+            "numerator_order_lower_bound": 48,
+            "form_order_lower_bound": 35
+          },
+          {
+            "family": "coordinate",
+            "label": "even_e_4",
+            "numerator_order_lower_bound": 60,
+            "form_order_lower_bound": 47
+          },
+          {
+            "family": "coordinate",
+            "label": "odd_f_0",
+            "numerator_order_lower_bound": 21,
+            "form_order_lower_bound": 8
+          },
+          {
+            "family": "coordinate",
+            "label": "odd_f_2",
+            "numerator_order_lower_bound": 33,
+            "form_order_lower_bound": 20
+          },
+          {
+            "family": "coordinate",
+            "label": "odd_f_4",
+            "numerator_order_lower_bound": 45,
+            "form_order_lower_bound": 32
+          },
+          {
+            "family": "coordinate",
+            "label": "odd_UXb_1",
+            "numerator_order_lower_bound": 69,
+            "form_order_lower_bound": 56
+          },
+          {
+            "family": "coordinate",
+            "label": "odd_U0_1",
+            "numerator_order_lower_bound": 69,
+            "form_order_lower_bound": 56
+          },
+          {
+            "family": "coordinate",
+            "label": "odd_UXb_3",
+            "numerator_order_lower_bound": 45,
+            "form_order_lower_bound": 32
+          },
+          {
+            "family": "coordinate",
+            "label": "odd_U0_3",
+            "numerator_order_lower_bound": 45,
+            "form_order_lower_bound": 32
+          },
+          {
+            "family": "coordinate",
+            "label": "odd_UXb_5",
+            "numerator_order_lower_bound": 21,
+            "form_order_lower_bound": 8
+          },
+          {
+            "family": "coordinate",
+            "label": "odd_U0_5",
+            "numerator_order_lower_bound": 21,
+            "form_order_lower_bound": 8
+          }
+        ],
+        "minima": {
+          "old_0": 35,
+          "old_1": 31,
+          "K3": 26,
+          "coordinate": 5
+        }
+      },
+      "h_solution": "-5*p**2*(p + 1)/(42*r**4)",
+      "q_solution": "-p*(56*d*r**5 + 5*p**4 + 10*p**3 + 5*p**2)/(28*r**5*(3*p + 2))",
+      "quadratic_cover": "delta**2*(190512*p**2 - 169344) + 15120*delta*p**2*(p + 1)**2 - 25*p**4*(p + 1)**3*(117*p**2 + 156*p + 61)",
+      "delta": "d/r",
+      "residual_factor": "5*p**2/(148176*r**9*(3*p + 2)**2)",
+      "discriminant": "2116800*p**4*(p + 1)**3*(3*p + 2)**2*(117*p**2 - 95)",
+      "normalized_elliptic_curve": "W**2=(p+1)*(117*p**2-95)",
+      "generic_normal_jacobian": "-972*r**10*v**6 times det(d(C2,C3)/d(q,d))",
+      "bad_projection_p_minus_two_thirds_discriminant": "2799365467500*r**4",
+      "genus25_attachment": {
+        "exact_base_relation": "r**6 - 5*r**3*t**3/7 + t**12 + t**6 + 1",
+        "quadratic": "21168*delta**2",
+        "pure_cubic": -550,
+        "conclusion": "Uniform ordinary cusp; its normalization is smooth and the limiting exchange cubic is smooth. This uses the written parameter-dependent argument."
+      },
+      "unresolved": "p=0; p=infinity; points at delta=infinity over 9p^2=8; remaining weighted-chart intersections."
+    },
+    {
+      "name": "d_axis",
+      "line": [
+        [
+          "p*t**7",
+          "q*t**16"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "r",
+          "h*t**15"
+        ],
+        [
+          "t**2",
+          "d*t**8"
+        ]
+      ],
+      "norm_coefficients": [
+        "U*t**36",
+        "M*t**42",
+        "N*t**48 + v"
+      ],
+      "division_orders": [
+        0,
+        15,
+        24,
+        30,
+        36,
+        42,
+        48
+      ],
+      "initial_equations": [
+        "r**6 + 1",
+        "5*d*p*r**3/7 + 6*h*r**5",
+        "15*d**2 + 10*d*p**2*r/7 + 5*d*q*r**3/7",
+        "20*d**3 + 5*d**2*p**2*r/7",
+        "-3*U*v**2 + 15*d**4",
+        "-3*M*v**2 + 6*d**5",
+        "-3*N*v**2 + d**6"
+      ],
+      "ambient_determinant": "2*t**173",
+      "canonical_order": -22,
+      "pole_audit": {
+        "canonical_order": -22,
+        "old_generator_orders": {
+          "p0": 2,
+          "c0": 8,
+          "d": 0,
+          "U0": 4,
+          "U2": 36,
+          "Hay": 42,
+          "HXy": 49
+        },
+        "K3_generator_orders": {
+          "a": 7,
+          "e": 15,
+          "b": 8,
+          "Uyy": 36,
+          "p0": 2
+        },
+        "coordinate_generator_orders": {
+          "a": 7,
+          "e": 15,
+          "b": 8,
+          "f": 0,
+          "p0": 2,
+          "HXy": 49,
+          "UXX": 14,
+          "UXb": 9,
+          "U0": 4,
+          "Uyy": 36,
+          "Uxy": 42,
+          "Uxx": 0
+        },
+        "rows": [
+          {
+            "family": "old_0",
+            "label": "0_0",
+            "numerator_order_lower_bound": 66,
+            "form_order_lower_bound": 44
+          },
+          {
+            "family": "old_0",
+            "label": "0_1",
+            "numerator_order_lower_bound": 78,
+            "form_order_lower_bound": 56
+          },
+          {
+            "family": "old_0",
+            "label": "0_2",
+            "numerator_order_lower_bound": 78,
+            "form_order_lower_bound": 56
+          },
+          {
+            "family": "old_0",
+            "label": "1_0",
+            "numerator_order_lower_bound": 76,
+            "form_order_lower_bound": 54
+          },
+          {
+            "family": "old_0",
+            "label": "1_1",
+            "numerator_order_lower_bound": 76,
+            "form_order_lower_bound": 54
+          },
+          {
+            "family": "old_0",
+            "label": "1_2",
+            "numerator_order_lower_bound": 76,
+            "form_order_lower_bound": 54
+          },
+          {
+            "family": "old_0",
+            "label": "2_0",
+            "numerator_order_lower_bound": 74,
+            "form_order_lower_bound": 52
+          },
+          {
+            "family": "old_0",
+            "label": "2_1",
+            "numerator_order_lower_bound": 74,
+            "form_order_lower_bound": 52
+          },
+          {
+            "family": "old_0",
+            "label": "2_2",
+            "numerator_order_lower_bound": 74,
+            "form_order_lower_bound": 52
+          },
+          {
+            "family": "old_0",
+            "label": "3_0",
+            "numerator_order_lower_bound": 72,
+            "form_order_lower_bound": 50
+          },
+          {
+            "family": "old_0",
+            "label": "3_1",
+            "numerator_order_lower_bound": 72,
+            "form_order_lower_bound": 50
+          },
+          {
+            "family": "old_0",
+            "label": "3_2",
+            "numerator_order_lower_bound": 72,
+            "form_order_lower_bound": 50
+          },
+          {
+            "family": "old_0",
+            "label": "4_0",
+            "numerator_order_lower_bound": 70,
+            "form_order_lower_bound": 48
+          },
+          {
+            "family": "old_0",
+            "label": "4_1",
+            "numerator_order_lower_bound": 70,
+            "form_order_lower_bound": 48
+          },
+          {
+            "family": "old_0",
+            "label": "4_2",
+            "numerator_order_lower_bound": 70,
+            "form_order_lower_bound": 48
+          },
+          {
+            "family": "old_0",
+            "label": "5_0",
+            "numerator_order_lower_bound": 68,
+            "form_order_lower_bound": 46
+          },
+          {
+            "family": "old_0",
+            "label": "5_1",
+            "numerator_order_lower_bound": 68,
+            "form_order_lower_bound": 46
+          },
+          {
+            "family": "old_0",
+            "label": "5_2",
+            "numerator_order_lower_bound": 68,
+            "form_order_lower_bound": 46
+          },
+          {
+            "family": "old_1",
+            "label": "0_0",
+            "numerator_order_lower_bound": 67,
+            "form_order_lower_bound": 45
+          },
+          {
+            "family": "old_1",
+            "label": "0_1",
+            "numerator_order_lower_bound": 79,
+            "form_order_lower_bound": 57
+          },
+          {
+            "family": "old_1",
+            "label": "0_2",
+            "numerator_order_lower_bound": 79,
+            "form_order_lower_bound": 57
+          },
+          {
+            "family": "old_1",
+            "label": "1_0",
+            "numerator_order_lower_bound": 77,
+            "form_order_lower_bound": 55
+          },
+          {
+            "family": "old_1",
+            "label": "1_1",
+            "numerator_order_lower_bound": 77,
+            "form_order_lower_bound": 55
+          },
+          {
+            "family": "old_1",
+            "label": "1_2",
+            "numerator_order_lower_bound": 77,
+            "form_order_lower_bound": 55
+          },
+          {
+            "family": "old_1",
+            "label": "2_0",
+            "numerator_order_lower_bound": 75,
+            "form_order_lower_bound": 53
+          },
+          {
+            "family": "old_1",
+            "label": "2_1",
+            "numerator_order_lower_bound": 75,
+            "form_order_lower_bound": 53
+          },
+          {
+            "family": "old_1",
+            "label": "2_2",
+            "numerator_order_lower_bound": 75,
+            "form_order_lower_bound": 53
+          },
+          {
+            "family": "old_1",
+            "label": "3_0",
+            "numerator_order_lower_bound": 73,
+            "form_order_lower_bound": 51
+          },
+          {
+            "family": "old_1",
+            "label": "3_1",
+            "numerator_order_lower_bound": 73,
+            "form_order_lower_bound": 51
+          },
+          {
+            "family": "old_1",
+            "label": "3_2",
+            "numerator_order_lower_bound": 73,
+            "form_order_lower_bound": 51
+          },
+          {
+            "family": "old_1",
+            "label": "4_0",
+            "numerator_order_lower_bound": 71,
+            "form_order_lower_bound": 49
+          },
+          {
+            "family": "old_1",
+            "label": "4_1",
+            "numerator_order_lower_bound": 71,
+            "form_order_lower_bound": 49
+          },
+          {
+            "family": "old_1",
+            "label": "4_2",
+            "numerator_order_lower_bound": 71,
+            "form_order_lower_bound": 49
+          },
+          {
+            "family": "old_1",
+            "label": "5_0",
+            "numerator_order_lower_bound": 69,
+            "form_order_lower_bound": 47
+          },
+          {
+            "family": "old_1",
+            "label": "5_1",
+            "numerator_order_lower_bound": 69,
+            "form_order_lower_bound": 47
+          },
+          {
+            "family": "old_1",
+            "label": "5_2",
+            "numerator_order_lower_bound": 69,
+            "form_order_lower_bound": 47
+          },
+          {
+            "family": "K3",
+            "label": "0_0",
+            "numerator_order_lower_bound": 72,
+            "form_order_lower_bound": 50
+          },
+          {
+            "family": "K3",
+            "label": "0_1",
+            "numerator_order_lower_bound": 104,
+            "form_order_lower_bound": 82
+          },
+          {
+            "family": "K3",
+            "label": "0_2",
+            "numerator_order_lower_bound": 136,
+            "form_order_lower_bound": 114
+          },
+          {
+            "family": "K3",
+            "label": "1_0",
+            "numerator_order_lower_bound": 78,
+            "form_order_lower_bound": 56
+          },
+          {
+            "family": "K3",
+            "label": "1_1",
+            "numerator_order_lower_bound": 110,
+            "form_order_lower_bound": 88
+          },
+          {
+            "family": "K3",
+            "label": "1_2",
+            "numerator_order_lower_bound": 142,
+            "form_order_lower_bound": 120
+          },
+          {
+            "family": "K3",
+            "label": "2_0",
+            "numerator_order_lower_bound": 84,
+            "form_order_lower_bound": 62
+          },
+          {
+            "family": "K3",
+            "label": "2_1",
+            "numerator_order_lower_bound": 116,
+            "form_order_lower_bound": 94
+          },
+          {
+            "family": "K3",
+            "label": "2_2",
+            "numerator_order_lower_bound": 148,
+            "form_order_lower_bound": 126
+          },
+          {
+            "family": "K3",
+            "label": "3_0",
+            "numerator_order_lower_bound": 90,
+            "form_order_lower_bound": 68
+          },
+          {
+            "family": "K3",
+            "label": "3_1",
+            "numerator_order_lower_bound": 122,
+            "form_order_lower_bound": 100
+          },
+          {
+            "family": "K3",
+            "label": "3_2",
+            "numerator_order_lower_bound": 154,
+            "form_order_lower_bound": 132
+          },
+          {
+            "family": "K3",
+            "label": "4_0",
+            "numerator_order_lower_bound": 96,
+            "form_order_lower_bound": 74
+          },
+          {
+            "family": "K3",
+            "label": "4_1",
+            "numerator_order_lower_bound": 128,
+            "form_order_lower_bound": 106
+          },
+          {
+            "family": "K3",
+            "label": "4_2",
+            "numerator_order_lower_bound": 160,
+            "form_order_lower_bound": 138
+          },
+          {
+            "family": "K3",
+            "label": "5_0",
+            "numerator_order_lower_bound": 102,
+            "form_order_lower_bound": 80
+          },
+          {
+            "family": "K3",
+            "label": "5_1",
+            "numerator_order_lower_bound": 134,
+            "form_order_lower_bound": 112
+          },
+          {
+            "family": "K3",
+            "label": "5_2",
+            "numerator_order_lower_bound": 166,
+            "form_order_lower_bound": 144
+          },
+          {
+            "family": "coordinate",
+            "label": "even_HXy_0",
+            "numerator_order_lower_bound": 180,
+            "form_order_lower_bound": 158
+          },
+          {
+            "family": "coordinate",
+            "label": "even_HXy_2",
+            "numerator_order_lower_bound": 144,
+            "form_order_lower_bound": 122
+          },
+          {
+            "family": "coordinate",
+            "label": "even_HXy_4",
+            "numerator_order_lower_bound": 156,
+            "form_order_lower_bound": 134
+          },
+          {
+            "family": "coordinate",
+            "label": "even_UXX_0",
+            "numerator_order_lower_bound": 132,
+            "form_order_lower_bound": 110
+          },
+          {
+            "family": "coordinate",
+            "label": "even_UXX_2",
+            "numerator_order_lower_bound": 96,
+            "form_order_lower_bound": 74
+          },
+          {
+            "family": "coordinate",
+            "label": "even_UXX_4",
+            "numerator_order_lower_bound": 60,
+            "form_order_lower_bound": 38
+          },
+          {
+            "family": "coordinate",
+            "label": "even_e_0",
+            "numerator_order_lower_bound": 84,
+            "form_order_lower_bound": 62
+          },
+          {
+            "family": "coordinate",
+            "label": "even_e_2",
+            "numerator_order_lower_bound": 96,
+            "form_order_lower_bound": 74
+          },
+          {
+            "family": "coordinate",
+            "label": "even_e_4",
+            "numerator_order_lower_bound": 108,
+            "form_order_lower_bound": 86
+          },
+          {
+            "family": "coordinate",
+            "label": "odd_f_0",
+            "numerator_order_lower_bound": 66,
+            "form_order_lower_bound": 44
+          },
+          {
+            "family": "coordinate",
+            "label": "odd_f_2",
+            "numerator_order_lower_bound": 78,
+            "form_order_lower_bound": 56
+          },
+          {
+            "family": "coordinate",
+            "label": "odd_f_4",
+            "numerator_order_lower_bound": 90,
+            "form_order_lower_bound": 68
+          },
+          {
+            "family": "coordinate",
+            "label": "odd_UXb_1",
+            "numerator_order_lower_bound": 123,
+            "form_order_lower_bound": 101
+          },
+          {
+            "family": "coordinate",
+            "label": "odd_U0_1",
+            "numerator_order_lower_bound": 123,
+            "form_order_lower_bound": 101
+          },
+          {
+            "family": "coordinate",
+            "label": "odd_UXb_3",
+            "numerator_order_lower_bound": 87,
+            "form_order_lower_bound": 65
+          },
+          {
+            "family": "coordinate",
+            "label": "odd_U0_3",
+            "numerator_order_lower_bound": 87,
+            "form_order_lower_bound": 65
+          },
+          {
+            "family": "coordinate",
+            "label": "odd_UXb_5",
+            "numerator_order_lower_bound": 51,
+            "form_order_lower_bound": 29
+          },
+          {
+            "family": "coordinate",
+            "label": "odd_U0_5",
+            "numerator_order_lower_bound": 51,
+            "form_order_lower_bound": 29
+          }
+        ],
+        "minima": {
+          "old_0": 44,
+          "old_1": 45,
+          "K3": 50,
+          "coordinate": 29
+        }
+      },
+      "normal_solution": {
+        "h": "-5*d*p/(42*r**2)",
+        "q": "35*d/r**3",
+        "U": "5*d**4/v**2",
+        "M": "2*d**5/v**2",
+        "N": "d**6/(3*v**2)"
+      },
+      "relation": "28*d/r + p**2",
+      "normal_jacobian": "-48600*d**3*p*r**14*v**6/49",
+      "deck_action": "(t,p,h)->(-t,-p,-h), others fixed; original line and norm coefficients fixed.",
+      "quotient_exceptional_curve": "P1; product with the fixed elliptic fiber has pg=0.",
+      "unresolved": "d=0 and infinity, including their attachments to the other components."
+    }
+  ],
+  "fixed_exchange_fiber": "5*S**2*T*r/7 - 3*T**2*v*z + z**3",
+  "elliptic_exceptional_surfaces": {
+    "number": 18,
+    "geometric_genus_each": 1,
+    "birational_model": "E1 times E0; E1: W^2=(p+1)(117p^2-95), E0: z^3-3vT^2z+krS^2T=0.",
+    "target_character_dimension": 3,
+    "target_basis_r_v_powers": [
+      [
+        1,
+        0
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        5,
+        0
+      ]
+    ],
+    "character_table": [
+      {
+        "r_power": 0,
+        "v_power": 0,
+        "character": [
+          0,
+          2,
+          4,
+          5,
+          1,
+          3,
+          2,
+          4,
+          0,
+          1,
+          3,
+          5,
+          4,
+          0,
+          2,
+          3,
+          5,
+          1
+        ]
+      },
+      {
+        "r_power": 0,
+        "v_power": 1,
+        "character": [
+          0,
+          0,
+          0,
+          3,
+          3,
+          3,
+          0,
+          0,
+          0,
+          3,
+          3,
+          3,
+          0,
+          0,
+          0,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "r_power": 0,
+        "v_power": 2,
+        "character": [
+          0,
+          4,
+          2,
+          1,
+          5,
+          3,
+          4,
+          2,
+          0,
+          5,
+          3,
+          1,
+          2,
+          0,
+          4,
+          3,
+          1,
+          5
+        ]
+      },
+      {
+        "r_power": 1,
+        "v_power": 0,
+        "character": [
+          0,
+          2,
+          4,
+          2,
+          4,
+          0,
+          2,
+          4,
+          0,
+          4,
+          0,
+          2,
+          4,
+          0,
+          2,
+          0,
+          2,
+          4
+        ]
+      },
+      {
+        "r_power": 1,
+        "v_power": 1,
+        "character": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "r_power": 1,
+        "v_power": 2,
+        "character": [
+          0,
+          4,
+          2,
+          4,
+          2,
+          0,
+          4,
+          2,
+          0,
+          2,
+          0,
+          4,
+          2,
+          0,
+          4,
+          0,
+          4,
+          2
+        ]
+      },
+      {
+        "r_power": 2,
+        "v_power": 0,
+        "character": [
+          0,
+          2,
+          4,
+          5,
+          1,
+          3,
+          2,
+          4,
+          0,
+          1,
+          3,
+          5,
+          4,
+          0,
+          2,
+          3,
+          5,
+          1
+        ]
+      },
+      {
+        "r_power": 2,
+        "v_power": 1,
+        "character": [
+          0,
+          0,
+          0,
+          3,
+          3,
+          3,
+          0,
+          0,
+          0,
+          3,
+          3,
+          3,
+          0,
+          0,
+          0,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "r_power": 2,
+        "v_power": 2,
+        "character": [
+          0,
+          4,
+          2,
+          1,
+          5,
+          3,
+          4,
+          2,
+          0,
+          5,
+          3,
+          1,
+          2,
+          0,
+          4,
+          3,
+          1,
+          5
+        ]
+      },
+      {
+        "r_power": 3,
+        "v_power": 0,
+        "character": [
+          0,
+          2,
+          4,
+          2,
+          4,
+          0,
+          2,
+          4,
+          0,
+          4,
+          0,
+          2,
+          4,
+          0,
+          2,
+          0,
+          2,
+          4
+        ]
+      },
+      {
+        "r_power": 3,
+        "v_power": 1,
+        "character": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "r_power": 3,
+        "v_power": 2,
+        "character": [
+          0,
+          4,
+          2,
+          4,
+          2,
+          0,
+          4,
+          2,
+          0,
+          2,
+          0,
+          4,
+          2,
+          0,
+          4,
+          0,
+          4,
+          2
+        ]
+      },
+      {
+        "r_power": 4,
+        "v_power": 0,
+        "character": [
+          0,
+          2,
+          4,
+          5,
+          1,
+          3,
+          2,
+          4,
+          0,
+          1,
+          3,
+          5,
+          4,
+          0,
+          2,
+          3,
+          5,
+          1
+        ]
+      },
+      {
+        "r_power": 4,
+        "v_power": 1,
+        "character": [
+          0,
+          0,
+          0,
+          3,
+          3,
+          3,
+          0,
+          0,
+          0,
+          3,
+          3,
+          3,
+          0,
+          0,
+          0,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "r_power": 4,
+        "v_power": 2,
+        "character": [
+          0,
+          4,
+          2,
+          1,
+          5,
+          3,
+          4,
+          2,
+          0,
+          5,
+          3,
+          1,
+          2,
+          0,
+          4,
+          3,
+          1,
+          5
+        ]
+      },
+      {
+        "r_power": 5,
+        "v_power": 0,
+        "character": [
+          0,
+          2,
+          4,
+          2,
+          4,
+          0,
+          2,
+          4,
+          0,
+          4,
+          0,
+          2,
+          4,
+          0,
+          2,
+          0,
+          2,
+          4
+        ]
+      },
+      {
+        "r_power": 5,
+        "v_power": 1,
+        "character": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "r_power": 5,
+        "v_power": 2,
+        "character": [
+          0,
+          4,
+          2,
+          4,
+          2,
+          0,
+          4,
+          2,
+          0,
+          2,
+          0,
+          4,
+          2,
+          0,
+          4,
+          0,
+          4,
+          2
+        ]
+      }
+    ],
+    "caution": "Intrinsic vertical boundary H20; no extension to the threefold or positive cylinder is proved."
+  },
+  "limitations": [
+    "Other weighted charts and component intersections remain unresolved.",
+    "The two rational components have pg=0, but singular attachment points may still introduce further surfaces.",
+    "Regularity here adds no residue rows to the old block; it is not a global exactness theorem.",
+    "No Lean certificate or positive supported target class has been constructed."
+  ],
+  "source_sha256": "d306ec0daa2e938bf07d21c7d855fdfcf6bdb0c740c8c6e39a53f63b4a28e13f"
+}
