@@ -24,7 +24,7 @@ def kernel(matrix):
     return basis
 
 
-def denominator_model():
+def denominator_model(keep=3):
     D, N, _ = load_lift()
     weight = (0, 0, 0)
     all_fields = monomial_fields(3, weight)
@@ -36,9 +36,34 @@ def denominator_model():
     assert shear == [6, 12, 13, 26, 30]
     rows, rank = ordinary_equations(ordinary_blocks(fields, D, N))
     assert rank == 1420 and len(rows) == 62
-    forms = integral_basis(rows, 140, 3, prime=P)
+    forms = integral_basis(rows, 140, keep, prime=P)
     assert len(reduced_rows(forms)[1]) == 62
     return forms, shear
+
+
+def second_digit(forms, point):
+    """Return the affine first-digit parametrization and the projected second-digit equations on its affine chart."""
+    a = np.flatnonzero(point)[0]
+    assert point[a] == 1
+    rest = np.arange(len(point)) != a
+    J = (polar_matrices(forms, len(point)) @ point)[:, rest]
+    const = substitute(forms, point[:, None], P**3)[:, 0]
+    assert not (const % P).any()
+    solved, pivots = reduced_rows(np.column_stack((J, -(const // P))))
+    if J.shape[1] in pivots:
+        return None
+    v = np.zeros(J.shape[1], dtype=np.int64)
+    v[pivots] = solved[:, -1]
+    K = kernel(J)
+    n = K.shape[1] + 1
+    change = np.zeros((len(point), n), dtype=np.int64)
+    change[rest] = np.column_stack((v, K))
+    quadratic = substitute(forms, change, P)
+    defect = const + P * (J @ v)
+    assert not (defect % P**2).any() and not (J @ K % P).any()
+    quadratic[:, 0] += defect // P**2
+    quadratic[:, 1:n] += (J @ K) // P
+    return change, kernel(J.T).T @ quadratic % P
 
 
 def verify():
@@ -69,26 +94,8 @@ def verify():
     assert (kernel(polar[:, :, isolated].T).T @ (const // P) % P).any()
     print('On the shear plane only the pure X2-cubic direction can lift to 25.')
 
-    # Normalize the remaining nonzero coordinate to one at all precisions.
-    a = shear[0]
-    rest = [j for j in range(n) if j != a]
-    J = polar[:, rest, a]
-    const = forms[:, index[a, a]]
-    assert not (const % P).any()
-    solved, pivots = reduced_rows(np.column_stack((J, -(const // P))))
-    assert len(pivots) == 16 and len(rest) not in pivots
-    v = np.zeros(len(rest), dtype=np.int64)
-    v[pivots] = solved[:, -1]
-    K = kernel(J)
-    assert K.shape == (35, 19)
-    change = np.zeros((n, 20), dtype=np.int64)
-    change[rest] = np.column_stack((v, K))
-    quadratic = substitute(forms, change, P)
-    defect = const + P * (J @ v)
-    assert not (defect % P**2).any() and not (J @ K % P).any()
-    quadratic[:, 0] += defect // P**2
-    quadratic[:, 1:20] += (J @ K) // P
-    remaining = kernel(J.T).T @ quadratic % P
+    change, remaining = second_digit(forms, np.eye(n, dtype=np.int64)[shear[0]])
+    assert change.shape == (36, 20)
     # Monomials divisible by the homogenizer h are in the first 20 columns.
     linear = kernel(remaining[:, 20:].T).T @ remaining[:, :20] % P
     affine_constraints, _ = reduced_rows(linear)
