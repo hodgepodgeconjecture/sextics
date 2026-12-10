@@ -1,0 +1,10 @@
+{
+  "checks": {
+    "original_twisted_divergence_equivalence": "PASS",
+    "rational_xi_weight_removed": "PASS",
+    "relative_exact_terms_preserved": "PASS"
+  },
+  "ungauged_equation": "D_K(g)+(D_xi-5/xi)(U)+(D_delta-1/(6*delta))(V)=f",
+  "gauged_equation": "D_K(G)+D_xi(Ug)+(D_delta-1/(6*delta))(Vg)=f/xi^5",
+  "scope": "Exact reformulation of the existing three-endpoint-current equation; no rational solution or protected certificate asserted."
+}
