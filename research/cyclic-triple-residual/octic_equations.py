@@ -129,7 +129,7 @@ def ordinary_blocks(fields, D, N):
     return denominators, numerators, koszul, multiples
 
 
-def ordinary_equations(blocks):
+def ordinary_columns(blocks):
     denominators, numerators, koszul, multiples = blocks
     nuisance = multiples + [cross(d, k) for d in denominators for k in koszul]
     quadrics = []
@@ -138,8 +138,12 @@ def ordinary_equations(blocks):
         if i != j:
             accumulate(q, cross(denominators[j], numerators[i]))
         quadrics.append(q)
-    rows, rank = residual_rows(nuisance + quadrics, len(nuisance))
-    return rows, rank
+    return nuisance, quadrics
+
+
+def ordinary_equations(blocks):
+    nuisance, quadrics = ordinary_columns(blocks)
+    return residual_rows(nuisance + quadrics, len(nuisance))
 
 
 def test_candidate(parameters, blocks):
