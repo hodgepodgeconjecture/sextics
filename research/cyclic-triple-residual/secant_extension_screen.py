@@ -31,6 +31,7 @@ for (x,b),(y,c) in combinations(points,2):
         return f1,h,dh
     f,h,dh=branch(x,b,sub(x,y));g,j,dj=branch(y,c,sub(y,x))
     if not h or not j:
+        assert (not h and f) or (not j and g)
         summary['nonsimple selected root']+=1;continue
     if not f or not g:
         summary['one cubic root' if f or g else 'two cubic roots']+=1;continue
@@ -53,5 +54,7 @@ for (x,b),(y,c) in combinations(special,2):
     h,j=endpoint_h(x,b,sub(x,y)),endpoint_h(y,c,sub(y,x))
     assert h and j and prod(b,b,j)!=prod(c,c,h)
     checked+=1
-assert checked==108 and summary['exceptional identity']==0
+assert len(points)==156 and summary=={'constant slope':375,'nonsimple selected root':108,
+    'one cubic root':2412,'two cubic roots':108,'zero trace':762,'generic obstruction':8325}
+assert checked==108
 print('PASS: the 108 two-root pairs have unit normal pivots at 13.')
