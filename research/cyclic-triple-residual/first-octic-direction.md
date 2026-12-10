@@ -4,6 +4,8 @@ For the protected source $A=X_0^3Y_0^3$ on the pinned sextic, multiplication by 
 
 There is also a stronger lower bound for symmetric supports. **Every degree-seven denominator that transforms by a character of the diagonal group is excluded over the complex numbers**, for all 18 characters. A possible degree-seven denominator would have to mix characters. The [unrestricted lower bound](small-denominator-bound.md) already excludes every degree six or less.
 
+The [dyadic fiber calculation](octic-dyadic-fibers.md) bounds the complex dimension of the invariant octic obstruction locus by two and excludes its projective points over all number fields of degree at most three.
+
 ## Exact first equation
 
 Let $R=\mathbb Q[Z_0,\ldots,Z_5]/J(F)$ and $E_1$ be $N(F)=AD$. The [replay](octic_source_lift.py) uses the hash-checked input and no precomputed ranks. It appends all degree-$d$ monomial multiples of $A$ to the Jacobian columns in degree $d+6$ in each character, and checks the sum of the Jacobian ranks against the regular-sequence Hilbert series.
