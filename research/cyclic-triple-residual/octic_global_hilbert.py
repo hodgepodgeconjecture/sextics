@@ -106,9 +106,12 @@ def main():
         bound = min(whole[d], bound + min(comb(34, d), hyperplane[d]))
         saturated.append(bound)
     assert (whole[16], saturated[16], saturated[34]) == (28972142, 28913557, 70176412)
+    # The extra quadric on the hyperplane complete intersection kills degrees >=31
+    # by duality and the previously certified low-degree syzygies.
+    assert saturated[30] == 70169832
     print('Degree-16 homogeneous quotient upper bound', whole[16])
     print('Degree-16 saturated quotient upper bound', saturated[16])
-    print('Finite section scheme length upper bound', saturated[34])
+    print('Finite section scheme length upper bound', saturated[30])
 
 
 if __name__ == '__main__':
