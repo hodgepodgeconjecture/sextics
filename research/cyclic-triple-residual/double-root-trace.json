@@ -1,0 +1,97 @@
+{
+  "variables": 9,
+  "equations": 9,
+  "equation_degrees": [
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    4,
+    3
+  ],
+  "checks": {
+    "universal_discriminant_gradient_identity": "PASS",
+    "actual_double_root_witness": "PASS",
+    "Jacobian_comparison": "PASS"
+  },
+  "witness": {
+    "prime": 13,
+    "point": [
+      9,
+      10,
+      12,
+      3,
+      6,
+      8,
+      3,
+      1,
+      10
+    ],
+    "Z_second_derivative": 1,
+    "Jacobian_8": 7,
+    "Jacobian_9": 12
+  },
+  "ordinary_source_pairing": "4*Z_dot/(w^2*(Z_second_derivative)^3*(Z_xi)^2)",
+  "scope": "Finite ordinary double roots only. Roots at infinity, triple roots, endpoint singularities and the holomorphic remainder remain separate. No trace evaluated.",
+  "moving_branch_check": {
+    "xi_source_motion": 12,
+    "original_M_determinant": 5,
+    "source_Cramer_determinant": 1,
+    "Delta_xi": 4,
+    "Delta_dot": 4,
+    "Z_xi": 5,
+    "Z_dot": 5,
+    "w": 12,
+    "pairing_residue": 6,
+    "status": "PASS"
+  },
+  "factor_parameterization": {
+    "variables": 7,
+    "equations": 7,
+    "degrees": [
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6
+    ],
+    "witness": [
+      9,
+      10,
+      12,
+      3,
+      3,
+      3,
+      10
+    ],
+    "Jacobian_determinant_mod_13": 12
+  },
+  "root_normalization": {
+    "equation_overlap_identity": "PASS",
+    "witness": [
+      9,
+      9,
+      3,
+      4,
+      1,
+      10,
+      10
+    ],
+    "Jacobian_determinant_mod_13": 10,
+    "degrees": [
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6
+    ],
+    "scope": "The h!=0 overlap omits the original root u=0; h=0 may add boundary points."
+  }
+}
