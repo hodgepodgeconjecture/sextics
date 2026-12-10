@@ -2,7 +2,7 @@
 
 For the protected cyclic-triple-residual sextic, the 62 necessary homogeneous quadrics for an invariant degree-eight denominator have the following properties.
 
-* Their projective common zero set over the complex numbers has dimension **at most two**. A linear projection to projective 3-space has finite fibers. Seven specified fibers are empty over the complex numbers. Over each of seven binary center classes, every 2-adic rational center has empty geometric fiber, even after arbitrary coefficient extension.
+* Their projective common zero set over the complex numbers has dimension **at most one** by the subsequent [projection-line calculation](octic-projection-line.md). The construction below gives a linear projection to projective 3-space with finite fibers. Seven specified fibers are empty over the complex numbers. Over each of seven binary center classes, every 2-adic rational center has empty geometric fiber, even after arbitrary coefficient extension.
 * They have **no projective point over any number field of degree one, two or three**. This includes the part at $t=0$ as well as the chart $t=1$.
 * Both statements concern the relaxed necessary system. They apply to actual certificates because every invariant degree-eight certificate supplies a point of this system. Geometric emptiness of the entire system remains open. A geometric point of the relaxation would still have to pass the full ordinary numerator test.
 
@@ -64,7 +64,7 @@ For instance take the projective center line
 $$
  [l_0:l_1:l_2:l_3]=[b:0:a:b].
 $$
-Its three binary projective residues have masks 4, 9 and 13. Thus no $\mathbb Q_2$-rational center on this entire line has a geometric lift. Over characteristic zero the line meets the closed projection image in at most finitely many points, since the line is not contained in the image. Centers algebraic over $\mathbb Q_2$ and outside $\mathbb Q_2$ still require an elimination on this line.
+Its three binary projective residues have masks 4, 9 and 13. Thus no $\mathbb Q_2$-rational center on this entire line has a geometric lift. Over characteristic zero the line meets the closed projection image in at most finitely many points, since the line is not contained in the image. The [uniform line calculation](octic-projection-line.md) excludes the remaining algebraic centers on this line.
 
 ## Arithmetic obstructions on the entire projective system
 
