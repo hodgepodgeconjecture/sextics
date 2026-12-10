@@ -13,7 +13,7 @@ def rational_rank(rows):
     return DomainMatrix.from_list(rows, sp.ZZ).rank() if rows else 0
 
 
-def sparse_integer_rank(columns):
+def sparse_integer_pivots(columns):
     """Fraction-free sparse elimination. Choose pivots by expected fill-in."""
     by_term = {}
     for j, column in enumerate(columns):
@@ -25,7 +25,6 @@ def sparse_integer_rank(columns):
     for i, row in enumerate(rows):
         for j in row:
             support[j].add(i)
-    rank = 0
     while True:
         choices = []
         for j, active in enumerate(support):
@@ -34,7 +33,7 @@ def sparse_integer_rank(columns):
                 fill = (len(active) - 1) * (len(rows[i]) - 1)
                 choices.append((fill, len(active), len(rows[i]), j, i))
         if not choices:
-            return rank
+            return
         _, _, _, j, i = min(choices)
         pivot = rows[i]
         for k in pivot:
@@ -56,7 +55,11 @@ def sparse_integer_rank(columns):
                     support[k].remove(target)
             content = gcd(*row.values())
             rows[target] = {k: v // content for k, v in row.items()} if content > 1 else row
-        rank += 1
+        yield j, pivot
+
+
+def sparse_integer_rank(columns):
+    return sum(1 for _ in sparse_integer_pivots(columns))
 
 
 def ranks(character, octic):
