@@ -55,9 +55,9 @@ def subspaces(max_pair_dimension=9):
             yield kind, j, blocks
 
 
-def normal_forms(rows, width, directory):
+def normal_forms(rows, width, directory, *, max_width=10000):
     """Dual kernel columns give each monomial's coordinates in the quotient basis."""
-    assert width <= 10000
+    assert width <= max_width <= 32768
     matrix = directory / 'rows'
     dual = directory / 'dual'
     write_rows(matrix, width, rows)
@@ -90,9 +90,11 @@ def modular_quadrics(blocks, directory):
     return rows
 
 
-def cubic_forms(quadrics, n, directory):
+def cubic_forms(quadrics, n, directory, *, reverse_lex=False):
     pairs = list(combinations_with_replacement(range(n), 2))
     monomials = list(combinations_with_replacement(range(n), 3))
+    if reverse_lex:
+        monomials.sort(key=lambda m: m[::-1])
     index = {m: i for i, m in enumerate(monomials)}
     reduced, pivots = algebra.echelon(quadrics, prime=101)
 

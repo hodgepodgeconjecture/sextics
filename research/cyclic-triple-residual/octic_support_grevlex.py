@@ -1,0 +1,162 @@
+"""Graded reverse lexicographic replay for the larger invariant octic support tests."""
+import argparse
+from collections import defaultdict
+from itertools import combinations_with_replacement
+from pathlib import Path
+import subprocess
+from tempfile import TemporaryDirectory
+
+import numpy as np
+
+from octic_component_support import independent_equations
+from octic_cover_slices import cubic_forms, normal_forms
+from octic_dyadic_model import integral_basis
+
+
+def product_mod_101(left, right):
+    """Accumulate exact dot products in short blocks before reducing each residue."""
+    result = np.zeros((len(left), right.shape[1]), dtype=np.float32)
+    for start in range(0, left.shape[1], 1200):
+        block = slice(start, start + 1200)
+        result += left[:, block].astype(np.float32) @ right[block].astype(np.float32)
+        # Each dot product, including the carried residue, is below 2**24.
+        result %= 101
+    return result.astype(np.uint8)
+
+
+def next_piece(monomials, forms, n, directory):
+    degree = len(monomials[0]) + 1
+    terms = sorted(combinations_with_replacement(range(n), degree), key=lambda m: m[::-1])
+    index = {m: j for j, m in enumerate(terms)}
+    old_index = {m: j for j, m in enumerate(monomials)}
+    basis = len(monomials) - 1 - np.argmax(forms[::-1] != 0, axis=0)
+    assert np.array_equal(forms[basis], np.eye(len(basis)))
+    independent = set(basis)
+    products = np.array([[index[tuple(sorted((k,) + monomials[a]))] for a in basis] for k in range(n)])
+    splits = []
+    for term in terms:
+        options = []
+        for j, k in enumerate(term):
+            if j and term[j-1] == k:
+                continue
+            a = old_index[term[:j] + term[j+1:]]
+            if a not in independent:
+                options.append((k, a))
+        splits.append(options)
+    candidates = [i for i, options in enumerate(splits) if not options]
+    width = len(candidates)
+    if not width:
+        return terms, np.zeros((len(terms), 0), dtype=np.uint8)
+
+    # Only variable times old basis monomials occur on the right of substitutions.
+    needed = np.unique(products)
+    position = np.full(len(terms), -1, dtype=int)
+    position[needed] = np.arange(len(needed))
+    assert np.all(position[candidates] >= 0)
+    images = np.zeros((len(needed), width), dtype=np.uint8)
+    images[position[candidates], np.arange(width)] = 1
+    operands = position[products]
+    supports = [np.flatnonzero(row) for row in forms]
+    levels = np.zeros(len(terms), dtype=int)
+    batches = defaultdict(list)
+    comparisons = defaultdict(list)
+    outside = defaultdict(list)
+    for i in reversed(range(len(terms))):
+        if not splits[i]:
+            continue
+        def cost(option):
+            k, a = option
+            children = products[k, supports[a]]
+            return levels[children].max(initial=0), len(children)
+        k, a = min(splits[i], key=cost)
+        children = products[k, supports[a]]
+        assert np.all(children > i)
+        levels[i] = 1 + levels[children].max(initial=0)
+        if position[i] >= 0:
+            batches[levels[i], k].append((i, a))
+        else:
+            outside[k].append((i, a))
+        for j, b in splits[i]:
+            if (j, b) != (k, a):
+                comparisons[k, j].append((i, a, b))
+
+    def values(k, rows):
+        matrix = forms[rows]
+        active = np.flatnonzero(matrix.any(axis=0))
+        return product_mod_101(matrix[:, active], images[operands[k, active]])
+
+    for (_, k), group in sorted(batches.items()):
+        for start in range(0, len(group), 128):
+            i, a = np.array(group[start:start+128]).T
+            images[position[i]] = values(k, a)
+
+    def relations(groups):
+        for (k, j), group in groups.items():
+            for start in range(0, len(group), 128):
+                i, a, b = np.array(group[start:start+128]).T
+                left = np.zeros((len(i), width), dtype=np.int16)
+                saved = position[i] >= 0
+                left[saved] = images[position[i[saved]]]
+                if not saved.all():
+                    left[~saved] = values(k, a[~saved])
+                for row in (left - values(j, b)) % 101:
+                    active = np.flatnonzero(row)
+                    if len(active):
+                        yield active, row[active]
+
+    if degree >= 5:
+        # A full-rank subset already proves vanishing. A deficient subset only
+        # triggers the full calculation and is never reported as the quotient.
+        choices = [(key, i) for key, group in comparisons.items() for i in range(len(group))]
+        count = min(len(choices), 2*width + 256)
+        chosen = np.random.default_rng(101).choice(len(choices), count, replace=False)
+        sample = defaultdict(list)
+        for pick in chosen:
+            key, i = choices[pick]
+            sample[key].append(comparisons[key][i])
+        if not normal_forms(relations(sample), width, directory, max_width=32768).shape[1]:
+            return terms, np.zeros((len(terms), 0), dtype=np.uint8)
+
+    change = normal_forms(relations(comparisons), width, directory, max_width=32768)
+    result = np.zeros((len(terms), change.shape[1]), dtype=np.uint8)
+    if change.shape[1]:
+        for start in range(0, len(needed), 256):
+            batch = slice(start, start+256)
+            result[needed[batch]] = product_mod_101(images[batch], change)
+        products_reduced = result[products]
+        for k, group in outside.items():
+            for start in range(0, len(group), 256):
+                i, a = np.array(group[start:start+256]).T
+                result[i] = product_mod_101(forms[a], products_reduced[k])
+    return terms, result
+
+
+def run_case(group, directory, through):
+    fields, rows = independent_equations(group)
+    n = len(fields) + 1
+    quadrics = integral_basis(rows, 50, 1, prime=101)
+    terms, forms = cubic_forms(quadrics, n, directory, reverse_lex=True)
+    sizes = [forms.shape[1]]
+    print(f'{group}: {n} parameters, {len(quadrics)} quadrics, degree 3: {sizes[0]}', flush=True)
+    for degree in range(4, through+1):
+        if not sizes[-1]:
+            break
+        terms, forms = next_piece(terms, forms, n, directory)
+        sizes.append(forms.shape[1])
+        print(f'Degree {degree}: {sizes[-1]}', flush=True)
+    return sizes
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('support', choices=['0124', '0125', '0345', '1345', '2345'])
+    parser.add_argument('--through', type=int, choices=range(3, 7), default=5)
+    args = parser.parse_args()
+    with TemporaryDirectory() as temp:
+        directory = Path(temp)
+        source = Path(__file__).with_name('nonic_ordinary_rank.cpp')
+        subprocess.run(['c++', '-O3', '-std=c++17', str(source), '-o', directory / 'rank'], check=True)
+        dimensions = run_case(tuple(map(int, args.support)), directory, args.through)
+        expected = {'0125': [872, 34, 0], '0124': [1508, 2161, 0], '2345': [1845, 4290, 0]}
+        if args.support in expected:
+            assert dimensions == expected[args.support][:args.through-2]
