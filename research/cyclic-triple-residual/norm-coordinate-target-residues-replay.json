@@ -1,0 +1,18 @@
+{
+  "python": "3.12.16",
+  "sympy": "1.14.0",
+  "source": "norm_coordinate_target_residues.py",
+  "source_sha256": "5c5b1acd7c32ae67320dc660bad0e1b87ca804c71e6121522a7d708a1bfae8b3",
+  "report": "norm-coordinate-target-residues.json",
+  "report_sha256": "3f7b4b31df0f04fd2b0f7bd242dbd16f3a3eee2e0a15fd9a5e9827a76d1f9291",
+  "protected_target_sha256": "79ca990e5f76fc799a64081cc8b610e51b4a7b1b27843e33f1456ac01c85d41d",
+  "dependencies": {
+    "norm-coordinate-line-boundary.json": "4079fda3a6d29d435947df4e1ce0f42f17eeff985e568dcd83e3976e892e890e",
+    "norm_boundary_residue_poles.py": "46d282e15ecf03bc68346f76f1613b32b1c918709cbd855ccc59c775f9e80b94"
+  },
+  "first_seconds": 1.077,
+  "replay_seconds": 0.937,
+  "independent_replay_identical": true,
+  "checks": "PASS: degree-14 section padding, exact h-leading terms, residue factors, full 18x18 rank, and every target symmetry weight.",
+  "scope": "Full rank only on the local target-character boundary/Jacobian block. The 18 global numerator sections still need a global pole audit before any residue-surjectivity or nonextension conclusion."
+}
