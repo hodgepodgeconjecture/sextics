@@ -34,12 +34,15 @@ def independent_columns():
     return keep, multiples
 
 
-def leading_blocks(ds, syzygies, multiples, point, digits):
+def leading_blocks(ds, syzygies, multiples, point, digits, *, residual=None):
     """Necessary conditions for a nonzero leading homogeneous numerator after quotienting Euler freedom."""
     M, carries, fields = ordinary_columns(linear_combination(ds, point), syzygies, multiples)
     base = {}
     for col in M:
         project_row(residue(col), base)
+    if residual is not None:
+        # Clearing a simple pole can contribute a scalar multiple of the undivided residual.
+        project_row(residue(residual), base)
     blocks = []
     for j, v in enumerate(digits.T):
         d = linear_combination(ds, v)

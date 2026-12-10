@@ -66,7 +66,8 @@ def third_digit(forms, polar, point, w, data):
     return np.column_stack(((v + K @ s) % P, K @ kernel(U) % P))
 
 
-def fraction_field_test(ds, ns, syzygies, multiples, point, w, T, first_pivots, K):
+def fraction_field_test(ds, ns, syzygies, multiples, point, w, T, first_pivots, K,
+                        *, target_divisor=P, expected_nullity=1):
     q = point + P*w
     d, n = linear_combination(ds, q), field_sum(ns, q)
     cols = [cross(d, f) for f in syzygies] + multiples
@@ -74,30 +75,37 @@ def fraction_field_test(ds, ns, syzygies, multiples, point, w, T, first_pivots, 
     keys = sorted(set().union(*cols, residual))
     matrix = algebra.basis_matrix([*cols, residual])
     A, r = matrix[:, :-1], matrix[:, -1]
-    assert not (r % P).any() and not (A @ K % P).any()
+    assert not (r % target_divisor).any() and not (A @ K % P).any()
     first = np.column_stack((A[:, first_pivots], A @ K // P))
     dependency = kernel(first)
-    assert dependency.shape == (378, 1)
-    b = dependency[:, 0]
+    nullity = dependency.shape[1]
+    if expected_nullity is not None:
+        assert nullity == expected_nullity
     base = {}
-    for c in (np.column_stack((first, r//P)) % P).T:
+    for c in (np.column_stack((first, r//target_divisor)) % P).T:
         project_row({keys[i]: int(c[i]) for i in np.flatnonzero(c)}, base)
-    assert len(base) == 378
-    numerator = field_sum(syzygies, (K @ b[len(first_pivots):] % P)[:len(syzygies)])
-    carry = first @ b
-    assert not (carry % P).any()
-    constant = {keys[i]: int(carry[i]//P % P) for i in np.flatnonzero(carry//P % P)}
-    values = []
-    for j, v in enumerate(T.T):
-        c = cross(linear_combination(ds, v), numerator)
-        if j == 0:
-            accumulate(c, constant)
-        values.append(remainder(c, base))
-    # If the two targets can lie in the 378-dimensional ordinary span,
-    # the extra divided column must vanish in this quotient for some third digit.
-    keys = sorted(set().union(*values))
-    result = np.array([[c.get(m, 0) for c in values] for m in keys], dtype=np.int64).reshape(len(keys), len(values))
-    return kernel(result)[0].any()
+    assert len(base) == 379-nullity
+    # With the target already increasing rank by one, the divided columns must
+    # have a nonzero projective dependence in the quotient by that augmented span.
+    for u in rational_points(nullity):
+        b = dependency @ u % P
+        numerator = field_sum(syzygies, (K @ b[len(first_pivots):] % P)[:len(syzygies)])
+        carry = first @ b
+        assert not (carry % P).any()
+        constant = {keys[i]: int(carry[i]//P % P) for i in np.flatnonzero(carry//P % P)}
+        values = []
+        for j, v in enumerate(T.T):
+            c = cross(linear_combination(ds, v), numerator)
+            if j == 0:
+                accumulate(c, constant)
+            values.append(remainder(c, base))
+        # With an empty quotient every third digit satisfies this direction.
+        if not any(values):
+            return True
+        result = algebra.basis_matrix(values)
+        if kernel(result)[0].any():
+            return True
+    return False
 
 
 def verify():
