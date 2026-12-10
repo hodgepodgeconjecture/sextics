@@ -27,7 +27,7 @@ def check_zero_chart(W):
     spaces = geometric_cover(leading, 30, nonzero=range(4))
     assert spaces and all(np.array_equal(np.flatnonzero(B[:4].any(axis=1)), [3])
                           for B, _ in spaces)
-    divided_quartic(model, degrees, zero_t=True)
+    return divided_quartic(model, degrees, zero_t=True)
 
 
 def check_small_orders(model, degrees):

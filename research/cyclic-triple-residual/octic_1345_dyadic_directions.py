@@ -77,7 +77,7 @@ def digits(forms, degrees, a, b, count):
     return np.asarray(rows)
 
 
-def leading_multiples(model, degrees, a, b, degree, precision):
+def multiple_pivot_layers(model, degrees, a, b, degree, precision):
     n = 31
     pairs = list(combinations_with_replacement(range(n), 2))
     indices = {m: i for i, m in enumerate(combinations_with_replacement(range(n), degree))}
@@ -111,7 +111,12 @@ def leading_multiples(model, degrees, a, b, degree, precision):
         work, pending = pending, []
         for row in work:
             insert(row)
-    return [row[0] for row in pivots.values()], indices
+    return pivots.values(), indices
+
+
+def leading_multiples(model, degrees, a, b, degree, precision):
+    pivots, indices = multiple_pivot_layers(model, degrees, a, b, degree, precision)
+    return [row[0] for row in pivots], indices
 
 
 def deep_branches(model, degrees):
