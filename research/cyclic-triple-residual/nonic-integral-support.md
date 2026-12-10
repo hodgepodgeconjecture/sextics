@@ -27,6 +27,8 @@ Project the coefficients of \(fg\) to the quotient by the 27 homogeneous denomin
 
 To include factors permuted by symmetry, let the effective diagonal group \(G=\mu_3\times\mu_2\) act on the irreducible factors of a hypothetical reducible \(d\). Multiplicities are constant on orbits. The product of distinct factors in an orbit is an eigenpolynomial. If any such product is proper, it and its complement produce one of the excluded charts. The remaining possibility is one orbit of distinct factors, each with multiplicity one. Its cardinality divides both 6 and 9, so in the reducible case it consists of three cubics. A generator \(\sigma\) of \(\mu_3\) cycles them. Their product is a scalar multiple of \(f\,\sigma(f)\,\sigma^2(f)\), which is invariant under \(\sigma\). The pinned denominator has cubic weight one, ruling out this last possibility.
 
+The [exceptional-surface calculation](nonic-exceptional-forms.md) lifts integrality to the protected sextic and finds two holomorphic forms in the target character.
+
 ## Replay
 
 Run from the repository root with NumPy and SymPy and the original project dependencies.
