@@ -92,7 +92,7 @@ In $G$ the coefficient of each minimum-weight monomial is its leading coefficien
 
 On a binary linear space $p=Bv$ eliminate the columns of the terms $v_i y_j$ and of $s v_i v_j$. Treating those products independently gives necessary quadrics on $v$. The geometric cover can then split or reduce the space and repeat. At $E=2$ only the center vector $e_3$ remains, with every normal zero. This contradicts $h=1/2$. At $E=3$ the only possible space is spanned by $e_3,e_{22}$. Its coefficient on $e_{22}$ must be nonzero. In the original $W$ chart, scale the three other centers and normal 22 by $\pi$, the other normals by $\pi^2$, and keep the unit coordinate 3. The leading quadrics give no space where both 3 and 22 can be nonzero. This closes index three for arbitrary residue extension as well.
 
-The [ramification replay](octic_1345_small_ramification.py) rebuilds the divided quartic, allows the unknown uniformizer unit, and checks both cases. At index four the first normal orders still to test are $1/4$ and $1/2$.
+The [ramification replay](octic_1345_small_ramification.py) rebuilds the divided quartic, allows the unknown uniformizer unit, and checks both cases. The subsequent [index-four proof](octic-1345-index-four.md) closes both orders and extends the exclusion through index four to $t=0$.
 
 ```sh
 OPENBLAS_NUM_THREADS=1 python -u research/cyclic-triple-residual/octic_1345_small_ramification.py

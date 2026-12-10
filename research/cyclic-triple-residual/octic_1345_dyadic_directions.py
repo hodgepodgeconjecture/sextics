@@ -3,19 +3,23 @@ from itertools import combinations_with_replacement
 
 import numpy as np
 
-from octic_component_support import independent_rows, integral_basis
+from octic_component_support import independent_equations, independent_rows, integral_basis
 from octic_dyadic_model import binary_echelon, geometric_cover, row_basis, substitute
 from octic_shared_cubic import verify as verify_shared
 from octic_source_lift import algebra
 
 
-def chart():
-    fields, _, extra = verify_shared()
-    rows = independent_rows(fields, 103)
+def chart(*, nonzero_t=True):
+    if nonzero_t:
+        fields, _, extra = verify_shared()
+        rows = independent_rows(fields, 103)
+    else:
+        fields, rows = independent_equations((1, 3, 4, 5))
     n = len(fields)+1
     pairs = list(combinations_with_replacement(range(n), 2))
-    polynomial = dict(extra)
-    rows.append([polynomial.get(m, 0) for m in pairs])
+    if nonzero_t:
+        polynomial = dict(extra)
+        rows.append([polynomial.get(m, 0) for m in pairs])
     center = np.zeros((n, 4), dtype=np.int64)
     quadratics = [m for m in algebra.monomials(2) if algebra.weight(m) == (0, 0, 0)]
     for j, m in enumerate(quadratics):
