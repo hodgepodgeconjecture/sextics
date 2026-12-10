@@ -1,0 +1,11 @@
+{
+  "source_sha256": "9c10207fd64095fb5adcc778e3823dd865ba3088957536cc3215be15f2f42318",
+  "report_sha256": "64b6b4786c061d8e3bebc34a1ddfb8f5d9d9c947235cc4271e56bf1dc032cf20",
+  "protected_target_sha256": "79ca990e5f76fc799a64081cc8b610e51b4a7b1b27843e33f1456ac01c85d41d",
+  "fresh_process_seconds": 1.73,
+  "stdout_matches_committed_report": true,
+  "stderr_empty": true,
+  "arithmetic": "SymPy exact rational polynomial identities; no floating point",
+  "result": "PASS",
+  "scope": "Fresh-process replay of the same exact assertions; not an independent mathematical proof, Lean compilation, or target-verifier run."
+}
