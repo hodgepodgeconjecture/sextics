@@ -4,7 +4,7 @@ For the pinned cyclic-triple-residual sextic and source $A=X_0^3Y_0^3$, consider
 $$
 [\bar a:\bar b:\bar c]=[0:0:1],\quad[1:0:0].
 $$
-The two points live in the residue field. Existence of a characteristic-zero lift at either point remains open. The result includes $t=0$ and permits every ramification degree. [Previous two-line bound](unrestricted-septic-and-octic-section.md)
+The two points live in the residue field. A subsequent [higher-order calculation](octic-endpoint-fibers.md) excludes the exact characteristic-zero centers and specified neighborhoods. Existence elsewhere in either residue class remains open. The result includes $t=0$ and permits every ramification degree. [Previous two-line bound](unrestricted-septic-and-octic-section.md)
 
 ## From two lines to two points
 
