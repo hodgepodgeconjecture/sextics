@@ -10,11 +10,10 @@ from nonic_local_series import filtered_relations
 from nonic_three_factor_lifts import kernel, matmul
 
 
-def cylinder_rows(generators, point, parameter, curve, exponent, cutoff):
+def cylinder_rows(generators, point, parameter, curve, exponent, cutoff, bits=6):
     # x=P(t)+t^k*y, with the anchor fixed and the parameter coordinate equal to t.
     # The other auxiliary variable is w=2/t^exponent.
-    bits = 6
-    assert cutoff < bits*exponent
+    assert 1 <= bits <= 8 and cutoff < bits*exponent
     anchor = np.flatnonzero(point)[0]
     free = [i for i in range(len(point)) if i not in (anchor, parameter)]
     terms = [m for d in range(5) for m in monomials(len(free), d)]
@@ -50,7 +49,7 @@ def cylinder_rows(generators, point, parameter, curve, exponent, cutoff):
             offsets.append(len(columns))
         change = csr_matrix((np.array(values, dtype=np.uint8), columns, offsets),
                             shape=(len(images), len(keys)))
-        for row in (coefficients @ change) % (1 << bits):
+        for row in (coefficients @ change) & ((1 << bits)-1):
             packed = [0]*(cutoff+1)
             for i in np.flatnonzero(row):
                 h, m = keys[i]
@@ -96,9 +95,9 @@ def initial_rows(rows, exponent, cutoff, stride):
     return list(pivots.values())
 
 
-def centered_jets(generators, point, parameter, curve, exponent, degree):
-    cutoff = 6*exponent-1
-    rows, terms = cylinder_rows(generators, point, parameter, curve, exponent, cutoff)
+def centered_jets(generators, point, parameter, curve, exponent, degree, bits=6):
+    cutoff = bits*exponent-1
+    rows, terms = cylinder_rows(generators, point, parameter, curve, exponent, cutoff, bits)
     pivots = initial_rows(rows, exponent, cutoff, len(terms))
     assert len(pivots) == len(rows)
     equations = []
