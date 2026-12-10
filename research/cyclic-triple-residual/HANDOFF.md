@@ -49,6 +49,10 @@ python -u "$d/octic_shared_quartic.py" --output shared-quartic.json
 
 The case with $Y_1$ tangent is excluded (dimensions 1,548, 924, 4, 0). Thus at least one of $x_{17},x_{21},x_{23},x_{24}$ is nonzero. Use these affine charts to search for actual denominators, with the shared-numerator constraints above. If continuing component elimination, the open three-transverse choices are `145` and `345` (both cubic quotient dimensions 1,818) and `134` (2,668). For example, run `octic_support_grevlex.py 1345 --allow-transverse 145 --through 6`. A field transverse on all four coordinates is also possible.
 
+**Current constructive calculation.** Use the [finite difference projection and dyadic chart replay](octic-1345-difference-projection.md). For $d=L_0-L_1$ and $e=L_0-L_2$, each projective direction $[d:e]$ leaves a finite denominator fiber of length at most 1,088. The three tangential quadratics must be pairwise distinct. The family $d=aY_0^2$, $e=bX_1^2$ is empty. Eight full shared-numerator fits returned no candidate. On the nonzero-$t$ chart every dyadic lift has first normal order $0<h<1$. Both anchor coefficients and $e$ vanish at order $1+h$. For $h>1/2$ the center is $X_1^2$. Cubics force the leading projective direction onto the line $[d:e]=[bY_0Y_1+cX_1^2:0]$.
+
+**Next calculation.** Start with the $X_1^2$ center on the chart $z=\sqrt{2}u$. Determine the possible next coefficients of $e$ and the two anchors above the normal plane spanned by coordinates 19 and 22. In particular, $e$ must become nonzero. Use any surviving projected direction to recover a finite fiber and solve the original linear system for one numerator. The cases $h\le1/2$ and $t=0$ remain open. The commands, coordinate order, and exact hypotheses are in the linked proof note.
+
 A zero graded piece excludes a whole family. If the quotient persists, test for finiteness and recover any geometric point before testing the original identities with one common numerator.
 
 ## What is established
