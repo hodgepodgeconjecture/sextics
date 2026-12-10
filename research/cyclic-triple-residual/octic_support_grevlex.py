@@ -11,6 +11,7 @@ import numpy as np
 from octic_component_support import independent_equations, independent_rows, monomial_fields
 from octic_cover_slices import cubic_forms, normal_forms
 from octic_dyadic_model import integral_basis
+from small_denominator_bound import echelon
 
 
 def product_mod_101(left, right):
@@ -22,6 +23,62 @@ def product_mod_101(left, right):
         # Each dot product, including the carried residue, is below 2**24.
         result %= 101
     return result.astype(np.uint8)
+
+
+def spans_columns(matrix):
+    """Test full column rank at 101 by eliminating 96 pivot columns at a time."""
+    rows, width = matrix.shape
+    if rows < width:
+        return False
+    for start in range(0, width, 96):
+        end = min(start+96, width)
+        size = end-start
+        scan = min(rows-start, 2*size)
+        while True:
+            _, pivots = echelon(matrix[start:start+scan, start:end].T, prime=101)
+            if len(pivots) == size:
+                break
+            if scan == rows-start:
+                return False
+            scan = min(2*scan, rows-start)
+        for i, pivot in enumerate(pivots):
+            if i != pivot:
+                a, b = start+i, start+pivot
+                matrix[[a, b], start:] = matrix[[b, a], start:]
+        if end == width:
+            break
+        identity = np.eye(size, dtype=np.int64)
+        panel = np.column_stack((matrix[start:end, start:end], identity))
+        inverse, _ = echelon(panel, reduced=True, prime=101)
+        assert np.array_equal(inverse[:, :size], identity)
+        top = product_mod_101(inverse[:, size:], matrix[start:end, end:]).astype(np.float32)
+        for first in range(end, rows, 256):
+            batch = slice(first, min(first+256, rows))
+            update = matrix[batch, start:end].astype(np.float32) @ top
+            # Offset by a multiple of 101. Every entry is an exact nonnegative
+            # integer below 2**21, so rounding the quotient cannot cross a
+            # multiple of 101. Division is exact at the multiples themselves.
+            update *= -1
+            update += 101*100*size
+            update += matrix[batch, end:]
+            update -= 101*np.floor(update/101)
+            matrix[batch, end:] = update.astype(np.uint8)
+    return True
+
+
+def sample_spans(relations, width, count, directory):
+    # For large dense samples avoid encoding each nonzero byte as a sparse
+    # 32-bit index. Keep the established file-based route for larger buffers.
+    if width < 10000 or width*count > 500_000_000:
+        return not normal_forms(relations, width, directory, max_width=32768).shape[1]
+    matrix = np.zeros((count, width), dtype=np.uint8)
+    used = 0
+    for columns, values in relations:
+        matrix[used, columns] = values
+        used += 1
+    matrix = matrix[:used]
+    np.random.default_rng(101).shuffle(matrix, axis=0)
+    return spans_columns(matrix)
 
 
 def next_piece(monomials, forms, n, directory):
@@ -114,7 +171,7 @@ def next_piece(monomials, forms, n, directory):
         for pick in chosen:
             key, i = choices[pick]
             sample[key].append(comparisons[key][i])
-        if not normal_forms(relations(sample), width, directory, max_width=32768).shape[1]:
+        if sample_spans(relations(sample), width, count, directory):
             return terms, np.zeros((len(terms), 0), dtype=np.uint8)
 
     change = normal_forms(relations(comparisons), width, directory, max_width=32768)
@@ -169,10 +226,12 @@ if __name__ == '__main__':
         source = Path(__file__).with_name('nonic_ordinary_rank.cpp')
         subprocess.run(['c++', '-O3', '-std=c++17', str(source), '-o', directory / 'rank'], check=True)
         dimensions = run_case(tuple(map(int, args.support)), directory, args.through, transverse)
-        expected = {'0125': [872, 34, 0], '0124': [1508, 2161, 0], '2345': [1845, 4290, 0]}
+        expected = {'0125': [872, 34, 0], '0124': [1508, 2161, 0], '2345': [1845, 4290, 0],
+                    '0345': [2212, 6814, 0]}
         if transverse is not None:
-            pairs = {'13': [925, 410, 4, 0], '14': [1225, 653, 0], '15': [652, 241, 0],
-                     '34': [1225, 653, 14, 0], '35': [414, 209, 4, 0], '45': [575, 163, 0]}
-            expected = {'1345': pairs[args.allow_transverse]} if args.allow_transverse in pairs else {}
+            tested = {'13': [925, 410, 4, 0], '14': [1225, 653, 0], '15': [652, 241, 0],
+                     '34': [1225, 653, 14, 0], '35': [414, 209, 4, 0], '45': [575, 163, 0],
+                      '135': [1548, 924, 4, 0]}
+            expected = {'1345': tested[args.allow_transverse]} if args.allow_transverse in tested else {}
         if args.support in expected:
             assert dimensions == expected[args.support][:args.through-2]
