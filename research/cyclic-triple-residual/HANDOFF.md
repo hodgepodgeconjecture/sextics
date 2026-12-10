@@ -1,6 +1,6 @@
 # Resume the cyclic triple residual research
 
-**Status:** open. The goal is a certificate for the [fixed instance](../../data/cyclic-triple-residual/instance.rec), with source $A=X_0^3Y_0^3$ and $q=1$. A solution must meet the [formal contract](../../formal/README.md). The current search concerns fully diagonal-invariant homogeneous denominators of degree eight. Other degree-eight denominators and higher degrees remain possible.
+**Status:** open. The goal is a certificate for the [fixed instance](../../data/cyclic-triple-residual/instance.rec), with source $A=X_0^3Y_0^3$ and $q=1$. A solution must meet the [formal contract](../../formal/README.md). The active search concerns homogeneous degree-eight denominators. The strongest component results are in the fully diagonal-invariant class. Other symmetry classes, mixtures of characters, and higher degrees are tracked below.
 
 ## Starting a fresh chat
 
@@ -47,6 +47,8 @@ OPENBLAS_NUM_THREADS=1 python -u research/cyclic-triple-residual/octic_support_g
 A zero graded piece excludes a whole family. If the quotient persists, test for finiteness and recover any geometric point before testing the original identities with one common numerator.
 
 ## What is established
+
+- For any degree-eight denominator that transforms by one character under all three diagonal symmetries, the correction field needs at least four nonzero components. All 100 triples in the five nontrivial characters fixed by the cyclic rotation have empty complex denominator locus. [Character-by-character proof and replay](octic-character-triples.md)
 
 - If $X_2\mapsto\zeta_3X_2$ scales a denominator by $\zeta_3^r$ for $r=1,2$, a certificate would descend to an invariant denominator under this rotation in degree $d-r$. Thus both nontrivial cyclic classes are excluded in degree eight, including mixtures of the other symmetry characters within each class. [Cyclic descent proof](octic-cyclic-descent.md)
 
