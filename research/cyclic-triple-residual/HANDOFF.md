@@ -51,9 +51,19 @@ The case with $Y_1$ tangent is excluded (dimensions 1,548, 924, 4, 0). Thus at l
 
 **Current constructive calculation.** Use the [finite difference projection and dyadic chart replay](octic-1345-difference-projection.md). For $d=L_0-L_1$ and $e=L_0-L_2$, each projective direction $[d:e]$ leaves a finite denominator fiber of length at most 1,088. The three tangential quadratics must be pairwise distinct. The family $d=aY_0^2$, $e=bX_1^2$ is empty. Eight full shared-numerator fits returned no candidate. On the nonzero-$t$ chart every dyadic lift has first normal order $0<h\le1/2$. Both anchor coefficients and $e$ vanish at order $1+h$. A divided quartic rules out the entire former $h>1/2$ branch, for all ramification indices. Its replay checks all 46,376 coefficients.
 
-**Current ramification bound.** The [index-five proof and replay](octic-1345-index-five.md) exclude every dyadic denominator of absolute ramification index at most five on support 1345. The 63 original quadrics suffice for arbitrary residue degree and arbitrary $t$, including $t=0$. At index five the orders $1/5,2/5,3/5,4/5$ close in 3, 2, 2, and 1 charts respectively. Run `OPENBLAS_NUM_THREADS=1 python -u research/cyclic-triple-residual/octic_1345_index_four.py --through 5` to reproduce the bound.
+**Current ramification bound.** The [index-six proof and index-independent restrictions](octic-1345-index-six.md) exclude every dyadic denominator of absolute ramification index at most six on support 1345, for arbitrary residue degree and $t$. All five orders at six close in 20 charts (59 with contained supports retained). The two chart tests at $a=1$ and $a=E-1$ also transfer to all $E\ge6$. Here $a=Eh$ and $h$ is the first normal valuation with $v(2)=1$.
 
-**Next calculation.** Index six is the first open case. Start with $h=1/6,1/3,1/2$ on the nonzero-$t$ chart. The unrestricted 63-quadric model also requires $2/3$ and $5/6$. In the rescaling test use absolute index six, even for orders already seen with another index, and retain the unknown unit $2/\pi^6$. Every surviving residue needs a characteristic-zero lift and an exact common numerator.
+**Current all-index calculation.** A new divided quartic on the specialized 66 equations closes $h>1/2$ at $t=0$, completing the upper bound $h\le1/2$ for every $t$. For $0<h<1/2$, normalization at the half-weight chart puts every candidate at the single pure-normal point $[e_{22}]$ in the 31-coordinate $W$ basis. The specialized quartic also eliminates this point at $t=0$, forcing $h=1/2$ and even $E\ge8$ on that chart. A surviving interior point at $t\ne0$ reduces to $[X_1^2:0]$ in the finite difference projection. The center can be nonzero on the separate boundary $h=1/2$. Run from the repository root
+
+```sh
+export OPENBLAS_NUM_THREADS=1
+p=research/cyclic-triple-residual
+python -u "$p/octic_1345_index_four.py" --through 6
+python -u "$p/octic_1345_index_independent.py"
+python -u "$p/octic_1345_divided_quartic.py"
+```
+
+**Next calculation.** For the interior interval, work on the nonzero-$t$ half-weight chart at $[e_{22}]$. Set that normal coordinate to one and translate the other coordinates to this residue. All 29,728 leading quartics from the 64 quadratic equations vanish at this point. Add the independent 1,290-term shared-numerator quartic **before** taking integral row combinations. Test whether a divided relation is a unit there, or recover and verify a characteristic-zero lift. Keep the boundary $h=1/2$ as a separate case. At index seven only $h=2/7,3/7$ are left, both on that one nonzero-$t$ chart.
 
 A zero graded piece excludes a whole family. If the quotient persists, test for finiteness and recover any geometric point before testing the original identities with one common numerator.
 
