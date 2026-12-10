@@ -10,6 +10,8 @@ Write $v=N/D$ and $L(v)=-v(F)+F\operatorname{div}v$. The contract is $A+L(v)\in(
 
 For $q=1$ the identity $L(Fw)=F^2\operatorname{div}w$ shows that changing the rational field by a multiple of $F$ preserves the contract. In particular we can change $D$ modulo $F$, keeping $N$ fixed, or change any numerator modulo $F$. The allowed denominators are units in this localization. As $F$ is irreducible, a denominator congruent to $D$ modulo $F$ is still coprime to $F$.
 
+The same argument applies if only the class of $D$ modulo $F$ has character $r$. Project $D$ to its $r$-part first. This gives a homogeneous representative congruent to $D$ modulo $F$, to which the averaging argument applies.
+
 For $r=1$, both $D$ and all six numerators have a factor $x$. Divide it out. For $r=2$, put $F_0=F|_{x=0}$. This polynomial is irreducible over the complex numbers. Indeed $7F_0$ reduces at five to a smooth Fermat sextic in five variables. Properness of the projective singular locus gives smoothness in characteristic zero. A reducible projective hypersurface in this dimension would have intersecting components, hence a singular point.
 
 Write $D=x^mE$ with $x\nmid E$. We may arrange that $F_0\nmid E|_{x=0}$. If $E|_{x=0}=F_0 S$, subtract $x^m F S$ from $D$, taking $S$ independent of $x$. The result has the same degree and cyclic character, represents the same nonzero class modulo $F$, and has strictly higher order in $x$. The order cannot exceed $d$, so the procedure stops. Continue to write $D=x^m E$ for this representative. Here $m\equiv2\pmod3$.

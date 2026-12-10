@@ -44,6 +44,8 @@ The [graded quotient proof](octic-graded-support.md) excludes supports `0124` an
 OPENBLAS_NUM_THREADS=1 python -u research/cyclic-triple-residual/octic_support_grevlex.py 0345
 ```
 
+On `1345`, all six possible pairs of transverse coordinates have been excluded. Any field uses at least three transverse components. The [shared-numerator replay](octic-1345-shared-numerator.md) exports an integral cubic and an extra quadric for $t\ne0$. Analyze the 66 quadrics on $t=0$ separately from the strengthened 64-quadric chart on $t\ne0$. The earlier 63 quadrics alone leave at least 41,447 dimensions in degree five, even in characteristic zero.
+
 A zero graded piece excludes a whole family. If the quotient persists, test for finiteness and recover any geometric point before testing the original identities with one common numerator.
 
 ## What is established

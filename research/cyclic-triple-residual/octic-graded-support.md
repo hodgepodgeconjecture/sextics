@@ -25,3 +25,14 @@ python -u research/cyclic-triple-residual/octic_support_grevlex.py 2345
 ```
 
 The 0125 control reproduces the dimensions 872, 34 and 0 from the earlier calculation in the original monomial order.
+
+
+## Size of the remaining 1345 calculation
+
+Support 1345 has 63 independent quadrics in 31 variables. Their cubic quotient at 101 has dimension 3,503, exactly $\binom{33}{3}-31\cdot63$. Hence all the products of a variable and a quadric are linearly independent. This rank also holds over the rationals.
+
+For these selected quadrics the quartic quotient has dimension at least 17,081. The $\binom{63}{2}$ commutation relations $q_j e_i-q_i e_j$ among their quadratic multiples are independent because the quadrics themselves are independent. Their variable multiples give $31\binom{63}{2}$ independent relations in degree five: in each component the coefficients are combinations of the independent cubic products. It follows that the degree-five quotient has dimension at least
+$$
+\binom{35}{5}-63\binom{33}{3}+31\binom{63}{2}=41{,}447 .
+$$
+Thus even perfect elimination on these particular quadrics cannot prove emptiness in degree five. A general test has to add consequences of the shared numerator or reach at least degree six. To reproduce the input ranks alone, run the graded replay with `1345 --through 3`.
