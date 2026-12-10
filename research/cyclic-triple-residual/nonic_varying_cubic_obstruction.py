@@ -25,13 +25,22 @@ def denominator_quadrics():
     # Coordinates first move the denominator, then change its numerator while holding it fixed.
     embedding = sp.Matrix.hstack(kernel[:, list(pivots)], kernel*sp.Matrix.hstack(*projection.nullspace()))
     assert (n, embedding.cols) == (18, 218)
-    coordinates = [{} for _ in range(kernel.rows)]
+    equations = chart_equations(embedding)
+    assert len(equations) == 1737
+    return eliminate_mixed(equations, n, (3600, 1696, 37)), n
+
+
+def chart_equations(embedding):
+    coordinates = [{} for _ in range(embedding.rows)]
     for j in range(embedding.cols):
         for i, value in integer_vector(embedding.col(j)).items():
             coordinates[i][j] = value
     third, fourth, _, _, _ = coefficient_system((0,)*5)
     equations = substitute(third+fourth, coordinates)
-    assert len(equations) == 1737
+    return equations
+
+
+def eliminate_mixed(equations, n, expected):
     columns = defaultdict(dict)
     for i, row in enumerate(equations):
         for key, value in row.items():
@@ -44,16 +53,16 @@ def denominator_quadrics():
             nuisance.append({i: v//content for i, v in column.items()})
     pairs = list(combinations_with_replacement(range(n), 2))
     rows, rank = residual_rows([*nuisance, *(columns.get(k, {}) for k in pairs)], len(nuisance))
-    assert (len(nuisance), rank, len(rows)) == (3600, 1696, 37)
+    assert (len(nuisance), rank, len(rows)) == expected
     # Every row is an integer polynomial consequence obtained over Q before reduction.
     forms = np.array([[v % 101 for v in row] for row in rows], dtype=np.int64)
     forms, pivots = algebra.echelon(forms, True)
-    assert len(pivots) == 37
-    print('Exact nuisance rank 1696; 37 rational denominator quadrics survive independently at 101.', flush=True)
-    return forms[:len(pivots)], n
+    assert len(pivots) == len(rows)
+    print(f'Exact nuisance rank {rank}; {len(pivots)} independent rational quadrics at 101.', flush=True)
+    return forms[:len(pivots)]
 
 
-def quintic_test(quadrics, n, path, binary):
+def quartic_dual(quadrics, n, path, binary):
     pairs = list(combinations_with_replacement(range(n), 2))
     terms = list(combinations_with_replacement(range(n), 4))
     index = {m: i for i, m in enumerate(terms)}
@@ -67,8 +76,16 @@ def quintic_test(quadrics, n, path, binary):
     write_rows(data, len(terms), multiples())
     rank = int(subprocess.check_output([binary, data, dual], text=True))
     count = len(terms)-rank
-    assert (len(terms), count) == (5985, 324)
     space = np.fromfile(dual, dtype=np.uint8).reshape(count, len(terms)).T.astype(np.int64)
+    return terms, space
+
+
+def quintic_test(quadrics, n, path, binary):
+    terms, space = quartic_dual(quadrics, n, path, binary)
+    index = {m: i for i, m in enumerate(terms)}
+    count = space.shape[1]
+    assert (len(terms), count) == (5985, 324)
+    data = path/'rows'
     # Each restriction of a degree-five annihilator along one coordinate is in
     # the known quartic dual. All splittings of the same monomial must agree.
     def compatibility():
