@@ -22,7 +22,13 @@ For an existing checkout on the research branch, fetch and inspect `git status -
 
 **The certificate remains open. Park support `1345` and construct on the larger invariant octic supports.** The [common-numerator boundary replay](octic-1345-boundary-numerator.md) cuts its entire projective three-space of possible residues to $c_3=0$ and forces a pole in the reduced numerator coefficients. An explicit nonzero pole direction survives the test at **every** point of the remaining plane. Both scalar charts and every ramification index are covered.
 
-The [larger-support calculation and replay](octic-transverse-construction.md) rules out matching each triple to a common tangential quadratic with only one exceptional coordinate, even with all transverse terms free. Twenty full-system fits yielded no candidate. Resume on `12345` at $t=0$ with separate tangential corrections on $X_2$ and $Y_0$, as specified in the proof. The `01345` chart already spans the full invariant family modulo Euler. The proper five-component chart `12345` is a useful smaller search space.
+The [larger-support calculation and replay](octic-transverse-construction.md) rules out matching each triple to a common tangential quadratic with only one exceptional coordinate, even with all transverse terms free. Twenty full-system fits yielded no candidate. The [two-exception follow-up](octic-five-component-section.md) excludes the proposed $X_2,Y_0$ construction on `12345` for every $t$. A separate calculation on the global 62 quadrics gives a finite projection of the full invariant octic locus of necessary equations, with every fiber of length at most 8,184. The `01345` chart already spans the full invariant family modulo Euler. The proper five-component chart `12345` is a useful smaller search space.
+
+**Next calculation.** Use the whole five-component support `12345` on the finite section. Set $q_1=q_3=0$ and $q_2=1+q_5$ in the standard Euler gauge. The [exact input generator](octic_five_component_section.py) exports 63 affine quadrics and one shared-numerator cubic in 33 variables, with coordinate labels and the inverse substitutions. The cubic adds an independent condition in homogeneous degree three. Obtain an exact eliminant with recoverable roots, or certify that this section is empty. Each recovered denominator needs a shared numerator. An empty section would rule out curve components of its necessary five-component locus; isolated candidates away from the section would remain open. From the repo root run
+
+```sh
+OPENBLAS_NUM_THREADS=1 python research/cyclic-triple-residual/octic_five_component_section.py --output five-component-section.json
+```
 
 ## Earlier support checkpoints
 
