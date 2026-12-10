@@ -1,4 +1,5 @@
-"""Bounded real and complex search using the full shared-numerator equations on support 1345."""
+"""Bounded real and complex search using the full shared-numerator equations on specified invariant octic supports."""
+import argparse
 from functools import cache
 from itertools import combinations_with_replacement
 
@@ -26,8 +27,13 @@ def remainder(monomial):
     return out
 
 
-def system():
-    fields = [f for f in monomial_fields(3, (0, 0, 0)) if f[0] in (1, 3, 4, 5)]
+def supported_fields(support):
+    return [f for f in monomial_fields(3, (0, 0, 0), remove_euler=len(support) == 6)
+            if f[0] in support]
+
+
+def system(support=(1, 3, 4, 5)):
+    fields = supported_fields(support)
     denominator, numerator, _ = load_lift()
     ds, ns, _, _ = ordinary_blocks(fields, denominator, numerator)
     syzygies, multiples = independent_columns()
@@ -40,7 +46,9 @@ def system():
     monomials = sorted({e for col in products+quadratic for m in col for e in remainder(m)})
     index = {m: i for i, m in enumerate(monomials)}
     size = len(index)
-    assert (size, n, k) == (1234, 31, 129)
+    assert k == 129
+    if support == (1, 3, 4, 5):
+        assert (size, n) == (1234, 31)
 
     def matrix(columns, scales):
         rows, cols, values = [], [], []
@@ -69,23 +77,35 @@ def system():
     return linear, bilinear, symmetric
 
 
-def search():
-    linear, bilinear, symmetric = system()
+def search(support=(1, 3, 4, 5), *, zero_t=False):
+    large = support != (1, 3, 4, 5)
+    linear, bilinear, symmetric = system(support)
     n, k = linear.shape[1], bilinear.shape[1]
     rng = np.random.default_rng(134523)
-    for trial in range(8):
-        anchor = 23 if trial % 2 == 0 else 0
-        free = np.delete(np.arange(n), anchor)
+    trials = 4 if large else 8
+    if large:
+        print('Support', support, 'rows', linear.shape[0] // k, 'parameters', n, flush=True)
+    for trial in range(trials):
+        anchor = 0 if large or trial % 2 else 23
+        if zero_t:
+            anchor = 1 + supported_fields(support).index((4, (0, 0, 0, 3, 0, 0)))
+        free = np.delete(np.arange(n), [0, anchor] if zero_t else anchor)
+        free_count = len(free)
         x0 = rng.normal(0, .15, n)
         x0[0], x0[23] = (-1)**(trial//2), 1
-        if trial >= 4:
+        if trial >= trials // 2:
             x0 = x0 + 1j*rng.normal(0, .15, n)
             x0[anchor] = 1
 
+        if zero_t:
+            x0[0], x0[anchor] = 0, 1
+        elif large:
+            x0[0] = 1
+
         def evaluate(w, derivative=False):
             x = x0.copy()
-            x[free] = w[:n-1]
-            v = w[n-1:]
+            x[free] = w[:free_count]
+            v = w[free_count:]
             M = (linear @ x).reshape(-1, k)
             A = (symmetric @ x).reshape(-1, n)
             if derivative:
@@ -119,11 +139,16 @@ def search():
                            derivative(start) @ delta, rtol=1e-6, atol=1e-10)
         fit = least_squares(residual, start, jac=derivative, method='lm', max_nfev=100,
                             ftol=1e-12, xtol=1e-12, gtol=1e-12)
-        endpoint = unpack(fit.x) if trial >= 4 else fit.x
-        x0[free] = endpoint[:n-1]
+        endpoint = unpack(fit.x) if trial >= trials // 2 else fit.x
+        x0[free] = endpoint[:free_count]
         print(f'Start {trial}, anchor {anchor}, evaluations {fit.nfev}, '
               f'15000*t={x0[0]}, x23={x0[23]}, residual={np.linalg.norm(fit.fun):.9g}', flush=True)
 
 
 if __name__ == '__main__':
-    search()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--support', choices=('1345', '01345', '12345', '012345'), default='1345')
+    parser.add_argument('--zero-t', action='store_true',
+                        help='Fix t=0 and the coefficient of Y0^3 in the Y1 component to one.')
+    args = parser.parse_args()
+    search(tuple(map(int, args.support)), zero_t=args.zero_t)
