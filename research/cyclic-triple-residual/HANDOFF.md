@@ -26,13 +26,16 @@ The [larger-support calculation and replay](octic-transverse-construction.md) ru
 
 **The [five-component endpoint replay](octic-five-component-endpoints.md) excludes the entire residue $[0:0:1]$ on the finite section for every ramification index.** Any certificate there reduces to $[1:0:0]$. In the center $(1,b,c)$ write $m=\min(v(b),v(c))$ and let $h$ be the least normal order. Then $0<m<h<1/2$, the leading normal is proportional to $e_{11}+e_{30}$, and the reduced numerator has a pole. When $v(c)=m$ its leading direction is unique. When $v(c)>m$ the leading pole space has dimension three.
 
-**Next calculation.** Start with the unique pole on $v(c)=m$, supported at reduced numerator columns $97,110,115,124$. The replay computes its first binary normal correction. Use that corrected pole in the mixed equations at order $m+h$, with both moving center digits and all intervening normal and numerator corrections free. An exact denominator must satisfy both original ordinary identities. The other pole chart and isolated denominators away from the finite section remain open. From the repo root run
+**The [mixed-order proof and replay](octic-five-component-mixed.md) exclude the entire $v(c)=m$ branch.** Every candidate on the finite section now has $v(b)=m<v(c)$, and $0<m<h<1/2$. For the normalized normal $U=z/y$ with $y=z_{11}$, put $n=e_{11}+e_{30}$. Every candidate must leave the line $n$ at relative order $r$ with $0<2r<m$. Its next leading direction is in $\langle e_0,e_{23}\rangle$ in the original normal numbering. When $v(c)\le h$ the pole is still unique. For $v(c)>h$ the three-dimensional pole space remains open. A constant-pole construction at $c=0$ satisfies the binary equations to first normal order over the entire $b$-line, and its fixed first jet is obstructed at second order.
+
+**Next calculation.** Start on $m<v(c)\le h$, where the pole is unique. Test the two remaining second normal directions and their mixtures in the ordinary equations, keeping higher normal and numerator corrections free. The other chart $v(c)>h$ still has a three-dimensional possible pole space. The generic binary straight-line first jet has already been tested. From the repo root run
 
 ```sh
 export OPENBLAS_NUM_THREADS=1
 d=research/cyclic-triple-residual
 python "$d/octic_five_component_section.py" --output five-component-section.json
 python "$d/octic_five_component_endpoints.py" five-component-section.json
+python "$d/octic_five_component_mixed.py" five-component-section.json
 ```
 
 ## Earlier support checkpoints

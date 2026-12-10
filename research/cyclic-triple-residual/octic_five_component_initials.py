@@ -28,7 +28,7 @@ def coefficient_planes(rows, precision):
              for bit in range(precision)] for row in rows]
 
 
-def weighted_initials(rows, weights, scale):
+def weighted_pivots(rows, weights, scale):
     """Row additions in the unscaled coefficients, with v(2) measured as scale."""
     digits = len(rows[0])
     layers = {}
@@ -58,7 +58,7 @@ def weighted_initials(rows, weights, scale):
         column = initial.bit_length() - 1
         if column not in pivots:
             pivots[column] = row, weight
-            yield initial
+            yield initial, row, weight
             continue
         other, old_weight = pivots[column]
         shift, remainder = divmod(weight - old_weight, scale)
@@ -69,6 +69,11 @@ def weighted_initials(rows, weights, scale):
             row[bit] = left ^ right ^ carry
             carry = (left & right) | ((left ^ right) & carry)
         enqueue(row, index, layer)
+
+
+def weighted_initials(rows, weights, scale):
+    for initial, _, _ in weighted_pivots(rows, weights, scale):
+        yield initial
 
 
 def denominator_rows(section, basis):
