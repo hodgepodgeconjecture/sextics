@@ -1,0 +1,95 @@
+{
+  "prime": 13,
+  "candidate_ideal": [
+    "Y1",
+    "X0**2",
+    "X0*Y2 + X1*Y0",
+    "X1**6 + Y0**6 + Y2**6"
+  ],
+  "exact_containment_I_in_J": "PASS over Q",
+  "candidate_complete_intersection_degrees": [
+    1,
+    2,
+    2,
+    6
+  ],
+  "candidate_length": 24,
+  "candidate_regularity": 7,
+  "graded_checks": [
+    {
+      "degree": 21,
+      "quotient_dimension": 24,
+      "blocks": [
+        {
+          "character": [
+            0,
+            0
+          ],
+          "rows": 2128,
+          "columns": 7015,
+          "rank": 2124,
+          "quotient_dimension": 4,
+          "matrix_sha256": "ba07730a64aee3909d73c0205981337b6e8921a0489fac9527c1fcdacba9644b"
+        },
+        {
+          "character": [
+            0,
+            1
+          ],
+          "rows": 2150,
+          "columns": 7026,
+          "rank": 2146,
+          "quotient_dimension": 4,
+          "matrix_sha256": "186a17f9f7a504b4748c1697c658234cf23e89a55dc3c98b51fba84f3811c96e"
+        },
+        {
+          "character": [
+            1,
+            0
+          ],
+          "rows": 2084,
+          "columns": 6930,
+          "rank": 2080,
+          "quotient_dimension": 4,
+          "matrix_sha256": "f433de64da65b67e1298413aa1daafe0d1fc0759b8ce4dc47ec8f41d42e2d1cf"
+        },
+        {
+          "character": [
+            1,
+            1
+          ],
+          "rows": 2102,
+          "columns": 6945,
+          "rank": 2098,
+          "quotient_dimension": 4,
+          "matrix_sha256": "9e7cc74d0b31c970ac6df58720b76f15dd03645f59648aaffe5da5d8ae4068ec"
+        },
+        {
+          "character": [
+            2,
+            0
+          ],
+          "rows": 2080,
+          "columns": 6924,
+          "rank": 2076,
+          "quotient_dimension": 4,
+          "matrix_sha256": "a614ed85397ea4359e6f70334da48c92c09105befca7db39926ae1e538e93b19"
+        },
+        {
+          "character": [
+            2,
+            1
+          ],
+          "rows": 2106,
+          "columns": 6951,
+          "rank": 2102,
+          "quotient_dimension": 4,
+          "matrix_sha256": "5c2a7bbedac4ad9de265240b262b1b16ae69c45b69c5508ad95c4552d9cc34f4"
+        }
+      ],
+      "seconds": 65.405
+    }
+  ],
+  "equality_after_saturation_certified": true,
+  "scope": "Characteristic-zero equality follows only if the structural rank bound is attained."
+}
