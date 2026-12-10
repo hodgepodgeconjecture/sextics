@@ -32,6 +32,18 @@ For each pair of coordinates, concatenate all monomial columns on both component
 
 Here the coordinate names in the subscripts specify the corresponding $U_i$. Both degree-five tests span all 98,280 quintic monomials in the 24 parameters. The unique pair of dimension ten is $U_{X_2}+U_{Y_2}$. Its full preimage has 25 homogeneous parameters.
 
+## Three further mixed-component images
+
+The full images of dimensions ten and eleven are also excluded. Each test allows all 14 kernel adjustments and the distinguished scalar $t$. Together with the two nine-dimensional images, this excludes five of the 15 coordinate-pair sums over the complex numbers.
+
+| Image | Homogeneous parameters | Calculation over the field of 101 elements |
+| --- | ---: | --- |
+| $U_{X_2}+U_{Y_2}$ | 25 | Two pure cubes vanish in the 968-dimensional cubic quotient. After setting their coordinates to zero, a third vanishes in the 690-dimensional quotient. The last 22 coordinates give dimensions 613, 121, 0 in degrees three through five. |
+| $U_{X_1}+U_{Y_2}$ | 26 | Three pure cubes vanish in the cubic quotient of dimension 1259. The last 23 coordinates give dimensions 853, 512, 0. |
+| $U_{X_1}+U_{X_2}$ | 26 | For $t=0$, three pure cubes vanish in the cubic quotient of dimension 1068. The remaining 22 coordinates give dimensions 615, 72, 0. For $t\ne0$, two linear equations leave 24 coordinates with dimensions 427, 0 in degrees three and four. |
+
+For the last open chart, compute the entire degree-two space of forms $q$ with $tq$ in the cubic relation space. It has dimension 144. Take its subspace of multiples of $t$ and cancel $t$ once more to obtain the two linear equations. Every division takes place on the indicated open chart. A vanishing coordinate cube permits restriction to its hyperplane at geometric points in the special fiber. These steps exhaust the projective special fiber for each pair. A characteristic-zero projective solution of the original integral equations would specialize to a geometric solution at 101 by properness. This argument transfers emptiness of the complete fiber.
+
 ## Additional mixed subspaces
 
 We also checked seven subspaces that allow three specified cover directions at a time with all 14 kernel corrections and arbitrary $t$. Choose the first 21 independent columns in the ordered, Euler-reduced monomial basis and partition them into consecutive triples. In this order the dimensions of the degree-three quotients are 12, 5, 39, 13, 72, 0, 0. The third triple has degree-four dimension 3 and degree-five dimension zero. Every other triple already has degree-four dimension zero.
@@ -59,6 +71,7 @@ From the repository root run
 
 ```sh
 OPENBLAS_NUM_THREADS=1 python research/cyclic-triple-residual/octic_cover_slices.py
+OPENBLAS_NUM_THREADS=1 python research/cyclic-triple-residual/octic_mixed_pairs.py
 ```
 
 The [characteristic-five seed families](octic-fermat-shears.md) give explicit pairs for comparison and test the first-order lift of their shared numerators.

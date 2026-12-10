@@ -63,29 +63,29 @@ def polar_matrices(forms, n):
     return matrices + matrices.transpose(0, 2, 1)
 
 
-def integral_basis(rows, precision, keep):
-    """Use odd pivots over Z_(2); track lost digits each time an even row block is halved."""
-    modulus = 1 << precision
+def integral_basis(rows, precision, keep, prime=2):
+    """Use unit pivots, tracking lost digits when a whole block is divisible by the prime."""
+    modulus = prime**precision
     matrix = np.array(rows, dtype=object) % modulus
     for i in range(len(matrix)):
         block = matrix[i:]
         while True:
-            binary = np.asarray(block % 2, dtype=np.int64)
-            unit_columns = np.flatnonzero(binary.any(axis=0))
+            residues = np.asarray(block % prime, dtype=np.int64)
+            unit_columns = np.flatnonzero(residues.any(axis=0))
             if len(unit_columns):
                 break
-            assert modulus > (1 << keep)
-            block //= 2
-            modulus //= 2
+            assert modulus > prime**keep
+            block //= prime
+            modulus //= prime
         j = unit_columns[0]
-        k = i + np.flatnonzero(binary[:, j])[0]
+        k = i + np.flatnonzero(residues[:, j])[0]
         matrix[[i, k]] = matrix[[k, i]]
         pivot = matrix[i] * pow(int(matrix[i, j]), -1, modulus) % modulus
         matrix[i] = pivot
         tail = matrix[i + 1:]
         tail[:] = (tail - tail[:, j:j + 1] * pivot) % modulus
-    assert modulus >= (1 << keep)
-    return np.asarray(matrix % (1 << keep), dtype=np.int64)
+    assert modulus >= prime**keep
+    return np.asarray(matrix % prime**keep, dtype=np.int64)
 
 
 @lru_cache(maxsize=1)

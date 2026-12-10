@@ -42,6 +42,8 @@ The right side retains the mixed coefficients of the pinned sextic. Division by 
 
 The result concerns lifts of the prescribed shared pairs in this integral model. Other residue numerators, general invariant cubic fields, and lifts with fractional five-adic valuations are outside the calculation.
 
+The [denominator lifting tests](octic-denominator-lifts.md) vary the residue numerator as well and follow the whole projective $X_1,Y_1$ shear family in the characteristic-zero denominator model.
+
 ## Replay
 
 From the repository root run
