@@ -2,7 +2,8 @@
 import numpy as np
 import sympy as sp
 
-from nonic_binary_macaulay import full_degree, projected_consequences, residue_points, restriction
+from nonic_base_denominators import algebra
+from nonic_binary_macaulay import full_degree, monomials, projected_consequences, residue_points, restriction
 from nonic_common_field import coefficient_system, first_equation_chart
 from nonic_dyadic_denominators import binary_echelon, primitive_basis, transform_quadrics
 from nonic_eight_strata import branch_chart
@@ -96,6 +97,27 @@ def split_leaves(quadrics, space, certificates):
         yield from split_leaves(restrict_mod_two(rows, kernel), space @ kernel % 2, certificates)
 
 
+def sparse_lift_test(basis, points):
+    # Allow arbitrary complex entries on all axes seen in any residue, plus
+    # any one additional physical axis. Full cubic span modulo 101 certifies
+    # the same full rank over Q by an integral maximal minor.
+    support = set().union(*(set(np.flatnonzero(point)) for point in points))
+    assert len(support) == 10
+    pairs = {m: i for i, m in enumerate(monomials(25, 2))}
+    terms = monomials(11, 2)
+    cubic = {m: i for i, m in enumerate(monomials(11, 3))}
+    for extra in sorted(set(range(25))-support):
+        axes = sorted(support | {extra})
+        cols = [pairs[axes[i], axes[j]] for i, j in terms]
+        quadrics = np.array([[row[j] % 101 for j in cols] for row in basis], dtype=np.int64)
+        products = np.zeros((11*len(quadrics), len(cubic)), dtype=np.int64)
+        for i in range(11):
+            dest = [cubic[tuple(sorted((i,)+m))] for m in terms]
+            products[i*len(quadrics):(i+1)*len(quadrics), dest] = quadrics
+        assert len(algebra.echelon(products, prime=101)[1]) == len(cubic) == 286
+    print('All 15 one-coordinate enlargements of the common residue support miss the complex locus.')
+
+
 def finite_test(basis):
     reduction = np.array([[v % 2 for v in row] for row in basis], dtype=np.uint8)
     quadrics, physical = square_restrictions(reduction, 25)
@@ -126,6 +148,7 @@ def finite_test(basis):
     assert pairs == {(1081344, 0), (573520, 0), (4902984, 0),
                      (1724488, 1724496), (24, 1724496)}
     print('Finite complex denominator locus; exactly five geometric residue points, three binary and two conjugate.')
+    sparse_lift_test(basis, points)
     exclude_near_lifts(basis, points)
 
 
