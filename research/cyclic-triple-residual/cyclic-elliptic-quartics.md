@@ -46,4 +46,20 @@ vY=-eYW+O(e^2).
 $$
 All coefficients in the two linear and two quadratic generators are specified in the replay. They lift the special regular sequence, so the moving complete intersection is flat over this Artinian base. Ordinary multivariate polynomial division checks that the exact $F$ restricts to zero at **every** order from zero through four. On the same family the coefficient of $e^3$ in $X_0^3Y_0^3$ is $-iM^6$, nonzero in the special coordinate ring. This is a nonzero polynomial restriction. A trace pairing and an algebraic two-parameter family remain to be established.
 
-For continuation, use the full local incidence at the four-line point. Let $vY$ and $W^2-v^2+Y^2$ vary in the eight standard quadratic residues each, and $u,T+M$ in the four linears each. Impose all 24 standard degree-six coefficients of $F$. Determine the reduced local dimension and whether a component leaving $u=0$ has dimension at least two. A local dimension bound or an algebraic component gives a decision on this seed. Extending a single series by further orders does not give that decision.
+## The singular seed also has local dimension one
+
+The [local dimension replay](cyclic_four_line_dimension.py) closes the four-line seed, including directions different from the displayed jet. Work at the prime 37 with $i=6$. Move both bounding planes and both quadrics. Even at the singular member these four equations are a complete intersection. Its homogeneous coordinate ring is Cohen–Macaulay; the linear and quadratic generators lift in embedded deformations by the vanishing of $H^1(\mathcal I_C(j))$ for $j=1,2$. Nakayama's lemma then gives the whole ideal. In the graph chart the eight standard degree-two monomials give the free changes of each quadratic, and the four linears give the changes of each plane. This is the full local incidence for embedded deformations in the fourfold.
+
+First eliminate a maximal invertible block of the linearized 24 equations. In the free coordinates $z_0,\ldots,z_{n-1}$ impose the one linear equation $z_0=3z_1+7z_2+4z_3+11z_4+19z_5$, truncating at the actual number of coordinates. The replay solves the pivot equations recursively, then interpolates each remaining homogeneous coefficient on all multi-indices of the required degree. It verifies full rank of each interpolation matrix. In every degree take all polynomial multiples of the remaining equations modulo the next degree, order the columns by increasing degree, and compute independent rows. The following are dimensions of successive graded pieces of the cut local ring modulo 37:
+
+| $m$ in $T=i m$ | Graded dimensions | Length |
+| --- | --- | ---: |
+| $X_1$ | $1,4,5,4,0$ | 14 |
+| $Y_0$ | $1,5,9,8,5,2,0$ | 30 |
+| $Y_1$ | $1,5,9,5,0$ | 20 |
+
+The terminal zero implies the corresponding maximal-ideal power vanishes by Nakayama. Since one linear cut has finite length, the original local dimension is at most one. The lower bound comes from the moving cubic-surface line; the incidence Jacobian is invertible even for the line whose pullback consists of four concurrent lines. The degree-four jet and a nonzero raw numerator are therefore compatible with a one-dimensional local space.
+
+The replay also checks the other 24 smooth members in each of the three pencils at this fiber. Each one-linear-equation section has finite length. For $m=X_1$ the lengths are 2 on 21 curves and 6 on three; for $m=Y_0$ all 24 lengths are 1; for $m=Y_1$ all are 2. The 27 simple line roots lift to characteristic zero, and local fiber dimension cannot increase on passing from their reductions to their lifts. Thus the dimension-one conclusion holds for the entire fiber at $\beta=i$. The three four-line roots $a=c=0,b=d$, $b^3=-1$ are equivalent under the diagonal symmetry $(u,w)\mapsto(\zeta_3 u,\zeta_3^2 w)$. Deck symmetry and complex conjugation transport the fiber at $i$ to every $\beta$ with $\beta^6=-1$.
+
+The remaining question for these pencils is confined to exceptional parameter values outside this fiber and the open locus. An exact elimination on the line-incidence equations and the normal obstructions could identify them. A two-dimensional family elsewhere on the fourfold could also supply the missing trace.

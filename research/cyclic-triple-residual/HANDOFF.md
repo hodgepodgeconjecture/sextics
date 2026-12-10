@@ -32,9 +32,9 @@ The [larger-support calculation and replay](octic-transverse-construction.md) ru
 
 **A second route comes from the new upstream quadric-contact proof.** Its fixed sextic differs from this target. The [three-layer calculation](fermat-three-layer-growth.md) identifies a 14-parameter invariant family through both Fermat and our fixed sextic. It verifies strict normalized growth for the opposite-prime matrices on the protected character's layers of sizes 41, 119, 26. Applying this to the actual relation space and producing a nonzero supported class are still open.
 
-**The [curve construction](cyclic-elliptic-quartics.md) produces three pencils of elliptic quartics on the fixed sextic.** The deck transformation permutes their members. All 81 smooth curves in a complete test fiber have reduced local dimension one, and the bound holds generically on their line components. At an exceptional union of four lines, a flat fourth-order deformation over the Gaussian rationals leaves the coordinate hyperplane. The protected numerator has nonzero order-three restriction on this deformation. The [Pfaffian orbit proof](cyclic-pfaffian-orbits.md) excludes splitting a smooth projectively normal quartic-Pfaffian curve in the proposed row grading and excludes a deck-permuted irreducible auxiliary quadric in an invariant row-graded Pfaffian representation.
+**The [curve construction](cyclic-elliptic-quartics.md) produces three pencils of elliptic quartics on the fixed sextic.** The deck transformation permutes their members. All 81 smooth curves in a complete test fiber have reduced local dimension one, and the bound holds generically on their line components. At an exceptional union of four lines, a flat fourth-order deformation over the Gaussian rationals leaves the coordinate hyperplane. The protected numerator has nonzero order-three restriction on this deformation. A subsequent full local-incidence calculation gives dimension one at this singular seed as well. The entire fiber at every $β^6=-1$ is closed to a two-parameter family through these curves. The [Pfaffian orbit proof](cyclic-pfaffian-orbits.md) excludes splitting a smooth projectively normal quartic-Pfaffian curve in the proposed row grading and excludes a deck-permuted irreducible auxiliary quadric in an invariant row-graded Pfaffian representation.
 
-**Next calculation.** Determine the reduced local dimension of the full incidence at the four-line seed. In the coordinates of the [exact jet](cyclic_four_line_jet.py), move both ambient linears and both quadrics and impose all 24 degree-six residues of the protected sextic. A two-dimensional component leaving the hyperplane is the candidate to test for a nonzero trace. A local dimension bound of one closes this seed. Keep the five-component octic restrictions above as an independent backup.
+**Next calculation.** Park the four-line seed. To finish the cubic-line pencils, eliminate on the full line-incidence cover in $(\beta,a,b,c,d)$ to find where the tangent rank and the quadratic obstruction could both permit a surface. Include non-graph and singular fibers. The generic locus and $\beta^6=-1$ are already settled. Continue this route only if the elimination yields explicit exceptional candidates or a family with two independent parameters. The geometric objective remains a nonzero trace in the protected character. The octic restrictions above remain an independent construction route.
 
 Run the following from the repository root.
 
@@ -43,6 +43,7 @@ export OPENBLAS_NUM_THREADS=1
 d=research/cyclic-triple-residual
 python "$d/cyclic_elliptic_quartics.py"
 python "$d/cyclic_four_line_jet.py"
+python "$d/cyclic_four_line_dimension.py"
 python "$d/cyclic_pfaffian_orbits.py"
 python "$d/fermat_three_layer_growth.py"
 python "$d/octic_five_component_unit_center.py"
