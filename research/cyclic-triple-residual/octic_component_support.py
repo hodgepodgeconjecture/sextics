@@ -37,23 +37,37 @@ def special_field():
 
 
 def independent_equations(group):
-    denominator, numerator, _ = load_lift()
     fields = [f for f in monomial_fields(3, (0, 0, 0)) if f[0] in group]
+    return fields, independent_rows(fields, 103)
+
+
+def independent_rows(fields, prime):
+    denominator, numerator, _ = load_lift()
     exact, _ = ordinary_equations(ordinary_blocks(fields, denominator, numerator))
     primitive = [[v // content for v in row] for row in exact if (content := gcd(*row))]
-    # Independence at 103 suffices for choosing rationally independent equations.
-    mod103 = np.asarray([[v % 103 for v in row] for row in primitive], dtype=np.int64)
-    _, pivots = algebra.echelon(mod103.T, prime=103)
-    return fields, [primitive[j] for j in pivots]
+    residues = np.asarray([[v % prime for v in row] for row in primitive], dtype=np.int64)
+    _, pivots = algebra.echelon(residues.T, prime=prime)
+    return [primitive[j] for j in pivots]
 
 
 def support_test(group, through, directory):
     fields, rows = independent_equations(group)
+    return graded_pieces(fields, rows, through, directory, str(group))
+
+
+def tangency_test(component, through, directory):
+    fields = [(i, m) for i, m in monomial_fields(3, (0, 0, 0), remove_euler=True)
+              if m[i] or i == component]
+    return graded_pieces(fields, independent_rows(fields, 107), through, directory,
+                         f'Tangency except possibly at coordinate {component}')
+
+
+def graded_pieces(fields, rows, through, directory, label):
     n = 1 + len(fields)
     quadrics = integral_basis(rows, 50, 1, prime=101)
     monomials, quotient = cubic_forms(quadrics, n, directory)
     dimensions = [quotient.shape[1]]
-    print(f'{group}: {n} parameters, {len(quadrics)} independent quadrics, cubic quotient {dimensions[0]}',
+    print(f'{label}: {n} parameters, {len(quadrics)} independent quadrics, cubic quotient {dimensions[0]}',
           flush=True)
     for degree in range(4, through+1):
         if not dimensions[-1]:
@@ -189,10 +203,14 @@ def ramified_second_order(model, quartic, point, J, constant, rest):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--support', help='Distinct component indices in increasing order, e.g. 0125.')
+    parser.add_argument('--transverse', type=int, choices=range(6),
+                        help='Allow a transverse cubic term only on this coordinate hyperplane.')
     parser.add_argument('--through', type=int, choices=(3, 4, 5, 6), default=5)
     parser.add_argument('--dyadic-point', action='store_true',
                         help='Replay the dyadic residue point and first lifting tests for support 0123.')
     args = parser.parse_args()
+    if args.transverse is not None and (args.support is not None or args.dyadic_point):
+        parser.error('--transverse selects a separate field family.')
     if args.dyadic_point:
         if args.support is not None:
             parser.error('--dyadic-point concerns the fixed support 0123.')
@@ -205,6 +223,8 @@ def main():
         if tuple(sorted(set(group))) != group or len(group) == 6:
             parser.error('Specify a proper subset without repeated indices in increasing order.')
         groups = [group]
+    elif args.transverse is not None:
+        groups = []
     else:
         first_lifts(*four_component_point(special_field()))
         groups = [(0, 1, 2), (3, 4, 5), (0, 1, 2, 5)]
@@ -212,6 +232,11 @@ def main():
         directory = Path(tmp)
         source = Path(__file__).with_name('nonic_ordinary_rank.cpp')
         subprocess.run(['c++', '-O3', '-std=c++17', str(source), '-o', directory / 'rank'], check=True)
+        if args.transverse is not None:
+            dimensions = tangency_test(args.transverse, args.through, directory)
+            expected = [(524, 371, 3, 0), (1084, 987, 15, 0), (516, 371, 3, 0),
+                        (875, 635, 14, 0), (1100, 529, 3, 0), (710, 443, 3, 0)]
+            assert tuple(dimensions) == expected[args.transverse][:args.through-2]
         for group in groups:
             dimensions = support_test(group, args.through, directory)
             if args.support is None and args.through == 5:
