@@ -1,0 +1,264 @@
+{
+  "protected_target_sha256": "79ca990e5f76fc799a64081cc8b610e51b4a7b1b27843e33f1456ac01c85d41d",
+  "line": [
+    [
+      "l",
+      "V**3*l**2*t"
+    ],
+    [
+      "H*V**9*l**11*t**5",
+      "Q*V**12*l**12*t**6 + r"
+    ],
+    [
+      "0",
+      "1"
+    ],
+    [
+      "B*V**3*l**5*t**2",
+      "A*V**3*l**6*t**3"
+    ],
+    [
+      "1",
+      "0"
+    ]
+  ],
+  "norm_coefficients": [
+    "V",
+    "M*V*l**7*t",
+    "N*V**4*l**8*t**2"
+  ],
+  "coordinate_change": "h_old=V^3*t, M_old=M/V^2,N_old=N/V^2,A_old=A/V^6,B_old=B/V^3,H_old=H/V^6,Q_old=Q/V^6",
+  "root_elimination": "Solve V^3=C0 for l; its l derivative is -6l^5 at V=0, a unit. Do not divide by 3V^2.",
+  "divisors_l_V_t": [
+    [
+      7,
+      3,
+      1
+    ],
+    [
+      8,
+      3,
+      2
+    ],
+    [
+      9,
+      3,
+      3
+    ],
+    [
+      10,
+      6,
+      4
+    ],
+    [
+      11,
+      9,
+      5
+    ],
+    [
+      12,
+      12,
+      6
+    ]
+  ],
+  "initial_equations": [
+    "-(5*B*t - 21*M + 42)/7",
+    "-(5*A*t + 5*B*r + 21*M**2)/7",
+    "-(5*A*r - 7*M**3)/7",
+    "-3*(5*A*r - 7*M**2*N)/7",
+    "-3*(5*A*r + 14*H*r**5 - 7*M*N**2)/7",
+    "-(5*A*r - 7*N**3 + 42*Q*r**5)/7"
+  ],
+  "remaining_relation": "M**3*t**2 + 3*M**2*r*t + 3*M*r**2 - 6*r**2",
+  "rational_parameter": {
+    "t": "r*(xi**3 - 1)/6",
+    "M": "6/(xi**2 + xi + 1)",
+    "inverse_xi": "1+t*M/r"
+  },
+  "normal_solution": {
+    "A": "1512/(5*r*xi**6 + 15*r*xi**5 + 30*r*xi**4 + 35*r*xi**3 + 30*r*xi**2 + 15*r*xi + 5*r)",
+    "B": "(-252*xi - 504)/(5*r*xi**4 + 10*r*xi**3 + 15*r*xi**2 + 10*r*xi + 5*r)",
+    "N": "6/(xi**2 + xi + 1)",
+    "H": "0",
+    "Q": "0",
+    "M": "6/(xi**2 + xi + 1)"
+  },
+  "normal_jacobian": "-291600*r**12*xi**2/(49*(xi**2 + xi + 1)**2)",
+  "dt_over_J": "-49*(xi**2 + xi + 1)**2/(583200*r**11)",
+  "xi_zero_alternate_jacobian": "-3499200*r**11/49",
+  "ambient_volume": "V**35*l**51*t**19",
+  "canonical_before_two_unit_jacobians": "1/(V*l**6*t**2)",
+  "old_54_bounds_before_exchange": [
+    [
+      13,
+      9
+    ],
+    [
+      7,
+      4
+    ],
+    [
+      8,
+      1
+    ]
+  ],
+  "new_18_section_orders": {
+    "a": [
+      0,
+      0
+    ],
+    "e": [
+      3,
+      1
+    ],
+    "b": [
+      0,
+      0
+    ],
+    "f": [
+      3,
+      2
+    ],
+    "p0": [
+      0,
+      0
+    ],
+    "HXy": [
+      1,
+      1
+    ],
+    "UXX": [
+      4,
+      2
+    ],
+    "UXb": [
+      4,
+      2
+    ],
+    "U0": [
+      4,
+      2
+    ],
+    "Uyy": [
+      1,
+      0
+    ],
+    "Uxy": [
+      1,
+      0
+    ],
+    "Uxx": [
+      1,
+      0
+    ]
+  },
+  "new_18_individual_bounds_before_exchange": [
+    [
+      2,
+      0
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      5,
+      0
+    ],
+    [
+      5,
+      0
+    ],
+    [
+      5,
+      0
+    ],
+    [
+      5,
+      0
+    ],
+    [
+      5,
+      0
+    ],
+    [
+      5,
+      0
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      5,
+      0
+    ],
+    [
+      5,
+      0
+    ],
+    [
+      5,
+      0
+    ],
+    [
+      5,
+      0
+    ],
+    [
+      5,
+      0
+    ],
+    [
+      5,
+      0
+    ]
+  ],
+  "exchange_cubic": "-(7*M**3*t**3 - 21*M*R*Z*l*t - 5*R**3*l**3 - 7*Z**3)/7",
+  "constant_elliptic_curve": "5*UU**3/7 + 3*UU*Z + Z**3 - 1",
+  "new_exceptional_surface_pg": 0,
+  "pg_reason": "Its base is the rational xi-line and scaling by t*M=r*(xi-1) makes the elliptic curve constant. Its smooth projective model is birational to P1 times that elliptic curve.",
+  "old_54_bounds_after_two_exchange_blowups": [
+    [
+      12,
+      8
+    ],
+    [
+      6,
+      3
+    ],
+    [
+      7,
+      0
+    ]
+  ],
+  "new_18_bounds_after_two_exchange_blowups": [
+    1,
+    -1
+  ],
+  "new_18_poles": "Only the intended old coordinate-line divisor at t=0 is logarithmic; all forms are regular along the new V=0 pg=0 component.",
+  "remaining_new_component_ends": [
+    "xi^2+xi+1=0 (two points)",
+    "xi=infinity"
+  ],
+  "dependencies": {
+    "norm-coordinate-line-boundary.json": "4079fda3a6d29d435947df4e1ce0f42f17eeff985e568dcd83e3976e892e890e",
+    "norm_k3_parameter_ends.py": "32a58236c3aa8dc5202d32b08ae7f0be2547cc75e5e9e031a6d5c18d0faa0cb1",
+    "norm_coordinate_target_residues.py": "5c5b1acd7c32ae67320dc660bad0e1b87ca804c71e6121522a7d708a1bfae8b3",
+    "norm_boundary_residue_poles.py": "46d282e15ecf03bc68346f76f1613b32b1c918709cbd855ccc59c775f9e80b94"
+  },
+  "checks": "PASS: full original-polynomial divisions, root elimination, rational normalization, normal Jacobian including xi=0, exact volume, constant smooth elliptic cubic, xi=1 cone resolution, all 72 numerator bounds.",
+  "scope": "Controls the Hc=+2,V=0 proper-boundary crossing and all finite xi away from xi^2+xi+1=0 on the new rational component. Its other three ends, the Hc=-2 branch, l=infinity, other old boundaries, global residue/target, and Lean remain unresolved."
+}
