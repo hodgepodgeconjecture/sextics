@@ -1,0 +1,571 @@
+{
+  "protected_target_sha256": "79ca990e5f76fc799a64081cc8b610e51b4a7b1b27843e33f1456ac01c85d41d",
+  "additional_boundary": "X0=0, X1=s*S, Y0=r*T, Y1=S, Y2=T; u=v*S^2",
+  "base_relations": [
+    "r^6=-1",
+    "v^3=s^6+1"
+  ],
+  "generic_exclusions": "s*v*(s^6-1)*(3*s^6-1)=0 and infinity",
+  "displayed_cancellation_family_inventory": [
+    {
+      "cancelling_pair": "X1,Y0",
+      "number_of_curves": 6,
+      "generic_incidence_rank": 5,
+      "nonzero_minor": "5400*r**12*s**11/49"
+    },
+    {
+      "cancelling_pair": "X1,Y1",
+      "number_of_curves": 6,
+      "generic_incidence_rank": 6,
+      "nonzero_minor": "-16200*r**7*s**10*v**2/49"
+    },
+    {
+      "cancelling_pair": "X1,Y2",
+      "number_of_curves": 6,
+      "generic_incidence_rank": 6,
+      "nonzero_minor": "32400*r**12*s**10/49"
+    },
+    {
+      "cancelling_pair": "Y0,Y1",
+      "number_of_curves": 6,
+      "generic_incidence_rank": 7,
+      "nonzero_minor": "97200*r**10*s**12*v**2/49"
+    },
+    {
+      "cancelling_pair": "Y0,Y2",
+      "number_of_curves": 6,
+      "generic_incidence_rank": 5,
+      "nonzero_minor": "5400*r**10*s**7/49"
+    },
+    {
+      "cancelling_pair": "Y1,Y2",
+      "number_of_curves": 6,
+      "generic_incidence_rank": 6,
+      "nonzero_minor": "-16200*r**11*s**12*v**2/49"
+    }
+  ],
+  "normal_tangent_cone": [
+    "-5*(21*E**2*r*v**3 - 10*E*G*s**2 - 84*G*K*s**6 + 21*G*K*v**3)/(147*v**3)",
+    "-5*G*(42*E*r*v**3 - 5*G*s**2)/(147*v**3)"
+  ],
+  "cone_degrees": [
+    2,
+    2
+  ],
+  "cone_quadrics_coprime": true,
+  "normal_complete_intersection_multiplicity": 4,
+  "three_normalization_branches": [
+    {
+      "branch": "ordinary",
+      "normal_coordinate_orders": [
+        1,
+        1,
+        1,
+        2,
+        3,
+        5,
+        1,
+        1
+      ],
+      "incidence_orders": [
+        5,
+        1,
+        1,
+        2,
+        2,
+        2,
+        3
+      ],
+      "initial_equations": [
+        "-5*H*s/7 + 3*U*v**2",
+        "-6*K*s**5 + 3*M*v**2 - 5*s/7",
+        "-5*G*s/7 + 3*N*v**2",
+        "-5*G*K/7 + 6*M*N*v - 5*r/7",
+        "-10*G*r/7 + 3*N**2*v",
+        "-5*G**2*r/7 - 6*H*r**5",
+        "N**3 - 6*Q*r**5"
+      ],
+      "solved_initial_coefficients": {
+        "G": "42*r*v**3/(5*s**2)",
+        "K": "-5*s**2/(7*(6*s**6 - 2))",
+        "N": "2*r*v/s",
+        "M": "-5*s/(21*v**2*(3*s**6 - 1))",
+        "H": "-42*v**6/(5*r**2*s**4)",
+        "U": "-2*v**4/(r**2*s**3)",
+        "Q": "4*v**3/(3*r**2*s**3)"
+      },
+      "additional_relation": null,
+      "initial_jacobian_on_branch": "-58320*r**12*v**6*(3*s**6 - 1)/(7*s**2)",
+      "ambient_volume_jacobian": "epsilon**14",
+      "canonical_three_form_order": -2,
+      "exchange_type": "A1",
+      "exchange_initial": "5*G*S*epsilon/7 + 5*K*S*epsilon*r/7 - 3*N*epsilon*z + 5*S**2*r*s/7",
+      "branch_multiplicity": 1,
+      "section_order_lower_bounds": {
+        "p0": 2,
+        "c0": 0,
+        "d": 0,
+        "U0": 0,
+        "U2": 0,
+        "Hay": 1,
+        "HXy": 1
+      },
+      "original_top_corner_form_order": -2,
+      "repaired_form_order_lower_bounds_by_family": [
+        1,
+        3
+      ]
+    },
+    {
+      "branch": "second_smooth",
+      "normal_coordinate_orders": [
+        2,
+        2,
+        1,
+        4,
+        6,
+        10,
+        1,
+        2
+      ],
+      "incidence_orders": [
+        10,
+        1,
+        2,
+        3,
+        4,
+        4,
+        6
+      ],
+      "initial_equations": [
+        "-5*E**3*H*s/7 + 3*U*v**2",
+        "3*M*v**2 - 6*s**5",
+        "-5*G*s/7 + 3*M**2*v + 3*N*v**2 - 15*s**4",
+        "-5*G/7 + M**3 + 6*M*N*v - 20*s**3",
+        "-10*E*G*r/7 + 3*M**2*N + 3*N**2*v - 15*s**2",
+        "-5*G**2*r/7 - 6*H*r**5",
+        "N**3 - 6*Q*r**5 - 1"
+      ],
+      "solved_initial_coefficients": {
+        "M": "2*s**5/v**2",
+        "G": "-28*s**3*(s**6 - 1)/(v**3*(3*s**6 - 1))",
+        "N": "s**4*(9*s**12 + 22*s**6 + 5)/(3*v**5*(3*s**6 - 1))",
+        "E": "(-81*s**30 - 216*s**24 - 98*s**18 + 81*s**12*v**9 - 32*s**12 - 54*s**6*v**9 - 5*s**6 + 9*v**9)/(72*r*s**13*v**6 - 96*r*s**7*v**6 + 24*r*s*v**6)",
+        "H": "-280*s**6*(s**6 - 1)**2/(3*r**4*v**6*(3*s**6 - 1)**2)",
+        "U": "-200*s**7*(s**6 - 1)**2*(-81*s**30 - 216*s**24 - 98*s**18 + 81*s**12*v**9 - 32*s**12 - 54*s**6*v**9 - 5*s**6 + 9*v**9)**3/(9*r**4*v**8*(3*s**6 - 1)**2*(72*r*s**13*v**6 - 96*r*s**7*v**6 + 24*r*s*v**6)**3)",
+        "Q": "(s**12*(9*s**12 + 22*s**6 + 5)**3/(27*v**15*(3*s**6 - 1)**3) - 1)/(6*r**5)"
+      },
+      "additional_relation": null,
+      "initial_jacobian_on_branch": "-194400*r**11*s**3*(s**6 - 1)/7",
+      "ambient_volume_jacobian": "-epsilon**27",
+      "canonical_three_form_order": -3,
+      "exchange_type": "A2",
+      "exchange_initial": "5*S**2*r*s/7 + 5*S*epsilon*r/7",
+      "branch_multiplicity": 1,
+      "section_order_lower_bounds": {
+        "p0": 4,
+        "c0": 0,
+        "d": 0,
+        "U0": 0,
+        "U2": 0,
+        "Hay": 1,
+        "HXy": 2
+      },
+      "original_top_corner_form_order": -3,
+      "repaired_form_order_lower_bounds_by_family": [
+        2,
+        7
+      ]
+    },
+    {
+      "branch": "cuspidal",
+      "normal_coordinate_orders": [
+        3,
+        5,
+        2,
+        10,
+        12,
+        18,
+        2,
+        4
+      ],
+      "incidence_orders": [
+        18,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12
+      ],
+      "initial_equations": [
+        "-E**6 + 3*U*v**2",
+        "3*M*v**2 - 6*s**5",
+        "3*M**2*v + 3*N*v**2 - 15*s**4",
+        "-5*E**2*r/7 + M**3 + 6*M*N*v - 20*s**3",
+        "-10*E*G*r/7 + 3*M**2*N + 3*N**2*v - 15*s**2",
+        "-5*G**2*r/7 - 6*H*r**5 + 3*M*N**2 - 6*s",
+        "N**3 - 6*Q*r**5 - 1"
+      ],
+      "solved_initial_coefficients": {
+        "M": "2*s**5/v**2",
+        "N": "s**4*(s**6 + 5)/v**5",
+        "G": "(21*s**20 + 126*s**14 + 105*s**8 - 21*s**2*v**9)/(2*E*r*v**9)",
+        "H": "(6*s**13*(s**6 + 5)**2/v**12 - 6*s - 5*(21*s**20 + 126*s**14 + 105*s**8 - 21*s**2*v**9)**2/(28*E**2*r*v**18))/(6*r**5)",
+        "U": "E**6/(3*v**2)",
+        "Q": "(s**12*(s**6 + 5)**3/v**15 - 1)/(6*r**5)"
+      },
+      "additional_relation": "E**2 - 28*s**3*(s**6 - 1)/(r*v**6)",
+      "initial_jacobian_on_branch": "97200*E**2*r**12*v**6/49",
+      "ambient_volume_jacobian": "-2*epsilon**55",
+      "canonical_three_form_order": -5,
+      "exchange_type": "E6",
+      "exchange_initial": "5*R**2*r*s/7 + 5*R*r/7 + Z**3",
+      "branch_multiplicity": 2,
+      "section_order_lower_bounds": {
+        "p0": 10,
+        "c0": 0,
+        "d": 0,
+        "U0": 0,
+        "U2": 0,
+        "Hay": 2,
+        "HXy": 5
+      },
+      "original_top_corner_form_order": -5,
+      "repaired_form_order_lower_bounds_by_family": [
+        7,
+        20
+      ]
+    }
+  ],
+  "exhaustion_reason": "The three reduced branches have multiplicities 1,1,2, summing to the complete-intersection multiplicity four.",
+  "repaired_sections": [
+    "Hay*c0^2*d^i*U0^j*p0^(10-i-2j)",
+    "HXy*c0*d^i*U0^j*p0^(11-i-2j)"
+  ],
+  "section_indices": "0<=i<=5, 0<=j<=2",
+  "section_definitions": "Hay=u(i_Y1(pi),i_Y0(pi)); HXy=u(i_X0(pi),i_Y0(pi)); both in H0(L^2)",
+  "degree14_checks": [
+    {
+      "family": 0,
+      "i": 0,
+      "j": 0,
+      "p0_padding": 10
+    },
+    {
+      "family": 0,
+      "i": 0,
+      "j": 1,
+      "p0_padding": 8
+    },
+    {
+      "family": 0,
+      "i": 0,
+      "j": 2,
+      "p0_padding": 6
+    },
+    {
+      "family": 0,
+      "i": 1,
+      "j": 0,
+      "p0_padding": 9
+    },
+    {
+      "family": 0,
+      "i": 1,
+      "j": 1,
+      "p0_padding": 7
+    },
+    {
+      "family": 0,
+      "i": 1,
+      "j": 2,
+      "p0_padding": 5
+    },
+    {
+      "family": 0,
+      "i": 2,
+      "j": 0,
+      "p0_padding": 8
+    },
+    {
+      "family": 0,
+      "i": 2,
+      "j": 1,
+      "p0_padding": 6
+    },
+    {
+      "family": 0,
+      "i": 2,
+      "j": 2,
+      "p0_padding": 4
+    },
+    {
+      "family": 0,
+      "i": 3,
+      "j": 0,
+      "p0_padding": 7
+    },
+    {
+      "family": 0,
+      "i": 3,
+      "j": 1,
+      "p0_padding": 5
+    },
+    {
+      "family": 0,
+      "i": 3,
+      "j": 2,
+      "p0_padding": 3
+    },
+    {
+      "family": 0,
+      "i": 4,
+      "j": 0,
+      "p0_padding": 6
+    },
+    {
+      "family": 0,
+      "i": 4,
+      "j": 1,
+      "p0_padding": 4
+    },
+    {
+      "family": 0,
+      "i": 4,
+      "j": 2,
+      "p0_padding": 2
+    },
+    {
+      "family": 0,
+      "i": 5,
+      "j": 0,
+      "p0_padding": 5
+    },
+    {
+      "family": 0,
+      "i": 5,
+      "j": 1,
+      "p0_padding": 3
+    },
+    {
+      "family": 0,
+      "i": 5,
+      "j": 2,
+      "p0_padding": 1
+    },
+    {
+      "family": 1,
+      "i": 0,
+      "j": 0,
+      "p0_padding": 11
+    },
+    {
+      "family": 1,
+      "i": 0,
+      "j": 1,
+      "p0_padding": 9
+    },
+    {
+      "family": 1,
+      "i": 0,
+      "j": 2,
+      "p0_padding": 7
+    },
+    {
+      "family": 1,
+      "i": 1,
+      "j": 0,
+      "p0_padding": 10
+    },
+    {
+      "family": 1,
+      "i": 1,
+      "j": 1,
+      "p0_padding": 8
+    },
+    {
+      "family": 1,
+      "i": 1,
+      "j": 2,
+      "p0_padding": 6
+    },
+    {
+      "family": 1,
+      "i": 2,
+      "j": 0,
+      "p0_padding": 9
+    },
+    {
+      "family": 1,
+      "i": 2,
+      "j": 1,
+      "p0_padding": 7
+    },
+    {
+      "family": 1,
+      "i": 2,
+      "j": 2,
+      "p0_padding": 5
+    },
+    {
+      "family": 1,
+      "i": 3,
+      "j": 0,
+      "p0_padding": 8
+    },
+    {
+      "family": 1,
+      "i": 3,
+      "j": 1,
+      "p0_padding": 6
+    },
+    {
+      "family": 1,
+      "i": 3,
+      "j": 2,
+      "p0_padding": 4
+    },
+    {
+      "family": 1,
+      "i": 4,
+      "j": 0,
+      "p0_padding": 7
+    },
+    {
+      "family": 1,
+      "i": 4,
+      "j": 1,
+      "p0_padding": 5
+    },
+    {
+      "family": 1,
+      "i": 4,
+      "j": 2,
+      "p0_padding": 3
+    },
+    {
+      "family": 1,
+      "i": 5,
+      "j": 0,
+      "p0_padding": 6
+    },
+    {
+      "family": 1,
+      "i": 5,
+      "j": 1,
+      "p0_padding": 4
+    },
+    {
+      "family": 1,
+      "i": 5,
+      "j": 2,
+      "p0_padding": 2
+    }
+  ],
+  "infinity_initial_numerators": [
+    "epsilon^16*N",
+    "epsilon^16*E*N"
+  ],
+  "difference_from_old_block_order": 25,
+  "preserved_residue_block_rank": 36,
+  "zero_endpoint_volume_factor": "1/(s*t^2)",
+  "zero_endpoint_numerator_divisibility": {
+    "Hay": "s^2*t^2",
+    "HXy": "s^2*t^4"
+  },
+  "earlier_generic_chart_audit": [
+    {
+      "chart": "genus34",
+      "ambient_volume_jacobian": "epsilon**30*Derivative(v(s), s)",
+      "canonical_three_form_order": -2,
+      "section_order_lower_bounds": {
+        "p0": 0,
+        "c0": 0,
+        "d": 0,
+        "U0": 0,
+        "U2": 2,
+        "Hay": 2,
+        "HXy": 4
+      },
+      "repaired_form_order_lower_bounds_by_family": [
+        0,
+        2
+      ]
+    },
+    {
+      "chart": "fermat_rank6",
+      "ambient_volume_jacobian": "-epsilon**38",
+      "canonical_three_form_order": -2,
+      "section_order_lower_bounds": {
+        "p0": 0,
+        "c0": 0,
+        "d": 0,
+        "U0": 1,
+        "U2": 4,
+        "Hay": 4,
+        "HXy": 4
+      },
+      "repaired_form_order_lower_bounds_by_family": [
+        2,
+        2
+      ]
+    },
+    {
+      "chart": "fermat_rank5a",
+      "ambient_volume_jacobian": "epsilon**15",
+      "canonical_three_form_order": -3,
+      "section_order_lower_bounds": {
+        "p0": 0,
+        "c0": 1,
+        "d": 3,
+        "U0": 1,
+        "U2": 1,
+        "Hay": 1,
+        "HXy": 2
+      },
+      "repaired_form_order_lower_bounds_by_family": [
+        0,
+        0
+      ]
+    },
+    {
+      "chart": "fermat_rank5b_small",
+      "ambient_volume_jacobian": "2*epsilon**53",
+      "canonical_three_form_order": -5,
+      "section_order_lower_bounds": {
+        "p0": 12,
+        "c0": 0,
+        "d": 0,
+        "U0": 2,
+        "U2": 2,
+        "Hay": 2,
+        "HXy": 5
+      },
+      "repaired_form_order_lower_bounds_by_family": [
+        13,
+        28
+      ]
+    },
+    {
+      "chart": "fermat_rank5b_large",
+      "ambient_volume_jacobian": "2*epsilon**35",
+      "canonical_three_form_order": -4,
+      "section_order_lower_bounds": {
+        "p0": 6,
+        "c0": 0,
+        "d": 0,
+        "U0": 2,
+        "U2": 2,
+        "Hay": 2,
+        "HXy": 5
+      },
+      "repaired_form_order_lower_bounds_by_family": [
+        8,
+        17
+      ]
+    }
+  ],
+  "checks": "PASS: exact incidence, three normalization branches, exchange ADE types, tautological repair, residue preservation, zero endpoints",
+  "scope": "One additional cancellation family generically and the earlier zero endpoints. Other cancellation families, special parameters, and infinitely near components remain. This is not a global extension, nonextension, Gysin, or HasCertificate result."
+}
