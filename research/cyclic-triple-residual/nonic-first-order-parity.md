@@ -45,3 +45,5 @@ From the repository root, the two checks can be run with
 OPENBLAS_NUM_THREADS=1 python research/cyclic-triple-residual/nonic_first_order_parity.py
 OPENBLAS_NUM_THREADS=1 python research/cyclic-triple-residual/nonic_index_fourteen.py
 ~~~
+
+The [weighted tests in degrees three and four](nonic-weighted-denominator.md) subsequently exclude indices 16 through 26.
