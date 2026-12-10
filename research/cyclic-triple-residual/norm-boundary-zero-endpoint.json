@@ -1,0 +1,73 @@
+{
+  "protected_target_sha256": "79ca990e5f76fc799a64081cc8b610e51b4a7b1b27843e33f1456ac01c85d41d",
+  "protected_target_binding": "PASS",
+  "endpoint_conditions": [
+    "r^6=-1",
+    "V^3=1",
+    "N^2=5/V"
+  ],
+  "normalization_coordinates": "Y0=s*S+t*T",
+  "coefficient_division_powers_s_t": [
+    [
+      5,
+      11
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      2,
+      4
+    ],
+    [
+      1,
+      5
+    ],
+    [
+      0,
+      6
+    ]
+  ],
+  "initial_equations": [
+    "-5*E**3*P/7 + 3*U*V**2",
+    "3*M*V**2",
+    "-5*E*r/7 + 3*N*V**2",
+    "-5*G*r/7",
+    "3*N**2*V - 15",
+    "-6*P*r**5 - 6",
+    "-6*Q*r**5 - 1"
+  ],
+  "initial_solution": {
+    "M": "0",
+    "E": "21*N*V**2/(5*r)",
+    "G": "0",
+    "P": "-1/r**5",
+    "Q": "-1/(6*r**5)",
+    "U": "-441*N**3*V**4/(25*r**8)"
+  },
+  "initial_jacobian_determinant": "48600*N*V**5*r**12/49",
+  "genus34_coordinate_match": "h=2*s^9+V^5*N on the old boundary t=0",
+  "h_squared_at_endpoint": 5,
+  "number_of_s_zero_preimages_per_r": 6,
+  "exchange_limiting_cubic": "-3*S**2*V*z + z**3",
+  "exchange_quadratic_part": "5*S*r*t/7",
+  "exchange_quadratic_minor": "-25*r**2/49",
+  "exchange_cubic_on_kernel": "z**3",
+  "conclusion": "Both normalization branches are smooth at each of the three V^3=1 centers. The exchange has only an A2 singularity above each branch; all other points of that fiber are smooth.",
+  "remaining_endpoints_per_r": {
+    "v=0": 12,
+    "s=infinity": 6,
+    "total": 18
+  },
+  "checks": "PASS: exact divisibility, unit initial Jacobian, coordinate matching, exchange normal form",
+  "scope": "The six s=0 preimages only. No global resolved cohomology, Gysin, or target certificate."
+}

@@ -1,0 +1,108 @@
+{
+  "protected_target_sha256": "79ca990e5f76fc799a64081cc8b610e51b4a7b1b27843e33f1456ac01c85d41d",
+  "protected_target_binding": "PASS",
+  "chart_relations": [
+    "r^6=-1",
+    "V^3=1+epsilon^12"
+  ],
+  "incidence_valuations": [
+    24,
+    14,
+    10,
+    15,
+    20,
+    25,
+    30
+  ],
+  "initial_equations": [
+    "-E**6 + 3*U*V**2",
+    "-5*E**3*r/7 + 3*M*V**2",
+    "-5*E**2/7 - 5*E*r/7 + 3*N*V**2",
+    "-5*B*E**2/7 - 15*B*E*r/7 - 10*E*G/7 - 5*G*r/7",
+    "-15*B**2*E*r/7 - 10*B*E*G/7 - 15*B*G*r/7 - 5*G**2/7 + 3*N**2*V",
+    "-5*B**3*E*r/7 - 15*B**2*G*r/7 - 5*B*G**2/7 - 6*P*r**5",
+    "-5*B**3*G*r/7 + N**3 - 6*Q*r**5"
+  ],
+  "generic_initial_jacobian": "-48600*B*E*V**6*r**10*(3*E**3 + 2*E**2*r + 6*E*r**2 + 6*r**3)/(49*(2*E + r))",
+  "auxiliary_boundary_curve": {
+    "equation": "B^2=W(E)",
+    "W": "-5*E*(E + r)**2*(2*E + r)**2/(7*(9*E**3 + 6*E**2*r + 18*E*r**2 + 18*r**3))",
+    "genus": 1,
+    "warning": "This is the double cover before the chart mu2 quotient."
+  },
+  "exchange_exceptional_equation": "5*B*R*r/7 + 5*R**2*r/7 + Z**3",
+  "minimal_relative_differential_epsilon_order": -3,
+  "minimal_hodge_generator": "epsilon^3 times the naive plane-cubic differential",
+  "chart_involution": "epsilon,B,G,P,R,Y change sign; E,Z,V,M,N,Q,U fixed",
+  "descended_short_weierstrass_a6": "(32400*E**6*r**4 + 43200*E**5*r**5 + 144000*E**4*r**6 + 216000*E**3*r**7 + 216000*E**2*r**8 + 259200*E*r**9 + 129600*r**10)/(784*E**10 + 4704*E**9*r + 12152*E**8*r**2 + 17640*E**7*r**3 + 15729*E**6*r**4 + 8820*E**5*r**5 + 3038*E**4*r**6 + 588*E**3*r**7 + 49*E**2*r**8)",
+  "global_minimal_weierstrass": {
+    "a4": "0",
+    "a6": "3600*E**4*r**4*(E + r)**2*(2*E + r)**2*(3*E**3 + 2*E**2*r + 6*E*r**2 + 6*r**3)**2/49",
+    "a6_square_root": "60*E**2*r**2*(E + r)*(2*E + r)*(3*E**3 + 2*E**2*r + 6*E*r**2 + 6*r**3)/7",
+    "hodge_line_degree": 3,
+    "finite_a6_orders": {
+      "E=0": 4,
+      "E=-r": 2,
+      "E=-r/2": 2,
+      "three cubic roots": 2
+    },
+    "infinity_a6_order": 4,
+    "fiber_types": "2 IV* and 5 IV",
+    "euler_number": 36,
+    "chi_O": 3,
+    "geometric_genus_h20": 2,
+    "holomorphic_two_forms": [
+      "dE wedge dx/y",
+      "E*dE wedge dx/y"
+    ]
+  },
+  "independent_cyclic_product_check": {
+    "cover_equation": "c^3=60*E**2*r**2*(E + r)*(2*E + r)*(3*E**3 + 2*E**2*r + 6*E*r**2 + 6*r**3)/7",
+    "cover_genus": 5,
+    "cover_one_form_basis": [
+      {
+        "form": "E^j dE/c^1",
+        "j_min": 0,
+        "j_max": 1,
+        "dimension": 2,
+        "cubic_character_exponent": 2
+      },
+      {
+        "form": "E^j dE/c^2",
+        "j_min": 1,
+        "j_max": 3,
+        "dimension": 3,
+        "cubic_character_exponent": 1
+      }
+    ],
+    "constant_elliptic_curve": "Y^2=X^3+1",
+    "pullback_coordinates": "x=c^2*X, y=c^3*Y",
+    "deck_action": "c -> omega*c, X -> omega*X, Y fixed",
+    "invariant_h20_dimension": 2
+  },
+  "evaluation_image": {
+    "X0": "0",
+    "X1": "r",
+    "Y0": "0",
+    "Y1": "0",
+    "Y2": "1"
+  },
+  "original_X2_at_image": "0",
+  "target_numerator_epsilon_order": 42,
+  "actual_target_deformation": {
+    "restricted_source_coefficient_orders": [
+      12,
+      17,
+      22,
+      27,
+      null,
+      null,
+      null
+    ],
+    "deformed_V_equation": "V^3=1+epsilon^12-lambda*epsilon^12*E^3",
+    "seven_initial_equations_unchanged": true,
+    "scope": "The generic boundary geometry deforms with the target; no normal obstruction is claimed."
+  },
+  "checks": "PASS: protected incidence, weighted source, mu2 descent, minimal valuations, pg=2",
+  "scope": "A nonzero H20 exceptional surface in the resolution problem, contracted to a point of X. No extension to global divisor forms, nonzero Gysin image, or HasCertificate proof has been established. Other endpoint charts remain open."
+}
