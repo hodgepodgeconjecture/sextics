@@ -69,16 +69,24 @@ def add_product(result, lhs, rhs):
             result[term] = result.get(term, 0) ^ int(PRODUCT[x, y])
 
 
-def filtered_relations(equations, directions, degree):
-    """Cancel every term below degree D, restrict only degree D, and track F(0)/2."""
+def filtered_relations(equations, directions, degree, *, linear_tags=None):
+    """Cancel all lower terms and retain the divided constant and optional divided slopes.
+
+    linear_tags contains the slopes after implicit substitution, in free-coordinate order.
+    This option uses a truncated coefficient ring k[pi]/(pi^2), with k the residue field.
+    """
     charts, free, constants = implicit_chart(equations, directions.shape[0])
     top = list(combinations_with_replacement(range(directions.shape[1]), degree))
     top_index = {m: j for j, m in enumerate(top)}
     tag_bit = len(top)
+    last_tag = tag_bit
+    if linear_tags is not None:
+        assert linear_tags.shape == (len(equations), len(free))
+        last_tag += len(free)
     lower = [m for d in range(1, degree) for m in combinations_with_replacement(free, d)]
     # Lower degrees have higher priority in row reduction. The tag and the
     # restricted top degree can be inspected only after all lower columns cancel.
-    columns = {m: tag_bit+len(lower)-i for i, m in enumerate(lower)}
+    columns = {m: last_tag+len(lower)-i for i, m in enumerate(lower)}
 
     @lru_cache(None)
     def project(term):
@@ -139,29 +147,42 @@ def filtered_relations(equations, directions, degree):
         return a, b
 
     pivots = {}
-    for tag, (_, row) in zip(constants, equations):
+    for k, (tag, (_, row)) in enumerate(zip(constants, equations)):
         a, b = (int(tag) & 1) << tag_bit, (int(tag) >> 1) << tag_bit
+        if linear_tags is not None:
+            for j, slope in enumerate(linear_tags[k], tag_bit+1):
+                a |= (int(slope) & 1) << j
+                b |= (int(slope) >> 1) << j
         for term, scalar in row.items():
             if len(term) <= degree:
                 c, e = scale_pair(substitute(term), scalar)
                 a ^= c
                 b ^= e
         insert_row(pivots, a, b)
-    # Echelonize once before multiplication. A positive-degree multiplier kills
-    # the constant tag and pushes the previously projected top degree out of range.
+    # Only a linear multiplier can carry a divided constant into a divided slope.
     generators = []
     for a, b in pivots.values():
         parts = [[] for _ in range(degree)]
-        for term, col in columns.items():
+        bits = (a | b) >> (last_tag+1)
+        while bits:
+            lowest = bits & -bits
+            offset = lowest.bit_length()
+            term = lower[len(lower)-offset]
+            col = last_tag+offset
             scalar = ((a >> col) & 1) + 2*((b >> col) & 1)
-            if scalar:
-                parts[len(term)].append((term, scalar))
+            parts[len(term)].append((term, scalar))
+            bits ^= lowest
         assert not parts[1]
-        generators.append(parts)
+        constant = ((a >> tag_bit) & 1) + 2*((b >> tag_bit) & 1)
+        generators.append((parts, constant))
     for h in range(1, degree-1):
         for multiplier in combinations_with_replacement(free, h):
-            for parts in generators:
+            for parts, constant in generators:
                 a = b = 0
+                if linear_tags is not None and h == 1 and constant:
+                    col = tag_bit+1+free.index(multiplier[0])
+                    a = (constant & 1) << col
+                    b = (constant >> 1) << col
                 for d in range(2, degree-h+1):
                     for m, scalar in parts[d]:
                         term = tuple(sorted(multiplier+m))
@@ -177,6 +198,6 @@ def filtered_relations(equations, directions, degree):
                                 b ^= bit
                 if a | b:
                     insert_row(pivots, a, b)
-    rows = [[((a >> j) & 1) + 2*((b >> j) & 1) for j in range(tag_bit+1)]
-            for i, (a, b) in pivots.items() if i <= tag_bit]
-    return echelon(np.array(rows, dtype=np.uint8).reshape(-1, tag_bit+1))[0]
+    rows = [[((a >> j) & 1) + 2*((b >> j) & 1) for j in range(last_tag+1)]
+            for i, (a, b) in pivots.items() if i <= last_tag]
+    return echelon(np.array(rows, dtype=np.uint8).reshape(-1, last_tag+1))[0]
