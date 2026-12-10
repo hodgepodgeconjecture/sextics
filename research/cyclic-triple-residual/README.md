@@ -1,5 +1,7 @@
 # Cyclic residual: actual-source obstruction and the next current equation
 
+**[Resume the current research](HANDOFF.md)** for the active result, replay command and next calculation. The dated notes below preserve earlier work.
+
 Research checkpoint, 2026-11-26. Prepared for the contributor by OpenAI Codex.
 **Research branch checkpoint, saved to the contributor's fork with permission.**
 Discussion posts and PRs require the contributor's review.
