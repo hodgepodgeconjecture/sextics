@@ -2,7 +2,7 @@
 
 For the protected cyclic-triple-residual sextic, the 62 necessary homogeneous quadrics for an invariant degree-eight denominator have the following properties.
 
-* Their projective common zero set over the complex numbers has dimension **at most two**. A linear projection to projective 3-space has finite fibers. Seven specified fibers are empty over the complex numbers.
+* Their projective common zero set over the complex numbers has dimension **at most two**. A linear projection to projective 3-space has finite fibers. Seven specified fibers are empty over the complex numbers. Over each of seven binary center classes, every 2-adic rational center has empty geometric fiber, even after arbitrary coefficient extension.
 * They have **no projective point over any number field of degree one, two or three**. This includes the part at $t=0$ as well as the chart $t=1$.
 * Both statements concern the relaxed necessary system. They apply to actual certificates because every invariant degree-eight certificate supplies a point of this system. Geometric emptiness of the entire system remains open. A geometric point of the relaxation would still have to pass the full ordinary numerator test.
 
@@ -44,7 +44,7 @@ In the cokernel of $\bar J$ form the homogeneous leading equations
 $$
  [\overline{C/\pi}\,h^2+\bar T(Bu)]=0.
 $$
-If $v_\pi(f)<1/2$, project with integral lifts of the left kernel of $\bar J$, divide by the square of a free component of smallest valuation, and reduce. This gives a nonzero solution with $h=0$. If $v_\pi(f)\ge1/2$, adjoin $\rho$ with $\rho^2=\pi$, put $f=\rho u$ and $g=\pi w$, and divide by $\pi$. Reduction gives the same equations with $h=1$. Thus an empty projective leading system rules out every lift. If its only point is $[1:u_0]$, the digit $u_0$ is forced. The pivot variables $w$ have a unique residue at that digit. Translate by both residues and repeat. In this substitution any discarded digit of order $p$ has new order at least $2p-2$, so eight retained digits suffice at all three steps.
+If $v_\pi(f)<1/2$, project with integral lifts of the left kernel of $\bar J$, divide by the square of a free component of smallest valuation, and reduce. This gives a nonzero solution with $h=0$. If $v_\pi(f)\ge1/2$, adjoin $\rho$ with $\rho^2=\pi$, put $f=\rho u$ and $g=\pi w$, and divide by $\pi$. Reduction gives the same equations with $h=1$. Thus an empty projective leading system rules out every lift. If its only point is $[1:u_0]$, the digit $u_0$ is forced. The pivot variables $w$ have a unique residue at that digit. Translate by both residues and repeat. In this substitution any discarded digit of order $p$ has new order at least $2p-2$, so two retained digits suffice at all three steps.
 
 The first and second leading systems each consist set-theoretically of one projective point in the $h=1$ chart. The third leading system is empty in every row below. All three zero-set assertions are checked over $\overline{\mathbb F}_2$.
 
@@ -57,6 +57,14 @@ The first and second leading systems each consist set-theoretically of one proje
 | 11 | 12, 10, 10 |
 | 12 | 12, 10, 10 |
 | 13 | 13, 10, 10 |
+
+The calculation also covers entire residue classes of centers. Normalize the first odd center entry to one. For each of the seven masks there are eight projective lifts modulo 4, obtained by independently adding either 0 or 2 to its other three entries. All 56 pass the same exclusion. Since two binary digits suffice for the three-step valuation test, every center in $\mathbb P^3(\mathbb Q_2)$ reducing to one of the seven masks has empty fiber over $\overline{\mathbb Q}_2$. This is stronger than testing for points whose other 32 coordinates are in $\mathbb Q_2$.
+
+For instance take the projective center line
+$$
+ [l_0:l_1:l_2:l_3]=[b:0:a:b].
+$$
+Its three binary projective residues have masks 4, 9 and 13. Thus no $\mathbb Q_2$-rational center on this entire line has a geometric lift. Over characteristic zero the line meets the closed projection image in at most finitely many points, since the line is not contained in the image. Centers algebraic over $\mathbb Q_2$ and outside $\mathbb Q_2$ still require an elimination on this line.
 
 ## Arithmetic obstructions on the entire projective system
 
