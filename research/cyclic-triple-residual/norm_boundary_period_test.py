@@ -79,6 +79,17 @@ def critical_points():
     columns=[sp.Poly(rem(f),m) for f in (vv,m,m*vv,m**2,m**3)]
     rank=sp.Matrix([[p.nth(i) for p in columns] for i in range(15)]).rank()
     assert rank==5
+    # The full evaluation algebra is free on 1,e,...,e^5 over the
+    # degree-15 algebra, with e^6=vv. Verify injectivity for all the
+    # compact two-forms as well as the character-selected five.
+    blocks=[[] for _ in range(6)]
+    for i in range(6):
+        for j in range(11-2*i):
+            power,residue=divmod(j-i,6)
+            blocks[residue].append(sp.Poly(rem(m**i*vv**power),m))
+    ranks=[sp.Matrix([[p.nth(i) for p in block] for i in range(15)]).rank() for block in blocks]
+    assert ranks==[len(block) for block in blocks] and sum(ranks)==36
+    print('Full evaluation ranks by e-exponent modulo six:',ranks)
     print('15 simple critical (m,V) pairs; 6 distinct lifts each; transverse jet a unit.')
     print('Degree of the restriction line = 60; target evaluation rank =',rank)
 
