@@ -28,13 +28,19 @@ The [larger-support calculation and replay](octic-transverse-construction.md) ru
 
 **The [full-support residue proof](octic-five-component-residues.md) leaves one line and one point at two.** In the four primitive center coordinates the only possible residues are $[a:0:c:0]$ and $[1:1:0:0]$, for any ramification and residue degree. At $ac(a+c)\ne0$ on the line the first normal is $e_{10}+e_{29}$ and the leading reduced numerator pole is uniquely specified in the proof. Separately, the original ordinary equations give a new shared cubic and an explicit 64th quadric for $t\ne0$. There are 66 independent quadrics at $t=0$.
 
-**Next calculation.** On the $q_3=1$ affine chart start with $[1:1:0:0]$, the sole residue with $q_3$ a primitive unit. Retain both scalar charts. Fit or eliminate the successive denominator and numerator corrections together, and accept an algebraic candidate only after solving with scalar one and checking the protected identities. On the remaining residue line, start with the explicit first direction and pole on its open part; its three exceptional slopes still require separate treatment. The existing finite-locus proof permits isolated algebraic solutions in both neighborhoods.
+**The [unit-center lifting calculation](octic-five-component-unit-center.md) excludes an entire neighborhood of $[1:1:0:0]$.** Normalize $a=1$ and $v(2)=1$. No candidate has all of $b-1,c,d$ divisible by two, even with arbitrarily ramified normals. The entire residue excludes ramification indices one and two. If all center corrections have valuation at least one half, a candidate needs $v(c),v(d)>1/2$ and $1/2<v(t)<3/4$. Both scalar charts were admitted in the equations.
+
+**A second route comes from the new upstream quadric-contact proof.** Its fixed sextic differs from this target. The [three-layer calculation](fermat-three-layer-growth.md) identifies a 14-parameter invariant family through both Fermat and our fixed sextic. It verifies strict normalized growth for the opposite-prime matrices on the protected character's layers of sizes 41, 119, 26. Applying this to the actual relation space and producing a nonzero supported class are still open.
+
+**Next calculation.** Prioritize a construction that can supply the missing class. Write $Z=X_2^3$ and $F=Z^2+B_3Z+C_6$ in the other five coordinates. Test a Pfaffian incidence with two invariant cubic factors $Q=Z+L_3$ and $R=Z+B_3-L_3$: the five-variable remainder is $C_6-L_3(B_3-L_3)$. Seek an exact representation and two independent deformations on the same family as the arithmetic test. Check the character of the trace before making a claim about the protected source. The smooth, single-character auxiliary quadric with a row-graded quadratic matrix is already excluded. For the direct octic backup, retain the surviving scalar direction and three moving center corrections together, or use the earlier pole direction on the open residue line. A further isolated ramification bound alone would leave the main construction untouched.
 
 Run the following from the repository root.
 
 ```sh
 export OPENBLAS_NUM_THREADS=1
 d=research/cyclic-triple-residual
+python "$d/fermat_three_layer_growth.py"
+python "$d/octic_five_component_unit_center.py"
 python "$d/octic_five_component_residues.py"
 python "$d/octic_five_component_scalar.py" --output five-component-additional.json
 python "$d/octic_five_component_section.py" --output five-component-section.json
