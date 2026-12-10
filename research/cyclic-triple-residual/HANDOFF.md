@@ -24,10 +24,15 @@ For an existing checkout on the research branch, fetch and inspect `git status -
 
 The [larger-support calculation and replay](octic-transverse-construction.md) rules out matching each triple to a common tangential quadratic with only one exceptional coordinate, even with all transverse terms free. Twenty full-system fits yielded no candidate. The [two-exception follow-up](octic-five-component-section.md) excludes the proposed $X_2,Y_0$ construction on `12345` for every $t$. A separate calculation on the global 62 quadrics gives a finite projection of the full invariant octic locus of necessary equations, with every fiber of length at most 8,184. The `01345` chart already spans the full invariant family modulo Euler. The proper five-component chart `12345` is a useful smaller search space.
 
-**Next calculation.** Use the whole five-component support `12345` on the finite section. Set $q_1=q_3=0$ and $q_2=1+q_5$ in the standard Euler gauge. The [exact input generator](octic_five_component_section.py) exports 63 affine quadrics and one shared-numerator cubic in 33 variables, with coordinate labels and the inverse substitutions. The cubic adds an independent condition in homogeneous degree three. Obtain an exact eliminant with recoverable roots, or certify that this section is empty. Each recovered denominator needs a shared numerator. An empty section would rule out curve components of its necessary five-component locus; isolated candidates away from the section would remain open. From the repo root run
+**The [five-component endpoint replay](octic-five-component-endpoints.md) excludes the entire residue $[0:0:1]$ on the finite section for every ramification index.** Any certificate there reduces to $[1:0:0]$. In the center $(1,b,c)$ write $m=\min(v(b),v(c))$ and let $h$ be the least normal order. Then $0<m<h<1/2$, the leading normal is proportional to $e_{11}+e_{30}$, and the reduced numerator has a pole. When $v(c)=m$ its leading direction is unique. When $v(c)>m$ the leading pole space has dimension three.
+
+**Next calculation.** Start with the unique pole on $v(c)=m$, supported at reduced numerator columns $97,110,115,124$. The replay computes its first binary normal correction. Use that corrected pole in the mixed equations at order $m+h$, with both moving center digits and all intervening normal and numerator corrections free. An exact denominator must satisfy both original ordinary identities. The other pole chart and isolated denominators away from the finite section remain open. From the repo root run
 
 ```sh
-OPENBLAS_NUM_THREADS=1 python research/cyclic-triple-residual/octic_five_component_section.py --output five-component-section.json
+export OPENBLAS_NUM_THREADS=1
+d=research/cyclic-triple-residual
+python "$d/octic_five_component_section.py" --output five-component-section.json
+python "$d/octic_five_component_endpoints.py" five-component-section.json
 ```
 
 ## Earlier support checkpoints

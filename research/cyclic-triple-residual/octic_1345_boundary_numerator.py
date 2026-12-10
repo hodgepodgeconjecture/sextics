@@ -31,6 +31,11 @@ def remainder(m):
 def ordinary_rows():
     fields = [f for f in monomial_fields(3, (0, 0, 0)) if f[0] in (1, 3, 4, 5)]
     basis = chart_basis(fields)
+    return ordinary_rows_on_basis(fields, basis)
+
+
+def ordinary_rows_on_basis(fields, basis):
+    """Original common-numerator coefficients modulo 7F in the supplied chart."""
     ds, ns, _, _ = ordinary_blocks(fields, *load_lift()[:2])
     koszul, multiples = independent_columns()
     linear, quadratic = ordinary_columns((ds, ns, koszul, multiples))
