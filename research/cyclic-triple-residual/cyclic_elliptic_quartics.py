@@ -76,11 +76,13 @@ class CurveChart:
     quad = [m for m in monomials(2, 4) if m[0]<2 and m[1]<2]
     sextic = [m for m in monomials(6, 4) if m[0]<2 and m[1]<2]
 
-    def __init__(self, line, axis, prime=P, beta=BETA):
+    def __init__(self, line, axis, prime=P, beta=BETA, *, infinity=False, nongraph=False):
         self.line = line
         self.axis = axis
         self.prime = prime
         self.beta = beta
+        self.infinity = infinity
+        self.nongraph = nongraph
 
     def residual(self, directions):
         """Coefficients of F after normal reduction modulo the two moving quadrics."""
@@ -95,10 +97,14 @@ class CurveChart:
         m2, w2 = tuple(2*j for j in m), tuple(2*j for j in w)
         squares = [series({m2:a,w2:b}, *expansion(self.quad,0)),
                    series({m2:c,w2:d}, *expansion(self.quad,8))]
+        if self.nongraph:
+            s,t,m,w = s,m,w,t
         half = pow(2, -1, prime)
         subs = {0:series({}, *expansion(self.linear,20)),
                 2:series({m:self.beta}, *expansion(self.linear,16)),
                 5:series({w:1}), self.axis:series({m:1})}
+        if self.infinity:
+            subs[2],subs[self.axis] = subs[self.axis],subs[2]
         i,j = sorted({1,3,4}-{self.axis})
         subs[i], subs[j] = series({s:half,t:half}), series({s:half,t:-half})
 

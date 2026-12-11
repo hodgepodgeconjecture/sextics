@@ -34,14 +34,16 @@ The [larger-support calculation and replay](octic-transverse-construction.md) ru
 
 **The [curve construction](cyclic-elliptic-quartics.md) produces three pencils of elliptic quartics on the fixed sextic.** The deck transformation permutes their members. All 81 smooth curves in a complete test fiber have reduced local dimension one, and the bound holds generically on their line components. At an exceptional union of four lines, a flat fourth-order deformation over the Gaussian rationals leaves the coordinate hyperplane. The protected numerator has nonzero order-three restriction on this deformation. A subsequent full local-incidence calculation gives dimension one at this singular seed as well. The entire fiber at every $β^6=-1$ is closed to a two-parameter family through these curves. The [Pfaffian orbit proof](cyclic-pfaffian-orbits.md) excludes splitting a smooth projectively normal quartic-Pfaffian curve in the proposed row grading and excludes a deck-permuted irreducible auxiliary quadric in an invariant row-graded Pfaffian representation.
 
-**Next calculation.** Park the four-line seed. To finish the cubic-line pencils, eliminate on the full line-incidence cover in $(\beta,a,b,c,d)$ to find where the tangent rank and the quadratic obstruction could both permit a surface. Include non-graph and singular fibers. The generic locus and $\beta^6=-1$ are already settled. Continue this route only if the elimination yields explicit exceptional candidates or a family with two independent parameters. The geometric objective remains a nonzero trace in the protected character. The octic restrictions above remain an independent construction route.
+**The [complete pencil elimination](cyclic-pencil-elimination.md) closes every finite complex parameter.** At infinity, precisely nine reducible quartics in the $Y_1$ pencil have local dimension two. An exact two-parameter family through them has zero protected trace. Every other member has local dimension at most one. The four-line seed from the previous checkpoint stays parked.
+
+**Next calculation.** The only remaining question for these three pencils is whether the nine endpoint rectangles have a second surface component with a different trace. Distinguish the explicit joining-line component from the rest of the full local incidence, for example by a local primary decomposition or a proved multiplicity comparison. An independent construction can use a curve outside these pencils. The proper octic restrictions above remain available.
 
 Run the following from the repository root.
 
 ```sh
 export OPENBLAS_NUM_THREADS=1
 d=research/cyclic-triple-residual
-python "$d/cyclic_elliptic_quartics.py"
+python "$d/cyclic_pencil_elimination.py"\npython "$d/cyclic_pencil_endpoints.py"\npython "$d/cyclic_elliptic_quartics.py"
 python "$d/cyclic_four_line_jet.py"
 python "$d/cyclic_four_line_dimension.py"
 python "$d/cyclic_pfaffian_orbits.py"
