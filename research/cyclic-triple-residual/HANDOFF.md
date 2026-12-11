@@ -36,14 +36,18 @@ The [larger-support calculation and replay](octic-transverse-construction.md) ru
 
 **The [complete pencil elimination](cyclic-pencil-elimination.md) closes every finite complex parameter.** At infinity, precisely nine reducible quartics in the $Y_1$ pencil have local dimension two. An exact two-parameter family through them has zero protected trace. Every other member has local dimension at most one. The four-line seed from the previous checkpoint stays parked.
 
-**Next calculation.** The only remaining question for these three pencils is whether the nine endpoint rectangles have a second surface component with a different trace. Distinguish the explicit joining-line component from the rest of the full local incidence, for example by a local primary decomposition or a proved multiplicity comparison. An independent construction can use a curve outside these pencils. The proper octic restrictions above remain available.
+**The [zero-scalar exclusion and surviving graph](octic-five-component-zero-scalar.md) remove the entire Jacobian branch on proper support `12345`.** Every certificate there has $t\ne0$. With $t=1$, two exact quadratic formulas recover $q_7,q_{21}$ and three further formulas recover $q_8,q_{19},q_{20}$. This leaves 29 free denominator coordinates, with $q_3\ne0$. The original shared-numerator matrix is retained. No algebraic candidate has been recovered.
+
+**Next calculation.** Work on this 29-coordinate graph. Eliminate to one denominator coordinate, retaining the common numerator with scalar one and the open condition $q_3\ne0$. A univariate polynomial together with reconstruction equations, or a characteristic-zero unit-ideal certificate, would decide the finite search. The quartic pencils are parked. Their only unresolved local question is whether a second surface component passes through an endpoint rectangle.
 
 Run the following from the repository root.
 
 ```sh
 export OPENBLAS_NUM_THREADS=1
 d=research/cyclic-triple-residual
-python "$d/cyclic_pencil_elimination.py"\npython "$d/cyclic_pencil_endpoints.py"\npython "$d/cyclic_elliptic_quartics.py"
+python "$d/cyclic_pencil_elimination.py"
+python "$d/cyclic_pencil_endpoints.py"
+python "$d/cyclic_elliptic_quartics.py"
 python "$d/cyclic_four_line_jet.py"
 python "$d/cyclic_four_line_dimension.py"
 python "$d/cyclic_pfaffian_orbits.py"
@@ -55,6 +59,8 @@ python "$d/octic_five_component_section.py" --output five-component-section.json
 python "$d/octic_five_component_endpoints.py" five-component-section.json
 python "$d/octic_five_component_mixed.py" five-component-section.json
 python "$d/octic_five_component_finite.py" five-component-section.json --output five-component-affine.json
+python "$d/octic_five_component_zero_scalar.py"
+python "$d/octic_five_component_graph.py" five-component-affine.json five-component-additional.json --output five-component-graph.json
 ```
 
 ## Earlier support checkpoints
