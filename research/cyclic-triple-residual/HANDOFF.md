@@ -38,7 +38,9 @@ The [larger-support calculation and replay](octic-transverse-construction.md) ru
 
 **The [zero-scalar exclusion and surviving graph](octic-five-component-zero-scalar.md) remove the entire Jacobian branch on proper support `12345`.** Every certificate there has $t\ne0$. With $t=1$, two exact quadratic formulas recover $q_7,q_{21}$ and three further formulas recover $q_8,q_{19},q_{20}$. This leaves 29 free denominator coordinates, with $q_3\ne0$. The original shared-numerator matrix is retained. No algebraic candidate has been recovered.
 
-**Next calculation.** Work on this 29-coordinate graph. Eliminate to one denominator coordinate, retaining the common numerator with scalar one and the open condition $q_3\ne0$. A univariate polynomial together with reconstruction equations, or a characteristic-zero unit-ideal certificate, would decide the finite search. The quartic pencils are parked. Their only unresolved local question is whether a second surface component passes through an endpoint rectangle.
+**The [five-component projection](octic-five-component-fiber.md) gives three exact monic equations on the scalar-one chart.** Fix 14 explicit linear coordinates. The next two coordinates and $q_3$ satisfy successive equations of degrees 641, 260 and 126. A separate projective projection of the same 64 quadrics has nine base parameters and fibers of length at most 3,303. The [five-direction calculation](cyclic-five-direction-growth.md) gives an explicit family through Fermat and the target with both middle ranks 119 and strict two-step growth at each fiber. It independently reproduces the newest discussion comment's 119/104 ranks for its original five monomials.
+
+**Next calculation.** On the scalar-one chart, combine the 126 spanning monomials and the residual matrix with the original ordinary equations. Reduce those rows in the hidden variables, retain a single shared numerator and impose $q_3\ne0$. Look for an exact inconsistency or recover a denominator and its numerator. The minors already give finite choices over a specified base point; a univariate eliminant over the rationals is still missing. On the geometric route the explicit five-dimensional base is available for a marked-curve search with nonzero protected trace. The quartic pencils and the four-line seed stay parked.
 
 Run the following from the repository root.
 
@@ -52,6 +54,7 @@ python "$d/cyclic_four_line_jet.py"
 python "$d/cyclic_four_line_dimension.py"
 python "$d/cyclic_pfaffian_orbits.py"
 python "$d/fermat_three_layer_growth.py"
+python "$d/cyclic_five_direction_growth.py"
 python "$d/octic_five_component_unit_center.py"
 python "$d/octic_five_component_residues.py"
 python "$d/octic_five_component_scalar.py" --output five-component-additional.json
@@ -61,6 +64,7 @@ python "$d/octic_five_component_mixed.py" five-component-section.json
 python "$d/octic_five_component_finite.py" five-component-section.json --output five-component-affine.json
 python "$d/octic_five_component_zero_scalar.py"
 python "$d/octic_five_component_graph.py" five-component-affine.json five-component-additional.json --output five-component-graph.json
+python "$d/octic_five_component_fiber.py" five-component-affine.json five-component-additional.json --output five-component-elimination.json --slices
 ```
 
 ## Earlier support checkpoints
