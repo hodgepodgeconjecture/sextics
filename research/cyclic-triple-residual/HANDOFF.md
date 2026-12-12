@@ -1,6 +1,6 @@
 # Resume the cyclic triple residual research
 
-**Status:** open. The goal is a certificate for the [fixed instance](../../data/cyclic-triple-residual/instance.rec), with source $A=X_0^3Y_0^3$ and $q=1$. A solution must meet the [formal contract](../../formal/README.md). The active search concerns homogeneous degree-eight denominators. The strongest component results are in the fully diagonal-invariant class. Other symmetry classes, mixtures of characters, and higher degrees are tracked below.
+**Status:** open. The goal is a certificate for the [fixed instance](../../data/cyclic-triple-residual/instance.rec), with source $A=X_0^3Y_0^3$ and $q=1$. A solution must meet the [formal contract](../../formal/README.md). The active search is for one moving supported relation in the protected character. The fixed degree-eight search is parked. No proof in this checkpoint is a Lean solution of the protected instance.
 
 ## Starting a fresh chat
 
@@ -20,7 +20,29 @@ For an existing checkout on the research branch, fetch and inspect `git status -
 
 ## Active checkpoint and next calculation
 
-**The certificate remains open. Park support `1345` and construct on the larger invariant octic supports.** The [common-numerator boundary replay](octic-1345-boundary-numerator.md) cuts its entire projective three-space of possible residues to $c_3=0$ and forces a pole in the reduced numerator coefficients. An explicit nonzero pole direction survives the test at **every** point of the remaining plane. Both scalar charts and every ramification index are covered.
+**Switch to constructing a moving relation.** The [two-parameter simplicity proof](cyclic-two-parameter-simplicity.md) reduces the fixed certificate to one nonzero generic relation anywhere in a frame of size 186. An actual family of curves dominating the specified plane, with a nonzero alternating trace on any one of the 41 first-layer labels, suffices. The proof works for other invariant polynomial families through Fermat and the fixed target if their Fermat velocities pass the same arithmetic tests. In particular a nonlinear family can have velocities different from the straight direction to the target.
+
+**The [Veronese construction](cyclic-veronese.md) gives a positive example.** Two actual vertical motions of smooth genus-ten curves at Fermat give independent evaluations of two labels. The geometry persists on a six-parameter family containing two of the six mixed terms. It proves existence of certificates there for $T^3xy^2$ and $u^3xy^2$. The extra symmetry separates the protected source. The direct velocity $S$ fails to lift at this general seed. A different triple of velocities passes simplicity and first-order lifting, but its second direction fails a second-order test even allowing arbitrary invariant corrections.
+
+**Next calculation.** Use the 91-row incidence matrix in the Veronese replay. Allow arbitrary invariant linear combinations in its unobstructed weights. For two velocities form all three polarized second-order errors modulo the differential, allowing independent first-order kernel corrections and invariant second-order ambient terms. The kernel weights are zero and permutations of $(0,1,5)$. No sum of two of them reaches any cokernel weight, so the free first-order corrections enter linearly. Start with weights $(2,2,2)$ and $(4,4,4)$, which also receive no kernel times admissible velocity. Require a solution over the general curve parameters with the ambient coefficients independent of those parameters. Test the surviving velocities for simplicity. A useful outcome is either compatible directions with a path to actual incidence dominance through the fixed target or an obstruction to that combination for this construction. Do not select a seed on tangent counts alone.
+
+**Other routes.** The [line proof](cyclic-line-dimension.md) gives dimension exactly one for every component on the fixed sextic. The [conic calculation](cyclic-conic-slices.md) excludes a two-dimensional germ at all 5,292 matches in a specified sample of smooth conic reductions on paired planes at five. This is not a global exclusion for conics. The [common-denominator consequence](cyclic-two-parameter-simplicity.md#consequence-for-the-previous-octic-search) forces every degree-eight denominator moving over the new plane into the Jacobian ideal, even for mixed characters. The earlier zero-scalar theorem precludes any such limit on the proper invariant five-component chart. Isolated solutions there remain possible.
+
+Run the new checks from the repository root with the dependencies below.
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1
+d=research/cyclic-triple-residual
+python "$d/cyclic_veronese.py"
+python "$d/cyclic_two_parameter_simplicity.py"
+python "$d/octic_source_lift.py"
+python "$d/cyclic_line_dimension.py"
+python "$d/cyclic_conic_slices.py"
+~~~
+
+## Parked searches
+
+The [common-numerator boundary replay](octic-1345-boundary-numerator.md) cuts its entire projective three-space of possible residues to $c_3=0$ and forces a pole in the reduced numerator coefficients. An explicit nonzero pole direction survives the test at **every** point of the remaining plane. Both scalar charts and every ramification index are covered.
 
 The [larger-support calculation and replay](octic-transverse-construction.md) rules out matching each triple to a common tangential quadratic with only one exceptional coordinate, even with all transverse terms free. Twenty full-system fits yielded no candidate. The [two-exception follow-up](octic-five-component-section.md) excludes the proposed $X_2,Y_0$ construction on `12345` for every $t$. A separate calculation on the global 62 quadrics gives a finite projection of the full invariant octic locus of necessary equations, with every fiber of length at most 8,184. The `01345` chart already spans the full invariant family modulo Euler. The proper five-component chart `12345` is a useful smaller search space.
 
@@ -30,7 +52,7 @@ The [larger-support calculation and replay](octic-transverse-construction.md) ru
 
 **The [unit-center lifting calculation](octic-five-component-unit-center.md) excludes an entire neighborhood of $[1:1:0:0]$.** Normalize $a=1$ and $v(2)=1$. No candidate has all of $b-1,c,d$ divisible by two, even with arbitrarily ramified normals. The entire residue excludes ramification indices one and two. If all center corrections have valuation at least one half, a candidate needs $v(c),v(d)>1/2$ and $1/2<v(t)<3/4$. Both scalar charts were admitted in the equations.
 
-**A second route comes from the new upstream quadric-contact proof.** Its fixed sextic differs from this target. The [three-layer calculation](fermat-three-layer-growth.md) identifies a 14-parameter invariant family through both Fermat and our fixed sextic. It verifies strict normalized growth for the opposite-prime matrices on the protected character's layers of sizes 41, 119, 26. Applying this to the actual relation space and producing a nonzero supported class are still open.
+**A second route comes from the new upstream quadric-contact proof.** Its fixed sextic differs from this target. The [three-layer calculation](fermat-three-layer-growth.md) identifies a 14-parameter invariant family through both Fermat and our fixed sextic. It verifies strict normalized growth for the opposite-prime matrices on the protected character's layers of sizes 41, 119, 26. The new two-parameter proof above handles the relation space. A supported class on a base satisfying the arithmetic tests and containing the fixed target remains missing.
 
 **The [curve construction](cyclic-elliptic-quartics.md) produces three pencils of elliptic quartics on the fixed sextic.** The deck transformation permutes their members. All 81 smooth curves in a complete test fiber have reduced local dimension one, and the bound holds generically on their line components. At an exceptional union of four lines, a flat fourth-order deformation over the Gaussian rationals leaves the coordinate hyperplane. The protected numerator has nonzero order-three restriction on this deformation. A subsequent full local-incidence calculation gives dimension one at this singular seed as well. The entire fiber at every $β^6=-1$ is closed to a two-parameter family through these curves. The [Pfaffian orbit proof](cyclic-pfaffian-orbits.md) excludes splitting a smooth projectively normal quartic-Pfaffian curve in the proposed row grading and excludes a deck-permuted irreducible auxiliary quadric in an invariant row-graded Pfaffian representation.
 
@@ -40,7 +62,7 @@ The [larger-support calculation and replay](octic-transverse-construction.md) ru
 
 **The [five-component projection](octic-five-component-fiber.md) gives three exact monic equations on the scalar-one chart.** Fix 14 explicit linear coordinates. The next two coordinates and $q_3$ satisfy successive equations of degrees 641, 260 and 126. A separate projective projection of the same 64 quadrics has nine base parameters and fibers of length at most 3,303. The [five-direction calculation](cyclic-five-direction-growth.md) gives an explicit family through Fermat and the target with both middle ranks 119 and strict two-step growth at each fiber. It independently reproduces the newest discussion comment's 119/104 ranks for its original five monomials.
 
-**Next calculation.** On the scalar-one chart, combine the 126 spanning monomials and the residual matrix with the original ordinary equations. Reduce those rows in the hidden variables, retain a single shared numerator and impose $q_3\ne0$. Look for an exact inconsistency or recover a denominator and its numerator. The minors already give finite choices over a specified base point; a univariate eliminant over the rationals is still missing. On the geometric route the explicit five-dimensional base is available for a marked-curve search with nonzero protected trace. The quartic pencils and the four-line seed stay parked.
+**If reopening the isolated octic search**, on the scalar-one chart, combine the 126 spanning monomials and the residual matrix with the original ordinary equations. Reduce those rows in the hidden variables, retain a single shared numerator and impose $q_3\ne0$. Look for an exact inconsistency or recover a denominator and its numerator. The minors already give finite choices over a specified base point; a univariate eliminant over the rationals is still missing. The quartic pencils and the four-line seed stay parked.
 
 Run the following from the repository root.
 
