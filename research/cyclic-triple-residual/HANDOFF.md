@@ -33,6 +33,28 @@ For an existing checkout on the research branch, fetch and inspect `git status -
 
 ## Active checkpoint and next calculation
 
+**[A first-order family with nonzero cylinder](cyclic-prym-three-reflections.md).** At Fermat the seven-dimensional locus invariant under the three reflections of $T,v+x,v-x$ has four independent protected cylinder forms of rank six. The individual curves lift to first order along $S$. But in this open the Fermat Hilbert scheme has three smooth eight-dimensional branches meeting along the locus, and the relative equations force $t^2=0$. Even ramification cannot lift these general curves over the pencil.
+
+**[The separate obstruction for a moving map](cyclic-prym-map-symmetry.md).** For any smooth projective central threefold map that lifts formally over the original pencil and detects any of the protected pair, the **kernel of pullback has zero projection to the pair**. The uncorrected volume coefficients force vanishing on 67 other central labels. The image cannot be preserved by any coordinate permutation with phases unless it preserves or interchanges the triples $(u,v,T)$ and $(x,y,w)$. The exchange of $v,x$ fails already on $S$. Thus allowing the ruling itself to disappear during a deformation does not rescue the family above. The prior tilted construction fails in all 180 assignments, including the cases needing a separate character argument.
+
+### First unresolved calculation
+
+For a construction compatible with the permutation condition, use the reflections of $T,x+y,x-y$. On a conic $D$ in $[u:v:w]$ take $T^2=b$, $x^2+y^2=c$, $xy=d$ for quadratic sections satisfying $u^6+v^6+w^6+b^3+c^3-3cd^2=0$. Test a surface of such curves by the [seven cubic restrictions](cyclic-prym-map-symmetry.md#a-test-when-the-exchange-is-inside-one-triple). The case $b=\lambda uw$ fails even with varying $\lambda$. For other cases a first test for lifting individual curves is to require $uwb$ on $D$ in the span of $J_D,b^2,c^2-d^2,cd$, where $J_D$ is the quartic quotient of the displayed sextic by the equation of $D$ after choosing polynomial lifts. Look at the cases with and without a $J_D$ term separately. For a map the [ramification and lifting tests](cyclic-prym-maps.md) are still needed. No protected certificate is claimed.
+
+### Verification
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1
+d=research/cyclic-triple-residual
+for t in three_reflections map_symmetry; do
+    python3 -B "$d/cyclic_prym_$t.py" || exit 1
+done
+~~~
+
+Use Python 3.10 or later, NumPy, SymPy, PyYAML and python-flint. At 43 expect binary determinants 22, 34, seven direct checks of the quadratic terms, pair ranks 4, 4, 3 and cylinder ranks 6, 6, 6, 6 with span four. The uncorrected volume determinants are 29, 43 modulo 101 and 66, 106 modulo 109. Expect 72 permutations and assignment counts 108, 72. These checks are exact. The geometric and Hodge arguments are for review.
+
+## Previous trace checkpoint
+
 **[Tracing canonical forms at a base point](cyclic-prym-trace-jets.md).** On the fixed fourfold let a prime divisor of class $nH$ map to the plane by three forms of degree $h$ with finite curvilinear base scheme on the divisor. If its fiber components give a protected cylinder then
 $$
                 n\ge\max(6h,8h-3),\qquad (2h-4)a\le2g-2\le(n-6h)a-b ,
