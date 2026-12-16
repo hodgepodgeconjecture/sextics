@@ -33,6 +33,34 @@ For an existing checkout on the research branch, fetch and inspect `git status -
 
 ## Active checkpoint and next calculation
 
+**[One threefold map at Fermat](cyclic-prym-maps.md).** Let $S$ be the sum of the six mixed monomials, $F_0$ Fermat and $A=u^3x^3$. On $X_0=(F_0=0)$ seek a morphism $f\colon Y\to X_0$ of generic rank three from a smooth projective threefold. One may use any subgroup $G$ of the 18 diagonal symmetries acting equivariantly, including the trivial subgroup. Put $N=\operatorname{coker}df$ and let $j\colon N\to\omega_Y$ contract with the residue volume. The following suffice.
+
+1. $H^1(j)$ is injective on $H^1(N)^G$. With rank drop in codimension two this is one restriction test for canonical forms on the scheme of maximal minors of $df$, in the volume character.
+2. $f$ lifts to first order along $F_0-tS$, allowing the source to deform.
+3. $f^*$ detects the double-pole class of $A$. Both 2 and 3 can be checked by the normal sequence.
+
+The map then lifts formally over the pencil. The [formal image proof](cyclic-prym-formal-image.md) finds a single equation containing the images to all orders without algebraizing the source. Its generic fiber detects $A$ even after resolving its singularities. Irreducibility on the line gives the transfer to $t=-5/7$. The initial map must already detect the **whole 372-dimensional pair**, so $h^{2,0}(Y)\ge67$.
+
+### First unresolved calculation
+
+Construct a ramified map for (1)–(3). Try a degree-$d$ divisor singular doubly along a surface with smooth strict transform, checking the canonical restriction at the branch curve of the two sheets. Another candidate is an ample threefold in a generically finite fourfold cover with a divisor class that contributes to the protected character. Check the lift of $S$ before higher orders. Every everywhere immersive projective threefold fails by Fulton–Hansen connectedness. The parity join of the two Fermat plane sextics fails at first order even on covers.
+
+The [curve-family test](cyclic-prym-period-kernel.md), the [two-curve construction](cyclic-prym-two-curves.md) and the [moving marks](cyclic-prym-frame-mark.md) remain independent alternatives. No affirmative instance of the new criterion or Lean certificate is known.
+
+### Verification
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1
+d=research/cyclic-triple-residual
+for t in period_kernel maps; do
+    python3 -B "$d/cyclic_prym_$t.py" || exit 1
+done
+~~~
+
+Use Python 3.10 or later, NumPy, SymPy, PyYAML and a C++17 compiler. The middle calculation takes several minutes. Expect the earlier determinants 88 and 1, closure sizes 40, 74, 82 and 416 singleton signatures plus five doubletons. Multiplication by $S$ has a rank-41 minor of determinant 4. The corrected volume coefficients in orders 2 through 121 span all 120 invariant middle labels with determinants 101 and 86 modulo 127 and 131. These are exact finite checks. The deformation and Hodge arguments are proofs for review.
+
+## Previous period kernel checkpoint
+
 **[One vanishing direction at Fermat](cyclic-prym-period-kernel.md).** Let $F_0$ be Fermat and $S$ the six mixed monomials summed with coefficient one, so the fixed equation is $F_0+(5/7)S$. On $X_0=(F_0=0)$ seek a family of smooth connected curves, with general member $C$ and $N=N_{C/X_0}$, satisfying the following.
 
 1. Its parameter open is smooth as an open of the **Hilbert scheme**, with a smooth projective compactification whose omitted set has codimension at least two. Arbitrary flat limits are allowed inside this open.

@@ -8,9 +8,18 @@
 #include <vector>
 
 using Label = std::array<int, 6>;
-using Period = std::array<int, 67>;
-using Velocity = std::array<int, 41>;
+#ifdef MIDDLE_LAYER
+constexpr int order = 121;
+constexpr int layer = 12;
+constexpr int width = 161;
+#else
 constexpr int order = 28;
+constexpr int layer = 18;
+constexpr int width = 67;
+#endif
+using Period = std::array<int, width>;
+using Stored = std::array<unsigned char, width>;
+using Velocity = std::array<int, 41>;
 
 struct Transition {
     int target, source, coefficient;
@@ -31,7 +40,9 @@ int inverse(int a, int p) {
 int main() {
     int p, count, reverse;
     std::cin >> p >> count >> reverse;
-    assert((p == 101 || p == 109) && count == 10942);
+    assert(count == 10942);
+    if (layer == 12) assert(p == 127 || p == 131);
+    else assert(p == 101 || p == 109);
     assert(reverse == 0 || reverse == 1);
     std::map<Label, int> index;
     std::vector<Label> labels(count), first;
@@ -53,7 +64,7 @@ int main() {
         }
     }
     assert(box.front() == 0 && !degrees[0] && first.size() == 41 && box.size() == 188);
-    std::vector<std::vector<Period>> r(order+1, std::vector<Period>(count));
+    std::vector<std::vector<Stored>> r(count, std::vector<Stored>(order+1));
     std::vector<Velocity> g(order+1);
     for (int& q : g[1]) {
         std::cin >> q;
@@ -73,7 +84,7 @@ int main() {
             }
         }
         if (k < 0) {
-            if (degrees[i] == 6 || degrees[i] == 18) r[0][i].at(col++) = 1;
+            if (degrees[i] == 6 || degrees[i] == layer) r[i][0].at(col++) = 1;
         } else if (m[k] > 5) {
             Label low = m;
             low[k] -= 6;
@@ -88,19 +99,19 @@ int main() {
             e.terms.push_back({index.at(next), j, k < 0 ? 1 : first[j][k]});
         }
     }
-    assert(col == 67);
-    // Each accumulator is bounded by (41*28+1)*109^2.
+    assert(col == width);
+    // Each accumulator is bounded by (41*121+1)*131^2.
     for (int n = 0; n <= order; ++n) {
         if (n > 0) {
             int divisor = inverse(n, p);
             for (int i : box) {
-                Period& v = r[n][i];
+                Period v{};
                 for (const auto& term : equations[i].terms) {
                     for (int a = 1; a <= n; ++a) {
                         int c = a*g[a][term.source] % p;
                         if (!c) continue;
-                        const auto& w = r[n-a][term.target];
-                        for (int j = 0; j < 67; ++j) v[j] += c*w[j];
+                        const auto& w = r[term.target][n-a];
+                        for (int j = 0; j < width; ++j) v[j] += c*w[j];
                     }
                 }
                 for (int& x : v) x = (x % p)*divisor % p;
@@ -116,25 +127,26 @@ int main() {
                     for (int x : g[n]) std::cout << " " << x;
                     std::cout << "\n";
                 }
+                std::copy(v.begin(), v.end(), r[i][n].begin());
             }
         }
         int divisor = inverse(6, p);
         for (int i : outside) {
             const Equation& e = equations[i];
-            Period& v = r[n][i];
+            Period v{};
             if (e.lower >= 0) {
-                const auto& w = r[n][e.lower];
-                for (int j = 0; j < 67; ++j) v[j] += e.multiple*w[j];
+                const auto& w = r[e.lower][n];
+                for (int j = 0; j < width; ++j) v[j] += e.multiple*w[j];
             }
             for (const auto& term : e.terms) {
                 for (int a = 1; a <= n; ++a) {
                     int c = term.coefficient*g[a][term.source] % p;
                     if (!c) continue;
-                    const auto& w = r[n-a][term.target];
-                    for (int j = 0; j < 67; ++j) v[j] += c*w[j];
+                    const auto& w = r[term.target][n-a];
+                    for (int j = 0; j < width; ++j) v[j] += c*w[j];
                 }
             }
-            for (int& x : v) x = (x % p)*divisor % p;
+            for (int j = 0; j < width; ++j) r[i][n][j] = (v[j] % p)*divisor % p;
         }
     }
 }

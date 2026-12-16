@@ -37,7 +37,8 @@ def triples(labels):
 def direct_check(rows, p, first, last):
     # Independently expand G(t)^k/k! at Fermat, without the connection.
     limit = 6
-    g = [None] + [{m: q for m, q in zip(first, r[68:]) if q} for r in rows[:limit]]
+    offset = 1 + len(first) + len(last)
+    g = [None] + [{m: q for m, q in zip(first, r[offset:]) if q} for r in rows[:limit]]
     terms = [Counter() for _ in range(limit+1)]
     terms[0][(0,)*6] = 1
     results = [Counter() for _ in terms]
@@ -57,7 +58,7 @@ def direct_check(rows, p, first, last):
                 results[n][b] += value*factor*pow(den, -1, p)
         terms = more
     for n in range(1, limit+1):
-        assert [results[n][m] % p for m in first+last] == rows[n-1][1:68]
+        assert [results[n][m] % p for m in first+last] == rows[n-1][1:offset]
 
 
 def periods(S):
