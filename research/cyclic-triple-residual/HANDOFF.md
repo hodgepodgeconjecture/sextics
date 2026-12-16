@@ -33,6 +33,41 @@ For an existing checkout on the research branch, fetch and inspect `git status -
 
 ## Active checkpoint and next calculation
 
+**[A numerical test on a family of curves](cyclic-prym-intersections.md).** On the fixed fourfold let $K$ be the order-six subgroup with weights $(2,0,0,3,3,1)$, and $\gamma$ rotation of $T$ by a primitive cube root. Take any integral-coefficient correspondence $\Gamma$ of codimension three on $B\times X$ for a smooth projective surface $B$. Put
+$$
+       S_j=\sum_{h\in K}\deg\big(\Gamma\cdot(1,h\gamma^j)_*\Gamma\big).
+$$
+Then $S_2=S_1$ and $S_1-S_0=3348m$ with $m$ a nonnegative integer. **One strictly positive difference suffices.** It is equivalent to a nonzero projected cylinder. This follows from the [endomorphism computation](cyclic-prym-centralizer.md), duality and the trace formula. There is also a mixed test with two cycles. Arbitrary choices of closure over the boundary of $B$ do not affect these differences.
+
+**[A plane test at five](cyclic-prym-planes.md).** On the Fermat reduction put $U=(u,T,y)$, $W=(v,x,w)$, $L=\{W=\eta U\}$ for $\eta=1+\sqrt2\in\mathbb F_{25}$ and $\Delta=\sum_{h\in K}(hL-h\gamma L)$. A second plane $Q$ pairs to $-1$ with $\Delta$. With smooth projective reduction of $B$, the intersection on $B_0$ of the transposes of the specialized cylinder applied to $Q$ and $\Delta$ gives $m$ itself. More generally, for a [flat projective threefold model mapping to the sextic](cyclic-prym-planes.md#testing-a-threefold-without-lifting-divisors), one may test a Cartier divisor on the **whole special fiber**, or compatible classes on its components in the normal crossings case. A pushed class with nonzero pairing against $\Delta$ suffices. The model and morphism must extend. The special divisor itself need not lift. The simple Fermat join has difference 3240, so it cannot lift by itself with the indicated good reduction.
+
+**[Toric fibers](cyclic-prym-toric-fibers.md).** For all 16 toric projections of curve genus through six, every family built from components of fibers has $m=0$. Two maximal minors or a cubic test control geometric integrality over a surface in the base. This leaves open two-forms on the total space that do not come from the parameter surface. The [vertical theorem](cyclic-prym-vertical.md) covers these too for the original genus-four projection.
+
+### First unresolved calculation
+
+Seek a degeneration to several Fermat components that passes the plane test. Start by testing whether a plane class on a join can be extended by compatible classes on adjacent components. Account for the multiplicities and compare with the single-join obstruction. In parallel construct a divisor singular along two disjoint curves using the [intermediate model criterion](cyclic-prym-rigid.md#a-pairing-on-an-intermediate-model). For example with $I=(u,v,T)$ and $J=(x,y,w)$ seek $a,b\ge3$ and a homogeneous $C$ satisfying
+$$
+           FC\in I^a+J^b,\qquad AC\notin I^{a-2}+J^{b-2}+(F).
+$$
+The first condition gives two polynomial lifts of one divisor with the stated orders. The second tests failure to interpolate the two normal derivatives. Check the reducedness and prime-component issues before using it. In the parity split the two mixed blocks of $F$ share the factor $y$. This prevents an immediate regular-sequence reduction. The [weighted graph](cyclic-prym-adjoint.md#2-starting-from-a-center) and [moving mark](cyclic-prym-frame-mark.md) routes remain alternatives.
+
+### Verification
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1
+d=research/cyclic-triple-residual
+python3 -B "$d/cyclic_prym_frobenius.py" --cross-check
+python3 -B "$d/cyclic_toric_curves.py"
+for t in single centralizer intersections planes toric_fibers; do
+    python3 -B "$d/cyclic_prym_$t.py" || exit 1
+done
+python3 -B "$d/cyclic_prym_primitive.py" --cross-check
+~~~
+
+Use Python 3.10 or later, SymPy, NumPy, PyYAML, python-flint (tested with 0.9.0) and a C++17 compiler. Expect the plane triples $(19,-8,-8),(-1,2,2),(0,1,2)$, all 651 points checked on each of three planes, the join difference 3240 and 16 toric cases with no factor above degree six needed. The finite checks are exact. The geometric and arithmetic arguments require review. There is no successful degeneration, divisor or Lean certificate yet.
+
+## Previous rigidity and endomorphism checkpoint
+
 **[A rigid support](cyclic-prym-rigid.md).** On any smooth birational model where a contributing prime $Y$ becomes smooth, its strict transform $Y'$ must satisfy $h^0(mY')=1$ for every $m\ge1$. A pencil would force a nonzero invariant holomorphic two-form on a resolution of the pencil, birational to $X$. The [intermediate model test](cyclic-prym-rigid.md#a-pairing-on-an-intermediate-model) also applies before full resolution.
 
 For an integral surface $S\subset X$ the [center test](cyclic-prym-adjoint.md#2-starting-from-a-center) asks for a degree-$d$ polynomial $D$ with $\nabla D|_S=\lambda\nabla F|_S$ and $A\lambda$ outside the image of degree-$d$ polynomials on $S$. Success is sufficient. On the full adjoint scheme of a reduced divisor there is an equivalence. If the test succeeds on $S$, the divisor is prime, the two generic transverse branches are distinct, and
