@@ -33,6 +33,30 @@ For an existing checkout on the research branch, fetch and inspect `git status -
 
 ## Active checkpoint and next calculation
 
+**[A surface detecting all 426 directions in characteristic five](cyclic-prym-line-trace.md).** On the Fermat reduction take ordinary lines with $T=U$, $y=V$. Of the three divided equations needed to lift a line, impose only the two at positions $3,4$ in $V$ and require the one at 2 to fail. On one smooth surface component, tracing the first-order classes to two-forms has rank 426, including the entire protected rank 67. The six translates by the diagonal group $K$ together preserve that rank 67 and kill the volume character. The [lifting test](cyclic-prym-line-trace.md#projecting-before-a-proposed-lift) would suffice for an actual mixed-characteristic family, allowing a nodal special fiber.
+
+**[Origin of this surface](cyclic-prym-frame-surface.md).** Near a triple cubic the normalized frame acquires a moving elliptic point over precisely this surface. The reduction of the protected $\Omega$ factors into the line trace for the dual numerator and the elliptic differential. In the completed chart a convergent moment recurrence gives a single wedge up to an exact form. In a [second chart over five](cyclic-prym-frame-five.md) the leading form has torus weights $\pm3$ and $\Omega$ itself is exact after completion and inversion of five.
+
+These are local results. The displayed elliptic mark is excluded over the algebraic field by its endpoint $y=0$. The [field test](cyclic-prym-wedge.md) still requires a wedge expression with algebraic coefficients. Other routes include finding an [algebraic period](cyclic-prym-algebraic-periods.md) of a surface pencil and moving marks on the [genus-four curve](cyclic-prym-point.md).
+
+### First unresolved calculation
+
+Try smoothing curves containing the special lines. The failed divided equation is in the single direction $U^4V^2$. A simple node at $U=0$ can supply this term by allowing a normal variation with a simple pole there. Check the coefficient on **both** branches, including the common smoothing scalar. Use the [trace formula](cyclic-prym-line-trace.md#a-formula-on-the-surface) to check survival of the protected class on the same parameter surface before higher lifting. A family of curves flat over a smooth mixed-characteristic surface and lifting with nonzero trace would establish the mathematical existence criterion. No such lift or protected certificate is known.
+
+### Verification
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1
+d=research/cyclic-triple-residual
+for t in frame_product frame_five frame_surface line_trace; do
+    python3 -B "$d/cyclic_prym_$t.py" || exit 1
+done
+~~~
+
+Use Python 3.10 or later, SymPy, PyYAML and python-flint. Expect torus determinant terms $3,1$, lift modulo 625, surface minor 2 and determinant 4, line determinant 1, second lift modulo 3125 and the three trace determinants $1,1,4$. These are exact checks. The full trace determinant was also reproduced by a separate dense convolution calculation. The geometric, completion and lifting arguments require review.
+
+## Previous wedge and period checkpoint
+
 **[An arbitrary closed one-form and two-form](cyclic-prym-wedge.md).** Over the algebraic closure of the three-variable [frame field](cyclic-prym-frame-product.md#a-normalized-frame), the protected certificate exists exactly when the class of $\Omega=(v_0x_1+v_1x_0)\sigma$ belongs to the span of wedges $H^1\wedge H^2$ in field de Rham cohomology. Equation (3) allows arbitrary rational poles. Equivalently on some smooth projective generically finite cover $r\colon Y\to B$ the map $H^1(\mathcal O_Y)\to H^1(\omega_Y)$ by $r^*\Omega$ must have positive rank $m$. The [global group](cyclic-prym-global.md) forces the appropriate elliptic maps and $m$ copies of $V(1)$ in $H^2(Y)$. There is no need to choose the elliptic differential in advance.
 
 **[Any algebraic period suffices](cyclic-prym-algebraic-periods.md).** Choose a pencil $f$ on a finite cover of $B$. For $w=[\Omega/df]$, one nonzero algebraic solution of its minimal Picard–Fuchs equation suffices. The number $m$ of independent algebraic solutions costs $67m$ holomorphic two-forms and at least $372m+1$ second Betti dimensions on the full general surface fiber. If $m>0$ some solution has sixth power of degree at most $(3^m-1)/2$. This gives a finite test once the equation and surface bounds are available.
