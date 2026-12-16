@@ -33,15 +33,39 @@ For an existing checkout on the research branch, fetch and inspect `git status -
 
 ## Active checkpoint and next calculation
 
+**[An exact boundary test](cyclic-prym-boundary.md).** On the [arithmetic plane](cyclic-prym-plane.md) use $Y=\xi z^5$, where $\xi^6=a^2(a+1/4)$ and $z^6=\Delta$. The elliptic correspondence identifies the entire compact part in the $\zeta$ character of $H^3$ of the open $z$ cover with a rank-95 variation from $R^6=M_6+aL_3^2$. All 186 original symbols inject into the cokernel of $\delta=\nabla_a-\xi'/\xi$ on that variation. A twisted horizontal boundary class with connecting image meeting this 186-dimensional space nontrivially would suffice by [equation (6)](cyclic-prym-boundary.md#sufficiency-of-a-nonzero-intersection). This is necessary for a solution on the plane. No such class is known.
+
+On that plane the $a$ component of any primitive for any nonzero first-layer combination must itself have poles carrying the variation. A single orbit of polar surfaces on a smooth projective model must have total geometric genus at least 67, with prescribed monodromy around $0,-1/4,\infty$. A compact class or $H_a=0$ cannot work. These generic restrictions do not establish nonexistence at the protected member.
+
+**[All four remaining $CD$ cases](cyclic-surface-products.md)** in the [component stabilizer test](cyclic-surface-stabilizer.md) are excluded by multiplying pairs of branch sections, controlling the allowed characters by degree and using the pointwise period differences. All 40 single-type choices fail under the nodal double-cover, irreducible contributing nonarrangement part and quadratic arc hypotheses. This does not cover unrestricted cycles.
+
+### First unresolved calculation
+
+Try to construct a class passing the boundary test. Determine whether the parabolic cohomology of the twisted rank-95 system on the $a$-line is **exactly** the 186-dimensional image, and whether a nonzero connecting class from weight four would therefore suffice. Look for a moving surface with the $\xi$ twist and test its connecting class. In the fixed coordinates an alternative is to write $z_{\rm alt}=D/y$, so $z_{\rm alt}^6=D/((p-b)(p-m)^2)$. The change $t=(p-m)/(p-b)$ puts the right side into the form of a cubic divided by $t^2$ with fixed value $-4$ at $t=1$. Investigate the associated marked curve and correspondences that avoid the zero total trace.
+
+### Verification
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1
+d=research/cyclic-triple-residual
+for t in two_parameter_simplicity prym_plane prym_boundary surface_quadratic surface_asymmetric surface_orbits surface_stabilizer surface_products; do
+    python3 -B "$d/cyclic_$t.py" || exit 1
+done
+~~~
+
+Use NumPy, SymPy and PyYAML. The auxiliary Hodge layers are $8,64,23$. End rank 592 out of 593 holds modulo 101 and 109. The sole remaining middle coordinate has second-order obstruction coefficients $4,4,1$ after scaling. The leading multiplication has rank 33. The product calculation checks both active mode sets, the exact norm over 64 radical signs and the degree contradictions. The geometric arguments are proofs for review. No protected certificate or Lean solution has been obtained.
+
+## Previous finite trace checkpoint
+
 **[Finite traces in both directions](cyclic-prym-traces.md).** The [rank-one equation](cyclic-prym.md) now has a direct function-field proof using degree-nine and degree-seven algebras. Their traces compose to six on all three holomorphic Prym differentials. Equation (6) gives the derivative corrections. Taking $H_p=-6N$ removes the explicit graph poles from the right side, leaving exactly three times the original weighted $n$ derivative.
 
 **[Where new poles are needed](cyclic-prym-support.md).** At the fixed member the 41 first-layer right sides remain independent modulo twisted divergences with poles on $f=0$, $\ell=0$, any affine hyperplanes of the base, the cusp level $n=1/27$ and the specified regular $n$ levels. There is no multiplicity bound. The argument keeps three separate characters at crossings and uses a smooth compactification of the cusp level on the original sextic. It does not cover general rational supports.
 
 **[The arithmetic plane](cyclic-prym-plane.md)** now admits a rank-one test for every first-layer label. In $P=M+aL^2=A s^3+B s^2+C s+E$ put $\Delta=\operatorname{disc}_s P$. For $f=a^2(a+1/4)\Delta^5$, a generic twisted divergence equal to $(9AE-BC)/(a+1/4)$ would suffice. This uses $T^3w^3$ generically and the [simplicity argument](cyclic-two-parameter-simplicity.md). A [second family](cyclic-prym-graphs.md) keeps $L(0)=0$ with three velocities and five short formulas. Neither changes the protected source.
 
-### First unresolved calculation
+### Calculation since pursued
 
-Find a moving pole carrying the correct character. On the plane, separate $a$ by writing $Y=\xi z$, $\xi^6=a^2(a+1/4)$ and $z^6=\Delta$. Determine which boundary classes of a rational three-form on the varying $z$-threefold can survive with the $\xi$ twist. Test whether the $a$ component of a primitive can vanish or have only a class coming from a smooth compactification. Seek a constructive surface with the required motion if it cannot. Another possible route in the fixed coordinates is $z=D/y$, giving a cubic in $p$ via $D=z^6(p-b)(p-m)^2$. A split component needs a nonzero trace, since summing a whole fiber can lose the character. The [remaining $CD$ cases](cyclic-surface-stabilizer.md) are independent.
+Find a moving pole carrying the correct character. On the plane, separate $a$ by writing $Y=\xi z^5$, $\xi^6=a^2(a+1/4)$ and $z^6=\Delta$. Determine which boundary classes of a rational three-form on the varying $z$-threefold can survive with the $\xi$ twist. Test whether the $a$ component of a primitive can vanish or have only a class coming from a smooth compactification. Seek a constructive surface with the required motion if it cannot. Another possible route in the fixed coordinates is $z=D/y$, giving a cubic in $p$ via $D=z^6(p-b)(p-m)^2$. A split component needs a nonzero trace, since summing a whole fiber can lose the character. The [remaining $CD$ cases](cyclic-surface-stabilizer.md) are independent.
 
 ### Verification
 
