@@ -33,9 +33,33 @@ For an existing checkout on the research branch, fetch and inspect `git status -
 
 ## Active checkpoint and next calculation
 
-**[A rank-one equation in four variables](cyclic-prym.md).** On the chart $v=1$ put $r=u/w^2,\ c=x/w^3,\ d=y/w^3$. The order-six quotient has a genus-four fibration over $(r,c,d)$ with deck-invariant base. Two elliptic constructions on one auxiliary surface give an algebraic correspondence between the Prym and the primitive part of a sixth-root curve. Pullback and trace in both directions reduce the unchanged certificate question to **equation (1)** of the note. Its only unknowns are four ordinary rational functions of $r,c,d,p$. This is an equivalence for review, not yet a primitive.
+**[Finite traces in both directions](cyclic-prym-traces.md).** The [rank-one equation](cyclic-prym.md) now has a direct function-field proof using degree-nine and degree-seven algebras. Their traces compose to six on all three holomorphic Prym differentials. Equation (6) gives the derivative corrections. Taking $H_p=-6N$ removes the explicit graph poles from the right side, leaving exactly three times the original weighted $n$ derivative.
+
+**[Where new poles are needed](cyclic-prym-support.md).** At the fixed member the 41 first-layer right sides remain independent modulo twisted divergences with poles on $f=0$, $\ell=0$, any affine hyperplanes of the base, the cusp level $n=1/27$ and the specified regular $n$ levels. There is no multiplicity bound. The argument keeps three separate characters at crossings and uses a smooth compactification of the cusp level on the original sextic. It does not cover general rational supports.
+
+**[The arithmetic plane](cyclic-prym-plane.md)** now admits a rank-one test for every first-layer label. In $P=M+aL^2=A s^3+B s^2+C s+E$ put $\Delta=\operatorname{disc}_s P$. For $f=a^2(a+1/4)\Delta^5$, a generic twisted divergence equal to $(9AE-BC)/(a+1/4)$ would suffice. This uses $T^3w^3$ generically and the [simplicity argument](cyclic-two-parameter-simplicity.md). A [second family](cyclic-prym-graphs.md) keeps $L(0)=0$ with three velocities and five short formulas. Neither changes the protected source.
 
 ### First unresolved calculation
+
+Find a moving pole carrying the correct character. On the plane, separate $a$ by writing $Y=\xi z$, $\xi^6=a^2(a+1/4)$ and $z^6=\Delta$. Determine which boundary classes of a rational three-form on the varying $z$-threefold can survive with the $\xi$ twist. Test whether the $a$ component of a primitive can vanish or have only a class coming from a smooth compactification. Seek a constructive surface with the required motion if it cannot. Another possible route in the fixed coordinates is $z=D/y$, giving a cubic in $p$ via $D=z^6(p-b)(p-m)^2$. A split component needs a nonzero trace, since summing a whole fiber can lose the character. The [remaining $CD$ cases](cyclic-surface-stabilizer.md) are independent.
+
+### Verification
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1
+d=research/cyclic-triple-residual
+for t in toric_curves prym prym_counts two_parameter_simplicity prym_traces prym_plane prym_graphs prym_support; do
+    python3 -B "$d/cyclic_$t.py" || exit 1
+done
+~~~
+
+Use NumPy, SymPy and PyYAML. The six finite algebra traces agree at 397 and 283. The plane check covers 41 densities and twelve cubic variation identities. In the three-parameter check the middle sizes are $119,65,24,4,1,0$ and the end rank is 1066 at 101 and 109. The support replay reaches zero in array degree seven, checks 38 infinity faces and verifies four squarefree norms of degrees 114 and 120. These are exact checks. The mathematical arguments are for review. There is no protected primitive or Lean solution here.
+
+## Previous Prym checkpoint
+
+**[A rank-one equation in four variables](cyclic-prym.md).** On the chart $v=1$ put $r=u/w^2,\ c=x/w^3,\ d=y/w^3$. The order-six quotient has a genus-four fibration over $(r,c,d)$ with deck-invariant base. Two elliptic constructions on one auxiliary surface give an algebraic correspondence between the Prym and the primitive part of a sixth-root curve. Pullback and trace in both directions reduce the unchanged certificate question to **equation (1)** of the note. Its only unknowns are four ordinary rational functions of $r,c,d,p$. This is an equivalence for review, not yet a primitive.
+
+### Calculation since pursued
 
 Work on [equation (1)](cyclic-prym.md). Try to exploit the cusp $27D=4(1-3p)^3-(2-9p+27n)^2$ and the two branch graphs $p=m,b$. First check whether support on the obvious components can suffice, keeping track of the character under a log resolution. For a constructive route, look for new supports by finding moving curves on the cyclic cover $y^6=(p-b)(m-p)^2D^5$ or an additional transfer using the cusp. A correspondence must see the protected class and enough independent motions. Another opportunity is to adapt [the one-relation criterion](cyclic-two-parameter-simplicity.md) to this new presentation. Under the change of fiber coordinates an extra deformation may change the constant and linear coefficients of $M$ or add a constant term to $L$ in (2). Track all density factors. The [four remaining $CD$ tests](cyclic-surface-stabilizer.md) are independent.
 
