@@ -33,6 +33,32 @@ For an existing checkout on the research branch, fetch and inspect `git status -
 
 ## Active checkpoint and next calculation
 
+**[Two inverse sheets](cyclic-prym-six.md).** At $k=5/7$ the polynomial $P(r)=m+a\ell^2$ has six inverse sheets over $p$, with group $S_6$ even over the two radical covers. Of the 67 label traces in $r$, 64 vanish and three are exact. A primitive for **one pair difference** suffices. In (1) of the linked note this is a scalar equation in four rational variables with unrestricted poles. The [elliptic chart](cyclic-prym-elliptic.md) identifies the cover after $q^3=c^6+d^6$ with a degree-24 cover of a product of four fixed elliptic curves. Its equations include a split cubic candidate (5).
+
+**[A moving elliptic graph](cyclic-prym-moving.md).** On the original coefficient line let $e_\xi=e_\infty-e_N$ in the notation there. At Fermat the total Gysin pairing is nonzero on $2\sigma$ and the six rotations match forms on an adjacent chart over all three poles of $a$. This gives a starting class. There is no proof of an algebraic smoothing or nonvanishing at the protected point.
+
+**[The second-order condition](cyclic-prym-second.md).** The displayed first-order lift of $2\sigma$ on this graph cannot persist unchanged to order two with the stated regularity. A closed lift needs a new mixed component of character $((3,5),(1,1))$. Its one-form on the central surface has just two coefficients over the elliptic and shape parameters. The proof for review compares a rational correction along the discriminant with its forced pole at $\pi=0$.
+
+**[The shape-infinity obstruction](cyclic-prym-infinity.md).** An additional smooth chart on this graph rules out **any** first-order regular lift with nonzero value of the displayed Fermat pairing, allowing all other leading components. At $\pi=0$ with $c=\pi C$ general the two remaining coefficients would force a nonconstant function of $p,z$ to belong to $\mathbb C(c^2z/p)$. Translating the elliptic difference by a nonzero two-torsion point changes the chart while preserving the Fermat pairing.
+
+### First unresolved calculation
+
+Test the translated and mixed elliptic graphs on compact models. At the shape boundary analyze the chart $\alpha=\beta\pi$ and the possibility of smoothing several branches together. In the six-sheet equation use the part of holomorphic two-forms with trace zero in $r$, keeping the elliptic base differential in all regularity tests. If a graph stays too small, change the incidence so that the elliptic relation itself uses the $r$ sheet. A successful construction needs a nonzero projected Gysin value. The [single-divisor argument](cyclic-prym-single.md) and [residue sum](cyclic-prym-cm.md#one-fixed-numerator-suffices) apply directly at the protected point. The pair equation, the [eleven multipliers](cyclic-prym-dual.md) and the [elliptic product](cyclic-prym-fano.md) remain alternatives.
+
+### Verification
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1
+d=research/cyclic-triple-residual
+for t in traces graphs dual six elliptic moving second infinity single; do
+    python3 -B "$d/cyclic_prym_$t.py" || exit 1
+done
+~~~
+
+Use Python 3.10 or later, SymPy, NumPy and PyYAML. Expect five simple finite branch values, 64 zero traces, three derivative traces, checks of the two elliptic inverses and second-order identities, and determinant $-27V(4U^3-V^2)^2$ for the six conditions, followed by the two basis and leading-term checks. For all first-slope checks add the verification in the next section. Geometry and regularity require mathematical review. The target remains open.
+
+## Previous single-divisor checkpoint
+
 **[A single prime divisor suffices](cyclic-prym-single.md).** At $k=5/7$, if any smooth projective threefold mapping to $X$ has nonzero projected Gysin image on holomorphic two-forms in the target pair, its actual image contains all 67 classes. The argument for review uses the split and inert calculations below, coprimality of 41 and 26 and a slope $1/2$ in the competing parity sector. Thus a successful divisor has a prime component that works alone, of class at least eight and with at least 67 holomorphic two-forms on its resolution.
 
 **[One finite test](cyclic-prym-cm.md#one-fixed-numerator-suffices).** For such a map it suffices to get a nonzero residue sum (1) with numerator $uv^4T^4xy^4w^4$ against one global holomorphic two-form. Vanishing for this numerator on a full basis excludes that map. For products of a curve with the constant elliptic curve of $j=0$ or a Fermat sextic curve, any algebraic correspondence of the required bidegree sends holomorphic two-forms to zero after projection to the target pair.
