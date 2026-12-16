@@ -33,6 +33,30 @@ For an existing checkout on the research branch, fetch and inspect `git status -
 
 ## Active checkpoint and next calculation
 
+**[A lifting criterion for singular threefolds](cyclic-prym-lci.md).** At Fermat one can use a reduced locally complete intersection $Y$ in a smooth projective family mapping to the pencil. Pair the ordinary restriction of four-classes with compatible degree-two classes on $Y$. The obstruction at any order, after contraction with the volume and Serre trace against these classes, is exactly the pairing with the corresponding Taylor coefficient of the volume, up to normalization. For the specified test space, injectivity on invariant obstructions, vanishing on the 41 invariant double poles and detection of one protected double pole suffice. A version for finite maps allows the embedding to vary.
+
+**[Two necessary ranks](cyclic-prym-limit-rank.md).** On a limit with protected detection the ordinary restriction must see all 372 protected dimensions. For simple normal crossings the pairing with compatible forms must see all 67 protected double poles. These conditions allow cancellation of the unwanted sector between components.
+
+**[A connected example](cyclic-prym-limit-example.md)** attains both ranks. Gluing 24 copies in each split gives precisely the primitive $K$-invariants in the paired image, of Hodge numbers $80,304,80$. But some double surfaces cannot smooth, forcing the persistence of a surface of lines even after ramification. The ten ordinary Fermat joins alone miss 16 protected double poles. The cones alone miss 13.
+
+### First unresolved calculation
+
+Try gluing along a surface dominating the parameter bases of **both** components. For a size-three split $I,J$ attach a cone $a=\eta b$ with $a$ in $I$, $b$ in $J$, $\eta^6=-1$. The common surface is a section over the generic product of the two plane curves, and maps with degree six to the cone base. Away from the endpoints the product of the two normal bundles is the seventh power of the hyperplane bundle. Test which collections allow the first-order normal motion from $S$ with a nonzero compatible protected pairing. Start with the septic smoothing coefficient on the intersection and track the two normal velocities together. Include the vanishing conditions introduced by resolving the wall at the endpoints. For several attachments account for their intersections. In particular the label $(1,1,1,1,1,1)$ requires a join contribution. Check whether its pairing can survive attachment of a cone, or whether one must glue some joins directly to other joins. A second option is a finite map with several branches using the quotient normal sheaf in the lifting criterion. The earlier conic test below remains open for general quadratics. No protected certificate has been obtained.
+
+### Verification
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1
+d=research/cyclic-triple-residual
+python3 -B "$d/cyclic_prym_limits.py"
+python3 -B "$d/cyclic_prym_map_symmetry.py"
+python3 -B "$d/cyclic_line_dimension.py"
+~~~
+
+Use Python 3.10 or later, NumPy, SymPy, PyYAML, python-flint and a C++17 compiler. For degrees six and eighteen expect protected counts $(67,51,54)$ for total, joins and cones. In degree twelve expect $(238,184,226)$. The volume determinants are 29, 43 modulo 101 and 66, 106 modulo 109. The line check uses 26 points, six planes and three coordinate choices. These computations are exact. The geometric and cohomological arguments are for review.
+
+## Previous reflection checkpoint
+
 **[A first-order family with nonzero cylinder](cyclic-prym-three-reflections.md).** At Fermat the seven-dimensional locus invariant under the three reflections of $T,v+x,v-x$ has four independent protected cylinder forms of rank six. The individual curves lift to first order along $S$. But in this open the Fermat Hilbert scheme has three smooth eight-dimensional branches meeting along the locus, and the relative equations force $t^2=0$. Even ramification cannot lift these general curves over the pencil.
 
 **[The separate obstruction for a moving map](cyclic-prym-map-symmetry.md).** For any smooth projective central threefold map that lifts formally over the original pencil and detects any of the protected pair, the **kernel of pullback has zero projection to the pair**. The uncorrected volume coefficients force vanishing on 67 other central labels. The image cannot be preserved by any coordinate permutation with phases unless it preserves or interchanges the triples $(u,v,T)$ and $(x,y,w)$. The exchange of $v,x$ fails already on $S$. Thus allowing the ruling itself to disappear during a deformation does not rescue the family above. The prior tilted construction fails in all 180 assignments, including the cases needing a separate character argument.
