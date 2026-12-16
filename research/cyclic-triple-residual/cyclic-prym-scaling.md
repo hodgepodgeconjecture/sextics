@@ -96,6 +96,18 @@ $$
 $$
 Dropping the nonzero constant and projecting a primitive to the character of $1/(\chi z_x)$ proves (1).
 
+### A factorization on the original sextic
+
+Write $N_9$ for precisely the above combination in the original coordinates $(u,v,T,x,y,w)$ and $L_*=u^3+y(uw+vx)$. Direct expansion gives
+$$
+        \frac{yN_9}{T}=uF_u-TF_T+6(T^3-L_*)(T^3+L_*) .
+$$
+In particular, modulo exact projective forms away from the poles, its double-pole density has the representative
+$$
+       \frac{T}{y}\left(\frac{6(T^6-L_*^2)}{F^2}-\frac1F\right)\Omega .
+$$
+Indeed the degree-one field $(T/y)(u\partial_u-T\partial_T)$ has divergence $-T/y$. Apply the [homogeneous divergence identity](../../docs/01-certificates.md#the-key-equation). The representative retains both poles in $F$ and does not supply a primitive. The same combination can be tested with the [two-modulus operators](cyclic-prym-leaves.md#an-equation-allowing-both-moduli-to-move).
+
 ### The cancellation is unique in the table
 
 Here is a finite rank certificate for the simplification. Put $m=\det M_0$, and take $a_0=-m(0)/m_a$ as a rational function of $C,D$. After clearing $m^2$, the coefficient of the possible double pole of (4) at $a_0$ is

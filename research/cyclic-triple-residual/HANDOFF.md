@@ -33,6 +33,36 @@ For an existing checkout on the research branch, fetch and inspect `git status -
 
 ## Active checkpoint and next calculation
 
+**[A three-variable equation](cyclic-prym-leaves.md#an-equation-allowing-both-moduli-to-move).** In equation (6) one can work entirely in $\mathbb C(r,c,d)$ with arbitrary poles. Use $J=\det\partial(\ell,m,n)/\partial(r,c,d)$ from the [72 sheets](cyclic-prym-sheets.md), and $\partial_i$ the coefficient derivatives in $\ell,m,n$ order. For example it suffices to represent
+$$
+ S=(\partial_1+\ell\partial_2/2)(c/J)
+   =T_0 H-\left(\partial_1^2+\frac{\ell}{2}\partial_1\partial_2+\frac16\partial_2\right)U
+           +P_b^* V+P_m^* Z_1 .
+$$
+This test characterizes primitives of (1) in the negative sign with zero relative residues on the generic Prym cover. It also works for any nonzero constant combination of the 26 negative labels. There is a [direct factorization on the original sextic](cyclic-prym-scaling.md#a-factorization-on-the-original-sextic) of the nine-term combination from the preceding checkpoint.
+
+**[Two moduli](cyclic-prym-leaves.md).** On fixing both moduli these 67 representatives are independent modulo field exact forms, even allowing arbitrary poles on correspondences and algebraic coefficients in the moduli. Thus the $T_0$ term alone cannot suffice. The test uses simple ramification on the spatial cover and three full residue ranks. The same note gives a genus-three hyperelliptic chart for ordered pairs of spatial sheets at $k=5/7$.
+
+**[Picard curve](cyclic-prym-picard.md).** A degree-three correspondence in both directions replaces the genus-four Prym by a cyclic cubic with quartic branch polynomial over a single flex extension. The composition is three on all three forms. An [elliptic graph at Fermat](cyclic-prym-picard-tail.md) has nonzero pairing on $vxT^4$. Its simplest [deformation through three branches](cyclic-prym-picard-corner.md) has zero projected Gysin image on the generic coefficient line when using the full cubic correspondence on forms from the indicated incidence. This leaves further covers, other incidences and the isolated protected point open. The geometric statements are arguments for review.
+
+### First unresolved calculation
+
+Seek a solution of (6) using the mixed second derivative, which after multiplying the input by $m-b$ commutes with $T_0$. Check its action on the residue obstruction, taking derivatives in the full spatial field before restricting to any curve. Include the other two operators, or allow genuine residue classes on moving horizontal divisors of the Picard equation. In that chart try changing the angular graph to include the $r$ sheet at shape infinity. A construction directly on the protected member can use the [fixed dual numerator](cyclic-prym-cm.md#one-fixed-numerator-suffices). The K3 correction below remains an alternative.
+
+### Verification
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1
+d=research/cyclic-triple-residual
+for t in single traces graphs dual sheets six k3 rulings scaling leaves picard picard_tail picard_corner; do
+    python3 -B "$d/cyclic_prym_$t.py" || exit 1
+done
+~~~
+
+Use Python 3.10 or later, SymPy, NumPy and PyYAML. Expect final residue ranks $26,4,37$ modulo 1009, both Picard traces, the Fermat trace and the two central charts. The [arithmetic inputs](cyclic-prym-single.md#reproduction) have further replays. No protected primitive or Lean certificate has been found.
+
+## Previous K3 and scaling checkpoint
+
 **[A separated right side](cyclic-prym-scaling.md).** At the fixed $k=5/7$ use the coordinates $(r,c,d,a)$ and twist $g_-$ of the [26-label equation](cyclic-prym-dual.md#moving-the-coordinate-with-the-graphs). It suffices to solve
 $$
  \sum_{i=r,c,d,a}\left(\partial_i H_i-\frac{\partial_i g_-}{6g_-}H_i\right)

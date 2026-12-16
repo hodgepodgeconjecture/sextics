@@ -4,6 +4,7 @@ from itertools import product
 import sympy as sp
 
 from cyclic_prym_rulings import B, L, C, D, a, coefficients, k, octic
+from small_denominator_bound import polynomial
 
 u = sp.Symbol("k")
 A, E, J, N = coefficients(C, D, a, u)
@@ -46,6 +47,26 @@ def velocities():
     return sp.Matrix(rows).T
 
 
+def original(b):
+    axes = U, v, T, x, y, w = sp.symbols("u v T x y w")
+    F = sum((1 if z == 7 else u)*sp.prod(t**j for t, j in zip(axes, ex))
+            for ex, z in polynomial.items())
+    assert set(polynomial.values()) == {5, 7}
+    labels = []
+    for (i, j, degree), values in groups.items():
+        for h in values:
+            c0, d0 = sp.Poly(h, C, D).monoms()[0]
+            i0 = degree-c0-d0
+            w0 = 6*i-3-2*i0-3*c0-3*d0
+            v0 = 6-j-degree-w0
+            assert min(i0, v0, w0) >= 0
+            labels.append(U**i0*v**v0*T**j*x**c0*y**d0*w**w0)
+    N9 = sp.Matrix(labels).dot(b)
+    L0 = U**3+y*(U*w+v*x)
+    assert sp.expand(y*N9/T-U*F.diff(U)+T*F.diff(T)-6*(T**6-L0**2)) == 0
+    print("Nine-term identity in the original coordinates")
+
+
 def identities(Y):
     args = sp.symbols("A E J N")
     aa, ee, jj, nn = args
@@ -61,6 +82,7 @@ def identities(Y):
     b = sp.Matrix([-12, 3*u-12, 0, 2*u, -6, 0, -12, u, 0, -6, 0, 0,
                    0, 0, 0, 0, -2*u, -3*u, 0])
     assert sum(x != 0 for x in b) == 9
+    original(b)
     assert all(sp.cancel(x) == 0 for x in M*v-Y*b)
     twist = a**4*(a+sp.Rational(1, 4))**5
     log = twist.diff(a)/(6*twist)
