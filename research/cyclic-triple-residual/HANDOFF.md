@@ -33,6 +33,31 @@ For an existing checkout on the research branch, fetch and inspect `git status -
 
 ## Active checkpoint and next calculation
 
+**[The shared node equation](cyclic-prym-line-nodes.md).** One special line carries a nonzero trace for the protected source, equal to 2 at the seed with the stated sign. The single-node plane conic fails on a dense open by a rank-454 minor. On a separable family, a middle line with just one further node still fails. A [nonlinear rational tail must have degree at least six](cyclic-prym-rational-tail.md) through this mark. At degree five a polynomial kernel argument and the two independent surface derivatives exclude the first collision of exponents. A single cover of a line of any degree cannot supply the missing smoothing term modulo 25. For graphs of diagonal translates with all node parameters divisible by five, the protected source trace must cancel, as must 28 of the 67 protected traces including it.
+
+**[Pair correspondence](cyclic-prym-contact-pair.md).** The compact cycle of all marked contact lines, with the specified multiplicities, has pair action $-360$ on the entire primitive space at five. A characteristic-zero lift of the symmetric action for a combination of diagonal translates forces a constant Eisenstein norm on all 372 protected characters. In the indicated nodal graph model this forces **all** their coefficients to vanish modulo five. This condition needs control of the boundary. The [regular model test](cyclic-prym-regular-model.md) gives the full rank required on a special fiber, a correction for omitted curves, and a Picard number jump of at least 372 for a contributing smooth projective surface model.
+
+### First unresolved calculation
+
+Test an actual middle line with **two** further nodes. Use a rotation of $T$ with $\zeta^3=-1$, so its uncorrected mixed coefficient is nonzero. At each further node choose an incident line varying separably over the surface, allowing directions outside the diagonal orbit. Check the return equations on those branches, including the outer rows, and sum the protected traces over the same parameter. A second possibility is a degree-six tail with paired outside columns as at the end of the [tail note](cyclic-prym-rational-tail.md#replay-and-the-next-degree).
+
+The [lifting test](cyclic-prym-line-trace.md#projecting-before-a-proposed-lift) needs an actual family with nonzero protected trace, or one can use the [intersection criterion](cyclic-prym-intersections.md). An algebraic lift of the diagonal expression for the pair cycle alone does not suffice. Other constructive targets remain the [closed-form equation](cyclic-prym-wedge.md) and an [algebraic period](cyclic-prym-algebraic-periods.md) on a pencil. No qualifying lift or certificate is known.
+
+### Verification
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1
+d=research/cyclic-triple-residual
+python3 -B "$d/cyclic_line_dimension.py" || exit 1
+for t in frame_five frame_surface line_trace line_nodes contact_pair regular_model planes centralizer intersections; do
+    python3 -B "$d/cyclic_prym_$t.py" || exit 1
+done
+~~~
+
+Use Python 3.10 or later, NumPy, SymPy, PyYAML, python-flint 0.9.0 and a C++17 compiler. The new checks give source trace 2, focal norm 4, rank 454, constants $12,-30,2052$, polar ranks 7, character counts $(67,372),(67,364),(28,104)$ and plane Gram ratio 2605. The finite calculations are exact. Geometric, lifting and cohomological implications are arguments for review.
+
+## Previous line trace checkpoint
+
 **[A surface detecting all 426 directions in characteristic five](cyclic-prym-line-trace.md).** On the Fermat reduction take ordinary lines with $T=U$, $y=V$. Of the three divided equations needed to lift a line, impose only the two at positions $3,4$ in $V$ and require the one at 2 to fail. On one smooth surface component, tracing the first-order classes to two-forms has rank 426, including the entire protected rank 67. The six translates by the diagonal group $K$ together preserve that rank 67 and kill the volume character. The [lifting test](cyclic-prym-line-trace.md#projecting-before-a-proposed-lift) would suffice for an actual mixed-characteristic family, allowing a nodal special fiber.
 
 **[Origin of this surface](cyclic-prym-frame-surface.md).** Near a triple cubic the normalized frame acquires a moving elliptic point over precisely this surface. The reduction of the protected $\Omega$ factors into the line trace for the dual numerator and the elliptic differential. In the completed chart a convergent moment recurrence gives a single wedge up to an exact form. In a [second chart over five](cyclic-prym-frame-five.md) the leading form has torus weights $\pm3$ and $\Omega$ itself is exact after completion and inversion of five.
