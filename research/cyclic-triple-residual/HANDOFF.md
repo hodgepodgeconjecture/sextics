@@ -2,7 +2,7 @@
 
 **Status:** open. The goal is a certificate for the [fixed instance](../../data/cyclic-triple-residual/instance.rec), with source $A=X_0^3Y_0^3$ and $q=1$. A solution must meet the [formal contract](../../formal/README.md). The active search is for one moving supported relation in the protected character. The fixed degree-eight search is parked. No proof in this checkpoint is a Lean solution of the protected instance.
 
-The [two-parameter reduction](cyclic-two-parameter-simplicity.md) explains why one nonzero generic relation in the protected character would suffice. No such relation or generic nonzero pairing has been verified. These exclusions concern the specified families and hypotheses. They do not decide the fixed target. For a new moving family, check numerator nonvanishing and two independent motions on the same component before attempting expensive lifts.
+The [one-parameter reduction](cyclic-prym-line.md) explains why one nonzero generic relation on the original line in the protected character would suffice. No such relation or generic nonzero pairing has been verified. These exclusions concern the specified families and hypotheses. They do not decide the fixed target. For a new moving family, check numerator nonvanishing and two independent motions on the same component before attempting expensive lifts.
 
 ## Starting a fresh chat
 
@@ -33,13 +33,40 @@ For an existing checkout on the research branch, fetch and inspect `git status -
 
 ## Active checkpoint and next calculation
 
+**[One relation on the original line suffices](cyclic-prym-line.md).** Keep the six original mixed terms and let their common coefficient $k$ vary. Four Taylor orders at Fermat prove absolute simplicity of the 186-dimensional sector. Eight orders give the rank-95 auxiliary result. One can use all [five graph formulas](cyclic-prym-graphs.md) with $C=1$ and **no extra deformation coefficients**. An explicit sufficient test over $\mathbb C(k)$ is
+$$
+ \sum_{i=r,c,d,p}(\partial_i H_i-H_i f_i/(6f))
+                      =\ell(9n-p)/(p-b).
+$$
+Here $\ell=k(r^3+rd+cd)$, $m=r^6+k(r^3cd+r^2cd+rd^3)$, $n=c^6+d^6$, $b=m-\ell^2/4$, $D=p^2-4p^3-4n+18np-27n^2$ and $f=(p-b)(p-m)^2D^5$. The opposite single graph with numerator $d^3\ell(1-3p)$ and denominator $p-m$ is another sufficient test. At the single fixed value $k=5/7$ use the [original equation](cyclic-prym.md).
+
+**[Parabolic cohomology](cyclic-prym-parabolic.md)** of the twisted rank-95 system is exactly the 186-dimensional image. Two explicit elliptic quotients identify the finite convolution. One nonzero weight-four connecting class would suffice. The [total-space test](cyclic-prym-total.md) lifts the search to the threefolds swept out by polar surfaces. In the required character one may test an individual component without first finding a fiberwise Gysin relation. Equivalently, on a proposed principal open the compact-to-ordinary comparison for the rank-one system has rank **186 or zero**, and zero gives a generic solution.
+
+### First unresolved calculation
+
+Find a moving divisor with nonzero total Gysin image in [test (1)](cyclic-prym-total.md#setup-and-statement). In particular try the elliptic correspondence from the cusp and the $\xi$ curve, or the surfaces of lines on the auxiliary weighted sextic $V^3=M_6+aL_3^2$. For the line use $p=m+a\ell^2$, $\Delta=D(p,n)$, $\xi^6=a^2(a+1/4)$, $z^6=\Delta$ and $Y=\xi z^5$. Check the deck characters and the compact trace. A separate opportunity is to use the individual inverse sheets of $(r,c,d)\mapsto(\ell,m,n)$ and the marked curve in the preceding checkpoint. A sum over all sheets can have zero trace.
+
+### Verification
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1
+d=research/cyclic-triple-residual
+for t in prym prym_plane prym_graphs prym_line prym_boundary prym_parabolic; do
+    python3 -B "$d/cyclic_$t.py" || exit 1
+done
+~~~
+
+Use NumPy, SymPy and PyYAML. The middle ranks on the line are $40,79,118,119$ and $8,16,\ldots,64$, with end ranks 1066 and 184 modulo 101 and 109. The auxiliary leading multiplication has rank **32** here. One nonzero top coordinate suffices. The last replay checks the genus-four equation and the two elliptic maps. The Hodge, comparison and support arguments are mathematical proofs for review. The rational equations allow arbitrary poles. No protected primitive or Lean verification has been obtained.
+
+## Previous boundary checkpoint
+
 **[An exact boundary test](cyclic-prym-boundary.md).** On the [arithmetic plane](cyclic-prym-plane.md) use $Y=\xi z^5$, where $\xi^6=a^2(a+1/4)$ and $z^6=\Delta$. The elliptic correspondence identifies the entire compact part in the $\zeta$ character of $H^3$ of the open $z$ cover with a rank-95 variation from $R^6=M_6+aL_3^2$. All 186 original symbols inject into the cokernel of $\delta=\nabla_a-\xi'/\xi$ on that variation. A twisted horizontal boundary class with connecting image meeting this 186-dimensional space nontrivially would suffice by [equation (6)](cyclic-prym-boundary.md#sufficiency-of-a-nonzero-intersection). This is necessary for a solution on the plane. No such class is known.
 
 On that plane the $a$ component of any primitive for any nonzero first-layer combination must itself have poles carrying the variation. A single orbit of polar surfaces on a smooth projective model must have total geometric genus at least 67, with prescribed monodromy around $0,-1/4,\infty$. A compact class or $H_a=0$ cannot work. These generic restrictions do not establish nonexistence at the protected member.
 
 **[All four remaining $CD$ cases](cyclic-surface-products.md)** in the [component stabilizer test](cyclic-surface-stabilizer.md) are excluded by multiplying pairs of branch sections, controlling the allowed characters by degree and using the pointwise period differences. All 40 single-type choices fail under the nodal double-cover, irreducible contributing nonarrangement part and quadratic arc hypotheses. This does not cover unrestricted cycles.
 
-### First unresolved calculation
+### Calculation since pursued
 
 Try to construct a class passing the boundary test. Determine whether the parabolic cohomology of the twisted rank-95 system on the $a$-line is **exactly** the 186-dimensional image, and whether a nonzero connecting class from weight four would therefore suffice. Look for a moving surface with the $\xi$ twist and test its connecting class. In the fixed coordinates an alternative is to write $z_{\rm alt}=D/y$, so $z_{\rm alt}^6=D/((p-b)(p-m)^2)$. The change $t=(p-m)/(p-b)$ puts the right side into the form of a cubic divided by $t^2$ with fixed value $-4$ at $t=1$. Investigate the associated marked curve and correspondences that avoid the zero total trace.
 
