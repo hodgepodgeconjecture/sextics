@@ -33,6 +33,32 @@ For an existing checkout on the research branch, fetch and inspect `git status -
 
 ## Active checkpoint and next calculation
 
+**[Tracing canonical forms at a base point](cyclic-prym-trace-jets.md).** On the fixed fourfold let a prime divisor of class $nH$ map to the plane by three forms of degree $h$ with finite curvilinear base scheme on the divisor. If its fiber components give a protected cylinder then
+$$
+                n\ge\max(6h,8h-3),\qquad (2h-4)a\le2g-2\le(n-6h)a-b ,
+$$
+where a geometric generic component has degree $a$, geometric genus $g$ and $b$ points above the base locus on its normalization. The lower genus bound comes from differentiating the family at the base points. The proof bounds the geometric genus of the **parameter surface** locally at any base point by $\binom{\lfloor\nu(L_z)\rfloor}{3}$, using the derivative of the local monic equation along a generic ray. This local bound can be sharp.
+
+The [four-form argument](cyclic-prym-four-forms.md) rules out all cylinders of components of fibers of a projection to three-space given by four forms of equal degree with finite curvilinear common zeros on $X$. It includes projection from **any line**, with a separate argument for lines in $X$. The exceptional plane of parameters for a nonreduced curvilinear point needs the trace estimate. These results concern forms from the parameter surface and leave open additional two-forms on a resolution of the total family.
+
+### First unresolved calculation
+
+Return to the [ramified map test at Fermat](cyclic-prym-maps.md). Try threefolds covered by complete intersections of four quadrics. A candidate uses binary quadratics $a,b,c$ in $y,w$ and a binary linear form $\ell$ satisfying
+$$
+               a^3+b^3+c^3+y^6+w^6-3ca\ell^2=0.
+$$
+Take $u^2=a,\ T^2=b,\ vx=u\ell,\ v^2+x^2=c$. The family is inside the Fermat sextic and has elliptic quotients from $uT$ and $v^2-x^2$. Test whether a surface in these parameters can give the full required rank 67, including two-forms with one relative differential. Independently check first-order motion along the prescribed six terms and the ramification of the map. No positive example is claimed.
+
+### Verification
+
+~~~sh
+python3 -B research/cyclic-triple-residual/cyclic_prym_trace_jets.py
+~~~
+
+Use Python 3.10 or later and SymPy. Expect five numerical cases, cost 56 and discriminant orders 88, 126, 84 and 90. The replay checks the degree inequalities and the local identities on four cyclic examples. The general arguments are geometric proofs for review.
+
+## Previous map checkpoint
+
 **[One threefold map at Fermat](cyclic-prym-maps.md).** Let $S$ be the sum of the six mixed monomials, $F_0$ Fermat and $A=u^3x^3$. On $X_0=(F_0=0)$ seek a morphism $f\colon Y\to X_0$ of generic rank three from a smooth projective threefold. One may use any subgroup $G$ of the 18 diagonal symmetries acting equivariantly, including the trivial subgroup. Put $N=\operatorname{coker}df$ and let $j\colon N\to\omega_Y$ contract with the residue volume. The following suffice.
 
 1. $H^1(j)$ is injective on $H^1(N)^G$. With rank drop in codimension two this is one restriction test for canonical forms on the scheme of maximal minors of $df$, in the volume character.
