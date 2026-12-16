@@ -24,7 +24,7 @@ $$
     \left(\partial_i H_i-\frac{f_i}{6f}H_i\right)=
                        \frac{\ell(9n-p)}{p-b}.}
 $$
-This is the first $T^3$ row of the [five graph formulas](cyclic-prym-graphs.md), with a nonzero scalar dropped. All 41 labels and their combinations work in exactly the same table with $C=1$. To isolate the other graph, use $N=y^3(k L_*+2T^3)$. Its terms all belong to the box. The two rows add to $2d^3\ell(1-3p)/(3(p-m))$ because the $1/(p-b)$ terms cancel. Neither the pole supports nor the pole orders are restricted. The [original equation](cyclic-prym.md) at the fixed member still uses $u^3x^3$. No primitive or Lean proof has been obtained.
+This is the first $T^3$ row of the [five graph formulas](cyclic-prym-graphs.md), with a nonzero scalar dropped. All 41 labels and their combinations work in exactly the same table with $C=1$. To isolate the other graph, use $N=y^3(k L_*+2T^3)$. Its terms all belong to the box. The two rows add to $2d^3\ell(1-3p)/(3(p-m))$ because the $1/(p-b)$ terms cancel. Neither the pole supports nor the pole orders are restricted. The [original equation](cyclic-prym.md) at the fixed member uses $u^3x^3$. By the subsequent [arithmetic criterion](cyclic-prym-fixed.md), both single fractions above also suffice directly at $k=5/7$. No primitive or Lean proof has been obtained.
 
 ## Reading a flat projector from Taylor coefficients
 

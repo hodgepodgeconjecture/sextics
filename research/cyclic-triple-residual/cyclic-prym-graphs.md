@@ -4,7 +4,7 @@ There is a family through the [protected sextic](../../data/cyclic-triple-residu
 $$
                \frac{\ell(9n-Cp)}{p-b}
 $$
-over the generic family would suffice. At the fixed point that fraction corresponds to $T^3w^3$, so a solution for just that fraction at the fixed point would leave a gap.
+over the generic family would suffice. At the fixed point that fraction corresponds to $T^3w^3$. The subsequent [fixed-member argument](cyclic-prym-fixed.md) proves that solving it just at that point would also suffice.
 
 This is a mathematical argument for review, prepared with OpenAI Codex assistance. The table and arithmetic ranks have an [exact replay](cyclic_prym_graphs.py). There is no protected primitive or Lean solution here.
 

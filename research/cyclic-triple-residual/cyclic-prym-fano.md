@@ -152,7 +152,7 @@ $$
    a=2,\quad \tau=4,\quad
    h^{(0)}=(1,1,2,9,3),\quad h^{(1)}=(1,2,7,10,1).
 $$
-The replay checks (2), the simple zeros of $M,B$, and both nonzero endpoint values of $L$. The same seven-column minor, now for the full equations, is 4. With the unscaled $a$ derivative the determinant is $D=-2t^3+t+4$, the two residues are $8,2$ and their sum is 10. Fix integer lifts of $\tau$ and the last three slopes, lifting the other seven entries by the nonsingular equations as above. Thus the incidence, the nonzero holomorphic trace (3) and the dominance arguments apply directly on a component for the fixed member. This seed proves nonvanishing of the trace only. The following Schur argument concerns the generic pencil.
+The replay checks (2), the simple zeros of $M,B$, and both nonzero endpoint values of $L$. The same seven-column minor, now for the full equations, is 4. With the unscaled $a$ derivative the determinant is $D=-2t^3+t+4$, the two residues are $8,2$ and their sum is 10. Fix integer lifts of $\tau$ and the last three slopes, lifting the other seven entries by the nonsingular equations as above. Thus the incidence, the nonzero holomorphic trace (3) and the dominance arguments apply directly on a component for the fixed member. This seed proves nonvanishing of the trace only. The following Schur argument concerns the generic pencil. For the equivalent tests directly at the fixed member see the subsequent [arithmetic argument](cyclic-prym-fixed.md#labels-and-consequences).
 
 ## Why the field test is equivalent
 

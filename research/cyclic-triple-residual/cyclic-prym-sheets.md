@@ -96,7 +96,7 @@ $$
 $$
 Finite trace commutes with the exterior derivative. Thus an arbitrary rational primitive of the difference gives a primitive of the original, even if the difference was first solved over a further finite extension. More generally a primitive of $\sum_i c_i\Omega_i$ in the splitting field for constant coefficients not all equal suffices. Subtract the conjugate under a transposition interchanging unequal coefficients. Conversely a primitive of the original gives one for every such combination.
 
-This is an equivalence at the fixed member for the original protected density, and on the line it gives the [single-relation test](cyclic-prym-line.md) for any nonzero combination of labels.
+For any nonzero combination of the 41 labels this gives the [single-relation test](cyclic-prym-line.md) on the line and, by the subsequent [arithmetic argument](cyclic-prym-fixed.md), an equivalent test at the fixed member itself.
 
 ### A chart over a constant Fermat surface
 

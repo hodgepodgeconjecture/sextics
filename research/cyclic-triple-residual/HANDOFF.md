@@ -1,8 +1,8 @@
 # Resume the cyclic triple residual research
 
-**Status:** open. The goal is a certificate for the [fixed instance](../../data/cyclic-triple-residual/instance.rec), with source $A=X_0^3Y_0^3$ and $q=1$. A solution must meet the [formal contract](../../formal/README.md). The active search is for one moving supported relation in the protected character. The fixed degree-eight search is parked. No proof in this checkpoint is a Lean solution of the protected instance.
+**Status:** open. The goal is a certificate for the [fixed instance](../../data/cyclic-triple-residual/instance.rec), with source $A=X_0^3Y_0^3$ and $q=1$. A solution must meet the [formal contract](../../formal/README.md). The active search is for one supported relation in either of two characters, now directly on this fixed fourfold. The fixed degree-eight search is parked. No proof in this checkpoint is a Lean solution of the protected instance.
 
-The [one-parameter reduction](cyclic-prym-line.md) explains why one nonzero generic relation on the original line in the protected character would suffice. No such relation or generic nonzero pairing has been verified. These exclusions concern the specified families and hypotheses. They do not decide the fixed target. For a new moving family, check numerator nonvanishing and two independent motions on the same component before attempting expensive lifts.
+The [fixed-member argument](cyclic-prym-fixed.md) gives 67 possible directions for a single nonzero relation. The [one-parameter reduction](cyclic-prym-line.md) remains useful for a construction varying in the common mixed coefficient. No qualifying primitive or support pairing has been found. Earlier exclusions concern the specified families and hypotheses.
 
 ## Starting a fresh chat
 
@@ -32,6 +32,35 @@ sha256sum data/cyclic-triple-residual/instance.rec
 For an existing checkout on the research branch, fetch and inspect `git status -sb` and `git log --left-right HEAD...origin/codex/cyclic-residual-currents` before synchronizing. A divergent checkout may contain other work. The protected record has SHA-256 `79ca990e5f76fc799a64081cc8b610e51b4a7b1b27843e33f1456ac01c85d41d`.
 
 ## Active checkpoint and next calculation
+
+**[One relation on the fixed sextic suffices](cyclic-prym-fixed.md).** On the two order-three sectors trivial under the other symmetries, the kernel of restriction to the function field in $F^3$ is zero or all 67 dimensions. The proof for review takes all conjugates of a support. At good split primes 37 and 67 the slope-one factor degrees on the 41-dimensional end give only the common subset sums $0,41$. At the inert prime 11 the two-step product fills the 26-dimensional end. This does not decide which kernel occurs.
+
+**[Eleven small multipliers](cyclic-prym-dual.md).** Set $(u,v,T,x,y,w)=(X_0,X_1,X_2,Y_0,Y_1,Y_2)$. On $T=1$, a rational primitive of **$vx\,\Omega_X$** would suffice, with $\Omega_X$ the regular volume form. The equivalent reciprocal test is
+$$
+   \sum_{i=r,c,d,p}(\partial_i H_i-H_i\partial_i f_-/(6f_-))
+       =c\left(1+\frac{\ell^2}{3(p-m)}\right),\qquad
+   f_-=(p-b)^5(p-m)^4D .
+$$
+Use $k=5/7$, $\ell=k(r^3+rd+cd)$, $m=r^6+k(r^3cd+r^2cd+rd^3)$, $n=c^6+d^6$, $b=m-\ell^2/4$, $D=p^2-4p^3-4n+18np-27n^2$. One may replace $c$ by $r$ or $d$, or use any nonzero combination from the [26 rows](cyclic-prym-dual.md#moving-the-coordinate-with-the-graphs) or [41 labels](cyclic-prym-graphs.md) with their respective twists. Poles are unrestricted. The [elliptic product test](cyclic-prym-fano.md) also applies directly on the component with the fixed-member seed.
+
+### First unresolved calculation
+
+Find a primitive for one small multiplier, or a threefold mapping into the fixed member with nonzero projected Gysin image in $F^3$. Try the six inverse $r$ sheets of $p=m+a\ell^2$ at fixed $a,c,d$, and their pair differences. Test moving elliptic graphs on the resulting cover and the possibility of continuing a Fermat pairing through the poles of $a$. Keep the two directions of trace and the character of the test form explicit. The arithmetic method does not require the proposed support to have good reduction.
+
+### Verification
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1
+d=research/cyclic-triple-residual
+python3 -B "$d/cyclic_prym_frobenius.py" --cross-check
+for t in traces dual graphs fano sheets; do
+    python3 -B "$d/cyclic_prym_$t.py" || exit 1
+done
+~~~
+
+Use Python 3.10 or later, SymPy, NumPy, PyYAML and a C++17 compiler. Expect smoothness determinants $(5,9,62),(2,6,26)$ in prime order $11,37,67$, split degrees $(3,7,8,23),(2,39)$, inert determinant 6 and trace 1. The optional `--cross-check` compares every Frobenius coefficient by two methods. The proof uses comparison and weak admissibility in addition to the exact finite checks. There is no Lean proof of the criterion or certificate.
+
+## Previous product and sheet checkpoint
 
 **[A holomorphic three-form times an elliptic differential](cyclic-prym-fano.md).** On the original line in $k$ the generic equation is equivalent to field exactness of $\Omega_{\mathcal F}\wedge X_E\,dX_E/Y_E$ on $\mathcal F\times E$, $Y_E^2=1+X_E^3$. The threefold uses lines $M(h)+aL(h)^2=q^3$ and $\xi^6=a^2(a+1/4)$. Formula (3) computes the nonzero holomorphic three-form at the two roots of $q$. The geometric test (7) asks for a generically finite cover $r\colon J\to\mathcal F$ and a map $l\colon J\to E$ with some holomorphic two-form $\theta$ giving
 $$
