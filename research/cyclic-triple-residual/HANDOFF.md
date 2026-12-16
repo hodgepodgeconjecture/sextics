@@ -33,6 +33,39 @@ For an existing checkout on the research branch, fetch and inspect `git status -
 
 ## Active checkpoint and next calculation
 
+**[A rigid support](cyclic-prym-rigid.md).** On any smooth birational model where a contributing prime $Y$ becomes smooth, its strict transform $Y'$ must satisfy $h^0(mY')=1$ for every $m\ge1$. A pencil would force a nonzero invariant holomorphic two-form on a resolution of the pencil, birational to $X$. The [intermediate model test](cyclic-prym-rigid.md#a-pairing-on-an-intermediate-model) also applies before full resolution.
+
+For an integral surface $S\subset X$ the [center test](cyclic-prym-adjoint.md#2-starting-from-a-center) asks for a degree-$d$ polynomial $D$ with $\nabla D|_S=\lambda\nabla F|_S$ and $A\lambda$ outside the image of degree-$d$ polynomials on $S$. Success is sufficient. On the full adjoint scheme of a reduced divisor there is an equivalence. If the test succeeds on $S$, the divisor is prime, the two generic transverse branches are distinct, and
+$$
+             H^0(X,\mathcal I_{S/X}^{(2m)}(md))=\mathbb C D^m
+                                    \qquad(m\ge1).
+$$
+No lower degree is possible at those symbolic orders. The least degree of an equation of $S$ on $X$ exceeds $d/2$. The [double cover of the branches](cyclic-prym-rigid.md#the-two-transverse-branches) must supply 67 anti-invariant holomorphic two-forms and a map of rank 372.
+
+**[All surface classes](cyclic-prym-primitive.md).** The filtered Frobenius test at 37 rules out a subrepresentation entirely in step two of the full primitive cohomology after any finite local extension. In particular every algebraic surface on $X$ has class $aH^2$ with $H$ the hyperplane class and $a$ integral. In particular [four homogeneous products](cyclic-prym-primitive.md#short-homogeneous-decompositions) are necessary and sufficient for $F$. Within the protected pair $V$ the [middle calculation](cyclic-prym-middle.md) finds no Tate eigenvalues at 37. The [endomorphism calculation](cyclic-prym-centralizer.md) gives $\mathbb Q(\omega)$ for rational endomorphisms built from the specified cohomological operations. Every constructed image in $H^4(X)$ with nonzero projection to $V$ contains **all 372 dimensions** before projection. This includes the image of one contributing divisor. These arguments do not classify arbitrary rational Hodge substructures.
+
+**[The tangent surface is excluded](cyclic-prym-symbolic.md).** For a reduced rank-drop surface of pure codimension two from a split source mapping to the kernel of a basepoint-free row on $X$, every normal derivative interpolates on the whole surface. This includes arbitrary twists, arbitrary numbers of generators and the symbolic square. See also the [exterior square identity](cyclic-prym-kernel.md). A proper component or a nonsplit source calls for a separate test.
+
+### First unresolved calculation
+
+Build a surface with one symbolic square by lifting it to the graph $y=\lambda$ in weighted projective space, with $y$ of weight $d-6$. It lies in the singular locus of $D-yF$. Seek a presentation of that singular locus retaining a nonpolynomial $\lambda$ after multiplication by $A$. In parallel test a nonsplit source $\mathcal A$ in the [determinantal construction](cyclic-prym-symbolic.md#1-the-statement-including-nonsplit-sources). If the stated vanishings hold, the obstruction to deforming the bundle and its map to the ambient split bundle must see all 67 sextic directions. Test this before attempting to lift $D$. The [weighted cubic contact test](cyclic-prym-contact.md) remains a separate route through one moving mark. The mathematical arguments are for review. The finite checks below are exact. The protected certificate is open.
+
+### Verification
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1
+d=research/cyclic-triple-residual
+python3 -B "$d/cyclic_prym_frobenius.py" --cross-check
+for t in single adjoint kernel symbolic centralizer; do
+    python3 -B "$d/cyclic_prym_$t.py" || exit 1
+done
+python3 -B "$d/cyclic_prym_primitive.py" --cross-check
+~~~
+
+Use Python 3.10 or later, SymPy, NumPy, PyYAML, python-flint (tested with 0.9.0) and a C++17 compiler. The centralizer run includes the middle calculation. Expect 392,001 protected coefficient comparisons, endomorphism ranks $1680,1066,1066,675$, determinants $1,14$ on the two positive signs and 2,469,843 comparisons in the full primitive test with all 18 blocks reaching full rank. The geometric arguments need separate review.
+
+## Previous adjoint, contact and node checkpoint
+
 **[Start with a surface](cyclic-prym-adjoint.md#2-starting-from-a-center).** For an integral surface $S\subset X$ and a degree $d$, find $\lambda\in H^0(S,\mathcal O_S(d-6))$ and a degree-$d$ polynomial $D$ such that
 $$
        D_i|_S=\lambda F_i|_S\quad(0\le i\le5),\qquad
