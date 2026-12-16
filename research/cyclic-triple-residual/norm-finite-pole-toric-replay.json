@@ -1,0 +1,14 @@
+{
+  "script": "research/cyclic-triple-residual/norm_finite_pole_toric.py",
+  "source_sha256": "9a0d7a70408ba71686dacc8c631c11e58079c8511d7aa400aae9ea4deeeec223",
+  "report": "research/cyclic-triple-residual/norm-finite-pole-toric.json",
+  "report_sha256": "e89653d16e544a0d6234171485fb1616852f884b629136ae5b1173752f98dd6f",
+  "initial_seconds": 1.845,
+  "replay_seconds": 1.856,
+  "exact_replay_matches": true,
+  "dependency_sha256": {
+    "norm_boundary_residue_poles.py": "46d282e15ecf03bc68346f76f1613b32b1c918709cbd855ccc59c775f9e80b94"
+  },
+  "checks": "PASS: exact binomial divisibility, unit normal Jacobian, rational exceptional component, cyclic-cover pole bounds, full exchange remainder and blowup charts",
+  "formal_status": "Exact symbolic checks plus the written crepant-resolution argument; no new Lean theorem or protected target-verifier run."
+}

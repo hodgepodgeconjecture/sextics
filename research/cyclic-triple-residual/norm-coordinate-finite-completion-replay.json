@@ -1,0 +1,21 @@
+{
+  "python": "3.12.16",
+  "sympy": "1.14.0",
+  "pyyaml": "6.0.3",
+  "source": "norm_coordinate_finite_completion.py",
+  "source_sha256": "a2ca05749219fefa1babfdaa635f906a9ec39a0ba3511c06e198f5b8caf9de2e",
+  "report": "norm-coordinate-finite-completion.json",
+  "report_sha256": "2464c61bb86af476a9f2ea461e0c8e9c01f0682af3a6206477b7fd1fb639641d",
+  "protected_target_sha256": "79ca990e5f76fc799a64081cc8b610e51b4a7b1b27843e33f1456ac01c85d41d",
+  "dependencies": {
+    "norm-coordinate-line-boundary.json": "4079fda3a6d29d435947df4e1ce0f42f17eeff985e568dcd83e3976e892e890e",
+    "norm_coordinate_line_boundary.py": "75c04a194bf36dfb8e53a2f44c7a21f534678c240250ee5c7586928eacc5fe2a",
+    "norm-coordinate-target-residues.json": "3f7b4b31df0f04fd2b0f7bd242dbd16f3a3eee2e0a15fd9a5e9827a76d1f9291",
+    "norm-coordinate-target-poles.json": "2382957a4ef0d83dcdc75cf5a7a34ba3702b79e809866fdbf2882b8377cf6d1c"
+  },
+  "first_seconds": 10.392,
+  "replay_seconds": 9.817,
+  "independent_replay_identical": true,
+  "checks": "PASS: actual cubic descent, independent invariant pair, exact nodes modulo P21, unique-node subresultants, nonzero Hessian and base derivative, excluded projective/denominator cases, and finite normalization-branch separation.",
+  "scope": "Completes the coordinate-line ordinary exchange blowup at finite l with V nonzero, together with the already controlled l=0 ends. The 12 V=0 and six l=infinity endpoints per r remain. Other boundary families and global residue/target/Lean steps remain unresolved."
+}

@@ -1,0 +1,95 @@
+{
+  "protected_target_sha256": "79ca990e5f76fc799a64081cc8b610e51b4a7b1b27843e33f1456ac01c85d41d",
+  "status": "PASS: complete tangent matrix, target obstruction, dualizing trace, and second-order obstruction. No integrating family or certificate.",
+  "prime": 73,
+  "r": 3,
+  "k": 32,
+  "roots": [
+    7,
+    10,
+    21,
+    22,
+    30,
+    56
+  ],
+  "selected_roots": [
+    7,
+    21,
+    56
+  ],
+  "g": "17*S**3 + 36*S**2*Z - 11*S*Z**2 + Z**3",
+  "h": "-30*S**3 + 12*S**2*Z + 11*S*Z**2 + Z**3",
+  "ell": "S + 9*Z",
+  "qg": "56*S + 18*Z",
+  "qh": "13*S + 64*Z",
+  "full_incidence_shape": [
+    28,
+    28
+  ],
+  "rank": 24,
+  "tangent_dimension": 4,
+  "target_augmented_rank": 25,
+  "target_obstruction_coordinate": 72,
+  "tangent_a": [
+    0,
+    0,
+    0,
+    1,
+    9,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    47,
+    0,
+    49,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    7,
+    0,
+    0,
+    12,
+    0
+  ],
+  "tangent_b_indices": [
+    6,
+    7,
+    8
+  ],
+  "quadratic_obstruction": "-36*S**2 + 31*S*Z + 4*Z**2",
+  "quadratic_obstruction_projection": [
+    36,
+    42,
+    0,
+    69
+  ],
+  "quadratic_discriminant": 4,
+  "trace_root_terms": [
+    19,
+    68,
+    4
+  ],
+  "trace_remainder": "18*Z**2 - 19*Z + 21",
+  "pairing_a_bT": 64,
+  "characteristic_zero_lift": {
+    "binary_sextic_discriminant": "-3645153819/117649",
+    "relation_minor_mod_73": 45,
+    "interpretation": "Finite etale root-ring and unit-minor argument in the accompanying note; not a numerical approximation and not Lean formalization."
+  },
+  "limits": [
+    "The seed is three concurrent lines, not a smooth cubic.",
+    "The target-sensitive tangent is obstructed already at second order.",
+    "Higher-order arcs with zero first-order a component are not excluded.",
+    "The trace is a singular-curve dualizing pairing; no nonzero cylinder is claimed.",
+    "No exact target-membership or global support result."
+  ]
+}

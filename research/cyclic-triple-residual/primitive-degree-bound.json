@@ -1,0 +1,135 @@
+{
+  "coefficient_field": "Q(xi,delta)",
+  "variables": [
+    "K",
+    "a",
+    "b",
+    "c",
+    "d",
+    "e",
+    "f",
+    "L",
+    "z"
+  ],
+  "ordinary_bound": 108615168,
+  "equal_weights": {
+    "endpoint_weight": 1,
+    "direction_weight": 1,
+    "weights": [
+      1,
+      1,
+      1,
+      1,
+      3,
+      3,
+      3,
+      1,
+      3
+    ],
+    "equation_degrees": [
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      12
+    ],
+    "J_degree_bound": 38,
+    "T_degree_bound": 24,
+    "S_degree_bound": 38,
+    "cramer_degree_bounds": [
+      [
+        38,
+        38,
+        38,
+        40,
+        40,
+        40,
+        38,
+        40
+      ],
+      [
+        27,
+        27,
+        27,
+        29,
+        29,
+        29,
+        27,
+        29
+      ]
+    ],
+    "omega_numerator_degree_bound": 103,
+    "primitive_multiplier": 114,
+    "monomial_cover_degree": 81,
+    "cover_curve_degree_bound": 3359232,
+    "primitive_pole_degree_bound": 4727808,
+    "rational_bound": [
+      4727808,
+      1
+    ]
+  },
+  "best_in_tested_grid": {
+    "endpoint_weight": 3,
+    "direction_weight": 5,
+    "weights": [
+      3,
+      5,
+      5,
+      5,
+      11,
+      13,
+      15,
+      3,
+      9
+    ],
+    "equation_degrees": [
+      18,
+      20,
+      22,
+      24,
+      26,
+      28,
+      30,
+      48
+    ],
+    "J_degree_bound": 150,
+    "T_degree_bound": 96,
+    "S_degree_bound": 150,
+    "cramer_degree_bounds": [
+      [
+        152,
+        152,
+        152,
+        158,
+        160,
+        162,
+        150,
+        156
+      ],
+      [
+        107,
+        107,
+        107,
+        113,
+        115,
+        117,
+        105,
+        111
+      ]
+    ],
+    "omega_numerator_degree_bound": 405,
+    "primitive_multiplier": 450,
+    "monomial_cover_degree": 21718125,
+    "cover_curve_degree_bound": 199264665600,
+    "primitive_pole_degree_bound": 4128768,
+    "rational_bound": [
+      4128768,
+      1
+    ]
+  },
+  "grid": "1<=endpoint,direction<=8, relatively prime",
+  "scope": "Conservative pole-degree bound for a hypothetical characteristic-zero rational primitive, using the monomial-cover Bezout argument in primitive-denominator-bridge.md. Not a primitive or nonexactness verdict."
+}

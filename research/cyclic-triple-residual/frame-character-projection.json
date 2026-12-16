@@ -1,0 +1,203 @@
+{
+  "prime": 13,
+  "stabilizer_order": 18,
+  "closure_check": "PASS",
+  "density_character_check": "PASS",
+  "component_stability_group_check": {
+    "total_subgroups": 14,
+    "surjective_determinant_subgroup_orders": [
+      6,
+      6,
+      6,
+      18
+    ],
+    "all_contain_central_mu3": "PASS"
+  },
+  "source_normal_checks_at_all_orbit_points": "PASS",
+  "projection_weight": "det(g)",
+  "orbit": [
+    {
+      "matrix": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "determinant": 1,
+      "residual": 2
+    },
+    {
+      "matrix": [
+        1,
+        6,
+        0,
+        12
+      ],
+      "determinant": 12,
+      "residual": 11
+    },
+    {
+      "matrix": [
+        2,
+        1,
+        10,
+        11
+      ],
+      "determinant": 12,
+      "residual": 11
+    },
+    {
+      "matrix": [
+        2,
+        11,
+        10,
+        10
+      ],
+      "determinant": 1,
+      "residual": 2
+    },
+    {
+      "matrix": [
+        3,
+        0,
+        0,
+        3
+      ],
+      "determinant": 9,
+      "residual": 6
+    },
+    {
+      "matrix": [
+        3,
+        5,
+        0,
+        10
+      ],
+      "determinant": 4,
+      "residual": 7
+    },
+    {
+      "matrix": [
+        4,
+        5,
+        9,
+        9
+      ],
+      "determinant": 4,
+      "residual": 7
+    },
+    {
+      "matrix": [
+        4,
+        6,
+        9,
+        6
+      ],
+      "determinant": 9,
+      "residual": 6
+    },
+    {
+      "matrix": [
+        5,
+        8,
+        12,
+        12
+      ],
+      "determinant": 3,
+      "residual": 5
+    },
+    {
+      "matrix": [
+        5,
+        9,
+        12,
+        8
+      ],
+      "determinant": 10,
+      "residual": 8
+    },
+    {
+      "matrix": [
+        6,
+        3,
+        4,
+        7
+      ],
+      "determinant": 4,
+      "residual": 7
+    },
+    {
+      "matrix": [
+        6,
+        7,
+        4,
+        4
+      ],
+      "determinant": 9,
+      "residual": 6
+    },
+    {
+      "matrix": [
+        9,
+        0,
+        0,
+        9
+      ],
+      "determinant": 3,
+      "residual": 5
+    },
+    {
+      "matrix": [
+        9,
+        2,
+        0,
+        4
+      ],
+      "determinant": 10,
+      "residual": 8
+    },
+    {
+      "matrix": [
+        10,
+        2,
+        3,
+        2
+      ],
+      "determinant": 1,
+      "residual": 2
+    },
+    {
+      "matrix": [
+        10,
+        6,
+        3,
+        3
+      ],
+      "determinant": 12,
+      "residual": 11
+    },
+    {
+      "matrix": [
+        12,
+        2,
+        1,
+        1
+      ],
+      "determinant": 10,
+      "residual": 8
+    },
+    {
+      "matrix": [
+        12,
+        5,
+        1,
+        5
+      ],
+      "determinant": 3,
+      "residual": 5
+    }
+  ],
+  "projected_polynomial_residual_at_seed": 2,
+  "seconds": 20.918,
+  "scope": "The character-correct polynomial remainder evaluated at one orbit; nonzero means the averaged form is not identically zero, not that it lacks a rational primitive."
+}

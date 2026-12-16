@@ -1,0 +1,33 @@
+{
+  "python": "3.12.16",
+  "sympy": "1.14.0",
+  "source": "norm_coordinate_target_poles.py",
+  "source_sha256": "ac9352c6e2bc48c8dfcab78cb525d851b24438ef1bf1579e3966e6d40b9ded1d",
+  "report": "norm-coordinate-target-poles.json",
+  "report_sha256": "2382957a4ef0d83dcdc75cf5a7a34ba3702b79e809866fdbf2882b8377cf6d1c",
+  "protected_target_sha256": "79ca990e5f76fc799a64081cc8b610e51b4a7b1b27843e33f1456ac01c85d41d",
+  "dependencies": {
+    "norm-rational-tail-charts.json": "ad603ae2dba6753a6cf6a2f423b4b4be8f0d9c505db09641a8ecc45d777c7526",
+    "norm-elliptic-tail-covers.json": "71fc39f5faf1d7d6540f1797d0d3ba6f6f91576429291214f71bdd0348ad3fe4",
+    "norm-remaining-r3-ends.json": "8b348940caeac2c67f9cb71823cc3560b068b7345d2132414bd35d20e5aded6c",
+    "norm-finite-pole-toric.json": "e89653d16e544a0d6234171485fb1616852f884b629136ae5b1173752f98dd6f",
+    "norm-xy-zero-charts.json": "c7d25ae144c5ae984ae8f6a96833588186ef9c31c352b4fb26144eb85c3b7f59",
+    "norm-xy-exception-curve.json": "b08839ebbb0b41151e2cab596deb68b455d3541dccf9f53c7df29ab82d66d606",
+    "norm-boundary-zero-endpoint.json": "e86df40b53e090f54837f1cd10577decd137f83bac08e76c41227e319c9fecd7",
+    "norm-remaining-cancellations.json": "1b15908ab5761ebe82d9136eb47abe75c806cdaf24e4d1b5b6d4afa7d84b5dd2",
+    "norm-k3-parameter-ends.json": "32a76bf52301c248e979c0a1d34097c549c6950008273c7d2d382c6d32611223",
+    "norm-genus4-projective-ends.json": "a90fb576e21823d7816c989468fbf58b8f14838c12281fdffdf034abad9610eb",
+    "norm-genus4-tail-closure.json": "c45d48e2b22ad00e19edfee58b3b09a932c2b51d57400d717c2c7d4fc3cccaa6",
+    "norm-boundary-residue-poles.json": "f04679d2e8920efbd5cf130b23d900e79622f20115049ea04472c1aaa99be8c9",
+    "norm-boundary-infinity-surface.json": "0a2093708c747d55bf575b514366ee8326278b66af6905dd2c4ed159a545227a",
+    "norm_k3_special_poles.py": "1034f1fa93aee72c25ed8d824232a24655d35799c993f1928bbdbeecd5a1b8d7",
+    "norm_coordinate_target_residues.py": "5c5b1acd7c32ae67320dc660bad0e1b87ca804c71e6121522a7d708a1bfae8b3",
+    "norm_boundary_residue_poles.py": "46d282e15ecf03bc68346f76f1613b32b1c918709cbd855ccc59c775f9e80b94",
+    "norm_k3_residue_block.py": "6dc6d34634194370cd9fe759554a4e988ded11ac59e614d24ca8290908f6ff6f"
+  },
+  "first_seconds": 2.925,
+  "replay_seconds": 2.689,
+  "independent_replay_identical": true,
+  "checks": "PASS: all 18 target numerators on 34 previously controlled chart types; no new polar divisor beyond the intended coordinate-line surface.",
+  "scope": "Preserves every excluded point and boundary family in the prior sources. This is not an exhaustive global pole theorem, global residue-surjectivity result, target Gysin calculation, or Lean certificate."
+}

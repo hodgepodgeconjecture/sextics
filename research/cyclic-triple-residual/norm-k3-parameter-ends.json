@@ -1,0 +1,671 @@
+{
+  "protected_target_sha256": "79ca990e5f76fc799a64081cc8b610e51b4a7b1b27843e33f1456ac01c85d41d",
+  "previous_component_report_sha256": "8b348940caeac2c67f9cb71823cc3560b068b7345d2132414bd35d20e5aded6c",
+  "root_conditions": "r^6=-1; V^3=C0 exactly, with V^3=1 at each indicated center.",
+  "charts": {
+    "t_minus_three": {
+      "line": [
+        [
+          "l",
+          "h*l**2"
+        ],
+        [
+          "H*h**5*l**11",
+          "Q*h**6*l**12 + r"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "E*h**2*l**5*t",
+          "E*h**3*l**6"
+        ],
+        [
+          "1",
+          "0"
+        ]
+      ],
+      "norm_coefficients": [
+        "V",
+        "M*h*l**7",
+        "N*h**2*l**8"
+      ],
+      "root_equation": "-E**6*h**12*l**30*t**6 - 5*E**3*H*h**11*l**27*t**3/7 - H**6*h**30*l**66 + V**3 - l**6 - 1",
+      "incidence_divisors_l_h": [
+        [
+          7,
+          1
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          9,
+          3
+        ],
+        [
+          10,
+          4
+        ],
+        [
+          11,
+          5
+        ],
+        [
+          12,
+          6
+        ]
+      ],
+      "initial_equations": [
+        "3*(M*V**2 - 2)",
+        "-(5*E*r*t - 21*N*V**2 + 105)/7",
+        "-5*(3*E*r*t + E*r + 28)/7",
+        "-15*(E*r*t + E*r + 7)/7",
+        "-(5*E*r*t + 15*E*r + 42*H*r**5 + 42)/7",
+        "-(5*E*r + 42*Q*r**5 + 7)/7"
+      ],
+      "center": {
+        "E": "7/(2*r)",
+        "t": "-3",
+        "H": "-1/r**5",
+        "Q": "-7/(12*r**5)",
+        "M": "2/V**2",
+        "N": "5/(2*V**2)"
+      },
+      "normal_jacobian": "-24300*V**4*r**11/7",
+      "ambient_volume": "-E*h**19*l**51",
+      "canonical_coefficient_before_unit_normal_jacobian": "-E/(3*V**2*h**2*l**6)",
+      "old_section_orders": {
+        "p0": [
+          0,
+          0
+        ],
+        "c0": [
+          6,
+          3
+        ],
+        "d": [
+          11,
+          5
+        ],
+        "U0": [
+          8,
+          2
+        ],
+        "U2": [
+          0,
+          0
+        ],
+        "Hay": [
+          6,
+          3
+        ],
+        "HXy": [
+          2,
+          1
+        ]
+      },
+      "new_section_orders": {
+        "a": [
+          1,
+          0
+        ],
+        "e": [
+          2,
+          1
+        ],
+        "b": [
+          0,
+          0
+        ],
+        "p0": [
+          0,
+          0
+        ],
+        "U2": [
+          0,
+          0
+        ]
+      },
+      "all_three_family_bounds_before_exchange": [
+        [
+          20,
+          9
+        ],
+        [
+          10,
+          4
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "all_three_family_bounds_after_exchange": [
+        [
+          18,
+          8
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "exchange_resolution": {
+        "first_weights": [
+          1,
+          2,
+          2
+        ],
+        "first_discrepancy": -2,
+        "second_weights": [
+          1,
+          1,
+          1
+        ],
+        "second_discrepancy": -1,
+        "last_exceptional_affine_cubic": "-(42*V*Z*c**2 - 14*Z**3 - 45)/14",
+        "nonzero_cubic_constant": "45/14",
+        "smoothness": "The projective cubic is smooth because V and its constant are units. The other first-blowup charts are smooth on their finite covers.",
+        "descent": "Finite abelian quotient charts; invariant top forms are regular, or logarithmic only along the strict K3 divisor. Positive monomial exponents in all other coordinates exclude new polar rays."
+      },
+      "coordinate_map_from_old_K3_chart": "l=l_old, h=d_old, E=e_old/h^2, t=t_old. The other normal coordinates are rescaled by their displayed monomials.",
+      "scope": "Closes t_old=-3 on the K3 component l=0. No new norm-parameter component is introduced. The h=0 branch continues toward a coordinate-line locus, whose remote points are not covered by this local result."
+    },
+    "t_minus_two_thirds": {
+      "line": [
+        [
+          "h*l",
+          "h*l**2"
+        ],
+        [
+          "H*h**6*l**11",
+          "Q*h**6*l**12 + r"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "E*h**4*l**5*t",
+          "E*h**4*l**6"
+        ],
+        [
+          "1",
+          "0"
+        ]
+      ],
+      "norm_coefficients": [
+        "V",
+        "M*h**6*l**7",
+        "N*h**6*l**8"
+      ],
+      "root_equation": "-E**6*h**24*l**30*t**6 - 5*E**3*H*h**19*l**27*t**3/7 - H**6*h**36*l**66 + V**3 - h**6*l**6 - 1",
+      "incidence_divisors_l_h": [
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          9,
+          6
+        ],
+        [
+          10,
+          6
+        ],
+        [
+          11,
+          6
+        ],
+        [
+          12,
+          6
+        ]
+      ],
+      "initial_equations": [
+        "-(5*E*t - 21*M*V**2 + 42)/7",
+        "-(10*E*t + 5*E - 21*N*V**2 + 105)/7",
+        "-5*(E*t + 2*E + 28)/7",
+        "-5*(E + 21)/7",
+        "-6*(H*r**5 + 1)",
+        "-6*Q*r**5 - 1"
+      ],
+      "center": {
+        "E": "-21",
+        "t": "-2/3",
+        "H": "-1/r**5",
+        "Q": "-1/(6*r**5)",
+        "M": "16/(3*V**2)",
+        "N": "20/(3*V**2)"
+      },
+      "normal_jacobian": "24300*V**4*r**10/7",
+      "ambient_volume": "E*h**33*l**51",
+      "canonical_coefficient_before_unit_normal_jacobian": "E/(3*V**2*h**3*l**6)",
+      "old_section_orders": {
+        "p0": [
+          0,
+          0
+        ],
+        "c0": [
+          6,
+          4
+        ],
+        "d": [
+          11,
+          6
+        ],
+        "U0": [
+          8,
+          6
+        ],
+        "U2": [
+          0,
+          0
+        ],
+        "Hay": [
+          6,
+          4
+        ],
+        "HXy": [
+          2,
+          1
+        ]
+      },
+      "new_section_orders": {
+        "a": [
+          1,
+          1
+        ],
+        "e": [
+          2,
+          1
+        ],
+        "b": [
+          0,
+          0
+        ],
+        "p0": [
+          0,
+          0
+        ],
+        "U2": [
+          0,
+          0
+        ]
+      },
+      "all_three_family_bounds_before_exchange": [
+        [
+          20,
+          15
+        ],
+        [
+          10,
+          8
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "all_three_family_bounds_after_exchange": [
+        [
+          18,
+          14
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "exchange_resolution": {
+        "first_weights": [
+          1,
+          2,
+          2
+        ],
+        "first_discrepancy": -2,
+        "second_weights": [
+          1,
+          1,
+          1
+        ],
+        "second_discrepancy": -1,
+        "last_exceptional_affine_cubic": "-(21*V*Z*c**2 - 7*Z**3 - 5)/7",
+        "nonzero_cubic_constant": "5/7",
+        "smoothness": "The projective cubic is smooth because V and its constant are units. The other first-blowup charts are smooth on their finite covers.",
+        "descent": "Finite abelian quotient charts; invariant top forms are regular, or logarithmic only along the strict K3 divisor. Positive monomial exponents in all other coordinates exclude new polar rays."
+      },
+      "coordinate_map_from_old_K3_chart": "h=1/d_old, l=l_old*d_old, E=e_old/d_old, t=t_old. Thus l_old=h*l.",
+      "scope": "Closes t_old=-2/3 on l=0 and the crossing with h=0. The latter is an additional rational component, controlled for every finite l.",
+      "new_rational_component": {
+        "parameter": "l at h=0",
+        "normal_jacobian": "24300*V**4*r**10/7",
+        "finite_nonzero_l_exchange_tangent": "-3*S**2*V*z + 5*h**3*l**6/7 + z**3",
+        "status": "All finite l controlled here; the separate new_component_infinity chart closes its last point."
+      }
+    },
+    "t_infinity": {
+      "line": [
+        [
+          "l",
+          "l**2*t"
+        ],
+        [
+          "H*l**11",
+          "Q*l**12 + r"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "E*l**5",
+          "E*h*l**6*t"
+        ],
+        [
+          "1",
+          "0"
+        ]
+      ],
+      "norm_coefficients": [
+        "V",
+        "M*l**7",
+        "N*l**8"
+      ],
+      "root_equation": "-E**6*l**30 - 5*E**3*H*l**27/7 - H**6*l**66 + V**3 - l**6 - 1",
+      "incidence_divisors_l_h": [
+        [
+          7,
+          0
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          9,
+          0
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          11,
+          0
+        ],
+        [
+          12,
+          0
+        ]
+      ],
+      "initial_equations": [
+        "-(5*E - 21*M*V**2 + 42*t)/7",
+        "-(5*E*r + 10*E*t - 21*N*V**2 + 105*t**2)/7",
+        "-5*t*(3*E*r + E*t + 28*t**2)/7",
+        "-15*t**2*(E*r + 7*t**2)/7",
+        "-(5*E*r*t**3 + 42*H*r**5 + 42*t**5)/7",
+        "-6*Q*r**5 - t**6"
+      ],
+      "center": {
+        "E": "-7*r",
+        "t": "r",
+        "H": "-1/6",
+        "Q": "-r/6",
+        "M": "r/(3*V**2)",
+        "N": "0"
+      },
+      "normal_jacobian": "24300*V**4*r**15/7",
+      "ambient_volume": "-E*l**51*t",
+      "canonical_coefficient_before_unit_normal_jacobian": "-E*t/(3*V**2*l**6)",
+      "old_section_orders": {
+        "p0": [
+          0
+        ],
+        "c0": [
+          6
+        ],
+        "d": [
+          11
+        ],
+        "U0": [
+          8
+        ],
+        "U2": [
+          0
+        ],
+        "Hay": [
+          6
+        ],
+        "HXy": [
+          2
+        ]
+      },
+      "new_section_orders": {
+        "a": [
+          1
+        ],
+        "e": [
+          2
+        ],
+        "b": [
+          0
+        ],
+        "p0": [
+          0
+        ],
+        "U2": [
+          0
+        ]
+      },
+      "all_three_family_bounds_before_exchange": [
+        [
+          20
+        ],
+        [
+          10
+        ],
+        [
+          1
+        ]
+      ],
+      "all_three_family_bounds_after_exchange": [
+        [
+          18
+        ],
+        [
+          8
+        ],
+        [
+          -1
+        ]
+      ],
+      "exchange_resolution": {
+        "first_weights": [
+          1,
+          2,
+          2
+        ],
+        "first_discrepancy": -2,
+        "second_weights": null,
+        "second_discrepancy": null,
+        "last_exceptional_affine_cubic": "(-21*V*Z*c**2 + 7*Z**3 + 5*r**3)/7",
+        "nonzero_cubic_constant": "5*r**3/7",
+        "smoothness": "The projective cubic is smooth because V and its constant are units. The other first-blowup charts are smooth on their finite covers.",
+        "descent": "Finite abelian quotient charts; invariant top forms are regular, or logarithmic only along the strict K3 divisor. Positive monomial exponents in all other coordinates exclude new polar rays."
+      },
+      "coordinate_map_from_old_K3_chart": "h=1/t_old, l=l_old, E=e_old*t_old, t=d_old; H=e_old*H_old and Q=e_old*Q_old.",
+      "scope": "Closes t_old=infinity on l=0 without a new norm-parameter component. The solution with d_old approaching r is selected; other solutions of the initial equations are not asserted to be classified."
+    },
+    "new_component_infinity": {
+      "line": [
+        [
+          "h*l",
+          "l"
+        ],
+        [
+          "H*h*l**6",
+          "Q*l**6 + r"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "E*h**3*l**4*t",
+          "E*h**2*l**4"
+        ],
+        [
+          "1",
+          "0"
+        ]
+      ],
+      "norm_coefficients": [
+        "V",
+        "M*h**5*l**6",
+        "N*h**4*l**6"
+      ],
+      "root_equation": "-E**6*h**18*l**24*t**6 - 5*E**3*H*h**11*l**19*t**3/7 - H**6*h**6*l**36 + V**3 - h**6*l**6 - 1",
+      "incidence_divisors_l_h": [
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          0
+        ]
+      ],
+      "initial_equations": [
+        "-(5*E*t - 21*M*V**2 + 42)/7",
+        "-(10*E*t + 5*E - 21*N*V**2 + 105)/7",
+        "-5*(E*t + 2*E + 28)/7",
+        "-5*(E + 21)/7",
+        "-6*(H*r**5 + 1)",
+        "-6*Q*r**5 - 1"
+      ],
+      "center": {
+        "E": "-21",
+        "t": "-2/3",
+        "H": "-1/r**5",
+        "Q": "-1/(6*r**5)",
+        "M": "16/(3*V**2)",
+        "N": "20/(3*V**2)"
+      },
+      "normal_jacobian": "24300*V**4*r**10/7",
+      "ambient_volume": "E*h**15*l**33",
+      "canonical_coefficient_before_unit_normal_jacobian": "E/(3*V**2*l**3)",
+      "old_section_orders": {
+        "p0": [
+          0
+        ],
+        "c0": [
+          4
+        ],
+        "d": [
+          6
+        ],
+        "U0": [
+          6
+        ],
+        "U2": [
+          0
+        ],
+        "Hay": [
+          4
+        ],
+        "HXy": [
+          1
+        ]
+      },
+      "new_section_orders": {
+        "a": [
+          1
+        ],
+        "e": [
+          1
+        ],
+        "b": [
+          0
+        ],
+        "p0": [
+          0
+        ],
+        "U2": [
+          0
+        ]
+      },
+      "all_three_family_bounds_before_exchange": [
+        [
+          15
+        ],
+        [
+          8
+        ],
+        [
+          1
+        ]
+      ],
+      "all_three_family_bounds_after_exchange": [
+        [
+          14
+        ],
+        [
+          7
+        ],
+        [
+          0
+        ]
+      ],
+      "exchange_resolution": {
+        "first_weights": [
+          1,
+          1,
+          1
+        ],
+        "first_discrepancy": -1,
+        "second_weights": null,
+        "second_discrepancy": null,
+        "last_exceptional_affine_cubic": "-(21*V*Z*c**2 - 7*Z**3 - 5)/7",
+        "nonzero_cubic_constant": "5/7",
+        "smoothness": "The projective cubic is smooth because V and its constant are units. The other first-blowup charts are smooth on their finite covers.",
+        "descent": "Finite abelian quotient charts; invariant top forms are regular, or logarithmic only along the strict K3 divisor. Positive monomial exponents in all other coordinates exclude new polar rays."
+      },
+      "coordinate_map_from_old_K3_chart": "Writing (L,Hbase) for (l,h) in the t_minus_two_thirds chart, h=1/L and l=Hbase*L^2. Thus L=1/h and Hbase=l*h^2; the six normal coordinates are unchanged.",
+      "scope": "Closes the new rational component at infinity without another parameter component. All 54 forms are regular here. The h=0 coordinate-line branch away from this neighborhood remains unaudited."
+    }
+  },
+  "checks": "PASS: exact original-polynomial incidence divisions, four unit normal Jacobians, ambient canonical determinants, full-polynomial weighted exchange charts, and all 54 numerator bounds.",
+  "scope": "All three previously missing K3 parameter ends and the entire added rational component are locally controlled. Combined with earlier charts the entire displayed K3 parameter component is controlled. Remote coordinate-line points and previously listed boundaries remain open. No global pole, nonextension, target Gysin, or Lean certificate theorem is asserted."
+}

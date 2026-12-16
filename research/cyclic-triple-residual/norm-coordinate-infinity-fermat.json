@@ -1,0 +1,198 @@
+{
+  "protected_target_sha256": "79ca990e5f76fc799a64081cc8b610e51b4a7b1b27843e33f1456ac01c85d41d",
+  "coordinate_infinity": {
+    "line": [
+      [
+        "1",
+        "0"
+      ],
+      [
+        "H*L**11*t**5",
+        "L**12*Q*t**6 + r"
+      ],
+      [
+        "0",
+        "1"
+      ],
+      [
+        "B*L**5*t**2",
+        "A*L**9*t**3"
+      ],
+      [
+        "L",
+        "-L**2*t"
+      ]
+    ],
+    "norm_coefficients": [
+      "W",
+      "L**7*M*t",
+      "L**5*N*t**2"
+    ],
+    "exact_overlap_from_original": {
+      "l": "1/L",
+      "h": "L**3*t",
+      "V": "W/L**2",
+      "A": "A*L**6 + B*L**3",
+      "B": "B*L**3",
+      "H": "H*L**6",
+      "Q": "L**6*(H + Q)",
+      "M": "L**10*M + 2*L**4*W",
+      "N": "L**10*M + L**7*N + L**4*W"
+    },
+    "root_equation": "-B**6*L**30*t**12 - 5*B**3*H*L**27*t**11/7 - H**6*L**66*t**30 - L**6 + W**3 - 1",
+    "initial_equations": [
+      "-(5*B*t - 21*M*W**2 - 42)/7",
+      "-(5*B*r - 21*N*W**2)/7",
+      "-5*(A*r + B*t - 28)/7",
+      "3*(N**2*W - 5)",
+      "-6*(H*r**5 - 1)",
+      "-6*Q*r**5 - 1"
+    ],
+    "normal_solution": {
+      "A": "7*(-3*N*W**2*t/r + 20)/(5*r)",
+      "B": "21*N*W**2/(5*r)",
+      "H": "r**(-5)",
+      "Q": "-1/(6*r**5)",
+      "M": "N*t/r - 2/W**2"
+    },
+    "boundary_constraints": [
+      "W^3=1",
+      "N^2*W=5",
+      "r^6=-1"
+    ],
+    "normal_jacobian": "-16200*N*W**3*r**12/49",
+    "ambient_volume": "L**51*t**19",
+    "canonical": "1/(3*L**3*W**2*t**2)",
+    "weighted_exchange_cubic": "3*N*q**2*(R*W**2 - Z) + 5*R**3/7 - 3*R**2*W*Z + Z**3",
+    "binary_discriminant": "4617/49",
+    "old_cover_bounds_after_both_blowups": [
+      [
+        60,
+        8
+      ],
+      [
+        44,
+        3
+      ],
+      [
+        14,
+        0
+      ]
+    ],
+    "new_cover_bounds_after_both_blowups": [
+      [
+        22,
+        -1
+      ],
+      [
+        22,
+        -1
+      ],
+      [
+        22,
+        -1
+      ],
+      [
+        4,
+        -1
+      ],
+      [
+        4,
+        -1
+      ],
+      [
+        4,
+        -1
+      ],
+      [
+        10,
+        -1
+      ],
+      [
+        10,
+        -1
+      ],
+      [
+        10,
+        -1
+      ],
+      [
+        10,
+        -1
+      ],
+      [
+        10,
+        -1
+      ],
+      [
+        10,
+        -1
+      ],
+      [
+        10,
+        -1
+      ],
+      [
+        4,
+        -1
+      ],
+      [
+        10,
+        -1
+      ],
+      [
+        4,
+        -1
+      ],
+      [
+        10,
+        -1
+      ],
+      [
+        4,
+        -1
+      ]
+    ],
+    "new_surface_pg": 0,
+    "pg_reason": "The elliptic curve on the finite uniformizing cover is constant over the rational t-line. Its product has no holomorphic two-forms; the finite quotient and its smooth projective resolution likewise have pg=0. Resolving the remaining cyclic quotient curves adds ruled surfaces.",
+    "pole_scope": "The displayed orders are on the weighted L-chart cover. No claim of a full toric pole audit in the other quotient charts; it is unnecessary for the weight-four gate once their surfaces have pg=0.",
+    "remaining_end": "t=infinity; the original V=0 endpoints were completed separately."
+  },
+  "generic_fermat_locus": {
+    "line": "X=S, (x,y,b)=(rho,1,eta)*T, a=0, u=omega*S^2",
+    "constraints": [
+      "rho^6+1+eta^6=0",
+      "omega^3=1",
+      "rho*eta != 0"
+    ],
+    "normal_free_parameters": [
+      "g=b_S",
+      "eta=b_T"
+    ],
+    "normal_jacobian": "24300*eta**4*omega**6*rho**10/49",
+    "second_order_jet": {
+      "c": "-eta**5*g/rho**5",
+      "d": "rho",
+      "e": "-21*g**2/rho**5",
+      "f": "21*eta**2*g**2/rho**6",
+      "U": "omega",
+      "U1": "0",
+      "U2": "-5*g**2/(omega**2*rho**4)"
+    },
+    "exchange_weighted_leading": "(5*R**3*rho**5 - 21*R**2*Z*omega*rho**5 + 7*Z**3*rho**5 + 105*eta**2*g**2)/(7*rho**5)",
+    "weights_g_S_z": [
+      3,
+      2,
+      2
+    ],
+    "classification": "Transverse D4: a nonzero g^2 term plus a binary cubic with three distinct factors. Its crepant resolution has rational exceptional curves, giving ruled exceptional surfaces over the Fermat curve. Their pg is zero even though the base curve has positive genus.",
+    "scope": "Only rho*eta != 0 in the y=1 chart. eta=0, rho=0, and y=0 attachments need separate analysis. This jet does not resolve any of those points."
+  },
+  "dependencies": {
+    "norm-coordinate-line-boundary.json": "4079fda3a6d29d435947df4e1ce0f42f17eeff985e568dcd83e3976e892e890e",
+    "norm_k3_parameter_ends.py": "32a58236c3aa8dc5202d32b08ae7f0be2547cc75e5e9e031a6d5c18d0faa0cb1",
+    "norm_coordinate_target_residues.py": "5c5b1acd7c32ae67320dc660bad0e1b87ca804c71e6121522a7d708a1bfae8b3"
+  },
+  "checks": "PASS: exact infinity overlap and divisions, finite normal Jacobian, fixed smooth cubic, cover valuations, generic Fermat Jacobian and true implicit two-jet, and nondegenerate D4 weighted leading form.",
+  "scope": "Partial completion at coordinate-line infinity and a generic adjacent rational-singularity family. The t=infinity attachment, special Fermat points, other old gaps, full boundary completeness, target Gysin, and Lean are unresolved."
+}

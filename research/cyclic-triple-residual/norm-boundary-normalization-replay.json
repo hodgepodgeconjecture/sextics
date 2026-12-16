@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-01",
+  "script": "norm_boundary_normalization.py",
+  "source_sha256": "1c5260354e738b2d66c64397914cb51ec486c7ac4eea5dd86b0f079e68dbfa86",
+  "report_sha256": "f015bda57d4fb321f8563a4c3cf76e8f201831c3c06b0ca72caa99db7047e13d",
+  "result": "PASS; exact report replay",
+  "seconds": 0.899,
+  "scope": "Symbolic normalization audit only; no target certificate or Lean verifier run."
+}

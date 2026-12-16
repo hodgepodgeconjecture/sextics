@@ -1,0 +1,21 @@
+{
+  "python": "3.12.16",
+  "sympy": "1.14.0",
+  "pyyaml": "6.0.3",
+  "source": "norm_coordinate_good_v_end.py",
+  "source_sha256": "a79b04b840c2be682451d0991175bf4fbd982de3b14bc0763cb499ee683ed50e",
+  "report": "norm-coordinate-good-v-end.json",
+  "report_sha256": "3272f0cda050fb137bdcda166e9c440dc6be5eda621fbe812a27f235be4acc3c",
+  "protected_target_sha256": "79ca990e5f76fc799a64081cc8b610e51b4a7b1b27843e33f1456ac01c85d41d",
+  "dependencies": {
+    "norm-coordinate-line-boundary.json": "4079fda3a6d29d435947df4e1ce0f42f17eeff985e568dcd83e3976e892e890e",
+    "norm_k3_parameter_ends.py": "32a58236c3aa8dc5202d32b08ae7f0be2547cc75e5e9e031a6d5c18d0faa0cb1",
+    "norm_coordinate_target_residues.py": "5c5b1acd7c32ae67320dc660bad0e1b87ca804c71e6121522a7d708a1bfae8b3",
+    "norm_boundary_residue_poles.py": "46d282e15ecf03bc68346f76f1613b32b1c918709cbd855ccc59c775f9e80b94"
+  },
+  "first_seconds": 1.882,
+  "replay_seconds": 1.884,
+  "independent_replay_identical": true,
+  "checks": "PASS: full original-polynomial divisions, root elimination, rational normalization, normal Jacobian including xi=0, exact volume, constant smooth elliptic cubic, xi=1 cone resolution, all 72 numerator bounds.",
+  "scope": "Controls the Hc=+2,V=0 proper-boundary crossing and all finite xi away from xi^2+xi+1=0 on the new rational component. Its other three ends, the Hc=-2 branch, l=infinity, other old boundaries, global residue/target, and Lean remain unresolved."
+}

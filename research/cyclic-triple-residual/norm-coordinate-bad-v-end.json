@@ -1,0 +1,823 @@
+{
+  "protected_target_sha256": "79ca990e5f76fc799a64081cc8b610e51b4a7b1b27843e33f1456ac01c85d41d",
+  "main_chart_from_original": {
+    "h": "t*v**3",
+    "V": "v",
+    "A": "A/v**6",
+    "B": "B/v**3",
+    "H": "H/v**12",
+    "Q": "Q/v**15",
+    "M": "M/v**2",
+    "N": "N/v**5"
+  },
+  "branch_selection": "At the old boundary t=0, N=v^3*n, Hc=l^6*N+3-l^12. N tends to 4, hence Hc tends to -2.",
+  "rational_parameter": {
+    "M": "6/(3 - 5*xi**2)",
+    "t": "r*xi*(3 - 5*xi**2)/6",
+    "inverse_xi": "t*M/r"
+  },
+  "dt_over_main_J": "(1225*xi**4 - 1470*xi**2 + 441)/(583200*r**11)",
+  "projection_ramification": {
+    "equation": "5*xi**2 - 1",
+    "alternate_jacobian": "-27000*M**5*r**10*t/49",
+    "alternate_at_ramification": "-2187000*r**11*xi/49",
+    "dM_dxi_there": "15*xi != 0"
+  },
+  "finite_end_condition": "3-5*xi^2=0; in the absorbed chart M=r*xi, so 5M^2=3r^2 and M is a unit",
+  "finite_end_normal_jacobian": "-9720*r**14/49",
+  "infinity_overlap": {
+    "v": "s**2*v",
+    "t": "s**(-3)",
+    "A": "A/s**3",
+    "B": "B/s**3",
+    "H": "H/s**5",
+    "Q": "Q/s**6",
+    "M": "M/s",
+    "N": "N/s**2"
+  },
+  "infinity_descent": "mu3 acts by (s,v,M,N,H)->(zeta*s,zeta*v,zeta*M,zeta^2*N,zeta^2*H), fixing l,A,B,Q,r. The action is free near s=0 because M is a unit. The three points above infinity form one orbit; xi=M/(r*s) is the quotient parameter.",
+  "charts": {
+    "main": {
+      "line": [
+        [
+          "l",
+          "l**2*t*v**3"
+        ],
+        [
+          "H*l**11*t**5*v**3",
+          "Q*l**12*t**6*v**3 + r"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "B*l**5*t**2*v**3",
+          "A*l**6*t**3*v**3"
+        ],
+        [
+          "1",
+          "0"
+        ]
+      ],
+      "norm_coefficients": [
+        "v",
+        "M*l**7*t*v",
+        "N*l**8*t**2*v"
+      ],
+      "incidence_divisors": [
+        "l**7*t*v**3",
+        "l**8*t**2*v**3",
+        "l**9*t**3*v**3",
+        "l**10*t**4*v**3",
+        "l**11*t**5*v**3",
+        "l**12*t**6*v**3"
+      ],
+      "initial_equations": [
+        "-(5*B*t - 21*M + 42)/7",
+        "-(5*A*t + 5*B*r + 21*M**2 - 21*N)/7",
+        "-(5*A*r - 7*M**3 + 42*M*N)/7",
+        "3*N*(M**2 - N)",
+        "-3*(2*H*r**5 - M*N**2)",
+        "N**3 - 6*Q*r**5"
+      ],
+      "bad_branch_solution": {
+        "N": "M**2",
+        "A": "-7*M**3/r",
+        "B": "7*M**3*t/r**2",
+        "H": "M**5/(2*r**5)",
+        "Q": "M**6/(6*r**5)"
+      },
+      "remaining_curve": "5*M**3*t**2 - 3*M*r**2 + 6*r**2",
+      "normal_jacobian": "8100*M**2*r**10*(-5*M**2*t**2 + r**2)/49",
+      "ambient_volume": "l**51*t**19*v**17",
+      "canonical_before_unit_jacobians": "1/(l**6*t**2*v)",
+      "old_54_bounds_before_exchange": [
+        [
+          10,
+          9
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          8,
+          1
+        ]
+      ],
+      "new_18_section_orders": {
+        "a": [
+          0,
+          0
+        ],
+        "e": [
+          3,
+          1
+        ],
+        "b": [
+          0,
+          0
+        ],
+        "f": [
+          3,
+          2
+        ],
+        "p0": [
+          0,
+          0
+        ],
+        "HXy": [
+          1,
+          1
+        ],
+        "UXX": [
+          1,
+          2
+        ],
+        "UXb": [
+          1,
+          2
+        ],
+        "U0": [
+          1,
+          2
+        ],
+        "Uyy": [
+          1,
+          0
+        ],
+        "Uxy": [
+          1,
+          0
+        ],
+        "Uxx": [
+          1,
+          0
+        ]
+      },
+      "new_18_bounds_before_exchange": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "first_exchange_blowup": "(t,S,z), discrepancy -1",
+      "simultaneous_A2_resolution": {
+        "quadratic_tangent": "-3*N*Z*l**8*v",
+        "v_chart_exceptional_equation": "-3*N*l**8*q",
+        "z_chart_exceptional_equation": "-3*N*l**8*p",
+        "r_chart_exceptional_equation": "-3*N*l**8*p*q",
+        "r_chart_derivative_at_double_point": "5*l**3/7",
+        "discrepancy": 0,
+        "smoothness": "l and N are units. Away from the double point a p or q derivative is a unit; at the double point the R derivative is k*l^3. Both other charts have a unit derivative everywhere on the exceptional locus.",
+        "new_surfaces": "Two P1 families over the rational boundary parameter, with pg=0. The two tangent factors v and Z are separately defined; no component cover is introduced."
+      },
+      "old_54_bounds_after_exchange": [
+        [
+          10,
+          8
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          8,
+          0
+        ]
+      ],
+      "new_18_bounds_after_exchange": [
+        [
+          2,
+          -1
+        ],
+        [
+          2,
+          -1
+        ],
+        [
+          2,
+          -1
+        ],
+        [
+          2,
+          -1
+        ],
+        [
+          2,
+          -1
+        ],
+        [
+          2,
+          -1
+        ],
+        [
+          5,
+          -1
+        ],
+        [
+          5,
+          -1
+        ],
+        [
+          5,
+          -1
+        ],
+        [
+          2,
+          -1
+        ],
+        [
+          2,
+          -1
+        ],
+        [
+          2,
+          -1
+        ],
+        [
+          2,
+          -1
+        ],
+        [
+          2,
+          -1
+        ],
+        [
+          2,
+          -1
+        ],
+        [
+          2,
+          -1
+        ],
+        [
+          2,
+          -1
+        ],
+        [
+          2,
+          -1
+        ]
+      ]
+    },
+    "finite_ends": {
+      "line": [
+        [
+          "l",
+          "l**2*t*v**3"
+        ],
+        [
+          "H*l**11*v**3",
+          "Q*l**12*v**3 + r"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "B*l**5*v**3",
+          "A*l**6*v**3"
+        ],
+        [
+          "1",
+          "0"
+        ]
+      ],
+      "norm_coefficients": [
+        "v",
+        "M*l**7*v",
+        "N*l**8*v"
+      ],
+      "incidence_divisors": [
+        "l**7*v**3",
+        "l**8*v**3",
+        "l**9*v**3",
+        "l**10*v**3",
+        "l**11*v**3",
+        "l**12*v**3"
+      ],
+      "initial_equations": [
+        "-(5*B - 21*M + 42*t)/7",
+        "-(5*A + 5*B*r + 21*M**2 - 21*N)/7",
+        "-(5*A*r - 7*M**3 + 42*M*N)/7",
+        "3*N*(M**2 - N)",
+        "-3*(2*H*r**5 - M*N**2)",
+        "N**3 - 6*Q*r**5"
+      ],
+      "bad_branch_solution": {
+        "N": "M**2",
+        "A": "-7*M**3/r",
+        "B": "7*M**3/r**2",
+        "H": "M**5/(2*r**5)",
+        "Q": "M**6/(6*r**5)"
+      },
+      "remaining_curve": "5*M**3 - 3*M*r**2 + 6*r**2*t",
+      "normal_jacobian": "8100*M**2*r**10*(-5*M**2 + r**2)/49",
+      "ambient_volume": "l**51*v**17",
+      "canonical_before_unit_jacobians": "1/(l**6*v)",
+      "old_54_bounds_before_exchange": [
+        [
+          10
+        ],
+        [
+          4
+        ],
+        [
+          8
+        ]
+      ],
+      "new_18_section_orders": {
+        "a": [
+          0
+        ],
+        "e": [
+          3
+        ],
+        "b": [
+          0
+        ],
+        "f": [
+          3
+        ],
+        "p0": [
+          0
+        ],
+        "HXy": [
+          1
+        ],
+        "UXX": [
+          1
+        ],
+        "UXb": [
+          1
+        ],
+        "U0": [
+          1
+        ],
+        "Uyy": [
+          1
+        ],
+        "Uxy": [
+          1
+        ],
+        "Uxx": [
+          1
+        ]
+      },
+      "new_18_bounds_before_exchange": [
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          5
+        ],
+        [
+          5
+        ],
+        [
+          5
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ]
+      ],
+      "first_exchange_blowup": null,
+      "simultaneous_A2_resolution": {
+        "quadratic_tangent": "-3*N*Z*l**8*v",
+        "v_chart_exceptional_equation": "-3*N*l**8*q",
+        "z_chart_exceptional_equation": "-3*N*l**8*p",
+        "r_chart_exceptional_equation": "-3*N*l**8*p*q",
+        "r_chart_derivative_at_double_point": "5*l**3/7",
+        "discrepancy": 0,
+        "smoothness": "l and N are units. Away from the double point a p or q derivative is a unit; at the double point the R derivative is k*l^3. Both other charts have a unit derivative everywhere on the exceptional locus.",
+        "new_surfaces": "Two P1 families over the rational boundary parameter, with pg=0. The two tangent factors v and Z are separately defined; no component cover is introduced."
+      },
+      "old_54_bounds_after_exchange": [
+        [
+          10
+        ],
+        [
+          4
+        ],
+        [
+          8
+        ]
+      ],
+      "new_18_bounds_after_exchange": [
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          5
+        ],
+        [
+          5
+        ],
+        [
+          5
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ]
+      ]
+    },
+    "infinity": {
+      "line": [
+        [
+          "l",
+          "l**2*s**3*v**3"
+        ],
+        [
+          "H*l**11*s*v**3",
+          "Q*l**12*v**3 + r"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "B*l**5*s**3*v**3",
+          "A*l**6*s**3*v**3"
+        ],
+        [
+          "1",
+          "0"
+        ]
+      ],
+      "norm_coefficients": [
+        "s**2*v",
+        "M*l**7*s*v",
+        "N*l**8*v"
+      ],
+      "incidence_divisors": [
+        "l**7*s**3*v**3",
+        "l**8*s**3*v**3",
+        "l**9*s**3*v**3",
+        "l**10*s**2*v**3",
+        "l**11*s*v**3",
+        "l**12*v**3"
+      ],
+      "initial_equations": [
+        "(-5*B + 21*M*s**2 - 42)/7",
+        "-(5*A + 5*B*r + 21*M**2*s - 21*N*s)/7",
+        "-(5*A*r - 7*M**3 + 42*M*N)/7",
+        "3*N*(M**2 - N)",
+        "-3*(2*H*r**5 - M*N**2)",
+        "N**3 - 6*Q*r**5"
+      ],
+      "bad_branch_solution": {
+        "N": "M**2",
+        "A": "-7*M**3/r",
+        "B": "7*M**3/r**2",
+        "H": "M**5/(2*r**5)",
+        "Q": "M**6/(6*r**5)"
+      },
+      "remaining_curve": "5*M**3 - 3*M*r**2*s**2 + 6*r**2",
+      "normal_jacobian": "8100*M**2*r**10*(-5*M**2 + r**2*s**2)/49",
+      "ambient_volume": "-3*l**51*s**12*v**17",
+      "canonical_before_unit_jacobians": "-3/(l**6*v)",
+      "old_54_bounds_before_exchange": [
+        [
+          10
+        ],
+        [
+          4
+        ],
+        [
+          8
+        ]
+      ],
+      "new_18_section_orders": {
+        "a": [
+          0
+        ],
+        "e": [
+          3
+        ],
+        "b": [
+          0
+        ],
+        "f": [
+          3
+        ],
+        "p0": [
+          0
+        ],
+        "HXy": [
+          1
+        ],
+        "UXX": [
+          1
+        ],
+        "UXb": [
+          1
+        ],
+        "U0": [
+          1
+        ],
+        "Uyy": [
+          1
+        ],
+        "Uxy": [
+          1
+        ],
+        "Uxx": [
+          1
+        ]
+      },
+      "new_18_bounds_before_exchange": [
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          5
+        ],
+        [
+          5
+        ],
+        [
+          5
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ]
+      ],
+      "first_exchange_blowup": null,
+      "simultaneous_A2_resolution": {
+        "quadratic_tangent": "-3*N*Z*l**8*v",
+        "v_chart_exceptional_equation": "-3*N*l**8*q",
+        "z_chart_exceptional_equation": "-3*N*l**8*p",
+        "r_chart_exceptional_equation": "-3*N*l**8*p*q",
+        "r_chart_derivative_at_double_point": "5*l**3/7",
+        "discrepancy": 0,
+        "smoothness": "l and N are units. Away from the double point a p or q derivative is a unit; at the double point the R derivative is k*l^3. Both other charts have a unit derivative everywhere on the exceptional locus.",
+        "new_surfaces": "Two P1 families over the rational boundary parameter, with pg=0. The two tangent factors v and Z are separately defined; no component cover is introduced."
+      },
+      "old_54_bounds_after_exchange": [
+        [
+          10
+        ],
+        [
+          4
+        ],
+        [
+          8
+        ]
+      ],
+      "new_18_bounds_after_exchange": [
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          5
+        ],
+        [
+          5
+        ],
+        [
+          5
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ]
+      ]
+    }
+  },
+  "new_positive_pg_surfaces": 0,
+  "pg_reason": "The new exchange exceptional components are the two rational-line families in a simultaneous A2 resolution over a rational parameter curve. Their smooth projective models are ruled, hence pg=0. The only elliptic exceptional surface is the already counted coordinate-line surface at t=0.",
+  "pole_result": "All 72 forms are regular on the new A2 components; the new 18 retain only their intended order -1 in t along the old coordinate-line surface.",
+  "dependencies": {
+    "norm-coordinate-line-boundary.json": "4079fda3a6d29d435947df4e1ce0f42f17eeff985e568dcd83e3976e892e890e",
+    "norm_k3_parameter_ends.py": "32a58236c3aa8dc5202d32b08ae7f0be2547cc75e5e9e031a6d5c18d0faa0cb1",
+    "norm_coordinate_target_residues.py": "5c5b1acd7c32ae67320dc660bad0e1b87ca804c71e6121522a7d708a1bfae8b3",
+    "norm_boundary_residue_poles.py": "46d282e15ecf03bc68346f76f1613b32b1c918709cbd855ccc59c775f9e80b94"
+  },
+  "checks": "PASS: every full-polynomial division, overlap, rational normalization, ramification repair, three A2 blowup charts, free quotient descent, and all 72 form bounds.",
+  "scope": "Completes the Hc=-2,V=0 rational component, its old-boundary crossing, and all its ends. Coordinate-line infinity, independent old boundary gaps, global boundary completeness, target Gysin, and Lean remain open."
+}

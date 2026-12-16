@@ -1,0 +1,9 @@
+{
+  "checks": {
+    "nine_rational_chart_transitions": "PASS",
+    "divergence_transition": "PASS"
+  },
+  "transition": "V_j=V_i+h_ij W; R_j=R_i-W(h_ij); g_j=g_i-h_ij",
+  "local_consequence": "Where W is nonzero and one motion chart and the source are regular, poles caused solely by another motion-chart minor have zero residues in the remaining differential.",
+  "scope": "No assertion of regularity at every boundary or global rational exactness."
+}

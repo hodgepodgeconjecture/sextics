@@ -1,0 +1,105 @@
+{
+  "protected_target_sha256": "79ca990e5f76fc799a64081cc8b610e51b4a7b1b27843e33f1456ac01c85d41d",
+  "chart_relation_to_previous": "epsilon=s^9*tau; a=s*S+s^9*tau*T",
+  "etale_root_equation": "-E**6*s**30*tau**6 + V**3 - s**6 - 1",
+  "incidence_monomial_orders": [
+    [
+      48,
+      6
+    ],
+    [
+      8,
+      1
+    ],
+    [
+      16,
+      2
+    ],
+    [
+      24,
+      3
+    ],
+    [
+      32,
+      4
+    ],
+    [
+      40,
+      5
+    ],
+    [
+      48,
+      6
+    ]
+  ],
+  "initial_equations_on_exceptional_curve": [
+    "-5*E*H/7 + 3*U*V**2",
+    "-5*E*r/7 + 3*M*V**2",
+    "-5*E**3*r*tau/7 - 15*E*r/7 - 5*G*r/7 + 3*M**2*V + 3*N*V**2",
+    "-5*E**3*r*tau/7 - 15*E**2*G*r*tau/7 - 15*E*r/7 - 15*G*r/7 + M**3 + 6*M*N*V",
+    "-15*E**2*G*r*tau/7 - 15*E*G**2*r*tau/7 - 5*E*r/7 - 15*G*r/7 + 3*M**2*N + 3*N**2*V",
+    "-15*E*G**2*r*tau/7 - 5*G**3*r*tau/7 - 5*G*r/7 - 6*H*r**5 + 3*M*N**2",
+    "-5*G**3*r*tau/7 + N**3 - 6*Q*r**5"
+  ],
+  "six_crossing_solutions": {
+    "M": "V*eta",
+    "N": "V*nu",
+    "E": "21*V**3*eta/(5*r)",
+    "G": "21*V**3*(eta**2 - 3*eta + nu)/(5*r)",
+    "H": "(3*V**3*eta*nu**2 - 3*V**3*(eta**2 - 3*eta + nu))/(6*r**5)",
+    "Q": "V**3*nu**3/(6*r**5)",
+    "U": "V*eta*(3*V**3*eta*nu**2 - 3*V**3*(eta**2 - 3*eta + nu))/(6*r**6)"
+  },
+  "crossing_equations": [
+    "eta**3 - 9*eta**2 + 18*eta + nu*(6*eta - 9)",
+    "-3*eta**2 + 8*eta + nu**2 + nu*(eta**2 - 3)"
+  ],
+  "crossing_resultant": "-eta*(5*eta**5 - 45*eta**4 + 162*eta**3 - 261*eta**2 + 216*eta - 162)",
+  "crossing_jacobian": "24300*V**6*r**12*(eta**4 - 6*eta**3 + 15*eta**2 - 6*eta*nu - 16*eta + 4*nu**2 + 6*nu + 6)/49",
+  "crossings_per_r": 18,
+  "ambient_volume": "s**187*tau**23",
+  "canonical_volume_factor": "s^-29*tau^-4",
+  "exchange_transverse_type": "A2; quadratic k*r*s*S and kernel cubic z^3",
+  "section_monomial_lower_bounds": {
+    "p0": [
+      0,
+      0
+    ],
+    "c0": [
+      9,
+      1
+    ],
+    "d": [
+      40,
+      5
+    ],
+    "U0": [
+      16,
+      2
+    ],
+    "U2": [
+      0,
+      0
+    ],
+    "Hay": [
+      9,
+      1
+    ],
+    "HXy": [
+      13,
+      2
+    ]
+  },
+  "final_form_lower_bounds_s_tau": [
+    [
+      14,
+      1
+    ],
+    [
+      9,
+      1
+    ]
+  ],
+  "checks": "PASS: exact two-variable divisibility, six simple crossing solutions times three roots, A2 exchange, all final forms regular",
+  "scope": "Smooth crossing charts at the 18 s=0 preimages per r, on a birational modification. All final forms are regular near these crossings and along the adjacent exceptional curves generically. This is not a complete resolution over the old endpoint: other tau values, infinity, and other exceptional components remain unaudited. No global residue map, target Gysin theorem, or Lean certificate is asserted."
+}

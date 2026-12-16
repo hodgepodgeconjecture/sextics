@@ -1,0 +1,331 @@
+{
+  "protected_target_sha256": "79ca990e5f76fc799a64081cc8b610e51b4a7b1b27843e33f1456ac01c85d41d",
+  "R3_t_zero": {
+    "line": [
+      [
+        "E*l**2",
+        "E*d*l**4"
+      ],
+      [
+        "H*l**13",
+        "Q*l**15 + r"
+      ],
+      [
+        "0",
+        "1"
+      ],
+      [
+        "l*t",
+        "d*l**3"
+      ],
+      [
+        "1",
+        "0"
+      ]
+    ],
+    "root_equation": "-E**6*l**12 - 5*E*H*l**18*t**3/7 - H**6*l**78 + V**3 - l**6*t**6 - 1",
+    "eliminated_u1": "C1/(3V^2)",
+    "remaining_incidence_orders": [
+      7,
+      9,
+      11,
+      13,
+      15
+    ],
+    "initial_equations": [
+      "-(5*E**3*r*t + 10*E**2*d*t + 5*E**2*d + 5*E*d*r*t**3 + 15*E*d*r*t**2 - 21*N*V**2)/7",
+      "-5*E*d*(3*E**2*r*t + E**2*r + E*d*t + 2*E*d + 3*d*r*t**2 + 3*d*r*t)/7",
+      "-5*E*d**2*(3*E**2*r*t + 3*E**2*r + E*d + 3*d*r*t + d*r)/7",
+      "-r*(5*E**3*d**3*t + 15*E**3*d**3 + 5*E*d**4 + 42*H*r**4)/7",
+      "-r*(5*E**3*d**4 + 42*Q*r**4)/7"
+    ],
+    "center": {
+      "E": "r/5",
+      "d": "-r**2/10",
+      "H": "r**5/2100000",
+      "Q": "-r**7/10500000",
+      "N": "-r**4/(1050*V**2)"
+    },
+    "normal_jacobian": "27*V**2*r**21/61250",
+    "ambient_volume": "-E*d*l**44",
+    "canonical_coefficient": "-d*E/(9*V^4*l^11) times a unit normal-Jacobian factor",
+    "section_orders": {
+      "p0": [
+        0
+      ],
+      "c0": [
+        3
+      ],
+      "d": [
+        13
+      ],
+      "U0": [
+        7
+      ],
+      "U2": [
+        0
+      ],
+      "Hay": [
+        3
+      ],
+      "HXy": [
+        4
+      ]
+    },
+    "final_form_orders": [
+      [
+        5
+      ],
+      [
+        3
+      ]
+    ],
+    "exchange_tangent": "V0**2*(-3*S**2*V0*z + 5*S*l*r*t/7 + 5*d*l**3*r/7 + z**3)",
+    "resolution": "Crepant ordinary cubic blowup. Its only singular exceptional point has exact parametric A2 chart.",
+    "identification": "l=s_old/t_old, t=t_old, E=t^2*n_old, d=t^3*D_old. The identity G_old=t*n_old forces X_T=l^4*d*E.",
+    "scope": "Closes the t=0 point of R3 with no additional norm-parameter component."
+  },
+  "R3_quadratic_ends": {
+    "line": [
+      [
+        "A**2*B",
+        "A**4*B**2*d"
+      ],
+      [
+        "A**13*B**11*H",
+        "A**15*B**12*Q + r"
+      ],
+      [
+        "0",
+        "1"
+      ],
+      [
+        "A*B**5*t",
+        "A**3*B**6*d"
+      ],
+      [
+        "1",
+        "0"
+      ]
+    ],
+    "root_equation": "-A**78*B**66*H**6 - 5*A**18*B**27*H*t**3/7 - A**12*B**6 - A**6*B**30*t**6 + V**3 - 1",
+    "norm_coefficients": [
+      "V",
+      "A**5*B**7*M",
+      "A**7*B**8*N"
+    ],
+    "incidence_divisors_A_B": [
+      [
+        5,
+        7
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        9,
+        9
+      ],
+      [
+        11,
+        10
+      ],
+      [
+        13,
+        11
+      ],
+      [
+        15,
+        12
+      ]
+    ],
+    "crossing_polynomial": "3*t**2 + 6*t + 5",
+    "centers": {
+      "d": "-3*r*(t + 1)",
+      "M": "5*t/(21*V**2)",
+      "N": "(5*r*t/7 - 15*r*(t + 1)*(2*t + 1)/7)/(3*V**2)",
+      "H": "45*(t + 1)**3*(t + 3)/(14*r)",
+      "Q": "-135*(t + 1)**4/14"
+    },
+    "normal_jacobian_mod_R": "583200*V**4*r**14/49",
+    "ambient_volume": "-9*A**49*B**51*d",
+    "canonical_coefficient": "-3*d/(A^11*B^6*V^2) times a unit normal-Jacobian factor",
+    "section_orders": {
+      "p0": [
+        0,
+        0
+      ],
+      "c0": [
+        3,
+        6
+      ],
+      "d": [
+        13,
+        11
+      ],
+      "U0": [
+        7,
+        8
+      ],
+      "U2": [
+        0,
+        0
+      ],
+      "Hay": [
+        3,
+        6
+      ],
+      "HXy": [
+        4,
+        2
+      ]
+    },
+    "final_form_coefficient_bounds": [
+      [
+        5,
+        20
+      ],
+      [
+        3,
+        10
+      ]
+    ],
+    "cover_action": "mu9 acts by (A,B)->(omega*A,omega^7*B).",
+    "old_coordinate_map": "epsilon_old=A*B^5, E_old=1/B^9, D_old=d/B^9, t_old=t. The old R3 relation is r*B^9*P(t)+R(t)=0.",
+    "toric_coordinates": "l=A^2*B, epsilon=A*B^5; h=l^5/epsilon=A^9, v=epsilon^2/l=B^9.",
+    "resolution": {
+      "first_weights": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "first_discrepancy": -2,
+      "B_chart": "Exact parametric A2 critical section f=c=0, kernel z^3, Hessian -(krt)^2.",
+      "A_chart_second_weights": [
+        1,
+        2,
+        2
+      ],
+      "A_chart_second_discrepancy": -2,
+      "second_exceptional_curve": "z^3-3*V0*c^2*z+k*d*(r+q^9*d^2)*f^6=0 in P(1,2,2); its coefficient is a unit near q=0.",
+      "remaining_first_exceptional_orders": [
+        23,
+        11
+      ],
+      "remaining_second_exceptional_orders": [
+        18,
+        8
+      ],
+      "descent": "Finite abelian quotient charts; invariant holomorphic top forms extend by the lattice-monomial argument."
+    },
+    "scope": "Closes both R(t)=0 points of R3 and their crossings with the next rational component."
+  },
+  "new_rational_component": {
+    "line": [
+      [
+        "l",
+        "d*l**2"
+      ],
+      [
+        "H*e*l**11",
+        "Q*e*l**12 + r"
+      ],
+      [
+        "0",
+        "1"
+      ],
+      [
+        "e*l**5*t",
+        "d*e*l**6"
+      ],
+      [
+        "1",
+        "0"
+      ]
+    ],
+    "root_equation": "-H**6*e**6*l**66 - 5*H*e**4*l**27*t**3/7 + V**3 - e**6*l**30*t**6 - l**6 - 1",
+    "norm_coefficients": [
+      "V",
+      "M*l**7",
+      "N*l**8"
+    ],
+    "initial_equations": [
+      "-(-21*M*V**2 + 42*d + 5*e*t)/7",
+      "-(-21*N*V**2 + 105*d**2 + 10*d*e*t + 5*d*e + 5*e*r*t)/7",
+      "-5*d*(28*d**2 + d*e*t + 2*d*e + 3*e*r*t + e*r)/7",
+      "-5*d**2*(21*d**2 + d*e + 3*e*r*t + 3*e*r)/7",
+      "-(42*H*e*r**5 + 42*d**5 + 5*d**3*e*r*t + 15*d**3*e*r)/7",
+      "-(42*Q*e*r**5 + 7*d**6 + 5*d**4*e*r)/7"
+    ],
+    "component": {
+      "d": "3*r*(t + 3)/(3*t + 2)",
+      "e": "-63*r*(t + 3)**2/((3*t + 2)*(3*t**2 + 6*t + 5))",
+      "M": "3*r*(t + 3)*(t**2 - 3*t + 10)/(V**2*(3*t + 2)*(3*t**2 + 6*t + 5))",
+      "N": "-15*r**2*(t + 3)**2*(5*t - 6)/(V**2*(3*t + 2)**2*(3*t**2 + 6*t + 5))",
+      "H": "9*t*(t + 3)**3*(3*t - 19)/(14*r*(3*t + 2)**4)",
+      "Q": "27*(t + 3)**4*(3*t**2 - 9*t - 5)/(14*(3*t + 2)**5)"
+    },
+    "normal_jacobian": "1116026100*V**4*r**17*(t + 3)**9/((3*t + 2)**6*(3*t**2 + 6*t + 5)**2)",
+    "ambient_volume": "d*e**3*l**51",
+    "canonical_coefficient": "d*e**3/(3*V**2*l**6)",
+    "section_orders": {
+      "p0": [
+        0
+      ],
+      "c0": [
+        6
+      ],
+      "d": [
+        11
+      ],
+      "U0": [
+        8
+      ],
+      "U2": [
+        0
+      ],
+      "Hay": [
+        6
+      ],
+      "HXy": [
+        2
+      ]
+    },
+    "final_form_orders_before_resolution": [
+      [
+        20
+      ],
+      [
+        10
+      ]
+    ],
+    "remaining_orders_after_weight_1_2_2_blowup": [
+      18,
+      8
+    ],
+    "exceptional_cubic_coefficient": "405*r**3*(t + 3)**3*(t**2 - 5*t - 3)/(7*(3*t + 2)**3*(3*t**2 + 6*t + 5))",
+    "unresolved_points": "t=-3, t=-2/3, t=infinity. The two roots of R are handled by the mu9 crossing charts.",
+    "scope": "All finite t away from -3,-2/3 and the two already handled R roots are controlled, including t=0."
+  },
+  "elliptic_K3": {
+    "generic_exceptional_curve": "z^3-3*V*S^2*z+c(t)=0",
+    "c_t": "405*r**3*(t + 3)**3*(t**2 - 5*t - 3)/(7*(3*t + 2)**3*(3*t**2 + 6*t + 5))",
+    "birational_map": "x=3*V*c/z, y=9*V^2*c*S/z; inverse z=3*V*c/x, S=y/(3*V*x).",
+    "initial_Weierstrass": "y^2=x^3+27*c(t)^2, since V^3=1",
+    "global_scale": "(3*t + 2)*(3*t**2 + 6*t + 5)/(t + 3)",
+    "minimal_Weierstrass_g": "-4428675*(t**2 - 5*t - 3)**2*(3*t**2 + 6*t + 5)**4/49",
+    "fiber_types": {
+      "two roots of t^2-5t-3": "IV each",
+      "two roots of R": "IV* each",
+      "t=-3,-2/3,infinity": "smooth"
+    },
+    "minimal_Hodge_line_degree": 2,
+    "chi_O": 2,
+    "geometric_genus": 1,
+    "meaning": "The smooth minimal exceptional surface is an isotrivial elliptic K3 surface. Any lift under the norm/exchange correspondence has original-sextic limit [0:r:0:1:0:0]. Its pg=1 is not a target Gysin calculation."
+  },
+  "checks": "PASS: exact norm-coefficient elimination, smooth endpoint Jacobian, two mu9 crossing Jacobians, new rational component, full weighted-resolution inputs, all 36 pole bounds, explicit elliptic K3 birational model",
+  "scope": "Together with the elliptic-tail covers and prior checkpoints, all points of R0,R1,R2,R3 are controlled. The new K3-bearing component still has three omitted points; the new rational-elliptic tails and earlier global gaps remain. No complete residue/duality theorem, target Gysin calculation, or Lean certificate."
+}

@@ -1,0 +1,645 @@
+# Resume the cyclic triple residual research
+
+**Status:** open. The goal is a certificate for the [fixed instance](../../data/cyclic-triple-residual/instance.rec), with source $A=X_0^3Y_0^3$ and $q=1$. A solution must meet the [formal contract](../../formal/README.md). The active search is for one moving supported relation in the protected character. The fixed degree-eight search is parked. No proof in this checkpoint is a Lean solution of the protected instance.
+
+The [two-parameter reduction](cyclic-two-parameter-simplicity.md) explains why one nonzero generic relation in the protected character would suffice. No such relation or generic nonzero pairing has been verified. These exclusions concern the specified families and hypotheses. They do not decide the fixed target. For a new moving family, check numerator nonvanishing and two independent motions on the same component before attempting expensive lifts.
+
+## Starting a fresh chat
+
+Copy this prompt into a new or persistent session.
+
+> Continue the cyclic-triple-residual research in the GitHub fork hodgepodgeconjecture/sextics on branch codex/cyclic-residual-currents. Read research/cyclic-triple-residual/HANDOFF.md at the latest branch head through the active checkpoint and its verification section. Follow the working instructions there. Start with the first unresolved calculation. Keep working through tractable cases, verify each result, and checkpoint the evidence and the next step on this branch. Keep the protected instance fixed.
+
+The [live handoff](https://github.com/hodgepodgeconjecture/sextics/blob/codex/cyclic-residual-currents/research/cyclic-triple-residual/HANDOFF.md) follows the research branch. Old commit links are snapshots. If a viewer truncates this file, read the first 100 lines and open the linked notes individually. Sections under “Earlier checkpoints” are history. The active section takes priority over older next steps.
+
+### Working across sessions
+
+1. On each restart, check the branch head, working tree, [contributor instructions](../../AGENTS.md) and protected checksum. Inspect unfinished work and any running calculation before starting another copy. Use the repository to recover context even when earlier chat messages are unavailable.
+2. Work in batches with a specific question and a way to check the answer. Track the hypotheses, exact case labels, field and acceptance test. After closing a case, advance to the next one without waiting for a routine decision. If a route stalls, record the obstruction and try another test that could change the conclusion.
+3. At a meaningful result or before an interruption, update the active section. Save the proof note and replay together. For a partial run give the last verified case, remaining range, input files, exact restart command and expected output. Check that committed files suffice from a clean checkout. Preserve other work on the branch and verify the remote commit after saving.
+4. Separate exact finite checks, geometric arguments awaiting review and conjectures. Report what changed, what remains open and the verified commit. Use concise milestone updates. The goal remains a certificate, so reassess whether each new exclusion helps find a moving relation.
+
+From an empty workspace use the research branch directly. With a GitHub reader, specify the branch as the file reference. The default branch may have different content.
+
+~~~sh
+git clone --single-branch --branch codex/cyclic-residual-currents https://github.com/hodgepodgeconjecture/sextics.git
+cd sextics
+git rev-parse HEAD
+git status -sb
+sha256sum data/cyclic-triple-residual/instance.rec
+~~~
+
+For an existing checkout on the research branch, fetch and inspect `git status -sb` and `git log --left-right HEAD...origin/codex/cyclic-residual-currents` before synchronizing. A divergent checkout may contain other work. The protected record has SHA-256 `79ca990e5f76fc799a64081cc8b610e51b4a7b1b27843e33f1456ac01c85d41d`.
+
+## Active checkpoint and next calculation
+
+**[A rank-one equation in four variables](cyclic-prym.md).** On the chart $v=1$ put $r=u/w^2,\ c=x/w^3,\ d=y/w^3$. The order-six quotient has a genus-four fibration over $(r,c,d)$ with deck-invariant base. Two elliptic constructions on one auxiliary surface give an algebraic correspondence between the Prym and the primitive part of a sixth-root curve. Pullback and trace in both directions reduce the unchanged certificate question to **equation (1)** of the note. Its only unknowns are four ordinary rational functions of $r,c,d,p$. This is an equivalence for review, not yet a primitive.
+
+### First unresolved calculation
+
+Work on [equation (1)](cyclic-prym.md). Try to exploit the cusp $27D=4(1-3p)^3-(2-9p+27n)^2$ and the two branch graphs $p=m,b$. First check whether support on the obvious components can suffice, keeping track of the character under a log resolution. For a constructive route, look for new supports by finding moving curves on the cyclic cover $y^6=(p-b)(m-p)^2D^5$ or an additional transfer using the cusp. A correspondence must see the protected class and enough independent motions. Another opportunity is to adapt [the one-relation criterion](cyclic-two-parameter-simplicity.md) to this new presentation. Under the change of fiber coordinates an extra deformation may change the constant and linear coefficients of $M$ or add a constant term to $L$ in (2). Track all density factors. The [four remaining $CD$ tests](cyclic-surface-stabilizer.md) are independent.
+
+### Verification
+
+~~~sh
+python3 -B research/cyclic-triple-residual/cyclic_toric_curves.py
+python3 -B research/cyclic-triple-residual/cyclic_prym.py
+python3 -B research/cyclic-triple-residual/cyclic_prym_counts.py
+~~~
+
+There are 16 toric projections in the search through genus six and exactly two with deck over the base. The symbolic checks include the record, the two elliptic maps, the cubic moments and the final derivative. The independent finite-field character sums agree including the constant twist at 38,303 smooth triples up to sign. The correspondence argument is a proof for review. The finite-field comparison is evidence. No Lean solution has been obtained.
+
+## Previous crepant checkpoint
+
+**[All-degree section count on the crepant order-three quotient](cyclic-crepant-sections.md).** Blow up the transverse $A_2$ quotient at $u=w=0$. For two moving eigenform systems without fixed divisors on this resolution, assume both equations actually move on the smooth complete-intersection surface. The number of motions from varying the equations is at most the number of holomorphic two-forms in the protected character and its conjugate, counted without duplication. This holds with parity and with parity plus deck, allowing both exceptional valuations. It excludes a positive transverse surplus in these systems. Excess loci and other correspondences remain open.
+
+### Calculation since pursued
+
+Seek a different route to the [protected instance](../../data/cyclic-triple-residual/instance.rec). One possibility is projection of the quotient to a three-dimensional base with general fiber a curve. Classify low-genus toric projections, then test the associated moving surface families **over curves in that base** or a transfer by divisors on the generic curve. For the projection to $[v:T:x:y]$ the order-three quotient curve is of genus four, with canonical model on $UWZ=R^3$ in projective three-space. Check that any proposed trace can actually vary with the surface before investing in lifts. Also look for new positive approaches to the [one-relation criterion](cyclic-two-parameter-simplicity.md). The [four remaining $CD$ tests](cyclic-surface-stabilizer.md) are still an independent option.
+
+### Verification
+
+~~~sh
+python3 -B research/cyclic-triple-residual/cyclic_crepant_sections.py
+~~~
+
+The [integer replay](cyclic_crepant_sections.py) checks 792 polynomial estimates and two tails for each group. Only $(1,1)$ needs the sharper count, giving maximum 0 or $-1$. The geometric argument is written for review. No Lean solution is claimed.
+
+## Previous coordinate checkpoint
+
+**[Local branches along the coordinate line of splits](cyclic-axis-splits.md).** At $v=pT,\ y=0$ for general $p$ on the protected member the diagonal rank-four decomposition has six tangent directions including $p$. Even allowing arbitrary changes of the three-space and cubic generators, there are just three reduced local branches. They have $y=0$ and $v=pT+\lambda z$ for $z=u,w,x$ respectively. Their transverse multiplicities $4,4,3$ already attain the upper bound eleven from the Hilbert function. At each other normalized graded split along this line the local family just uses $z=x$. All have zero trace on the smooth fixed section $y=0$. The result concerns the specified incidence near general points of the line. Exceptional ratios and the rank-three limit remain separate.
+
+### Calculation since completed
+
+Return to a positive construction. Test Hodge loci on the crepant resolution of the quotient by the order-three symmetry acting oppositely on $u,w$. The [complete-intersection count](cyclic-pencil-characters.md#two-equivariant-surface-cuts-in-all-degrees) on the original smooth fourfold does not cover proper transforms with assigned multiplicities along $u=w=0$. For two moving sections count actual motions against invariant holomorphic two-forms after both exceptional valuations $(1,2),(2,1)$ on powers of $u,w$ (in thirds), with the parity sign and possible deck action. Check base loci and cohomology before drawing geometric conclusions. A surplus of two would justify testing a moving divisor class by the normal pairing. If the count stalls, move to another positive construction. The four $CD$ cases on the [stabilizer quotient](cyclic-surface-stabilizer.md) remain a separate option.
+
+### Verification
+
+~~~sh
+g++ -O3 -std=c++17 research/cyclic-triple-residual/cyclic_axis_splits.cpp -o /tmp/cyclic-axis-splits
+/tmp/cyclic-axis-splits
+~~~
+
+The [order-eleven replay](cyclic_axis_splits.cpp) gives $1,5,9,13,17,18,17,18,16,14,12,11$ at $p=1$ modulo 1009. The comparison in characteristic zero uses **cumulative** lengths. The geometry and local algebra are proofs for review. There is still no Lean proof of the protected instance.
+
+## Previous split checkpoint
+
+**[The split three-spaces and six dominant determinants](cyclic-split-restrictions.md).** The determinant example with $u,a,b$ in the [last checkpoint](cyclic-pfaffian-dominance.md) and five variants all dominate the 92-coefficient family. For each, a two-by-two minor is a product of fixed smooth hyperplane sections along the families in question. The entire cycle of every proper row or column deletion has zero trace, even for special presentations on the protected member and on the geometric generic [arithmetic plane](cyclic-two-parameter-simplicity.md).
+
+**An exact branch calculation.** For $pd\ne0$, the projective three-spaces $v=pT,\ y=dx$ on which $F$ splits as two products of cubics (one pair of order-six grade 0 and one of grade 3) number **57 on the protected member and 66 generically on the arithmetic plane**. These are honest split presentations. Locally each rank-four symmetric presentation is an isolated point of length two, even allowing nonsymmetric changes of the three-space and the cubic generators. Its tangent is obstructed.
+
+### Calculation since completed at general ratios
+
+The non-coordinate split count leaves coordinate degenerations. On $y=0,\ v=pT$ with the second arithmetic parameter zero there is a whole line of split restrictions. The corresponding fixed-hyperplane family has zero trace. Check whether deformations **leaving** the hyperplane give two motions, using the eight-column test in the [new replay](cyclic_split_restrictions.py) and allowing a different choice of factors or a singular center. The coefficient $b$ of the second velocity need not be retained if a different simple parameter family through the exact member is proved. If this route stalls, seek a different moving correspondence or a direct relation, including on the [pair cover](cyclic-quartic-two-parameter.md). The four $CD$ tests on the [stabilizer quotient](cyclic-surface-stabilizer.md) are still available as an independent option.
+
+### Verification
+
+~~~sh
+OPENBLAS_NUM_THREADS=1 python3 -B research/cyclic-triple-residual/cyclic_split_restrictions.py
+~~~
+
+The ranks at 53 are 220, 74, 81, 75 in both tests. The univariate degrees are 22 and 19, with irreducibility witnesses at 223 and 137. All six determinant differentials have rank 92. The script checks the record and both velocities. The geometric arguments are proofs for review. No new Lean verification is claimed.
+
+## Previous Pfaffian checkpoint
+
+**[Graded Pfaffians plus one product](cyclic-pfaffian-dominance.md).** On the [92-coefficient family](cyclic-complete-intersection.md#tests-on-bases-that-contain-the-exact-target), no order-six row-graded skew matrix of size at least six with positive-degree entries, plus one complementary product, dominates. This allows unequal entry degrees and sparse matrices. For presentations meeting the coordinate smoothness tests, the generic tangent dimension modulo explicit rational motions is at most one in 1,191 cases, and the other four have a fixed linear factor. The analogous four-product check gives zero remaining directions in all 89 cases passing the tests without a fixed linear factor. These give zero two-form trace for the whole cycle of the customary proper cuts at **general presentations of each type**. This leaves special loci, component selection after finite covers, other equivariance and other constructions open. The protected sextic passes every coordinate smoothness test.
+
+### Calculation since completed
+
+Test the different construction $\det M+Q_0S_0+Q_3S_3$ with cubic products of grades $0,3$ for the same order-six character. In the notation of the Pfaffian note, use
+$$
+ M=\begin{pmatrix}0&u&H\\a&C&G\\b&D&J\end{pmatrix}
+$$
+where $a,b$ are linear of grades $0,3$, $H$ quadratic of grade 0, $C,D$ cubic of grades $3,0$, $G,J$ quartic of grades $1,4$. Also exchange $u$ with $w$ and adjust grades. An exploratory finite-field test indicated dominance and two directions beyond generator changes. The first two rows split the minor locus into $(u,H)$ and $(a,uG-HC)$. Test whether $[a],[b]$ are fixed in a general fiber by counting split restrictions on $a=b=0$. Check smoothness of the hyperplane sections. If these examples stall, prioritize a new positive construction on a smaller family containing the protected member. The [order-216 surface quotient](cyclic-surface-stabilizer.md) remains a separate option, with its last four $CD$ cases recorded below.
+
+### Verification
+
+~~~sh
+OPENBLAS_NUM_THREADS=1 python3 -B research/cyclic-triple-residual/cyclic_pfaffian_dominance.py
+OPENBLAS_NUM_THREADS=1 python3 -B research/cyclic-triple-residual/cyclic_pfaffian_dominance.py --audit
+~~~
+
+The [replay](cyclic_pfaffian_dominance.py) should print 2,380 four-product multisets, 155 passing and 89 without a fixed linear factor. The four size rows after the pure-power test are 3546, 1870, 276 and 46. The second prime and different coefficient choices give the same counts. Modular ranks give lower bounds on independent vectors. All geometric arguments here are written proofs awaiting review, with no Lean verification of the target.
+
+## Previous surface checkpoint
+
+**[Order-six quotients and ranks on actual node orbits](cyclic-surface-orbits.md).** The four opposite-vertex and eight inactive-edge cases left by the [previous table](cyclic-surface-inertia.md#the-40-single-type-choices) are excluded for an irreducible branch. This works for every leading change $\tau^2(sS+bB)$ with $s\ne0$ under the [quadratic period](cyclic-surface-quadratic.md#1-the-surface-and-the-eighth-cut) and [nodal double cover](cyclic-surface-asymmetric.md#1-where-a-branch-derivative-is-required) assumptions on the assigned degree-540,432 Fermat cylinder. Use a general double fiber on any of the four projections or empty double locus. The branch after blowdown is $\Delta\sim2L_0$ on $W$. The 40 tests each allow an invariant numerical summand plus arbitrary coefficients at one type. These are individual exclusions. The 280-dimensional span is still open.
+
+**Mechanism.** Write $Z$ for the contributing nonarrangement part and suppose it is irreducible. Put $t=\Delta\cdot Z$ and $d=F\cdot Z$. If $g_J$ preserves the numerical class of $\Delta$ then $B_J\cdot Z\le\max(t,2d-t)$. A larger intersection forces $Z$ to be invariant as a curve, with more fixed points than twice the degree of the branch sections. Their ratios descend, leaving at most two evaluation directions on a six-node orbit against three required by the arithmetic characters. The pole twist itself need not descend. This excludes 32 choices for just $Z$ irreducible, and the other eight if $t>0$.
+
+**[The order-216 component stabilizer](cyclic-surface-stabilizer.md).** In the same nodal setup, $Z$ irreducible now excludes all four $AB$ choices even for $t\le0$, bringing the count to **36 of 40**. The quotient is a rational surface blown up at a six-by-six grid. Adjunction and Langer's logarithmic inequality bound the rank of evaluations of the complete series on each orbit of the inactive inertia by three. At $02$ the $AB$ orbit requires four. At $04$ the $CD$ test loses a column on the protected line and can also have a contribution from a vertex curve.
+
+### Remaining calculation
+
+For $CD$ with $Z$ irreducible but other components allowed and $t\le0$, keep all four pencils. On the protected line $b=0$ the complete series has generic $g_{CD}$ orbit rank two or three. Rank one fails at $04$. If the rank is two, all 36 curves over $D$ must contribute and $B_D\cdot Z=216$. This last condition holds at rank three as well if $b\ne0$. Try the determinant with the zeros at the other six cuts where $g_{CD}$ has trivial arithmetic characters. On the [stabilizer quotient](cyclic-surface-stabilizer.md#2-a-rational-quotient-with-36-grid-points) each such cut is one orbit of size 216. Distinguish mixed nodes from self-nodes on $Z$. A second approach is to use the compatibility of the mixed one-forms before passing to the normalization. Beyond these tests prioritize finding a moving relation, including on other parameter surfaces.
+
+### Verification
+
+Run from the repository root
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1
+python3 -B research/cyclic-triple-residual/cyclic_surface_orbits.py
+python3 -B research/cyclic-triple-residual/cyclic_surface_stabilizer.py
+~~~
+
+The [orbit replay](cyclic_surface_orbits.py) prints 108 exceptional curves, 288 active and at most 72 optional node images per quotient, ten character triples and counts 40 and 32. The [stabilizer replay](cyclic_surface_stabilizer.py) gives defect 12, colors 2514 and 2415 and the negative bound $-125712-9r-129n$. The previous 21 replays and separate inertia audit below also passed. The geometric arguments are written for review. No Lean solution is claimed.
+
+## Previous inertia checkpoint
+
+The original starting point was [9612eb49](https://github.com/hodgepodgeconjecture/sextics/commit/9612eb4996dc161a5648bba1a1e54a532fe1e8cf). Its twelve cases for irreducible branch have since been closed by the orbit argument above.
+
+**Target and notation.** The [arithmetic plane](cyclic-two-parameter-simplicity.md) uses $F_0+sS+tB$ with protected point $(5/7,0)$. The [Taylor calculation](cyclic-surface-tensor.md) writes the same line as $F_0-tS$, so its parameter is $-5/7$ there. The protected source $X_0^3Y_0^3$ has label $300300$, one of 41 first-layer labels in the protected character. The [period matrix](cyclic-surface-quadratic.md#5-the-arithmetic-matrix) uses all 67 holomorphic inputs, including the conjugate sector, and has rank 23 on the protected line. In the surface calculations $F$ denotes the pole fiber. The degree below is $d=F\cdot\Delta$.
+
+### Results in force
+
+**[A nodal double cover at a reducible fiber](cyclic-surface-inertia.md).** Keep the [quadratic period hypotheses](cyclic-surface-quadratic.md) for the degree-540,432 Fermat assignment and the [nodal branch setup](cyclic-surface-asymmetric.md). Use a smooth general double fiber on one of the four projections or empty double locus, any neighbor and leading change $\tau^2(sS+bB)$ with $s\ne0$. When the two types at an active corner sum to the pole pencil, the 45-dimensional space of invariant classes plus **unrestricted zero-group-sum coefficients on both types** is excluded. This extends to the 70-dimensional span allowing any coefficients there if the node set over at least one of the two optional corners is invariant under both indicated generators. Use one row at a time. The proof uses numerical invariance under just the two inertias. For a contributing component through the chosen corner, one inertia fixes the curve and the other forces contact of order at least six with its translates. Two Hodge index comparisons finish the test even when only 144 points are forced.
+
+**[Other pole pencils](cyclic-surface-inertia.md#6-when-the-pole-pencil-is-different).** On the protected $S$ line, of the 40 choices of one type and one pole pencil, 22 are excluded with zero group sums when just the contributing nonarrangement part $Z$ is irreducible. With [irreducible branch](cyclic-surface-inertia.md#7-irreducible-branch-on-the-protected-line), 28 are excluded even for arbitrary coefficients at the type. These are separate counts under different hypotheses. The proof gives eight 96-dimensional and eight 64-dimensional fixed subspaces tested against the indicated pencils, with room for bounded coefficient changes. These lists overlap. The general 280-dimensional arrangement span remains open.
+
+### Verification and restart checks
+
+All 21 programs below passed at the mathematical checkpoint. A second run gave identical output for each. The [inertia replay](cyclic_surface_inertia.py) should report 22 exclusions with irreducible $Z$ and zero group sums, then 28 exclusions and 12 degree bounds with irreducible $\Delta$. For a quick local check run that program and the supplemental audit below. For the full sequence run this block from the repository root with assertions enabled. The recorded environment used Python 3.12.16, NumPy 2.3.5, SymPy 1.14.0, PyYAML 6.0.3 and GCC 14.2 with C++17.
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1
+d=research/cyclic-triple-residual
+for t in two_parameter_simplicity surface_periods veronese surface_conics surface_grids \
+         surface_polygons polygon_nodes polygon_sieve surface_crossings surface_stars \
+         surface_double_stars surface_single surface_tensor surface_boundary \
+         surface_quotients surface_regular surface_quadratic surface_nodes surface_profiles \
+         surface_asymmetric surface_inertia; do
+    python3 "$d/cyclic_$t.py" || exit 1
+done
+~~~
+
+An additional [matrix audit](cyclic_surface_inertia_audit.py) constructs all 360 curves directly by deck cosets. Integer traces check rank 280, the 20-dimensional spaces with all group sums zero, and the fixed dimensions 70, 96 and 64. It also compiles and runs a [second enumeration](cyclic_surface_inertia_audit.cpp) over every integer value of $u$ in [the two Hodge index comparisons](cyclic-surface-inertia.md#5-the-two-hodge-index-comparisons). The command uses a temporary build directory.
+
+~~~sh
+OPENBLAS_NUM_THREADS=1 python3 research/cyclic-triple-residual/cyclic_surface_inertia_audit.py
+~~~
+
+Compare the five parameters in the [Hodge table](cyclic-surface-inertia.md#5-the-two-hodge-index-comparisons), since the programs print the cases in different orders. Both report the same minima with different scale factors.
+
+| $(n_0,a,b,v,w)$ | Main replay, times 250 | Second enumeration, times 750 |
+|---|---:|---:|
+| $(129,24,24,216,432)$ | 887,400 | 2,662,200 |
+| $(201,48,48,432,432)$ | 1,036,224 | 3,108,672 |
+| $(129,48,144,432,216)$ | 344,808 | 1,034,424 |
+
+These checks verify the finite calculations. The geometric arguments await mathematical review and have not been formalized in Lean.
+
+**Other open directions.** For a reducible branch, try to extend [inequality (13)](cyclic-surface-inertia.md#a-single-contributing-curve-allowing-other-components) when different components have large intersection with different boundary types. Other ramification, higher arithmetic orders and covers of the [regular surface](cyclic-surface-regular.md) outside its projection lifting criteria remain open. Keep the fixed denominator search parked.
+
+## Earlier checkpoints on the arithmetic plane and fixed member
+
+**[Nodal double covers without numerical invariance](cyclic-surface-asymmetric.md).** Use the [quadratic period hypotheses](cyclic-surface-quadratic.md) on the degree-540,432 Fermat cylinder, with one smooth general double fiber on any of the four projections or empty double locus, and arbitrary neighbor. The smooth double cover meets each exceptional curve in two transverse branch points or has no branch points on it. Write $\Delta\sim2L_0$ for the branch after blowdown to the [six-line surface](cyclic-surface-nodes.md). For leading change $\tau^2(sS+bB)$ with $s\ne0$, all eight active sets require nodes. At least **1,620 of 1,728** nodes must have a nonzero branch derivative outside the arrangement. Let $Z$ sum the contributing nonarrangement components. On the protected $S$ line the six selected cuts have rank 20 and evaluations on $Z$ must supply at least 21 dimensions in the rank-23 space. If $Z$ is irreducible, $(F-L_0)\cdot Z\ge40$ and a [zero count](cyclic-surface-asymmetric.md#a-zero-count-on-the-protected-line) further bounds that degree below by the number of selected nodes with just one branch on $Z$.
+
+**[What is excluded](cyclic-surface-asymmetric.md#6-consequences-for-asymmetric-classes).** Average the numerical class under the deck group and set $V(\Delta)=\bar\Delta^2-\Delta^2$. Necessarily $V(\Delta)\ge5412$. The residual squared norm after retaining the five corner difference spaces of any perfect matching must be at least 4,042. For irreducible $Z$ on the protected line these bounds rise to 6,942 and 5,476. This excludes any $L_0$ in one of the six 30-dimensional matching spaces plus **any subset of the 360 individual arrangement curves**, even with trivial stabilizer. More generally the additional coefficients can have range at most one within each type. The lower bounds use the actual intersection $\Delta\cdot Z\le2F\cdot Z$. A separate [proportional bound](cyclic-surface-asymmetric.md#3-a-proportional-obstruction) uses Langer's inequality. General asymmetric classes remain open.
+
+**[The second-order period on a branched exceptional curve](cyclic-surface-quadratic.md).** Return to the degree-540,432 Fermat cylinder with a positive-genus double fiber. Write the leading fourfold change as $\tau^2(sS+bB)$. For a double cover meeting a $45$ exceptional curve in two simple branch points, its rational preimage has square $-2$. The quadratic period is $-\pi i\gamma(B_0-B'_0)$, with $\gamma$ the obstruction to deforming the curve and the two coefficients the branch derivatives of the mixed part of the cylinder. The $030003$ and $010113$ tests give the same nonzero multiplier times $s$ and $b$ at each such center. A cancellation using both variations works on all 67 holomorphic columns.
+
+**[Joint ranks on any generically finite parameter cover](cyclic-surface-quadratic.md#5-the-arithmetic-matrix).** Eight sets of 216 exceptional curves give 36 character rows with joint ranks $23,24,33,34$ for $S,B,S+B$ and all other mixed directions. On the protected line the rank is 23. For the total correspondence setup and a double locus $D$ missing those curves one needs at least that rank in $H^0(N,\Omega^1_{N/W}(D))$, with $W$ the surface before blowing up the centers. For smooth cyclic covers there are [branch section bounds](cyclic-surface-quadratic.md#6-turning-the-rank-into-a-branch-test) and, for double covers branched at nodes, a [difference test on the normalization](cyclic-surface-quadratic.md#7-differences-on-the-normalization-in-the-two-point-case).
+
+**[Numerical exclusions for the six-line model](cyclic-surface-nodes.md).** Assume a smooth general double fiber on any one of the four projections or empty double locus, with arbitrary neighbor. For smooth double covers transverse to the exceptional curves with zero or two branch points on each, invariance of the numerical branch class after blowdown suffices to exclude the quadratic arc. [Section 5](cyclic-surface-nodes.md#5-higher-multiplicities) gives ranges with varying multiplicities for any cyclic degree. [Section 6](cyclic-surface-nodes.md#6-all-3456-small-multiplicity-profiles-on-the-ten-orbits) excludes **all 3,456 profiles** left by persistence for any smooth cyclic root cover with transverse branch, invariant numerical class on the blown up surface and root multiplicities at most two. These profiles are constant within each of ten orbits. The branch divisor itself need not be invariant. A six-point period rank and a conic handle the last cases in degree two. These are obstructions for this assignment at arithmetic order two.
+
+**[A cubic test rules out tensors of curve cohomology](cyclic-surface-tensor.md).** On each of $F_0-tS$ and $F_0-t(S+B)$, and all but finitely many lines through Fermat, all but countably many smooth points have no nonzero rational Hodge map from the protected pair twisted to weight two to any tensor subquotient of weight-one structures of curve type. The cubic grading block has rank 26 and the conjugate Taylor columns through order seven have rank 186, checked at 101 and 109. Hence every protected cylinder is orthogonal to all products of one-forms along a good line, including under ramified base change. This pointwise result allows exceptional fibers and does not decide whether $t=-5/7$ on the first line is exceptional.
+
+**[The positive-genus boundary test](cyclic-surface-boundary.md)** excludes the original degree-540,432 surface with one smooth general fiber as double curve on any of its four projections, for any nonconstant arithmetic arc and any neighbor. Seven sets of exceptional curves detect both directions. On an arbitrary generically finite cover the exclusion holds in first order. Over a good line the matching one-form classes must be orthogonal to the whole 20-dimensional subspace from the opposite curve. With cycle agreement on a very general fiber the neighbor must see 51 independent inputs for $Y_4$ or 19 for $Y_5$. Also, arbitrary ordered line configurations with rational boundary kill the source. Of 996,336 diagonal subgroups of the original surface only ten pass the initial dimension test for a single quotient, and all ten fail the matching test.
+
+**[A connected projector on a surface with no one-forms](cyclic-surface-regular.md).** Four Fermat surfaces and three resolved opposite-scaling quotients carry a new degree-483,516 family on one smooth irreducible parameter surface $M$ with $H^1(M)=0$. It has two motions at Fermat and realizes the full primitive projector times $-1296^2\deg(M/Q_0)$. All 186 Fourier transforms, 73 quotient checks and 21 mixed intersection coefficients replay. The source is on $Q_0$, and the two derivative hits $313410,430401$ are on different Fermat factors. A [vanishing and projection lifting argument](cyclic-surface-regular.md#5-a-vanishing-on-the-resolved-quotient) still excludes any smooth deformation of this cylinder over a nonconstant arithmetic arc, allowing arbitrary base ramification. The [cover extension](cyclic-surface-regular.md#8-changing-the-parameter-surface-by-a-cover) includes first order for any smooth generically finite parameter cover, and all orders under the indicated cohomology surjectivity.
+
+**[Cover tests for the regular surface](cyclic-surface-regular.md#9-one-order-less-is-enough).** For arithmetic order $n$ it suffices to lift the projection through order $n-1$. The obstruction in the remaining order pairs to zero by trace. The [double cover argument](cyclic-surface-regular.md#10-double-covers-from-the-source-factor) covers branch from a single ruling. Cyclic covers with the specified exterior twists also fail. For [both rulings together](cyclic-surface-regular.md#11-cyclic-covers-involving-both-rulings), every smooth cyclic cover with root bundle $g^*(kF_1+lF_2)$, $k,l>0$, is excluded at all base orders. Here one uses nonvanishing of the actual $300300$ form along the exceptional chains to force lifting in the lower orders. General ramified covers remain open.
+
+**[One connected cycle on one irreducible parameter surface realizes the full Fermat projector](cyclic-surface-single.md).** Over the complex numbers, a cover of the four-coordinate Fermat surface with two sixth roots carries an effective family of degree 540,432 with positive line multiplicities and two actual independent motions. All 372 protected inputs including conjugates have distinct output characters. On primitive cohomology the projected adjoint product is $-60{,}466{,}176$ times the projector onto $V\oplus\bar V$, including every off-diagonal equation. The replay constructs the 186 matched pairs and checks all 45 integer Fourier transforms. This is a cycle construction at Fermat.
+
+**[The same correspondence cannot deform with a smooth parameter surface](cyclic-surface-single.md#6-the-two-directions-of-the-arithmetic-plane).** For the actual source $300300$, the $313410$ and $430401$ rows of the $S,B$ derivative give the identity. They are orthogonal to a persistent product of two curve cohomologies containing the source image. This excludes every nonconstant arc, even with ramification and generically finite parameter covers. The [semistable extension](cyclic-surface-single.md#7-isolating-one-component-of-a-semistable-degeneration) excludes this component even among other arbitrary components if all double curves on it kill its holomorphic one-forms, including rational boundaries. It uses a flat orthogonal projector constructed from the two curve maps.
+
+**[Double stars fail the arithmetic-plane test](cyclic-surface-double-stars.md).** Only the 195 alternating split lists among 49,020 four-line paths pass the single-active-line screen. A connected 16-line double star violates the earlier seven-label inequality while killing both even sectors. The replacement thirteen-label inequality uses 67 first-layer and 120 middle restrictions, retaining relative phases. The replay checks 195 central and 4,860 outer matrices. A separate nine-label inequality excludes families of full crossing quadrics sharing a line. Each result permits diagonal grids on other components. Mixtures of the two larger classes are untested.
+
+**[Connected twelve-line polygons realize the full scalar identity at Fermat](cyclic-surface-polygons.md#2-positive-integer-solution-of-the-fermat-equations).** A list of 110 patterns and the $x,y$ exchanges has positive integral multiplicities with equal normalized totals on all $41+119+26$ protected labels. The collection kills $W\oplus\bar W$. A separate phase check tests all 748 labels in these four sectors, retaining cross terms within each polygon.
+
+**[Reduced diagonal polygons alone cannot give a successful degeneration](cyclic-surface-polygons.md#3-cutting-at-the-four-coordinate-endpoints).** This is over the two-parameter arithmetic plane in characteristic zero, with arbitrary base ramification. Separating the nodes on the four-coordinate side gives a conic equation at each opposite node. Of 215 nontrivial shifts, 211 have no early correction and four single sign flips share a quartic value across the two branches. The resulting endpoint constraints and the 67 even tests exclude the label $010140$ in degrees 6, 10 and 12. In degree 8 the inequality $d_{223122}\ge d_{203322}+d_{403344}$ contradicts equal positive totals. The earlier grid result and inactivity cover the other lengths. The assertion uses actual reduced nodal Hilbert limits.
+
+**[Many partitions meeting one central line also fail](cyclic-surface-stars.md).** For arbitrary multiplicities of neighboring joins meeting the central join on the coordinate torus, a seven-label inequality follows from 25 central and 585 paired rational matrix checks. It also holds for diagonal grids on other parameter components. The [two-partition proof](cyclic-surface-crossings.md) treats all 195 crossing pairs on their quadrics and gives a shorter inequality for that class. Neither argument handles arbitrary sums of these configurations on a common parameter component.
+
+**[Four-line grids hit all 41 labels individually but violate the scalar identity](cyclic-surface-grids.md).** Of 8,605 shift patterns on the Fermat member, 478 kill the 67 even labels while seeing a protected label. Together they hit all 41 plus all 26 conjugates. For arbitrary endpoint maps on a grid, the normalized squared traces satisfy $3(d_{010113}-d_{010023})\ge d_{010140}$. This is incompatible with equal positive totals on these three labels. A successful degeneration must have a contributor outside this class, even with ramification. All diagonal grids also fail the ordinary $B$ direction. Run `python research/cyclic-triple-residual/cyclic_surface_grids.py` for each original label's witnesses after the checks below.
+
+**[Conic families over the arithmetic plane give zero on all 41 labels](cyclic-surface-conics.md).** At Fermat the 67 vanishing tests force the protected label $v x^3 y^2$ to die on every parameter component for smooth conics, pairs of intersecting lines, and double lines. The injectivity test then rules out a generic nonzero trace, including after ramified base changes. This does not classify conics confined to the fixed target. Of 720 general Veronese assignments, none gives a protected trace in isolation while passing the vanishing tests. Run `python research/cyclic-triple-residual/cyclic_surface_conics.py` after the arithmetic checks below.
+
+**[A single successful family on the arithmetic plane must carry 67 independent two-forms](cyclic-surface-test.md).** The 41 protected and 26 conjugate first-layer labels inject jointly. On the surface carrying the cycles this requires $p_g\ge67$ and $h^{1,1}\ge239$. On the other hand, all 67 first-layer forms in the sectors of the holomorphic four-form and its conjugate must vanish. The 190 derivatives through order 18 have rank 188 at Fermat, checked modulo 101 and 109. For degenerations to any smooth member, including Fermat and the exact target, vanishing holds on each resolved parameter component and injection holds across their sum, with curve components counted with multiplicity. The argument uses simplicity after finite extension and the cylinder adjoint. This is a written proof for review. Run `python research/cyclic-triple-residual/cyclic_two_parameter_simplicity.py` and `python research/cyclic-triple-residual/cyclic_surface_periods.py` with assertions enabled and a C++17 compiler.
+
+**The last two earlier patterns are excluded.** For the [triple-root plane](cyclic-elliptic-triple.md), smooth elliptic reduction at five, birational reduced projection, degree-four common divisor $D$ of the reduced $u,q$ and $v$ a unit on $D$, the combined bound is **at most one motion in characteristic zero**. Arbitrary coefficient ramification is allowed. The reduced equation forces $D\le3K_0+K_\infty$ for the residual degree-two pencil. The cases are as follows.
+
+| Part of $D$ over infinity | Part over zero | Bound and argument |
+|---|---|---|
+| Full fiber | Any allowed | [No lift](cyclic-elliptic-triple-infinity.md) |
+| One unramified mark | Any allowed | [No lift](cyclic-elliptic-triple-single.md) |
+| One branched mark | $2P+P'$ over unramified zero | [At most one motion](cyclic-elliptic-triple-mixed-marks.md) |
+| One branched mark | $3P$ over unramified zero | [No lift](cyclic-elliptic-triple-branched.md) |
+| One branched mark | $3P$ over branched zero | [At most one motion at the ordinary scale](cyclic-elliptic-triple-both.md), [no earlier split](cyclic-elliptic-triple-clusters.md) or [earlier triple](cyclic-elliptic-triple-deep.md) |
+| None | Unramified zero | [Two doubles](cyclic-elliptic-triple-projection.md) give at most one motion, [triple and simple](cyclic-elliptic-triple-split.md) admit no lift |
+| None | Branched zero | [Only one value](cyclic-elliptic-triple-values.md) can lift, with [at most one motion](cyclic-elliptic-triple-branch.md) |
+
+**[The earlier triple pattern](cyclic-elliptic-triple-deep.md) admits no characteristic-zero lift.** The small quartic coefficient has order $p$. Five unit ideals resolve the tie at $2p$. The only later quadratic endpoint forces the correction from infinity to be scalar on reduction. Degrees four and two then force $p=1/7$, where degree three leaves the negative cube of a unit. A [separate calculation modulo $\pi^{52}$](cyclic_elliptic_triple_direct.py) with $\pi^7=5$ recomputes the eight high equations from the original sextic and verifies this coefficient for eight local inputs. The general proofs are written for review with polynomial replays.
+
+**[The earlier double and simple pattern](cyclic-elliptic-triple-clusters.md) admits no characteristic-zero lift.** This handles both possibilities for the value of $T$ at the simple root. The two disks use one common quotient by all three zeros of $q$. A separate derivative test at the simple root covers a double zero of $T$ at the other root. The proof includes a later split under the stated bounds, with arbitrary coefficient ramification.
+
+**[Earlier scales with both fibers branched](cyclic-elliptic-triple-early.md) require a repeated root.** The first cubic $Q$ and quadratic $T$ must share that root. Either $Q=Z^3,\ T=Z(Z-a)$ with $a\ne0$, or $Q$ has a double and a simple root. In the second case $T$ shares the simple root as well unless a quadratic correction occurs at $\delta>1/4$. This covers arbitrary coefficient ramification as a necessary condition.
+
+**[Both fibers branched, with a triple point over zero](cyclic-elliptic-triple-both.md) gives at most one motion under four bounds.** This includes every unramified lift through this configuration. On a disk of weight $1/3$ a cubic congruence forces a fifth power. The next derivative determines a coefficient of the global cubic. Two specializations prove nonidentity of the remaining constraint both on and off the rank divisor. The result is conditional on the four bounds in (1) of the note. For earlier scales its Sections 1 and 2 give a necessary factorization without those bounds.
+
+**[A double and a simple mark over zero with branched infinity](cyclic-elliptic-triple-mixed-marks.md) give at most one motion.** This treats $D=2P+P'+O$ with $K_0=P+P'$ and $K_\infty=2O$. A common scale and six unit ideals give finiteness over the reduced data. One more order of the odd equation controls the two roots of a quadratic, including the repeated-root case. This is a dimension bound for actual lifts with arbitrary coefficient ramification, with a written proof and exact checks for review.
+
+**[A triple point over unramified zero and a simple mark over branched infinity](cyclic-elliptic-triple-branched.md) admit no characteristic-zero lift.** This settles the earlier working lead. The improved error bound $14/3$ at infinity validates the quadratic comparison. At the triple point the term from $\binom64=15$ forces weight $4/9$ and leaves two signs. One fails locally and the other is incompatible with a global section in the last linear coefficient. The result allows arbitrary coefficient ramification and does not need birationality. The proof and exact replay are for review.
+
+**[One unramified common zero at infinity](cyclic-elliptic-triple-single.md) also precludes a lift.** This covers every distribution of the other three marks, with arbitrary splitting rates of their roots, on the triple-root plane under the assumptions below. When infinity is branched and only one common zero lies there, the same argument forces the correction $A$ to vanish at every mark on reduction and the coefficient $c$ of $q$ in $C$ to have valuation greater than three.
+
+**Scope and replay.** These results narrow the search for a two-dimensional family in this chart. They supply no nonzero supported relation or Lean certificate. The protected record is unchanged. Use Python with NumPy and SymPy and a C++17 compiler. Keep assertions enabled in the local replays. From the repository root use
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1
+d=research/cyclic-triple-residual
+for t in audit equal dual split branch values infinity single branched mixedmarks both early clusters deep direct; do
+    python "$d/cyclic_elliptic_triple_$t.py" || exit 1
+done
+~~~
+
+**[A full common fiber at infinity](cyclic-elliptic-triple-infinity.md) admits no characteristic-zero lift.** On the same triple-root plane take smooth elliptic reduction, a common divisor of degree four and $v$ a unit there. The two points over infinity force two scalar coefficients of the correction $C$. At zero a cubic must attain a prescribed nonzero value. A final derivative excludes the exceptional double point. The result allows ramified fibers, arbitrary coefficient ramification and nonbirational projections.
+
+**[Every nonzero value at the ramified mark](cyclic-elliptic-triple-values.md) is now covered.** In the same smooth birational setup with common divisor $4P$ over zero, every actual lift has $v(P)=3$ on reduction when $v$ is a unit there. The uniform calculation over $\overline{\mathbb F}_5$ treats the exceptional value 2 separately. A six by six derivative of determinant $(V+2)B^4$ rules out the remaining primitive cube roots, even when the leading constants on the two sheets differ. Together with the results below this bounds the dimension by one for every common divisor of degree four supported entirely over zero on this plane, assuming smooth source reduction, birational projection and $v$ a unit on the divisor. These are written proofs and exact replays for review, with no new Lean proof.
+
+**[The moving branch at four merged zeros](cyclic-elliptic-triple-branch.md) gives at most one motion when $v(P)=3$.** This includes the ramified specialization of the original family. Assume smooth elliptic reduction, a birational projection and common divisor $4P$ with $2P$ the fiber over zero. The result allows arbitrary coefficient ramification and motion of the branch value. The surviving scale assigns orders $1,1/2$ to $x,Y$. Two exceptional factorizations and a finite calculation with 4932 odd coordinates give a dimension bound without requiring the normalized zeros to be simple. The proof and replays are for review.
+
+**[When the two marks merge](cyclic-elliptic-triple-dual.md), the ordinary scaling has no birational lift.** At the ramified fiber $2P$ over zero with common divisor $4P$, smooth elliptic reduction and $v$ a unit, the two evaluations become a value and a derivative. Polynomial row elimination gives 280 constant pivots. This excludes every algebraic $\lambda$ under the stated valuation bounds. Other scalings remain open.
+
+**[Three common zeros at one point and one at the other](cyclic-elliptic-triple-split.md) give a sharp precision bound on the triple-root plane.** At an unramified fiber $P+P'$ over zero with common divisor $3P+P'$, smooth elliptic reduction and $v$ a unit there, six parameters solve the first divided equation. Three parameters lift through original modulus $5^5=3125$. No lift reaches $5^6=15625$, even with arbitrary coefficient ramification. The conflicting jets of $C$ at the two marks exclude the entire configuration, including nonbirational projections. The proof and replay are for review.
+
+**[Two double zeros on the triple-root plane](cyclic-elliptic-triple-projection.md) give at most one motion.** This resolves the preceding priority by dimension, including singular leading data. Assume smooth elliptic reduction, a birational projection, common divisor twice the unramified fiber over zero and $v$ a unit there. Arbitrary coefficient ramification and coincident values of $v$ are allowed. The two-sheet system at distinct values is finite over the algebraic closure in the ordinary scaling. The exceptional $h=1$ and $h=2$ have no such solutions. The primitive-root scaling leaves dimension zero. At coincident values a rank-700 calculation excludes a horizontal surface. The [leading coefficient correction](cyclic-elliptic-triple.md#4-a-finite-projection-over-the-algebraic-closure) changes the gcd used in the earlier proof and preserves the bound 162. These are written proofs with exact replays for review.
+
+**[A triple root on a different plane](cyclic-elliptic-triple.md) gives 72 new isolated smooth elliptic normal sextics.** The combined lower bound on the fixed member is now **4,698**, including the [18 with full reduced frame](cyclic-elliptic-normal.md) separately from the 4,608 below. On the new plane three parameters of reduced images lift through original modulus $5^8$, two through $5^9=1,953,125$, and one through $5^{10}$. Two explicit choices and their conjugates lift to characteristic zero, with full rank there. The reduced two-parameter family gives no characteristic-zero pairing so far. The weighted equations give a nine-variable test for two motions. Over the algebraic closure each sheet has [at most 162 possible triples](cyclic-elliptic-triple.md#4-a-finite-projection-over-the-algebraic-closure) for fixed $s,\lambda,a$. Over $\mathbb F_{25}$ exactly two normalized leading data pass the compatibility equations. Both have Jacobian rank nine, excluding two actual motions in these charts.
+
+**[Three marks including infinity on the earlier plane](cyclic-elliptic-separate.md) give dimension zero.** This settles the previous priority, including opposite signs, repeated signs and the collinear case. Assume smooth elliptic reduction, three distinct simple common zeros with $v$ a unit, at least one mark over infinity and no marked ramification over zero. The argument allows arbitrary coefficient ramification. The finite leading-term bounds are on normalized parameters and do not count actual lifts. These results and the new plane are written proofs with exact replays for review.
+
+**At least 4,608 isolated smooth elliptic normal sextics on the fixed member.** The [two-fiber calculation](cyclic-elliptic-sign.md) produces 384 normalized solutions at a double root over the algebraic closure at five, giving 192 distinct projected images and 3,456 characteristic-zero curves after symmetries. The requested $1,1,0$ distribution accounts for 576 of these. A [separate Newton replay](cyclic_elliptic_sign_audit.py) verifies one example against all 72 original coefficients through modulus $5^{10}$. The extra parameter at distinct roots satisfies a degree-seven resultant. For this paired plane, smooth elliptic reduction, three distinct common zeros at finite values, $v$ a unit there and the residual pencil unramified over $0,\pm1,\infty$, every actual family has dimension at most one.
+
+**[Two reductions require ramification index divisible by eight](cyclic-elliptic-eighth.md).** A marked simple branch at infinity and a pair over either sign give two explicit examples. For each, all 32 geometric lifts in its residue neighborhood are isolated and have one coordinate increment of valuation $1/8$. The two examples give 1,152 additional curves after translation. Their special-fiber derivatives have rank 33 in 36 variables, rising to 35 after the two necessary finite conditions on $A$. The [general pole calculation](cyclic-elliptic-infinity.md) bounds the dimension by one throughout this repeated-sign chart. With the same infinity mark and two unramified marks over zero, no lift is possible. These are written proofs with exact replays, pending review. None of the isolated curves supplies the two motions needed on the fixed member.
+
+**[Three noncollinear marks on a trigonal elliptic curve](cyclic-elliptic-trigonal.md).** Keep the paired plane, smooth source reduction at five, $v$ a unit on the three distinct common zeros and residual pencil unramified over $0,\pm1,\infty$. For one mark over each of $0,\pm1$ with $\mathcal L\ne\mathcal O(2\Delta)$ or two over zero and one over either sign, the actual dimension is at most one, allowing arbitrary ramification. A new three-parameter family over characteristic five and a second example over $\mathbb F_{25}$ lift through original modulus 3,125. At a double root at infinity the necessary next conditions permit just finitely many normalized reductions in each of these distributions. The one-over-each example fails at modulus 15,625. The proofs are written with exact checks, pending review.
+
+**[Three marks in one fiber](cyclic-elliptic-fiber.md).** This settles the previous priority on the same plane with three distinct common zeros, smooth source and $v$ a unit there. Two four-dimensional families solve the reduced birational equation, with smooth points over $\mathbb F_{25}$. A local quadratic term excludes lifts. The conic projections also cannot open into elliptic normal embeddings, including the two exceptional cases detected over the algebraic closure. These are written arguments with computational checks.
+
+**[Upstream methods checked on this member](cyclic-pencil-characters.md).** Upstream main through [6076d976](https://github.com/hodge-computer/sextics/commit/6076d97632ca3ddfb84c246c7964c66731ebf36b) includes the [accepted cycle-q2 solution](https://github.com/hodge-computer/sextics/blob/6076d97632ca3ddfb84c246c7964c66731ebf36b/data/cycle-q2/solution.md) and [Klein character analysis](https://github.com/hodge-computer/sextics/blob/6076d97632ca3ddfb84c246c7964c66731ebf36b/data/klein-coupled-character/why.md). The incidence-to-relation step is a useful precedent. On our complex fourfold the full protected sector on a general threefold retains an extreme Hodge number for every smooth eigenform pencil and every primitive monomial pencil under the indicated diagonal actions. For smooth equivariant complete-intersection surfaces of any two positive degrees with both cuts moving, the number of motions minus the count of Hodge conditions is at most zero. This concerns the transverse count. Excess loci, smaller summands and singular models remain possible.
+
+**[Three distinct shared zeros on a plane cubic](cyclic-elliptic-three.md).** There is an explicit two-parameter surface through modulus 3,125 of the original equation on the fixed member. A first derivative mismatch excludes the next digit on a nonempty open even with ramification. With $\mathcal L=\mathcal O(2\Delta)$ and independent $s,t,d$, all 100 million normalized pairs over $\mathbb F_5$ give 70 smooth reductions. Of these, 69 have no lift even with ramification. The last may admit an individual ramified lift but an independent cubic obstruction excludes two motions. This is a written argument with computational checks, pending review.
+
+**[Four distinct shared zeros give at most one motion](cyclic-elliptic-four.md).** This holds on the fixed member for a smooth elliptic source, the specified paired plane, birational projection and $v$ nonvanishing at the four points. The argument allows arbitrary ramification. A [single common correction](cyclic-elliptic-compatibility.md) imposes a seventh equation on the marked surface. A degree-15 leading monomial calculation and the seven rational points bound the dimension, and three further calculations treat the boundary. These are written arguments with exact checks, pending review.
+
+**[The branch at infinity gives two moving parameters through modulus 15,625](cyclic-elliptic-branch.md).** Two explicit points pass modulus 78,125. [Neither passes modulus 390,625](cyclic-elliptic-digits.md) even with every later digit free, provided the initial divided coordinates agree modulo five. The dimension result above also handles changes of valuation strictly between zero and one.
+
+**[The rank-three test gives six moving parameters through modulus 625](cyclic-elliptic-drop.md).** The images are birational to smooth elliptic curves on the reduction, and the ambient coefficients stay fixed. For the explicit family the next digit is impossible, including under ramification. At this plane the four-common-zero chart also fails for any other birational projection with four distinct zeros over unramified values. The proof uses all transverse corrections. The positive result is at finite precision only.
+
+**[A free orbit of 18 smooth elliptic normal sextics](cyclic-elliptic-normal.md) exists on the exact member.** An explicit point modulo 125 with Jacobian determinant of valuation one lifts to characteristic zero. Each curve spans the full projective space, has nonzero restriction of $A$ and is reduced and isolated. The curves persist as the ambient coefficients vary. This gives no two-form on the fixed member. The dimension is at most one through any smooth elliptic normal reduction at five, and a free sign action cannot have such a reduction. For a smooth elliptic source with collapsing frame, the reduced column span has dimension at most three.
+
+**[Degree three with a simple pole](cyclic-twisted-fibers.md) has dimension at most one on the exact sextic.** A [degeneration at infinity](cyclic-twisted-cubic.md) prevents a solution over general pairs of the cubic parameter and pole position. The fixed-data argument treats the exceptional fibers, including all 12 remaining divisors at contact six. This completes the no-pole and one-simple-pole cases of (6) for nonconstant ratios on $E_c$. These are written proofs with exact checks, pending review. They do not cover arbitrary covers of $E_c$, larger pole degree or varying $c$ along a curve.
+
+**[A moving simple pole in degree two](cyclic-twisted-pole.md) still gives dimension at most one.** This includes exceptional values of $c$, pole positions and multiple roots of the limiting section. In addition to the fixed-data argument, dominance over $(c,R)$ would force a fourth-power identity in characteristic five. The exceptional quartic specializes to four distinct roots. The proof is written with a replay of the local and special-fiber calculations.
+
+**[The pole-free elliptic lifts](cyclic-twisted-limits.md) have dimension at most one on the exact member.** This covers the six- and nine-coefficient cases of (6), with all square roots, arbitrary variation of $c$ and multiple zeros at infinity. In degree two the pencil involution eliminates the sextic part. In degree three the boundary would give vertical lines or a special cubic. The final contact-six calculation uses the actual coefficient $2j/c$. The result is a written argument with exact polynomial checks. It does not cover meromorphic lifts, arbitrary projected curves or varying $c$ along a curve.
+
+**[Elliptic sections give infinitely many curves on the exact member](cyclic-twisted-sections.md).** The tangent at infinity cuts out a section of infinite order. Its multiples sweep a dense subset of $v=0$. That fixed hyperplane gives zero trace. To escape it in this chart the sixth-root cover must split at least into the three choices of a cube root. The first test with $c,v/u,T/u$ constant on each curve fails to provide two motions with trace.
+
+**[A nodal complete intersection on the exact member](cyclic-nodal-twist.md) has a nonzero infinitesimal pairing on the protected source.** The two directions of shift two are obstructed at second order. The full embedded germ has length 42. The genus-ten normalization has three other tangent directions and is isolated by three cubic obstructions. Neither is a moving surface. A new [eight-parameter family](cyclic-nodal-twist.md#5-a-family-for-further-constructions) connects all 429 labels in the twisted order-six sector. Five velocities preserve the first derivatives on $v=0$. The remaining task is one nonzero generic relation there or on an earlier arithmetic base.
+
+**[The last four rank-one models](cyclic-quartic-invariant.md) admit at most one motion in characteristic zero.** This closes the smooth $3K$ chart of the quadratic-field enumeration with nonzero binary $B$ and no base points. For rank-three projection into a Hermitian tangent plane it also works with arbitrary algebraic initial coefficients. The proof allows ramification and moving bundles. It does not rule out isolated curves or different constructions.
+
+The [symmetric](cyclic-quartic-moving-divisor.md) and [skew](cyclic-quartic-skew.md) arguments now bound the dimension by one through all 24 genus-two reductions in the prime-field list. The [trigonal classification](cyclic-quartic-trigonal.md) extends the bound to arbitrary algebraic branch and $B$ coefficients for a rank-three projection into a Hermitian tangent plane. These results concern smooth reductions with initial bundle $3K$, no common zero of the four projected rows, and $B$ different on the two sheets. For nonzero $B$ the same on both sheets, the [full-rank calculation](cyclic-quartic-full.md) now excludes even an individual lift in the stated finite-field chart without requiring the reflection to preserve the marking cubic. The [finite-precision family](cyclic-quartic-radical-lift.md) has two independent motions on the **exact coefficients** modulo 25. Both conjugate examples are obstructed modulo 125. The [genus-55 family](cyclic-quartic-double.md) has an actual nonzero trace in characteristic zero on reflection I, and its [unitary orbit](cyclic-quartic-double-unitary.md) has no lift on the target. The [genus-16 multisection](cyclic-quartic-exact.md) still has just one actual motion on the protected member. The [rational equation](cyclic-quartic-pairs.md#three-rational-coordinates-for-the-primitive) remains available for checking any proposed primitive.
+
+**[The quartic pair transfer](cyclic-quartic-pairs.md) gives an exact alternative formulation.** Take $U=u^3,W=w^3,R=uw,C=R^3,L=(5/7)(T^3+vxy)$ and write $F_*=U^2+W^2+LU+M$. The quotient by $\gamma$ is a quartic with group $S_4$. Summing the source over pairs and tracing back multiplies it by two. On the six-pair space the certificate is equivalent to the displayed rank-three rational divergence equation over $\mathbb C(T,x,y,R)$ on $v=1$. The eight-velocity family also allows the simpler source $R^3$ over its generic point. The primitive is open.
+
+**[The rank-three equation now works on the arithmetic plane](cyclic-quartic-two-parameter.md).** With the original two velocities write $F=U^2+W^2+LU+JW+M$ where $J=-\beta x^3$. Use $f=(z^2-4)(Cz-M)-L^2-J^2+zLJ$ and $H=f'(z)$. In the cubic algebra the generic numerator $C=R^3$ gives the right side $C(3zH-(z^2-4)H')/H^3$. Solving that one equation over the generic plane suffices by arithmetic simplicity. At the fixed fiber the exact test still uses $Ux^3$. No primitive is known.
+
+**[A pole must move across the pair parameter](cyclic-quartic-support.md).** Neither the two discriminant divisors nor the coordinate sections nor any finite collection of cubics in $\langle U,W,L\rangle$ supports a nonzero class in the 41-dimensional protected $(3,1)$ space, even taken together. In particular poles over constant values of the parameter $a$ do not suffice.
+
+**[The first moving sections](cyclic-quartic-sections.md) have dimension at most one.** For $a=s/t$ and $X=(v,T,x,y)$ linear in $s,t$, a section has $R=rst$. The fifth coefficient rules out surfaces even when the entire projected line collapses modulo five. For quadratic $X$ and quartic $R$, every reduction has dependent projected rows. The incidence quadratic on the section now has an octic discriminant.
+
+**[The nonzero middle coefficient](cyclic-quartic-sections.md#the-nonzero-middle-coefficient) is finished.** A surface of degree-two sections must reduce entirely to $R=0$. For $R\ne0$ in the reduction the first divided constraint and two forms on the tangent line give dimension at most one, including ramified lifts.
+
+**[The two-dimensional spans with vanishing middle coefficient](cyclic-quartic-planes.md) have a short list of exceptions.** Of 756 planes at five, the reduction of a surface can have general row rank two only on one of the 108 paired planes. On each such plane $T$ must be a nonzero multiple of $s^2-t^2$. The argument includes arbitrary ramification, the common-factor boundary and all four choices of rank and coincidence of the two marked evaluations.
+
+**[The higher paired-plane test](cyclic-quartic-paired.md) closes the rank-two reductions.** Below valuation $1/3$ the index 3 and 9 sum obstructs the lift. At or above $1/3$ only two common-factor configurations survive the first equations. At their general points the ninth, fourth and first coefficients rule out lifting to the protected member. This is a dimension bound at all rank-two reductions, including ramified lifts.
+
+**[The collapsed boundary](cyclic-quartic-collapsed.md) is bounded over a dense open of each component of the Fermat curve.** For $X=pH$ the marking condition forces $\ell(p)=0$ or $H$ proportional to $s^2-t^2$. For $p$ general on $C_0$ only finitely many $[H]$ can lift. The proof treats distinct ordinary roots, one special root and the repeated-root case by rescaling. The [two-mark calculation](cyclic-quartic-marks.md) also rules out a surface specializing over the general point of the Fermat surface when $H$ is proportional to $s^2-t^2$.
+
+**[The exceptional points](cyclic-quartic-points.md) and [two tangent directions](cyclic-quartic-tangents.md) reduce the degree-two question to 18 fixed points.** A surface must reduce to $X=pH$ with $[H]$ general, $p$ defined over the field of 25, $T=0$ and one more zero coordinate. The other two coordinates have ratio of sixth power $-1$. In particular all 108 points with nonzero $T$ are excluded, including the transition at valuation $1/3$.
+
+**[At the remaining 18 points](cyclic-quartic-axes.md) the smaller endpoint valuation is at least $1/2$.** Use $j=H=lm$, $i=\beta H+\omega$ for the two nonzero rows with $\beta^6=-1$, and $T,z$ for the missing rows. The proof includes central changes of order below the endpoint scale, and a further paired degeneration where both transverse changes vanish to higher order.
+
+**[The last two slots](cyclic-quartic-two-slots.md) and [the last six points](cyclic-quartic-six.md) finish the dimension bound.** Minimal sections with quadratic projected rows have dimension at most one at the fixed member. The [limiting equation](cyclic-quartic-limit.md) retains both the mixed sextic and the squared marking term. The affine test at one pair of endpoints gives a constant pivot at degree 18 and row rank 1128. The two points at infinity are treated by separate arc arguments. This excludes the proposed surface of sections in degrees one and two. It gives no exclusion for general moving supports. The finite calculations have replays. The valuation arguments are mathematical proofs subject to review and have not been formalized in Lean.
+
+**[The first positive multisection](cyclic-quartic-multisection.md) comes from reflection I.** Adjoin a second root to the distinguished root on the cyclic quotient of the degree-eighteen curve. The resulting trigonal source is connected, has genus 28 and maps with degree 18 to $a$. Reverse incidence and cyclic pullback give twice the original curve plus a full pullback of zero trace. The two actual motions therefore have nonzero pairing on $A$. At the indicated lifts the 24 collisions force the projected motion to descend, even if the smooth source changes. The six marked roots then recover the binary map deformation. Removing the two extra monomials raises the rank from 36 to 37, excluding even a ramified branch in that pencil at these lifts.
+
+**[The shared-root degeneration](cyclic-quartic-vertical.md) has two vertical lines, each attached twice to a genus-26 normalization.** The horizontal motion still descends and the simple marks on the two vertical lines determine their smoothing parameters. This limit is also confined to the reflection member.
+
+**[The genus-16 multisection on the exact member](cyclic-quartic-exact.md) is an actual degree-12 cover of the parameter.** It comes from the marked genus-four lift. There are 12 collisions, the normal ranks are 12 and 13, and the recovered binary equation has rank 25 on 30 inputs. After frames the local family has exactly one motion. This rules out a second independent motion even when one starts by deforming the pair map without a distinguished quartic root.
+
+**[Quadratic pairs without a distinguished root](cyclic-quartic-double.md) realize the second possibility in the [orbit test](cyclic-quartic-orbits.md).** The projected curve has genus two and degree two over the pair parameter. Both discriminants are nonsquares. The smooth incident genus-55 curves on reflection I give a surface with nonzero trace for the exact numerator and rank 60 on the full $\gamma$-invariant coefficient space. The direction removing the extra terms is obstructed. The local locus preserving a surface of these pair curves is precisely the reflection locus.
+
+**[The fixed member fails at every unitary orientation of that seed](cyclic-quartic-double-unitary.md).** Of 2,278,368 frames satisfying the marks, 144 pass the unmarked equation at the first divided order and none pass both equations. This rules out even an individual lift in the chart at this orbit, including ramification and changes of the source and line bundle.
+
+**[Different R values on the two sheets](cyclic-quartic-odd.md) force a tangent plane in the prime-field search.** With $z^2=Z$, $R=st(b+l z)$, $l\ne0$, and $Z,b,l$ over five, arbitrary algebraic projected rows in $\pi^*\mathcal O(3)$ must have rank three if they have no common zero. A calculation over the field of $5^6$ elements excludes the four full-rank cases. Each remaining projection has a fixed divisor $\Delta$ of degree three. There are 12 symmetric and 12 skew-symmetric patterns.
+
+**[Moving the common divisor](cyclic-quartic-radical.md) explains all eight unmarked motions at the 12 symmetric patterns.** Five vary the row in the radical and three move the common divisor. This accounts for all deformations modulo five even over ramified bases. Of 65,520 choices of tangent point and direction, 3,180 + 222 + 126 pass the first local conditions. The 12 skew patterns have one or two further tangent vectors, obstructed at second order as described below.
+
+**[Two parameters through 25](cyclic-quartic-radical-lift.md) are possible on the actual coefficients.** The example and its conjugate satisfy the two remaining global conditions with independent derivatives but fail at 125. All 126 exceptional directions are excluded on the eight symmetric patterns avoiding the marks. At the other four patterns 120 of the exceptional directions are excluded.
+
+**[The moving divisor closes the twelve symmetric patterns](cyclic-quartic-moving-divisor.md).** A surface through a nonexceptional flag would require both an identity along an entire pencil and vanishing at all four marks. None passes. At the six exceptional directions left where the divisor meets a mark, the divisor cannot move and the remaining two equations have coprime homogeneous parts after a row operation. The characteristic-zero dimension bound of one allows arbitrary ramification and changes of the source and bundle in this chart. It is a mathematical argument with finite checks, pending review.
+
+**[The twelve skew patterns](cyclic-quartic-skew.md) have reduced unmarked germs of dimension eight.** The extra tangent directions change the branch sextic and are quadratically obstructed. The obstruction can still contribute to the first divided equation in a ramified lift. A square condition on the length-three divisor handles the exceptional simultaneous contribution. No moving pencil survives the 207,360 signed tests for nonzero $L$. The dimension bound on the marked characteristic-zero family is one.
+
+**[Two cubic pencils](cyclic-quartic-trigonal.md) account for every Hermitian tangent-plane projection under the hypotheses above.** After removing the common divisor, Riemann–Hurwitz forces degree three. The six isotropic fibers determine $s^2(t+e s),t^2(t-e s)$ with $e=2,3$. The marked and isotropic divisors have earlier representatives. Elsewhere the divided equations and 36 exceptional alignment tests give the same dimension bound. This does not classify rank four, other projected planes, other initial line bundles or singular reductions.
+
+**[Full-rank exchanges](cyclic-quartic-exchanges.md) are obstructed when the reflection preserves the marking cubic.** Take smooth $Z$, nonzero binary $B$ over five, $X=P+c_0z$ of rank four over the quadratic field, $c_0\ne0$, and initial bundle $3K$. The odd reduced equation forces a reflection. When it preserves $T^3+vxy$ as a polynomial, there are three possible exchanges. Among 22,148 normalized presentations eight exact phase tests pass before restoring the marks, none afterwards. Even when the three mixed coefficients vary independently, either $Rvy^3$ or $RT^3y$ must lose its first divided coefficient. Odd injectivity suffices for the argument even at singular points of the even deformation space.
+
+**[Full rank with unrestricted marking](cyclic-quartic-full.md) gives 20 solutions modulo 25 and none modulo 125.** Assume $Z,B$ over five with smooth cover and $B$ a nonzero binary form, initial bundle $3K$, and $X=P+c z$ over the quadratic field with $c\ne0$ and rank four. Allowing the reflection to move the cubic gives 1,346,700 normalized marked frames and 48,481,200 phase tests. Only 60 pass the first odd obstruction. All 60 require the Picard directions. The second odd test has rank four, augmented rank five in every case, excluding lifts for every ramification index. The proof uses the actual coefficient of the squared marking term.
+
+**[Lower rank with the same values of B](cyclic-quartic-low.md) gives no positive-dimensional lift in that chart.** Isotropic $c$ is impossible. The four rank-two Gram data yield 11,634 marked frames after symmetry. Enlarging the odd derivative by the full space of fifth powers leaves 648 phase choices. A first derivative, the odd marked test or the cubic term of the missing row excludes a moving family at each, allowing arbitrary ramification. Isolated lifts are not ruled out at lower rank.
+
+**[Over the quadratic field only Gram rank one remains for a moving family in this chart](cyclic-quartic-field.md).** Assume a smooth double cover, initial bundle $3K$, $Z$ and nonzero binary $B$ over $\mathbb F_{25}$, and $X=P+c z$ over that field with $c\ne0$ and no common zero. Of 1,876 normalized smooth pairs, only four have rank one. The new rank-two and rank-three pairs are excluded by a common zero or the divided tests. Each rank-one pair has a two-parameter marked family in characteristic five. In the even subsystem a smooth conic of additional directions passes order four but fails order five. For the displayed family with $T=N,y=2N$ a local cubic coefficient excludes every lift. For radical supported on $v,x$, all 2,304 marked phase tests fail the global product identities. A later cubic term rules out escaping the test by ramification. The arguments are written proofs with computational checks, pending review.
+
+**[The invariant fibers](cyclic-quartic-invariant.md) complete the two cubic pencils.** The common displacement of all three ramification points and a divided local cubic separate moving divisors from the remaining boundary. Of 65,520 flags, 126 are exceptional and 492 regular flags have zero polar coefficient. At each of four models the latter leave 2,736 marked frames. The divided odd polynomial has a nonzero term of degree 3, 2 or 0 according to the support. The last exchange case also requires the rank-eleven test along a departing arc. These are written arguments with finite replays, pending review.
+
+**[Discussion 155 follow-up](https://github.com/hodge-computer/sextics/discussions/155#discussioncomment-20425577).** `kejace` reports an exact obstruction for a fixed octic representative, negative checks on eleven degree-eight and degree-nine choices, and zero traces in a rational trigonal family and in the tested reducible Cramer curves. These are reported results, with no independent replay here. Keep the nonlinear denominator search parked. For future moving-curve candidates, test the restriction of the relevant numerator and rank two of the normal evaluation on the same component before investing in lift calculations. A cylinder two-form extending regularly to a smooth projective parameter surface needs $p_g>0$ there. Apply this to the actual parameter surface, including any necessary cover. These are necessary screens for this route and do not give a nonzero trace. On the arithmetic plane test all relevant source labels when looking for one generic relation. [The Klein calculation](https://github.com/hodge-computer/sextics/pull/311) is a precedent for allowing loss of symmetry and base ramification. Its Pfaffian obstruction is specific to other curves.
+
+Avoid further isolated counts. The constructive objective remains one nonzero generic relation on the [arithmetic plane](cyclic-two-parameter-simplicity.md) or the [eight-parameter base](cyclic-nodal-twist.md#5-a-family-for-further-constructions). The protected certificate remains open.
+
+**Discussion 155.** The [global line result](https://github.com/hodge-computer/sextics/discussions/155#discussioncomment-20369648) and the [two-parameter arithmetic reduction](https://github.com/hodge-computer/sextics/discussions/155#discussioncomment-20369661) have separate replies with replay archives.
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1
+d=research/cyclic-triple-residual
+python "$d/cyclic_nodal_twist.py"
+python "$d/cyclic_nodal_normalization.py"
+python "$d/cyclic_twisted_sections.py"
+python "$d/cyclic_twisted_limits.py"
+python "$d/cyclic_twisted_pole.py"
+python "$d/cyclic_twisted_cubic.py"
+python "$d/cyclic_elliptic_normal.py"
+python "$d/cyclic_elliptic_normal_audit.py"
+python "$d/cyclic_elliptic_drop.py"
+python "$d/cyclic_elliptic_branch.py"
+python "$d/cyclic_elliptic_digits.py"
+python "$d/cyclic_elliptic_compatibility.py"
+python "$d/cyclic_elliptic_three.py"
+python "$d/cyclic_elliptic_three_jets.py"
+python "$d/cyclic_elliptic_fiber.py"
+python "$d/cyclic_elliptic_trigonal.py"
+python "$d/cyclic_elliptic_sign.py"
+python "$d/cyclic_elliptic_sign_audit.py"
+python "$d/cyclic_elliptic_eighth.py"
+python "$d/cyclic_elliptic_infinity.py"
+python "$d/cyclic_elliptic_separate.py"
+python "$d/cyclic_elliptic_total.py"
+python "$d/cyclic_elliptic_collinear.py"
+python "$d/cyclic_elliptic_triple_audit.py"
+python "$d/cyclic_elliptic_triple_nine.py"
+python "$d/cyclic_elliptic_triple_finite.py"
+python "$d/cyclic_elliptic_triple_projection.py"
+python "$d/cyclic_elliptic_triple_ramification.py"
+python "$d/cyclic_elliptic_triple_equal.py"
+python "$d/cyclic_elliptic_triple_split.py"
+python "$d/cyclic_elliptic_triple_dual.py"
+python "$d/cyclic_elliptic_triple_branch.py"
+python "$d/cyclic_elliptic_triple_values.py"
+python "$d/cyclic_elliptic_triple_infinity.py"
+python "$d/cyclic_elliptic_triple_single.py"
+python "$d/cyclic_elliptic_triple_branched.py"
+python "$d/cyclic_elliptic_triple_mixedmarks.py"
+python "$d/cyclic_elliptic_triple_both.py"
+python "$d/cyclic_elliptic_triple_early.py"
+python "$d/cyclic_elliptic_triple_clusters.py"
+exe=$(mktemp)
+g++ -O3 -std=c++17 "$d/cyclic_elliptic_triple.cpp" -o "$exe" && "$exe"
+rm -f "$exe"
+python "$d/cyclic_pencil_characters.py"
+python "$d/cyclic_surface_sections.py"
+python "$d/cyclic_quartic_pairs.py"
+python "$d/cyclic_quartic_two_parameter.py"
+python "$d/cyclic_quartic_support.py"
+python "$d/cyclic_quartic_sections.py"
+python "$d/cyclic_quartic_planes.py"
+python "$d/cyclic_quartic_paired.py"
+python "$d/cyclic_quartic_collapsed.py"
+python "$d/cyclic_quartic_marks.py"
+python "$d/cyclic_quartic_points.py"
+python "$d/cyclic_quartic_tangents.py"
+python "$d/cyclic_quartic_axes.py"
+node "$d/cyclic_quartic_limit.js"
+node "$d/cyclic_quartic_multisection.js"
+node "$d/cyclic_quartic_exact.js"
+python "$d/cyclic_quartic_double.py"
+python "$d/cyclic_quartic_double_span.py"
+python "$d/cyclic_quartic_double_unitary.py"
+python "$d/cyclic_quartic_odd.py"
+python "$d/cyclic_quartic_radical.py"
+python "$d/cyclic_quartic_radical_lift.py"
+python "$d/cyclic_quartic_moving_divisor.py"
+python "$d/cyclic_quartic_skew.py"
+python "$d/cyclic_quartic_trigonal.py"
+python "$d/cyclic_quartic_exchanges.py"
+python "$d/cyclic_quartic_full.py"
+python "$d/cyclic_quartic_low.py"
+python "$d/cyclic_quartic_field.py"
+python "$d/cyclic_quartic_invariant.py"
+~~~
+
+## Degree-eighteen curves
+
+**[The unrestricted calculation at reflection seed I](cyclic-reflection-divided.md) rules out a surface at every one of the 28,800 orthogonal orientations over the field of five.** It includes arbitrary changes of the smooth source, line bundle and map, with ramification. Of the 5,612 passing the constant equation, all but eight are forced onto the invariant locus on reduced horizontal components. Each of the last eight gives an actual one-parameter family on the fixed target with completed map ring $\mathbb C[[p,t]]/(t^2)$ at the marked lift. The positive shift-one row obstructs the extra tangent. Seed II and other residue points remain open.
+
+**[Mixed degree eighteen](cyclic-mixed-eighteen.md) completes the proposed calculation.** With $B,C,U,L$ over $\mathbb F_5$ and four sextic rows over $\mathbb F_{25}$, there are 52 normalized Gram data giving embeddings. Every one lifts to a one-parameter family on the actual target. The full local Hilbert dimension at each reduction is one, even allowing a change of the source, line bundle and symmetry. The same dimension holds for the map germs at ten further full-rank immersions with collisions. The embedding classification includes dependent rows. This does not exclude bad reduction or other fields and charts.
+
+**[The new crossing](cyclic-mixed-eighteen.md#the-crossing-and-its-smoothing) explains a modular false positive on the exact target.** With $E=uT^3yw$ and $G_c=7F_*+(c-5)E$ there is a genuine node with nonzero protected trace at an algebraic $c_0=5+2\cdot5^7\bmod 5^8$. At $c=5$ the integral completed local Hilbert ring at the reduction is $\mathbb Z_5[[p,q]]/(pq-5^7)$. The relative two-form for $A$ generates a torsion module of length seven. There are smooth Hilbert points in characteristic zero on the exact target. The trace disappears there.
+
+**[Two actual surfaces](cyclic-reflection-surfaces.md) explain the earlier single-branch-type degree-eighteen jets.** Both give nonzero protected pairings with two independent motions in characteristic zero. After an orthogonal choice of base rows, I works on $F_*+(5/7)(uvx^3w+uT^3xw)$, retaining all six target terms, and II on the two terms even in $u$ added to Fermat. In the 180-dimensional space of $\gamma$-invariant coefficients the local locus for a surface in either binary chart is exactly a codimension-60 reflection locus. The fixed target does not belong, in any unitary orientation. For I the unrestricted test above now covers all prime-field orthogonal orientations.
+
+## Earlier curve checkpoints
+
+**A [genus-four construction on the exact target](cyclic-genus-four.md) gives 96 distinct smooth embedded curves in 32 free deck orbits.** Each lies on a one-dimensional family on the fixed fourfold and has nonzero restriction of $A$. The construction persists over the 92-coefficient base that passes arithmetic simplicity. The full local Hilbert ring at each marked point is $\mathbb C[[r,s]]/(r^2)$. The extra tangent changes the embedding line bundle and fails at second order.
+
+**The [ordinary crossing](cyclic-genus-four-node.md) has a nonzero protected pairing on the six-term line.** With $E=uT^3yw$ and $F_-=F_*-(5/7)E$, the smooth genus-four curve lies on $F_-+s_0E$, where $7s_0=20\bmod25$ at a place over five. The protected value would give 5. Each of two independent motions is tangent to an actual branch. They belong to different branches, and the full completed local ring is $\mathbb C[[p,q,r]]/(pq,r^2)$. This explains why even a positive tangent trace with two integrable directions can fail to give the surface needed for support.
+
+**The [character restriction and binary test](cyclic-character-indices.md) apply beyond these examples.** For any faithfully acting subgroup of the 18 diagonal symmetries the invariant and two motion characters cannot all have the required sections from their normal indices alone. For curves with order-three symmetry $\gamma$ and rational quotient, look for a one-dimensional invariant cokernel, twisted kernel of dimension two and nonzero projection of $A$ into the ordinary cokernel. Together these give the desired tangent pairing in the binary model. [Two degree-eighteen examples](cyclic-character-indices.md#two-degree-eighteen-tests) pass full two-parameter jets through order thirteen at five. In 28,800 orientations per example every case with nonzero reduced source test fails by order three modulo 25 on the exact target.
+
+**A [second construction on the fixed target](cyclic-character-indices.md#two-different-branch-types-on-the-same-cover) uses both kinds of order-three branching.** Two cubic branch divisors give smooth embedded genus-four curves of degree nine and another one-parameter family. At five, the next two degrees of the binary presentation with independent base forms give only multiples of the cubic model in the normalized prime-field chart.
+
+Run the active and previous curve replays from the repository root with the dependencies below.
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1
+d=research/cyclic-triple-residual
+python "$d/cyclic_genus_four.py"
+python "$d/cyclic_character_indices.py"
+python "$d/cyclic_genus_four_node.py"
+python "$d/cyclic_degree_eighteen.py"
+python "$d/cyclic_mixed_branch.py"
+python "$d/cyclic_square_census.py"
+python "$d/cyclic_mixed_eighteen.py"
+python "$d/cyclic_mixed_deformations.py"
+python "$d/cyclic_mixed_crossing.py"
+python "$d/cyclic_reflection_surfaces.py"
+python "$d/cyclic_reflection_transverse.py"
+python "$d/cyclic_reflection_divided.py" --workers 4
+~~~
+
+## Complete intersections and arithmetic bases
+
+**The [seven-prime census](cyclic-complete-smoothing.md#a-seven-prime-search-for-other-centers) completes the proposed rank search in the specified sample.** At $t=5/7$ there are 19,462 normalized tests after omitting the deck locus. Only 59 pass the first lifting equation and only the known rank-91 center passes both. There is no rank-89 candidate here. The general complete intersection question remains open.
+
+**The [genus-73 construction](cyclic-complete-intersection.md) serves the exact source on a five-term member.** Write $E=uT^3yw$, $F_*$ for the protected sextic, $F_-=F_*-(5/7)E$ and $A=u^3x^3$. Smooth complete intersections of two quadrics and two cubics give a nonzero alternating trace on $A$ and dominate a 38-coefficient family containing $F_-$. A connected graph on 168 labels then proves certificate existence for all 32 first-layer labels on every smooth member, including $A$ on $F_-$. At the characteristic-zero lift of the seed modulo 19 one can restore $E$ to first order. The next term obstructs even ramified deformations of this curve toward $F_*$.
+
+**The [second seed](cyclic-complete-smoothing.md) gives an actual smooth curve on $F_-+sE$ with $s\ne0$.** All other coefficients are fixed exactly. This lift has $v_{17}(s)=1/3$, so $s\ne5/7$. The divided equations separate the three weights before specializing $s^3$ to zero. Their coefficient differential has rank 91. After lifting, at most one direction remains modulo Koszul directions, so the alternating form is zero. This solves the deformation problem for one curve at a different point of the line, leaving the supported relation open.
+
+**[Arithmetic options for the fixed target](cyclic-complete-intersection.md#tests-on-bases-that-contain-the-exact-target).** For individual monomial velocities at Fermat, connectedness of the label graph suffices by comparing leading terms at opposite primes. Adding $330000,400101$ to the six individual mixed directions is the unique connecting pair among the other 35 invariant box monomials. Even removing $E$ from those velocities preserves connectivity, allowing it to enter at second order. The [two-parameter proof](cyclic-two-parameter-simplicity.md) with nonmonomial velocities still applies independently. Dropping the deck symmetry gives a 92-coefficient base through $F_*$ with a connected 464-label graph. A [determinant plus two products](cyclic-determinant.md) dominates that base and gives two independent curve motions, but fixes a quadric in the general fiber and has zero trace.
+
+Run the earlier replays from the repository root.
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1
+d=research/cyclic-triple-residual
+python "$d/cyclic_complete_intersection.py"
+python "$d/cyclic_complete_smoothing.py"
+python "$d/cyclic_determinant.py"
+~~~
+
+## Previous curve constructions
+
+**The [Veronese construction](cyclic-veronese.md) gives a positive example.** Two actual vertical motions of smooth genus-ten curves at Fermat give independent evaluations of two labels. The geometry persists on a six-parameter family containing two of the six mixed terms. It proves existence of certificates there for $T^3xy^2$ and $u^3xy^2$. The extra symmetry separates the protected source. The direct velocity $S$ fails to lift at this general seed. A different triple of velocities passes simplicity and first-order lifting, but its second direction fails a second-order test even allowing arbitrary invariant corrections.
+
+**[Second-order test](cyclic-veronese-jets.md).** Over $\mathbb C(p,q)$ with the sixth roots adjoined, allow any number of invariant velocities and any invariant second derivatives, with ambient coefficients independent of the curve parameters. For every assignment of the six Veronese monomials, lifting through order two is incompatible with the 41-to-26 end-layer expansion test. Of 60 symmetry orbits, 30 fail already in first order and 30 fail after polarized obstructions. This closes the proposed arithmetic test at the general seed. It does not prove reducibility of the connection.
+
+**[Local dimension and ramification](cyclic-veronese-arcs.md).** On the specified $S,B$ plane through the fixed target the relative Hilbert scheme has local dimension exactly three in total at every general seed above, including all 720 assignments. Two independent curve motions over the plane would need at least four. No assignment lifts the general seed even along a ramified arc toward the target on the $S$ line. For the original assignment `012345` there is no nonconstant base arc in this plane at the general seed. Its dimension upper bound holds also at the simple exceptional divisors specified in the note, including general $pq=1$. These are local exclusions. The positive six-parameter construction still stands.
+
+**Parked Veronese question.** Test the original assignment at general $p=q$ with $p(p-1)(p+1)\ne0$. Both original trace factors are nonzero there, but they evaluate the full two-parameter Fermat motions. Only one such motion stays on the diagonal. The differential has rank 71, losing one pivot in each of `024 114 204`. Rows `114 033` force both first-order plane velocities to vanish. For a ramified family keep the three new kernel coordinates and $p-q$, use the six old nonzero kernel directions modulo plane reparametrization, and eliminate the base variables with those two rows. Compute the residual quadrics and higher initial forms after fixing the common parameter. A finite local slice by two more generic linear forms would give total dimension at most three. If a larger component survives, test dominance and two actual vertical motions on it. The other parameter diagonals, the finite exceptional set in the open chart and different curve constructions remain open.
+
+**Other routes.** The [line proof](cyclic-line-dimension.md) gives dimension exactly one for every component on the fixed sextic. The [conic calculation](cyclic-conic-slices.md) excludes a two-dimensional germ at all 5,292 matches in a specified sample of smooth conic reductions on paired planes at five. This is not a global exclusion for conics. The [common-denominator consequence](cyclic-two-parameter-simplicity.md#consequence-for-the-previous-octic-search) forces every degree-eight denominator moving over the new plane into the Jacobian ideal, even for mixed characters. The earlier zero-scalar theorem precludes any such limit on the proper invariant five-component chart. Isolated solutions there remain possible.
+
+Run the earlier checks from the repository root.
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1
+d=research/cyclic-triple-residual
+python "$d/cyclic_veronese.py"
+python "$d/cyclic_veronese_jets.py"
+python "$d/cyclic_veronese_arcs.py"
+python "$d/cyclic_two_parameter_simplicity.py"
+python "$d/octic_source_lift.py"
+python "$d/cyclic_line_dimension.py"
+python "$d/cyclic_conic_slices.py"
+~~~
+
+## Parked searches
+
+The [common-numerator boundary replay](octic-1345-boundary-numerator.md) cuts its entire projective three-space of possible residues to $c_3=0$ and forces a pole in the reduced numerator coefficients. An explicit nonzero pole direction survives the test at **every** point of the remaining plane. Both scalar charts and every ramification index are covered.
+
+The [larger-support calculation and replay](octic-transverse-construction.md) rules out matching each triple to a common tangential quadratic with only one exceptional coordinate, even with all transverse terms free. Twenty full-system fits yielded no candidate. The [two-exception follow-up](octic-five-component-section.md) excludes the proposed $X_2,Y_0$ construction on `12345` for every $t$. A separate calculation on the global 62 quadrics gives a finite projection of the full invariant octic locus of necessary equations, with every fiber of length at most 8,184. The `01345` chart already spans the full invariant family modulo Euler. The proper five-component chart `12345` is a useful smaller search space.
+
+**The [finite five-component proof](octic-five-component-finite.md) excludes the entire section $q_1=q_3=0$.** A quartic fixes the second normal displacement to $\sqrt{2}\,e_{23}$ to leading order. After translation a second quartic has a unique least term. All 63 required quadrics extend from the full proper support $q_1=0$. Its joint projective locus with the common-numerator rank condition is finite, possibly empty. All candidates are isolated and have $q_3\ne0$. A separate full-support test excludes $\mathbb Q_2$ and every finite unramified extension. The earlier endpoint and mixed-order results are incorporated in the proof.
+
+**The [full-support residue proof](octic-five-component-residues.md) leaves one line and one point at two.** In the four primitive center coordinates the only possible residues are $[a:0:c:0]$ and $[1:1:0:0]$, for any ramification and residue degree. At $ac(a+c)\ne0$ on the line the first normal is $e_{10}+e_{29}$ and the leading reduced numerator pole is uniquely specified in the proof. Separately, the original ordinary equations give a new shared cubic and an explicit 64th quadric for $t\ne0$. There are 66 independent quadrics at $t=0$.
+
+**The [unit-center lifting calculation](octic-five-component-unit-center.md) excludes an entire neighborhood of $[1:1:0:0]$.** Normalize $a=1$ and $v(2)=1$. No candidate has all of $b-1,c,d$ divisible by two, even with arbitrarily ramified normals. The entire residue excludes ramification indices one and two. If all center corrections have valuation at least one half, a candidate needs $v(c),v(d)>1/2$ and $1/2<v(t)<3/4$. Both scalar charts were admitted in the equations.
+
+**A second route comes from the new upstream quadric-contact proof.** Its fixed sextic differs from this target. The [three-layer calculation](fermat-three-layer-growth.md) identifies a 14-parameter invariant family through both Fermat and our fixed sextic. It verifies strict normalized growth for the opposite-prime matrices on the protected character's layers of sizes 41, 119, 26. The new two-parameter proof above handles the relation space. A supported class on a base satisfying the arithmetic tests and containing the fixed target remains missing.
+
+**The [curve construction](cyclic-elliptic-quartics.md) produces three pencils of elliptic quartics on the fixed sextic.** The deck transformation permutes their members. All 81 smooth curves in a complete test fiber have reduced local dimension one, and the bound holds generically on their line components. At an exceptional union of four lines, a flat fourth-order deformation over the Gaussian rationals leaves the coordinate hyperplane. The protected numerator has nonzero order-three restriction on this deformation. A subsequent full local-incidence calculation gives dimension one at this singular seed as well. The entire fiber at every $β^6=-1$ is closed to a two-parameter family through these curves. The [Pfaffian orbit proof](cyclic-pfaffian-orbits.md) excludes splitting a smooth projectively normal quartic-Pfaffian curve in the proposed row grading and excludes a deck-permuted irreducible auxiliary quadric in an invariant row-graded Pfaffian representation.
+
+**The [complete pencil elimination](cyclic-pencil-elimination.md) closes every finite complex parameter.** At infinity, precisely nine reducible quartics in the $Y_1$ pencil have local dimension two. An exact two-parameter family through them has zero protected trace. Every other member has local dimension at most one. The four-line seed from the previous checkpoint stays parked.
+
+**The [zero-scalar exclusion and surviving graph](octic-five-component-zero-scalar.md) remove the entire Jacobian branch on proper support `12345`.** Every certificate there has $t\ne0$. With $t=1$, two exact quadratic formulas recover $q_7,q_{21}$ and three further formulas recover $q_8,q_{19},q_{20}$. This leaves 29 free denominator coordinates, with $q_3\ne0$. The original shared-numerator matrix is retained. No algebraic candidate has been recovered.
+
+**The [five-component projection](octic-five-component-fiber.md) gives three exact monic equations on the scalar-one chart.** Fix 14 explicit linear coordinates. The next two coordinates and $q_3$ satisfy successive equations of degrees 641, 260 and 126. A separate projective projection of the same 64 quadrics has nine base parameters and fibers of length at most 3,303. The [five-direction calculation](cyclic-five-direction-growth.md) gives an explicit family through Fermat and the target with both middle ranks 119 and strict two-step growth at each fiber. It independently reproduces the newest discussion comment's 119/104 ranks for its original five monomials.
+
+**If reopening the isolated octic search**, on the scalar-one chart, combine the 126 spanning monomials and the residual matrix with the original ordinary equations. Reduce those rows in the hidden variables, retain a single shared numerator and impose $q_3\ne0$. Look for an exact inconsistency or recover a denominator and its numerator. The minors already give finite choices over a specified base point; a univariate eliminant over the rationals is still missing. The quartic pencils and the four-line seed stay parked.
+
+Run the following from the repository root.
+
+```sh
+export OPENBLAS_NUM_THREADS=1
+d=research/cyclic-triple-residual
+python "$d/cyclic_pencil_elimination.py"
+python "$d/cyclic_pencil_endpoints.py"
+python "$d/cyclic_elliptic_quartics.py"
+python "$d/cyclic_four_line_jet.py"
+python "$d/cyclic_four_line_dimension.py"
+python "$d/cyclic_pfaffian_orbits.py"
+python "$d/fermat_three_layer_growth.py"
+python "$d/cyclic_five_direction_growth.py"
+python "$d/octic_five_component_unit_center.py"
+python "$d/octic_five_component_residues.py"
+python "$d/octic_five_component_scalar.py" --output five-component-additional.json
+python "$d/octic_five_component_section.py" --output five-component-section.json
+python "$d/octic_five_component_endpoints.py" five-component-section.json
+python "$d/octic_five_component_mixed.py" five-component-section.json
+python "$d/octic_five_component_finite.py" five-component-section.json --output five-component-affine.json
+python "$d/octic_five_component_zero_scalar.py"
+python "$d/octic_five_component_graph.py" five-component-affine.json five-component-additional.json --output five-component-graph.json
+python "$d/octic_five_component_fiber.py" five-component-affine.json five-component-additional.json --output five-component-elimination.json --slices
+```
+
+## Earlier support checkpoints
+
+The [component-support calculation](octic-component-support.md) concerns fully diagonal-invariant octic denominators over the complex numbers. Write $D=tD_*+V(F)$ modulo $F$. Every cubic field representing a certificate needs at least four nonzero components, and at least one entire triple $X_0,X_1,X_2$ or $Y_0,Y_1,Y_2$. In the original Euler gauge, its dyadic residue is $Q E_X$ with $Q$ a nonzero invariant quadratic. The scalar $t$ and the ordinary numerator are free in the proof. The preceding five-adic checkpoint is [15650feb](https://github.com/hodgepodgeconjecture/sextics/commit/15650febe344506ede0fbf39b8be49c19266374e).
+
+From the repository root, with Python 3, NumPy, SciPy, SymPy, PyYAML and a C++17 compiler, replay the support theorem:
+
+```sh
+export OPENBLAS_NUM_THREADS=1
+d=research/cyclic-triple-residual
+python -u "$d/octic_component_support.py"
+```
+
+The terminal quotient dimensions are zero for both unmixed triples and for $X_0,X_1,X_2,Y_2$ (872, 34, 0 in degrees 3, 4, 5). Indices $0,1,2,3,4,5$ mean $X_0,X_1,X_2,Y_0,Y_1,Y_2$. The [local length proof](octic-local-length.md) excludes the entire support `0123` over the complex numbers. Its unique possible dyadic residue is $p=e_3$. At displacement orders six and seven the chart modulo sixteen has the same additive layers $(59,5,2,0)$ and length 66. The local ring is killed by eight. This covers all ramification indices.
+
+```sh
+OPENBLAS_NUM_THREADS=1 python -u research/cyclic-triple-residual/octic_local_length.py
+```
+
+The [graded quotient proof](octic-graded-support.md) excludes supports `0124`, `2345`, and `0345` over the complex numbers. Their degree-five pieces vanish at 101. **Only `1345` remains among the 15 fully invariant four-component supports.** Its components are $X_1,Y_0,Y_1,Y_2$. Five- and six-component searches remain open.
+
+**Earlier constraints on `1345`.** Any certificate on this support needs at least three transverse components, and must satisfy the [shared-numerator equation](octic-1345-shared-numerator.md). The earlier 63 quadrics alone leave at least 41,447 dimensions in degree five, even in characteristic zero. At $t=0$ use the 66 specialized quadrics. At $t\ne0$ use the strengthened 64-quadric chart. A further 1,290-term quartic holds on both charts. It is independent of all quadratic multiples of the 64 quadrics on the nonzero chart in homogeneous degree four. The exporters below give primitive integer equations and parameter labels.
+
+```sh
+export OPENBLAS_NUM_THREADS=1
+d=research/cyclic-triple-residual
+python -u "$d/octic_shared_cubic.py" --output shared-equations.json
+python -u "$d/octic_shared_quartic.py" --output shared-quartic.json
+```
+
+The case with $Y_1$ tangent is excluded (dimensions 1,548, 924, 4, 0). Thus at least one of $x_{17},x_{21},x_{23},x_{24}$ is nonzero. Use these affine charts to search for actual denominators, with the shared-numerator constraints above. If continuing component elimination, the open three-transverse choices are `145` and `345` (both cubic quotient dimensions 1,818) and `134` (2,668). For example, run `octic_support_grevlex.py 1345 --allow-transverse 145 --through 6`. A field transverse on all four coordinates is also possible.
+
+**Difference projection on `1345`.** Use the [finite difference projection and dyadic chart replay](octic-1345-difference-projection.md). For $d=L_0-L_1$ and $e=L_0-L_2$, each projective direction $[d:e]$ leaves a finite denominator fiber of length at most 1,088. The three tangential quadratics must be pairwise distinct. The family $d=aY_0^2$, $e=bX_1^2$ is empty. Eight full shared-numerator fits returned no candidate. On the nonzero-$t$ chart every dyadic lift has first normal order $0<h\le1/2$. Both anchor coefficients and $e$ vanish at order $1+h$. A divided quartic rules out the entire former $h>1/2$ branch, for all ramification indices. Its replay checks all 46,376 coefficients.
+
+**All-index result on `1345`.** On support 1345 every dyadic candidate has **$h=1/2$ and even absolute ramification index $E\ge8$** at every place above two, for all residue degrees and both $t$ charts. The [index-six proof](octic-1345-index-six.md) forced the nonzero-$t$ interior $0<h<1/2$ to the half-weight residue $[e_{22}]$. The [joint quartic and local proof](octic-1345-joint-quartic.md) excludes every integral lift of that residue. All 29,729 leading quartics vanish there. After setting $w_{22}=1$, the Jacobian leaves 13 tangent variables. Thirty homogeneous quadrics exclude displacements below valuation $1/4$. At scale $2^{1/4}$ the next equations imply $1=0$. The local calculation also works with the 64 quadrics alone. A separate replay closes the two index-seven orders in six charts.
+
+On the half-weight boundary, the original shared-numerator test above supersedes the earlier proposed search on $c_3=1$. If this support is revisited, the first open case has $c_3=0$ and a numerator with a pole.
+
+## What is established
+
+- For any degree-eight denominator that transforms by one character under all three diagonal symmetries, the correction field needs at least four nonzero components. All 100 triples in the five nontrivial characters fixed by the cyclic rotation have empty complex denominator locus. [Character-by-character proof and replay](octic-character-triples.md)
+
+- If $X_2\mapsto\zeta_3X_2$ scales a denominator by $\zeta_3^r$ for $r=1,2$, a certificate would descend to an invariant denominator under this rotation in degree $d-r$. Thus both nontrivial cyclic classes are excluded in degree eight, including mixtures of the other symmetry characters within each class. [Cyclic descent proof](octic-cyclic-descent.md)
+
+- For fully diagonal-invariant octics on any component support, $Z_i$ must fail to divide $V_i$ for at least two indices. All six single-exception families have zero degree-six quotient at 101. The dyadic residue preserves every coordinate hyperplane, so at least two of its tangencies have to disappear in a characteristic-zero lift. [Coordinate tangency proof and replay](octic-coordinate-tangency.md)
+
+- Every homogeneous certificate denominator over the complex numbers has degree at least eight, including denominators mixing symmetry characters. [Unrestricted lower bound](unrestricted-septic-and-octic-section.md)
+- In the invariant octic search, the first identity admits a known lift $D_*,N_*$ and cubic Jacobian adjustments. A fixed rational denominator can be tested by solving a linear system for a common numerator in the two ordinary identities. [Parametrization and fixed-denominator test](first-octic-direction.md)
+- The five-adic results eliminate all support sizes at most three in the 36-coordinate residue model, all six single-component reductions and every product of an invariant quadratic with a diagonal sextic. These are restrictions over $\mathbb Q_5$. [Sparse census](octic-three-coordinate-residues.md) · [Single components](octic-single-component-residues.md) · [Diagonal products](octic-diagonal-product-residues.md)
+- The cover-coefficient approach allows an independent 14-dimensional kernel adjustment. Five full two-component cover images are excluded over the complex numbers. [Cover-image calculation](octic-cover-slices.md)
+- For earlier constructive work and other approaches, see the [partial current](formal-partial-current.md), the [historical research log](README.md), the [branch and discussion audit](discussion-coverage.md), and the [instance discussion](https://github.com/hodge-computer/sextics/discussions/155).
+
+## Keeping the handoff current
+
+Keep the active section near the top. Move superseded results into the earlier checkpoints. Update the restart point and mark the last completed mathematical commit separately from documentation updates. Avoid references that require the prior chat, a transient process ID or a scratch directory.
+
+When a calculation advances, record the field, family, result, replay command and first unresolved case here. Keep the replay and proof note in the same research checkpoint. If a run stops mid-case, record the last verified case and the exact restart command. A timeout or a positive-dimensional graded piece alone does not establish that a certificate exists.

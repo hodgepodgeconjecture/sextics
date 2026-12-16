@@ -1,0 +1,467 @@
+{
+  "protected_target_sha256": "79ca990e5f76fc799a64081cc8b610e51b4a7b1b27843e33f1456ac01c85d41d",
+  "dependencies": {
+    "norm-rational-tail-charts.json": "ad603ae2dba6753a6cf6a2f423b4b4be8f0d9c505db09641a8ecc45d777c7526",
+    "norm-elliptic-tail-covers.json": "71fc39f5faf1d7d6540f1797d0d3ba6f6f91576429291214f71bdd0348ad3fe4",
+    "norm-remaining-r3-ends.json": "8b348940caeac2c67f9cb71823cc3560b068b7345d2132414bd35d20e5aded6c",
+    "norm-finite-pole-toric.json": "e89653d16e544a0d6234171485fb1616852f884b629136ae5b1173752f98dd6f",
+    "norm-xy-zero-charts.json": "c7d25ae144c5ae984ae8f6a96833588186ef9c31c352b4fb26144eb85c3b7f59",
+    "norm-xy-exception-curve.json": "b08839ebbb0b41151e2cab596deb68b455d3541dccf9f53c7df29ab82d66d606",
+    "norm-boundary-zero-endpoint.json": "e86df40b53e090f54837f1cd10577decd137f83bac08e76c41227e319c9fecd7",
+    "norm-remaining-cancellations.json": "1b15908ab5761ebe82d9136eb47abe75c806cdaf24e4d1b5b6d4afa7d84b5dd2"
+  },
+  "charts": [
+    {
+      "chart": "old_E_infinity",
+      "variables": [
+        "s"
+      ],
+      "section_orders": {
+        "a": [
+          5
+        ],
+        "e": [
+          10
+        ],
+        "b": [
+          0
+        ],
+        "p0": [
+          0
+        ],
+        "U2": [
+          0
+        ]
+      },
+      "canonical_coefficient_orders": [
+        -23
+      ],
+      "new_18_coefficient_lower_bounds": [
+        12
+      ],
+      "resolution_and_scope": "Prior crepant cubic/A2 resolution; its unit-normal-Jacobian and parameter exclusions are unchanged."
+    },
+    {
+      "chart": "old_E_zero_bridge",
+      "variables": [
+        "A",
+        "B"
+      ],
+      "section_orders": {
+        "a": [
+          5,
+          5
+        ],
+        "e": [
+          7,
+          10
+        ],
+        "b": [
+          0,
+          0
+        ],
+        "p0": [
+          0,
+          0
+        ],
+        "U2": [
+          0,
+          0
+        ]
+      },
+      "canonical_coefficient_orders": [
+        -17,
+        -23
+      ],
+      "new_18_coefficient_lower_bounds": [
+        9,
+        12
+      ],
+      "resolution_and_scope": "Prior crepant cubic/A2 resolution; its unit-normal-Jacobian and parameter exclusions are unchanged."
+    },
+    {
+      "chart": "next_infinity_bridge",
+      "variables": [
+        "A",
+        "B"
+      ],
+      "section_orders": {
+        "a": [
+          5,
+          5
+        ],
+        "e": [
+          4,
+          7
+        ],
+        "b": [
+          0,
+          0
+        ],
+        "p0": [
+          0,
+          0
+        ],
+        "U2": [
+          0,
+          0
+        ]
+      },
+      "canonical_coefficient_orders": [
+        -11,
+        -17
+      ],
+      "new_18_coefficient_lower_bounds": [
+        6,
+        9
+      ],
+      "resolution_and_scope": "Prior crepant cubic/A2 resolution; its unit-normal-Jacobian and parameter exclusions are unchanged."
+    },
+    {
+      "chart": "next_finite_pole_bridge",
+      "variables": [
+        "A",
+        "B"
+      ],
+      "section_orders": {
+        "a": [
+          2,
+          5
+        ],
+        "e": [
+          4,
+          4
+        ],
+        "b": [
+          0,
+          0
+        ],
+        "p0": [
+          0,
+          0
+        ],
+        "U2": [
+          0,
+          0
+        ]
+      },
+      "canonical_coefficient_orders": [
+        -11,
+        -11
+      ],
+      "new_18_coefficient_lower_bounds": [
+        3,
+        6
+      ],
+      "resolution_and_scope": "Prior crepant cubic/A2 resolution; its unit-normal-Jacobian and parameter exclusions are unchanged."
+    },
+    {
+      "chart": "genus_four_return_bridge",
+      "variables": [
+        "A",
+        "B"
+      ],
+      "section_orders": {
+        "a": [
+          2,
+          5
+        ],
+        "e": [
+          4,
+          13
+        ],
+        "b": [
+          0,
+          0
+        ],
+        "p0": [
+          0,
+          0
+        ],
+        "U2": [
+          0,
+          0
+        ]
+      },
+      "canonical_coefficient_orders": [
+        -11,
+        -29
+      ],
+      "new_18_coefficient_lower_bounds": [
+        3,
+        15
+      ],
+      "resolution_and_scope": "Prior crepant cubic/A2 resolution; its unit-normal-Jacobian and parameter exclusions are unchanged."
+    },
+    {
+      "chart": "first_finite_pole_mu3",
+      "variables": [
+        "A",
+        "B"
+      ],
+      "section_orders": {
+        "a": [
+          5,
+          5
+        ],
+        "e": [
+          10,
+          13
+        ],
+        "b": [
+          0,
+          0
+        ],
+        "p0": [
+          0,
+          0
+        ],
+        "U2": [
+          0,
+          0
+        ]
+      },
+      "canonical_coefficient_orders": [
+        -23,
+        -29
+      ],
+      "new_18_coefficient_lower_bounds": [
+        12,
+        15
+      ],
+      "resolution_and_scope": "Prior crepant ordinary cubic blowup and A2 charts; tau is a unit at this crossing."
+    },
+    {
+      "chart": "R3_t_minus_half",
+      "variables": [
+        "A",
+        "B"
+      ],
+      "section_orders": {
+        "a": [
+          4,
+          2
+        ],
+        "e": [
+          5,
+          4
+        ],
+        "b": [
+          0,
+          0
+        ],
+        "p0": [
+          0,
+          0
+        ],
+        "U2": [
+          0,
+          0
+        ]
+      },
+      "canonical_coefficient_orders": [
+        -12,
+        -11
+      ],
+      "new_18_coefficient_lower_bounds": [
+        7,
+        3
+      ],
+      "resolution_and_scope": "At finite B nonzero the elliptic-cone discrepancy is -1. At the origin the first weighted discrepancy is zero and the remaining cone discrepancy is -1. q=infinity remains excluded.",
+      "finite_B_after_cone_blowup": 6,
+      "at_origin_first_exceptional_lower_bound": 20
+    },
+    {
+      "chart": "R2_infinity_and_extra_branch",
+      "variables": [
+        "A",
+        "B"
+      ],
+      "section_orders": {
+        "a": [
+          7,
+          5
+        ],
+        "e": [
+          5,
+          4
+        ],
+        "b": [
+          0,
+          0
+        ],
+        "p0": [
+          0,
+          0
+        ],
+        "U2": [
+          0,
+          0
+        ]
+      },
+      "canonical_coefficient_orders": [
+        -12,
+        -11
+      ],
+      "new_18_coefficient_lower_bounds": [
+        10,
+        6
+      ],
+      "resolution_and_scope": "At finite B nonzero the elliptic-cone discrepancy is -1. At the origin the first weighted discrepancy is zero and the remaining cone discrepancy is -1. q=infinity remains excluded.",
+      "finite_B_after_cone_blowup": 9,
+      "at_origin_first_exceptional_lower_bound": 32
+    },
+    {
+      "chart": "R3_t_zero",
+      "variables": [
+        "l"
+      ],
+      "section_orders": {
+        "a": [
+          2
+        ],
+        "e": [
+          4
+        ],
+        "b": [
+          0
+        ],
+        "p0": [
+          0
+        ],
+        "U2": [
+          0
+        ]
+      },
+      "canonical_coefficient_orders": [
+        -11
+      ],
+      "new_18_coefficient_lower_bounds": [
+        3
+      ],
+      "resolution_and_scope": "Prior crepant ordinary cubic blowup and exact A2 chart."
+    },
+    {
+      "chart": "R3_quadratic_ends",
+      "variables": [
+        "A",
+        "B"
+      ],
+      "section_orders": {
+        "a": [
+          2,
+          1
+        ],
+        "e": [
+          4,
+          2
+        ],
+        "b": [
+          0,
+          0
+        ],
+        "p0": [
+          0,
+          0
+        ],
+        "U2": [
+          0,
+          0
+        ]
+      },
+      "canonical_coefficient_orders": [
+        -11,
+        -6
+      ],
+      "new_18_coefficient_lower_bounds": [
+        3,
+        1
+      ],
+      "resolution_and_scope": "First weights (1,1,3,3), discrepancy -2; A chart then weights (1,2,2), discrepancy -2. The second exceptional divisor is the intended K3 logarithmic pole. The other chart is A2.",
+      "after_two_blowups_q_f_orders": [
+        2,
+        -1
+      ],
+      "quotient_descent": "The invariant form is holomorphic off f=0 and logarithmic there. Its monomial top-form exponents are positive in every other coordinate; the quotient lattice pairs positively with every new ray. Thus quotient resolution adds no other polar divisor."
+    },
+    {
+      "chart": "X1_Y0_zero_and_finite_genus4",
+      "variables": [
+        "s",
+        "tau"
+      ],
+      "section_orders": {
+        "a": [
+          5,
+          1
+        ],
+        "e": [
+          13,
+          2
+        ],
+        "b": [
+          0,
+          0
+        ],
+        "p0": [
+          0,
+          0
+        ],
+        "U2": [
+          0,
+          0
+        ]
+      },
+      "canonical_coefficient_orders": [
+        -29,
+        -4
+      ],
+      "new_18_coefficient_lower_bounds": [
+        15,
+        3
+      ],
+      "resolution_and_scope": "Prior smooth curve normalization and uniform A2 exchange. Only the already controlled finite affine points and zero crossings are included."
+    },
+    {
+      "chart": "genus34_zero",
+      "variables": [
+        "s",
+        "t"
+      ],
+      "section_orders": {
+        "a": [
+          1,
+          3
+        ],
+        "e": [
+          1,
+          2
+        ],
+        "b": [
+          1,
+          5
+        ],
+        "p0": [
+          1,
+          0
+        ],
+        "U2": [
+          0,
+          2
+        ]
+      },
+      "canonical_coefficient_orders": [
+        -1,
+        -2
+      ],
+      "new_18_coefficient_lower_bounds": [
+        9,
+        7
+      ],
+      "resolution_and_scope": "Prior unit normal Jacobian and A2 exchange at the six s=0 preimages per r."
+    }
+  ],
+  "chart_count": 12,
+  "checks": "PASS: exact valuations of all eighteen global L14 numerators on twelve previously controlled special chart types; only the intended K3 logarithmic pole occurs after the stated resolutions.",
+  "scope": "This extends the local audit to the new eighteen forms. Every exclusion in the referenced normalizations persists. No global logarithmic-form theorem, nonextension theorem, target Gysin result, or Lean certificate follows."
+}

@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-01",
+  "source_sha256": "08960744d71f82e2450d66886367de9d24d3a728b0a1498ea724324607b39ed4",
+  "report_sha256": "4b01c8495a9b84c6f9bcdc5f03333d4f0da8d531852f42a4475891cc8ef04884",
+  "result": "PASS; exact residue-block replay",
+  "seconds": 0.607,
+  "scope": "Other global poles remain unaudited; no target proof."
+}

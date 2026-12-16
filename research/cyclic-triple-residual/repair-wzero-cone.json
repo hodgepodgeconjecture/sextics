@@ -1,0 +1,84 @@
+{
+  "boundary": "K^6=196/171, rho^6=-1, w=0; constant cubic Z0=-kappa*K^3/2",
+  "linear_pivot_variables": [
+    "j",
+    "b",
+    "x",
+    "u",
+    "h"
+  ],
+  "linear_pivot_rows": [
+    0,
+    1,
+    4,
+    5,
+    6
+  ],
+  "linear_pivot_determinant": "-12126827520*K**12*rho**11/16807",
+  "quadratic_residuals": [
+    "-(75*K**2*L**2*W3**2 - 50*K**2*L*W2*W3 + 10*K**2*W1*W3 + 5*K**2*W2**2 - 135*K*L**2*W3**2*rho + 90*K*L*W2*W3*rho - 18*K*W1*W3*rho - 9*K*W2**2*rho + 140*L**3*W2*W3*rho - 84*L**2*W1*W3*rho - 42*L**2*W2**2*rho + 28*W0*W2*rho + 14*W1**2*rho)/(14*rho)",
+    "5*L**3*W3**2 - 10*L**2*W2*W3 + 6*L*W1*W3 + 3*L*W2**2 - 2*W0*W3 - 2*W1*W2"
+  ],
+  "W3_zero_residuals": [
+    "-2*W0*W2 - W1**2 + W2**2*(-K*(5*K/7 - 9*rho/7)/(2*rho) + 3*L**2)",
+    "3*L*W2**2 - 2*W1*W2"
+  ],
+  "simple_direction": {
+    "W2": 1,
+    "W1": "3*L/2",
+    "W0": "-K*(5*K/7 - 9*rho/7)/(4*rho) + 3*L**2/8",
+    "Jacobian": 4
+  },
+  "other_direction": "[W0:W1:W2]=[1:0:0], local intersection multiplicity 3; excluded by the discriminant pole after resolution",
+  "triple_rescaled_initials": [
+    "-1026*AA*K**5/49 - 1",
+    "-1026*BB*K**5/49 - 2",
+    "-2*VV - 1",
+    "-2*JJ - 2*VV",
+    "-20*HH*K**2*rho/7 - 2*JJ - VV**2",
+    "-2*JJ*VV - 24*XX*rho**5",
+    "-JJ**2 - 24*UU*rho**5"
+  ],
+  "triple_initial_solution": {
+    "AA": "-49/(1026*K**5)",
+    "BB": "-49/(513*K**5)",
+    "VV": "-1/2",
+    "JJ": "1/2",
+    "HH": "-7/(16*K**2*rho)",
+    "XX": "1/(48*rho**5)",
+    "UU": "-1/(96*rho**5)"
+  },
+  "triple_initial_Jacobian": "-48507310080*K**12*rho**11/16807",
+  "triple_discriminant": "Delta=t^(-10)*q^(-18) times a unit; no finite-Delta branch approaches this corner",
+  "ordinary_volume_coefficient": "49*A0*L**5/(1026*K**5*rho)",
+  "ordinary_orders": {
+    "ordinary_uniformizer": "r=W3/W2",
+    "W2": 2,
+    "h": 4,
+    "volume_in_xi_U_r": 6,
+    "Delta_generic": -18,
+    "U_Delta": 18,
+    "volume_in_xi_Delta_r": 24,
+    "source_K_at_fixed_xi_U_r_lower_bound": 0,
+    "source_z_at_fixed_xi_U_r_lower_bound": -2,
+    "fixed_endpoint_U_source_lower_bound": -5,
+    "fixed_endpoint_r_source_lower_bound": -4,
+    "explicit_source_Delta_lower_bound": -22,
+    "fixed_endpoint_source_Delta_lower_bound": -23,
+    "repair_differential_lower_bound": 19
+  },
+  "ordinary_branch_initial": "With v=W3/W2 and t=W2: t=-(27*Z0/2)*v^2+O(v^3). The finite-Delta term enters after division by t^2 at order t^10.",
+  "ordinary_branch_count": 36,
+  "checks": {
+    "fixed_target_binding": "PASS",
+    "linear_elimination": "PASS",
+    "quadratic_initials": "PASS",
+    "ordinary_direction": "PASS",
+    "triple_direction_multiplicity": "PASS",
+    "ordinary_discriminant_initial": "PASS",
+    "triple_blowup_divisibility_and_unit_Jacobian": "PASS",
+    "triple_discriminant_pole": "PASS",
+    "ordinary_volume_and_source_order_bounds": "PASS"
+  },
+  "scope": "Exactly 36 branches on this constant-cubic w=0 family for generic xi and finite Delta. The triple direction is excluded, and the repair differential has order at least 19 in the rational r-motion chart by the accompanying local proof. The translated-cubic w=0 family, other boundaries, global exactness, and HasCertificate remain unresolved."
+}

@@ -1,0 +1,56 @@
+{
+  "protected_target_sha256": "79ca990e5f76fc799a64081cc8b610e51b4a7b1b27843e33f1456ac01c85d41d",
+  "zero_chart_source_sha256": "399499e98ca89527d6b3089c217bcb37c389eac97dc41be2c4a49d282aab3e00",
+  "dimensionless_parameter": "lambda=9*tau/(k^2*r^2)",
+  "dimensionless_variables": "M=V*u, N=V*nu, E=3*u/(k*r), G=3*(nu+u^2-3u-lambda*u^3)/(k*r)",
+  "initial_curve_equations": [
+    "9*lambda**2*u**5 - 9*lambda*nu*u**2 - 9*lambda*u**4 + 33*lambda*u**3 + 6*nu*u - 9*nu + u**3 - 9*u**2 + 18*u",
+    "-3*lambda**3*u**7 + 6*lambda**2*nu*u**4 + 6*lambda**2*u**6 - 15*lambda**2*u**5 - 3*lambda*nu**2*u - 6*lambda*nu*u**3 + 15*lambda*nu*u**2 - 3*lambda*u**5 + 15*lambda*u**4 - 15*lambda*u**3 + nu**2 + nu*u**2 - 3*nu - 3*u**2 + 8*u"
+  ],
+  "full_resultant": "u*(81*lambda**4*u**9 - 189*lambda**3*u**8 + 540*lambda**3*u**7 + 54*lambda**3*u**6 + 144*lambda**2*u**7 - 873*lambda**2*u**6 + 1197*lambda**2*u**5 + 162*lambda**2*u**4 - 30*lambda*u**6 + 318*lambda*u**5 - 999*lambda*u**4 + 918*lambda*u**3 + 162*lambda*u**2 - 5*u**5 + 45*u**4 - 162*u**3 + 261*u**2 - 216*u + 162)",
+  "nonconstant_resultant_degree": 9,
+  "constant_component": "u=nu=0, all finite lambda; Jacobian determinant 18",
+  "coordinate_change": "d=3*lambda*u^2-2*u+3",
+  "plane_quintic": "d**4*u + d**3*u**2 + 8*d**3*u + 2*d**3 - 2*d**2*u**3 + 14*d**2*u**2 + 19*d**2*u + 2*d*u**4 - 30*d*u**3 + 112*d*u**2 - 60*d*u - u**5 + 23*u**4 - 172*u**3 + 456*u**2 - 396*u + 108",
+  "finite_singular_ideal": [
+    "d",
+    "u**2 - 10*u + 6"
+  ],
+  "node_hessian_mod_quadratic": "14592 - 6992*u",
+  "infinity_quartic": "d**4 + d**3 - 2*d**2 + 2*d - 1",
+  "infinity_quartic_discriminant": -475,
+  "geometric_genus": 4,
+  "irreducibility_reason": "A reducible reduced plane quintic needs at least four cross-component intersections, but the only singularities are two ordinary nodes.",
+  "node_lift_smoothness": {
+    "f_u_mod_node_equation": "12 - 10*u",
+    "nu_quadratic_discriminant": "-(7*u**4 - 60*u**3 - 108*u**2 + 468*u - 108)/9"
+  },
+  "missing_projective_points_on_genus4_curve": [
+    {
+      "count": 4,
+      "lambda": 0,
+      "location": "u=infinity, d/u a root of c^4+c^3-2c^2+2c-1; nu has a pole"
+    },
+    {
+      "count": 1,
+      "lambda": "1/9",
+      "location": "u=3,d=0; nu has a simple pole"
+    },
+    {
+      "count": 3,
+      "lambda": "infinity",
+      "location": "u=0,d^3=-54; lambda pole order two"
+    },
+    {
+      "count": 1,
+      "lambda": "infinity",
+      "location": "[d:u]=[1:0] at infinity; lambda pole order three"
+    }
+  ],
+  "missing_point_on_constant_component": "lambda=infinity",
+  "affine_normalization": "A disjoint affine line and the genus-four normalization minus the nine listed points.",
+  "finite_weighted_model": "Every finite initial-curve point is smooth; full divided incidence has rank seven when the curve coordinate is chosen locally.",
+  "final_form_regularity": "All 36 final forms remain regular throughout the displayed affine exceptional locus, by the zero-chart monomial bounds and the uniform A2 exchange.",
+  "checks": "PASS: protected initial equations, resultant, exact singular ideal, ordinary nodes, infinity smoothness, node separation, missing-point list",
+  "scope": "This finishes the displayed affine exceptional locus, not the projective points or other weighted charts. The nine points of the genus-four component and infinity on the rational component remain; other cancellation-family endpoints and the global target problem also remain. No full pole theorem, Gysin statement, or Lean certificate is claimed."
+}

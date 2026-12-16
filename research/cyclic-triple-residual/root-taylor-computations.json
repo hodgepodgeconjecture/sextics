@@ -1,0 +1,127 @@
+{
+  "algebra": {
+    "prime": 1009,
+    "geometric_variables": 5,
+    "equations": 5,
+    "degrees": [
+      6,
+      6,
+      12,
+      15,
+      18
+    ],
+    "term_counts": [
+      45,
+      43,
+      1000,
+      2925,
+      6699
+    ],
+    "localization": "5*a*h + 5*b**3 + 15*b**2 + 5*b*c*h + 10*b*h + 15*b + 5*c*h + 5*h*xi + 10*h + 5",
+    "checks": {
+      "rational_triangular_identities": "PASS",
+      "original_incidence_witness_mod_13": "PASS"
+    },
+    "scope": "Equivalent to the normalized equations only where B(root) is nonzero. The excluded locus and global trace remain unresolved."
+  },
+  "runs": {
+    "main": {
+      "input_sha256": "67cc4a4eb01a0c5a2badf3328e1098d571a1317c9b88464825e2ded59fac6b05",
+      "prime": 1009,
+      "variables": [
+        "inv",
+        "xi",
+        "a",
+        "b",
+        "c",
+        "h"
+      ],
+      "solver_options": [
+        "-g",
+        "2",
+        "-l",
+        "2",
+        "-v",
+        "2",
+        "-m",
+        "1000"
+      ],
+      "threads": 4,
+      "timeout_seconds": 60,
+      "address_space_GiB": 4,
+      "status": "timeout",
+      "exit_code": null,
+      "elapsed_seconds": 60.02281327799997,
+      "peak_RSS_KiB": 870488,
+      "scope": "Output requires independent verification; no trace computed."
+    },
+    "excluded_chart": {
+      "input_sha256": "eec922cf13785ee487d8cd90eae4c61ef70e3b99f65191b92c8007b7dc87563c",
+      "prime": 1009,
+      "variables": [
+        "inv",
+        "xi",
+        "a",
+        "b",
+        "c",
+        "h",
+        "v",
+        "r"
+      ],
+      "solver_options": [
+        "-g",
+        "2",
+        "-l",
+        "2",
+        "-v",
+        "2",
+        "-m",
+        "1000"
+      ],
+      "threads": 2,
+      "timeout_seconds": 60,
+      "address_space_GiB": 3,
+      "status": "completed",
+      "exit_code": 0,
+      "elapsed_seconds": 46.34762446299999,
+      "peak_RSS_KiB": 392196,
+      "scope": "Output requires independent verification; no trace computed."
+    },
+    "ordinary_boundary": {
+      "input_sha256": "32b0bddb55d4702bb1f2430a486f9c7a7ac64c6e95a2599fdeadcb23a4c26ac7",
+      "prime": 1009,
+      "variables": [
+        "inv",
+        "xi",
+        "a",
+        "b",
+        "c",
+        "P",
+        "R"
+      ],
+      "solver_options": [
+        "-g",
+        "2",
+        "-l",
+        "2",
+        "-v",
+        "2",
+        "-m",
+        "1000"
+      ],
+      "threads": 2,
+      "timeout_seconds": 60,
+      "address_space_GiB": 2,
+      "status": "completed",
+      "exit_code": 0,
+      "elapsed_seconds": 0.11616695099999674,
+      "peak_RSS_KiB": 10056,
+      "scope": "Output requires independent verification; no trace computed."
+    }
+  },
+  "solver_outputs": {
+    "excluded_chart": "[1]",
+    "ordinary_boundary": "[1]"
+  },
+  "limits": "No independent certificates for solver unit ideals; no characteristic-zero exclusions inferred. No global trace computed."
+}

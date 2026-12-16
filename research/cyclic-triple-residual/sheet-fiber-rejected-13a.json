@@ -1,0 +1,16 @@
+{
+  "prime": 13,
+  "endpoint": {
+    "xi": 9,
+    "K": 1,
+    "L": 2,
+    "z": 1
+  },
+  "degree_12_and_13_free_dimensions": [
+    120,
+    120
+  ],
+  "transition_rank": 104,
+  "status": "REJECTED_FIBER_PRESENTATION",
+  "scope": "The truncated bases do not give the required 120-dimensional algebra. No discriminant or sheet conclusion follows."
+}

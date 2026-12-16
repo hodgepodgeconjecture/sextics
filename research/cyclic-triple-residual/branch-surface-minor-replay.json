@@ -1,0 +1,77 @@
+{
+  "prime": 13,
+  "candidate_ideal": [
+    "Y1",
+    "X0**2",
+    "X0*Y2 + X1*Y0",
+    "X1**6 + Y0**6 + Y2**6"
+  ],
+  "exact_containment_I_in_J": "PASS over Q",
+  "candidate_complete_intersection_degrees": [
+    1,
+    2,
+    2,
+    6
+  ],
+  "candidate_length": 24,
+  "candidate_regularity": 7,
+  "graded_checks": [
+    {
+      "degree": 21,
+      "quotient_dimension": 24,
+      "blocks": [
+        {
+          "character": [
+            0,
+            0
+          ],
+          "verified_minor_order": 2124,
+          "determinant": 9
+        },
+        {
+          "character": [
+            0,
+            1
+          ],
+          "verified_minor_order": 2146,
+          "determinant": 3
+        },
+        {
+          "character": [
+            1,
+            0
+          ],
+          "verified_minor_order": 2080,
+          "determinant": 8
+        },
+        {
+          "character": [
+            1,
+            1
+          ],
+          "verified_minor_order": 2098,
+          "determinant": 12
+        },
+        {
+          "character": [
+            2,
+            0
+          ],
+          "verified_minor_order": 2076,
+          "determinant": 8
+        },
+        {
+          "character": [
+            2,
+            1
+          ],
+          "verified_minor_order": 2102,
+          "determinant": 2
+        }
+      ],
+      "seconds": 3.965
+    }
+  ],
+  "equality_after_saturation_certified": true,
+  "scope": "Characteristic-zero equality follows only if the structural rank bound is attained."
+}

@@ -1,0 +1,289 @@
+{
+  "protected_target_sha256": "79ca990e5f76fc799a64081cc8b610e51b4a7b1b27843e33f1456ac01c85d41d",
+  "global_sections": "a=p_(X0,Y0), e=p_(X0,Y2), b=p_(X1,Y2), p0=p_(Y0,Y2), U2 is the earlier quadratic contraction",
+  "new_numerators": "a*e^3*b^i*U2^j*p0^(10-i-2j), 0<=i<=5,0<=j<=2",
+  "degree": 14,
+  "count": 18,
+  "normal_jacobian": "1116026100*V**4*r**17*(t + 3)**9/((3*t + 2)**6*(3*t**2 + 6*t + 5)**2)",
+  "norm_volume": "d*e**3*l**51",
+  "K3_residue_common_factor_up_to_orientation": "-49/(16200*V**6*r**10)",
+  "residue_basis": "common_factor*r^i*V^j*dt wedge dx_min/y_min",
+  "old_36_orders_on_K3_after_resolution": [
+    18,
+    8
+  ],
+  "new_18_orders_on_old_pg2_surfaces": [
+    {
+      "i": 0,
+      "j": 0,
+      "p0_padding": 10,
+      "old_pg2_remaining_order": 4
+    },
+    {
+      "i": 0,
+      "j": 1,
+      "p0_padding": 8,
+      "old_pg2_remaining_order": 14
+    },
+    {
+      "i": 0,
+      "j": 2,
+      "p0_padding": 6,
+      "old_pg2_remaining_order": 24
+    },
+    {
+      "i": 1,
+      "j": 0,
+      "p0_padding": 9,
+      "old_pg2_remaining_order": 29
+    },
+    {
+      "i": 1,
+      "j": 1,
+      "p0_padding": 7,
+      "old_pg2_remaining_order": 39
+    },
+    {
+      "i": 1,
+      "j": 2,
+      "p0_padding": 5,
+      "old_pg2_remaining_order": 49
+    },
+    {
+      "i": 2,
+      "j": 0,
+      "p0_padding": 8,
+      "old_pg2_remaining_order": 54
+    },
+    {
+      "i": 2,
+      "j": 1,
+      "p0_padding": 6,
+      "old_pg2_remaining_order": 64
+    },
+    {
+      "i": 2,
+      "j": 2,
+      "p0_padding": 4,
+      "old_pg2_remaining_order": 74
+    },
+    {
+      "i": 3,
+      "j": 0,
+      "p0_padding": 7,
+      "old_pg2_remaining_order": 79
+    },
+    {
+      "i": 3,
+      "j": 1,
+      "p0_padding": 5,
+      "old_pg2_remaining_order": 89
+    },
+    {
+      "i": 3,
+      "j": 2,
+      "p0_padding": 3,
+      "old_pg2_remaining_order": 99
+    },
+    {
+      "i": 4,
+      "j": 0,
+      "p0_padding": 6,
+      "old_pg2_remaining_order": 104
+    },
+    {
+      "i": 4,
+      "j": 1,
+      "p0_padding": 4,
+      "old_pg2_remaining_order": 114
+    },
+    {
+      "i": 4,
+      "j": 2,
+      "p0_padding": 2,
+      "old_pg2_remaining_order": 124
+    },
+    {
+      "i": 5,
+      "j": 0,
+      "p0_padding": 5,
+      "old_pg2_remaining_order": 129
+    },
+    {
+      "i": 5,
+      "j": 1,
+      "p0_padding": 3,
+      "old_pg2_remaining_order": 139
+    },
+    {
+      "i": 5,
+      "j": 2,
+      "p0_padding": 1,
+      "old_pg2_remaining_order": 149
+    }
+  ],
+  "finite_field_replay": {
+    "prime": 13,
+    "sixth_roots_minus_one": [
+      2,
+      5,
+      6,
+      7,
+      8,
+      11
+    ],
+    "cube_roots_one": [
+      1,
+      3,
+      9
+    ],
+    "bare_evaluation_determinant": 1
+  },
+  "characteristic_zero_rank_reason": "Two separable root sets give the tensor product of 6x6 and 3x3 Vandermonde matrices. The row factors are units.",
+  "new_local_rank": 18,
+  "combined_local_rank": 54,
+  "generic_boundary_audit": {
+    "charts": [
+      {
+        "chart": "genus34",
+        "canonical_order": -2,
+        "section_orders": {
+          "a": 3,
+          "e": 2,
+          "b": 5,
+          "U2": 2,
+          "p0": 0
+        },
+        "new_18_minimum_order": 7
+      },
+      {
+        "chart": "fermat_rank6",
+        "canonical_order": -2,
+        "section_orders": {
+          "a": 3,
+          "e": 3,
+          "b": 9,
+          "U2": 4,
+          "p0": 0
+        },
+        "new_18_minimum_order": 10
+      },
+      {
+        "chart": "fermat_rank5a",
+        "canonical_order": -3,
+        "section_orders": {
+          "a": 1,
+          "e": 2,
+          "b": 0,
+          "U2": 1,
+          "p0": 0
+        },
+        "new_18_minimum_order": 4
+      },
+      {
+        "chart": "fermat_rank5b_small",
+        "canonical_order": -5,
+        "section_orders": {
+          "a": 3,
+          "e": 3,
+          "b": 0,
+          "U2": 2,
+          "p0": 12
+        },
+        "new_18_minimum_order": 23
+      },
+      {
+        "chart": "fermat_rank5b_large",
+        "canonical_order": -4,
+        "section_orders": {
+          "a": 3,
+          "e": 3,
+          "b": 0,
+          "U2": 2,
+          "p0": 6
+        },
+        "new_18_minimum_order": 18
+      },
+      {
+        "chart": "Y1,Y2",
+        "canonical_order": -2,
+        "section_orders": {
+          "a": 1,
+          "e": 2,
+          "b": 0,
+          "U2": 2,
+          "p0": 0
+        },
+        "new_18_minimum_order": 5
+      },
+      {
+        "chart": "X1,Y1",
+        "canonical_order": -2,
+        "section_orders": {
+          "a": 3,
+          "e": 3,
+          "b": 0,
+          "U2": 4,
+          "p0": 2
+        },
+        "new_18_minimum_order": 20
+      },
+      {
+        "chart": "X1,Y0",
+        "canonical_order": -4,
+        "section_orders": {
+          "a": 1,
+          "e": 2,
+          "b": 0,
+          "U2": 0,
+          "p0": 0
+        },
+        "new_18_minimum_order": 3
+      },
+      {
+        "chart": "ordinary",
+        "canonical_order": -2,
+        "section_orders": {
+          "a": 1,
+          "e": 1,
+          "b": 0,
+          "U2": 0,
+          "p0": 2
+        },
+        "new_18_minimum_order": 4
+      },
+      {
+        "chart": "second_smooth",
+        "canonical_order": -3,
+        "section_orders": {
+          "a": 2,
+          "e": 2,
+          "b": 0,
+          "U2": 0,
+          "p0": 4
+        },
+        "new_18_minimum_order": 9
+      },
+      {
+        "chart": "cuspidal",
+        "canonical_order": -5,
+        "section_orders": {
+          "a": 3,
+          "e": 3,
+          "b": 0,
+          "U2": 0,
+          "p0": 10
+        },
+        "new_18_minimum_order": 17
+      }
+    ],
+    "smooth_rank7_family": "The previously verified smooth Y0,Y1 locus needs no pole correction.",
+    "dependencies": {
+      "norm-boundary-residue-poles.json": "f04679d2e8920efbd5cf130b23d900e79622f20115049ea04472c1aaa99be8c9",
+      "norm-remaining-cancellations.json": "1b15908ab5761ebe82d9136eb47abe75c806cdaf24e4d1b5b6d4afa7d84b5dd2"
+    },
+    "scope": "Reuses the exact normalization and canonical orders of the cited checks, with freshly computed numerator orders. Their special-point exclusions still apply."
+  },
+  "checks": "PASS: original-polynomial normal residue, canonical Jacobian, elliptic differential conversion, 18 actual global L14 sections, both off-diagonal residue blocks zero, characteristic-zero rank, mod13 replay, and eleven prior generic charts",
+  "scope": "A local residue block with a generic-boundary audit, not a global logarithmic-form theorem. The remaining special endpoints and possible other norm loci are not resolved for the NEW 18 forms. No nonextension, global H20, target Gysin, or Lean certificate conclusion."
+}

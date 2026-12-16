@@ -1,0 +1,57 @@
+{
+  "parameters": {
+    "xi": 1,
+    "delta": 469,
+    "beta": 492
+  },
+  "prime": 1009,
+  "variables": [
+    "inv",
+    "a",
+    "c",
+    "d",
+    "e",
+    "f",
+    "K",
+    "L",
+    "z"
+  ],
+  "equation_degrees": [
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    4,
+    2
+  ],
+  "input_sha256": "ff0c7787f289ff9294335217875ee7d46fc51f04dc1a0e9eab9864fe5c4288f8",
+  "status": "timeout",
+  "exit_code": null,
+  "timeout_seconds": 60,
+  "threads": 2,
+  "address_space_GiB": 3,
+  "elapsed_seconds": 60.024,
+  "peak_RSS_KiB": 604608,
+  "solver_log_tail": [
+    "  7       2      47      24 x 222         6.12%        2 new       0 zero         0.00 | 0.00         ",
+    "  8      39      54     487 x 1920        0.63%       25 new      14 zero         0.00 | 0.00         ",
+    "  8      44     139     798 x 3070        1.05%       25 new      19 zero         0.00 | 0.01         ",
+    "  8      19     213     746 x 3210        1.27%       14 new       5 zero         0.00 | 0.01         ",
+    "  9     212     264    3574 x 11374       0.69%       98 new     114 zero         0.03 | 0.06         ",
+    "  8      12     473     423 x 2412        3.18%        8 new       4 zero         0.00 | 0.00         ",
+    "  9     228     495    4304 x 13244       1.36%      138 new      90 zero         0.09 | 0.14         ",
+    "  9     244     963    5066 x 14901       2.12%      162 new      83 zero         0.18 | 0.27         ",
+    "  9     159    1576    5708 x 17766       2.48%      123 new      38 zero         0.23 | 0.35         ",
+    "  9      15    2177    4158 x 15455       3.68%       13 new       2 zero         0.13 | 0.15         ",
+    " 10    1000    2241   12168 x 29718       3.01%      429 new     571 zero         2.25 | 3.74         ",
+    "  9       3    3443    4403 x 15978       6.06%        1 new       2 zero         0.22 | 0.23         ",
+    " 10    1000    3445   13274 x 31946       4.63%      600 new     400 zero         5.69 | 9.91         ",
+    " 10    1000    5972   16125 x 37251       5.38%      672 new     337 zero        11.33 | 19.87        ",
+    " 10    1000    8425   17715 x 39105       6.59%      822 new     200 zero        17.42 | 30.92        ",
+    " 10    1000   12347   19677 x 41592       7.50%"
+  ],
+  "scope": "Only c is inverted in this preliminary probe; the determinant localizations are not applied. No certified projection degree, characteristic-zero de Rham class, primitive, or nonexistence result follows."
+}

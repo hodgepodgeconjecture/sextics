@@ -1,0 +1,114 @@
+{
+  "protected_target_sha256": "79ca990e5f76fc799a64081cc8b610e51b4a7b1b27843e33f1456ac01c85d41d",
+  "protected_target_binding": "PASS",
+  "boundary_line": "X0=0, X1=r*T, Y0=s*S, Y1=S, Y2=T; u=v*S^2",
+  "constant_relations": [
+    "r^6=-1",
+    "v^3=s^6+1"
+  ],
+  "incidence_valuations": [
+    11,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "initial_equations": [
+    "-5*E**3*P*s/7 - 6*H*s**5",
+    "-6*K*s**5 + 3*v**2",
+    "-5*E*r/7 - 15*K**2*s**4 + 3*N*v**2 + 3*v",
+    "-5*G*r/7 - 20*K**3*s**3 + 6*N*v + 1",
+    "-15*K**4*s**2 + 3*N**2*v + 3*N",
+    "-6*K**5*s + 3*N**2 - 6*P*r**5",
+    "-K**6 + N**3 - 6*Q*r**5"
+  ],
+  "solved_variables": {
+    "K": "v**2/(2*s**5)",
+    "E": "(84*N*s**6*v**2 + 84*s**6*v - 105*v**4)/(20*r*s**6)",
+    "G": "(84*N*s**12*v + 14*s**12 - 35*v**6)/(10*r*s**12)",
+    "P": "(16*N**2*s**24 - v**10)/(32*r**5*s**24)",
+    "Q": "(64*N**3*s**30 - v**12)/(384*r**5*s**30)",
+    "H": "(-451584*N**5*s**42*v**6 - 1354752*N**4*s**42*v**5 + 1693440*N**4*s**36*v**8 - 1354752*N**3*s**42*v**4 + 3386880*N**3*s**36*v**7 - 2116800*N**3*s**30*v**10 + 28224*N**3*s**18*v**16 - 451584*N**2*s**42*v**3 + 1693440*N**2*s**36*v**6 - 2116800*N**2*s**30*v**9 + 882000*N**2*s**24*v**12 + 84672*N**2*s**18*v**15 - 105840*N**2*s**12*v**18 + 84672*N*s**18*v**14 - 211680*N*s**12*v**17 + 132300*N*s**6*v**20 + 28224*s**18*v**13 - 105840*s**12*v**16 + 132300*s**6*v**19 - 55125*v**22)/(102400*r**8*s**46)"
+  },
+  "remaining_quadratic": "(16*N**2*s**18*v + 16*N*s**18 - 5*v**8)/(16*s**18)",
+  "jacobian_determinant": "97200*r**12*s**10*(2*N*v + 1)/49",
+  "normalized_boundary": {
+    "equations": [
+      "v^3=s^6+1",
+      "h^2=9*s^18+15*s^12+15*s^6+5"
+    ],
+    "normalization_coordinate": "h=2*s^9*(2*v*N+1)",
+    "hyperelliptic_polynomial": "9*s**18 + 15*s**12 + 15*s**6 + 5",
+    "branch_polynomial_squarefree": true,
+    "branch_sets_disjoint": true,
+    "base_curve_genus": 4,
+    "double_cover_branch_points": 54,
+    "normalized_curve_genus": 34,
+    "hyperelliptic_quotient_genus": 8,
+    "cubic_action": "v -> omega*v; N -> omega^2*N; s,h fixed",
+    "holomorphic_one_form_basis": [
+      {
+        "form": "s^j ds / (h^0 v^1)",
+        "j_min": 0,
+        "j_max": 0,
+        "dimension": 1,
+        "cubic_character_exponent": 2,
+        "hyperelliptic_sign": 1
+      },
+      {
+        "form": "s^j ds / (h^0 v^2)",
+        "j_min": 0,
+        "j_max": 2,
+        "dimension": 3,
+        "cubic_character_exponent": 1,
+        "hyperelliptic_sign": 1
+      },
+      {
+        "form": "s^j ds / (h^1 v^0)",
+        "j_min": 0,
+        "j_max": 7,
+        "dimension": 8,
+        "cubic_character_exponent": 0,
+        "hyperelliptic_sign": -1
+      },
+      {
+        "form": "s^j ds / (h^1 v^1)",
+        "j_min": 0,
+        "j_max": 9,
+        "dimension": 10,
+        "cubic_character_exponent": 2,
+        "hyperelliptic_sign": -1
+      },
+      {
+        "form": "s^j ds / (h^1 v^2)",
+        "j_min": 0,
+        "j_max": 11,
+        "dimension": 12,
+        "cubic_character_exponent": 1,
+        "hyperelliptic_sign": -1
+      }
+    ],
+    "cubic_h10_dimensions": {
+      "0": 8,
+      "1": 15,
+      "2": 11
+    }
+  },
+  "exchange_along_normalized_boundary": {
+    "quadratic_part": "5*S**2*r*s/7 + 5*S*epsilon*r*v**2/(14*s**5)",
+    "quadratic_minor": "-25*r**2*v**4/(196*s**10)",
+    "cubic_on_kernel": "z**3",
+    "analytic_transverse_type": "A2 for s*v != 0 and s finite",
+    "all_54_double_cover_branch_points": "smooth normalized base; same A2 exchange type"
+  },
+  "remaining_excluded_parameter_points_per_r": {
+    "v=0": 12,
+    "s=0": 6,
+    "s=infinity": 6
+  },
+  "remaining_excluded_total_per_r": 24,
+  "checks": "PASS: exact protected-polynomial identities, branch coprimality, genus and form count",
+  "scope": "One boundary family, for each of six r values. No claim that all norm-line singularities lie here, or that the 24 excluded preimage points are 24 distinct points in the original incidence. No global H20, Gysin image, or target certificate."
+}

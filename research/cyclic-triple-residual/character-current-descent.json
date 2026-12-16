@@ -1,0 +1,11 @@
+{
+  "checks": {
+    "flat_connection_9_commutators": "PASS",
+    "weighted_trace_18_basis_derivatives": "PASS",
+    "skew_potential_divergence": "PASS",
+    "variable_weight_defect": "PASS",
+    "ordinary_character_trace_zero": "PASS",
+    "horizontal_intertwiner_obstruction": "PASS"
+  },
+  "scope": "Universal algebraic identities in characteristic zero with nonzero discriminant. No current, sheetwise horizontal identification, global trace, or target certificate constructed."
+}

@@ -1,0 +1,13 @@
+{
+  "script": "research/cyclic-triple-residual/norm_boundary_residue_poles.py",
+  "source_sha256": "46d282e15ecf03bc68346f76f1613b32b1c918709cbd855ccc59c775f9e80b94",
+  "report": "research/cyclic-triple-residual/norm-boundary-residue-poles.json",
+  "report_sha256": "f04679d2e8920efbd5cf130b23d900e79622f20115049ea04472c1aaa99be8c9",
+  "replay_seconds": [
+    3.598,
+    3.686
+  ],
+  "both_exact_replays_match": true,
+  "check_summary": "PASS: exact incidence, three normalization branches, exchange ADE types, tautological repair, residue preservation, zero endpoints",
+  "formal_status": "Exact symbolic checks and written geometry; no new Lean theorem or protected target verifier run."
+}

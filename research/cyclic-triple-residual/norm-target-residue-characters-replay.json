@@ -1,0 +1,20 @@
+{
+  "python": "3.12.16",
+  "sympy": "1.14.0",
+  "source": "norm_target_residue_characters.py",
+  "source_sha256": "136a8d2916b42c3020536aef93d251e69d66393b1d270ed0cc9e4e3aaf33f484",
+  "report": "norm-target-residue-characters.json",
+  "report_sha256": "754c9d1ac838134faa9f56f49ce16babde564bd1e2d8d55946d6ddc5f3118ee5",
+  "protected_target_sha256": "79ca990e5f76fc799a64081cc8b610e51b4a7b1b27843e33f1456ac01c85d41d",
+  "dependencies": {
+    "norm-coordinate-line-boundary.json": "4079fda3a6d29d435947df4e1ce0f42f17eeff985e568dcd83e3976e892e890e",
+    "norm-coordinate-target-residues.json": "3f7b4b31df0f04fd2b0f7bd242dbd16f3a3eee2e0a15fd9a5e9827a76d1f9291",
+    "norm-coordinate-target-poles.json": "2382957a4ef0d83dcdc75cf5a7a34ba3702b79e809866fdbf2882b8377cf6d1c",
+    "norm-k3-residue-block.json": "d88547f75dcd5f013b591b655554f1fa95071fe776e97b8a389026407cf18bd1"
+  },
+  "first_seconds": 0.506,
+  "replay_seconds": 0.33,
+  "independent_replay_identical": true,
+  "checks": "PASS: exact G18 weights of the target, canonical frame, all 54 old numerators and all 18 new numerators; local target block dimensions 2+3+18=23 with full residue rank.",
+  "scope": "This is the target-character test on the displayed exceptional families only. It neither classifies every singular norm line nor establishes global logarithmic extension, residue exactness, a nonzero target Gysin map, or HasCertificate."
+}

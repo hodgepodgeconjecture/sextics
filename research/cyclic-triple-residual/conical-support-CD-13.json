@@ -1,0 +1,21 @@
+{
+  "support": "CD",
+  "degree": 12,
+  "prime": 13,
+  "unknowns": 2859,
+  "rows": 7488,
+  "nonzero_coefficients": 244019,
+  "equations": [
+    "grad(C).U=7*A*D",
+    "70*grad(B).U+(14*grad(C)-25*B*grad(B)).V=0",
+    "D*div(V)-grad(D).V=0",
+    "42*(D*div(U)-grad(D).U)-5*D*grad(B).V=0"
+  ],
+  "scope": "Finite-field result only. Do not infer characteristic-zero nonexistence from modular inconsistency.",
+  "coefficient_rank": 2635,
+  "augmented_rank": 2636,
+  "nullity": 224,
+  "consistent": false,
+  "matrix_sparse_sha256": "f786af74c6c15dd948447697705bf35b5f17ea5c6f4e3e92e5fb5080ffc18546",
+  "elapsed_seconds": 5.51
+}

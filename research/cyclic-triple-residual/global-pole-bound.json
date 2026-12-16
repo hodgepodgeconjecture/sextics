@@ -1,0 +1,60 @@
+{
+  "polynomial_variables": [
+    "beta",
+    "a",
+    "c",
+    "d",
+    "e",
+    "f",
+    "K",
+    "L",
+    "z"
+  ],
+  "base_field_parameters": [
+    "xi",
+    "delta"
+  ],
+  "det_J_degree_upper_bound": 47,
+  "det_T_degree_upper_bound": 34,
+  "S_degree_upper_bound": 43,
+  "xi_velocity_numerator_degree_bounds": [
+    48,
+    44,
+    48,
+    49,
+    49,
+    45,
+    45,
+    47
+  ],
+  "delta_velocity_numerator_degree_bounds": [
+    42,
+    39,
+    42,
+    43,
+    44,
+    39,
+    39,
+    41
+  ],
+  "rho_a_numerator_degree_upper_bound": 38,
+  "rho_Delta_source_numerator_degree_upper_bound": 44,
+  "omega_representation": "omega=P/H^3 d beta; H=det(J)",
+  "P_degree_upper_bound": 138,
+  "primitive_bound": "H^3*g belongs to L(141*D_infinity)",
+  "RR_multiple": 141,
+  "D_infinity": "Pullback of the hyperplane at infinity to the normalization of the projective closure of the selected affine curve component.",
+  "complete_linear_equation": "For p in the stated Riemann-Roch space, solve H*D_beta(p)-3*p*D_beta(H)=P*H in the function field; then g=p/H^3.",
+  "proof_dependencies": [
+    "Characteristic zero pole differentiation.",
+    "Each affine coordinate has pole divisor bounded by D_infinity.",
+    "The determinant and implicit-derivative degree bounds recorded here.",
+    "Prior selected-component identification and nonempty Jacobian chart."
+  ],
+  "status": "BOUND_PROVED_BASIS_AND_CLASS_NOT_COMPUTED",
+  "limits": [
+    "The bound is conservative; it is not a claim about the dimension or practical size of the RR space.",
+    "No characteristic-zero normalization, RR basis, or complete linear solve has been performed.",
+    "A failed smaller ansatz or modular projection probe cannot answer this complete test."
+  ]
+}

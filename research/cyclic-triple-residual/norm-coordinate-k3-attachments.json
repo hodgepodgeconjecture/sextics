@@ -1,0 +1,371 @@
+{
+  "protected_target_sha256": "79ca990e5f76fc799a64081cc8b610e51b4a7b1b27843e33f1456ac01c85d41d",
+  "N_zero": {
+    "line": [
+      [
+        "1",
+        "0"
+      ],
+      [
+        "H*e**7*p",
+        "d"
+      ],
+      [
+        "0",
+        "1"
+      ],
+      [
+        "B*e**4*p**2",
+        "A*e**6*p**2"
+      ],
+      [
+        "e**2*p",
+        "-e"
+      ]
+    ],
+    "norm_coefficients": [
+      "W",
+      "M*e**8*p**3",
+      "N*e**4*p**2"
+    ],
+    "variables_for_divisions": [
+      "e",
+      "p"
+    ],
+    "incidence_divisors": [
+      [
+        8,
+        3
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        8,
+        2
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "initial_equations": [
+      "-(5*B*p - 21*M*W**2)/7",
+      "-(5*B*d - 21*N*W**2)/7",
+      "-5*(A*d + B)/7",
+      "(-5*A + 21*N**2*W*p**2 - 105)/7",
+      "-6*(H*d**5 - 1)",
+      "(d**2 + 1)*(d**4 - d**2 + 1)"
+    ],
+    "normal_solution": {
+      "B": "21*N*W**2/(5*d)",
+      "A": "-21*N*W**2/(5*d**2)",
+      "M": "N*p/d",
+      "H": "d**(-5)"
+    },
+    "conic": "N**2*W*p**2 + N*W**2/r**2 - 5",
+    "normal_jacobian": "8100*W**3*r**10*(2*N*p**2*r**2 + W)/49",
+    "exchange_scale_S_and_z": "e**2",
+    "exchange_cubic": "(21*N*R*W**2*p**2*r - 21*N*W**2*p**2 - 21*N*Z*p**2*r + 5*R**3*r - 21*R**2*W*Z*r + 7*Z**3*r)/(7*r)",
+    "full_divided_equations_polynomial": true,
+    "full_exchange_transform_polynomial": true,
+    "end_N": "5*r**2/W**2",
+    "center_d_relation": "d^6+1+e^6=0",
+    "center_solution": {
+      "p": "0",
+      "H": "d**(-5)",
+      "A": "21/d**6",
+      "B": "-21/d**5",
+      "N": "-5/(W**2*d**4)",
+      "M": "-5*e**3/(W**2*d**10)"
+    },
+    "D4_weighted_leading": "(5*R**3*d**5 - 21*R**2*W*Z*d**5 + 7*Z**3*d**5 + 105*p**2)/(7*d**5)",
+    "D4_weights_p_R_Z": [
+      3,
+      2,
+      2
+    ],
+    "D4_binary_discriminant": "4617/49",
+    "geometric_result": "Smooth norm base at the endpoint; transverse D4 in the exchange. Resolving its four rational exceptional curves gives ruled surfaces, hence pg=0."
+  },
+  "p_infinity": {
+    "line": [
+      [
+        "1",
+        "0"
+      ],
+      [
+        "H*e**7*v**5",
+        "Q*e**6*v**6 + r"
+      ],
+      [
+        "0",
+        "1"
+      ],
+      [
+        "B*e**4*v**2",
+        "A*e**6*v**3"
+      ],
+      [
+        "e**2",
+        "-e*v"
+      ]
+    ],
+    "norm_coefficients": [
+      "W",
+      "M*e**8*v",
+      "N*e**4*v**2"
+    ],
+    "variables_for_divisions": [
+      "e",
+      "v"
+    ],
+    "incidence_divisors": [
+      [
+        8,
+        1
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        6,
+        3
+      ],
+      [
+        8,
+        4
+      ],
+      [
+        7,
+        5
+      ],
+      [
+        6,
+        6
+      ]
+    ],
+    "initial_equations": [
+      "-(5*B*v - 21*M*W**2)/7",
+      "-(5*B*r - 21*N*W**2)/7",
+      "-5*(A*r + B*v)/7",
+      "-(5*A*v - 21*N**2*W + 105)/7",
+      "-6*(H*r**5 - 1)",
+      "-6*Q*r**5 - 1"
+    ],
+    "normal_solution": {
+      "B": "21*N*W**2/(5*r)",
+      "A": "-21*N*W**2*v/(5*r**2)",
+      "M": "N*v/r",
+      "H": "r**(-5)",
+      "Q": "-1/(6*r**5)"
+    },
+    "conic": "N**2*W + N*W**2*v**2/r**2 - 5",
+    "normal_jacobian": "-8100*W**3*r**10*(2*N*r**2 + W*v**2)/49",
+    "exchange_scale_S_and_z": "e**2*v",
+    "exchange_cubic": "(21*N*R*W**2*r - 21*N*W**2*v - 21*N*Z*r + 5*R**3*r - 21*R**2*W*Z*r + 7*Z**3*r)/(7*r)",
+    "full_divided_equations_polynomial": true,
+    "full_exchange_transform_polynomial": true,
+    "cover_to_core": "p_old=v^-2, e_old=v*e, A_old=A/v, M_old=M/v",
+    "central_elliptic_curve": "3*N*R*W**2 - 3*N*Z + 5*R**3/7 - 3*R**2*W*Z + Z**3",
+    "quotient_action": "(e,v,R,Z,A,M)->(-e,-v,-R,-Z,-A,-M)",
+    "geometric_result": "Smooth covering threefold along the complete elliptic curve. Four quotient points have type 1/2(1,1,1), resolved with rational exceptional surfaces. No new target H20."
+  },
+  "N_infinity_tail": {
+    "line": [
+      [
+        "1",
+        "0"
+      ],
+      [
+        "H*e**10",
+        "Q*e**6 + r"
+      ],
+      [
+        "0",
+        "1"
+      ],
+      [
+        "B*e**4",
+        "A*e**6"
+      ],
+      [
+        "e**5*p",
+        "-e"
+      ]
+    ],
+    "norm_coefficients": [
+      "W",
+      "M*e**14",
+      "N*e**4"
+    ],
+    "variables_for_divisions": [
+      "e"
+    ],
+    "incidence_divisors": [
+      [
+        14
+      ],
+      [
+        4
+      ],
+      [
+        6
+      ],
+      [
+        8
+      ],
+      [
+        10
+      ],
+      [
+        6
+      ]
+    ],
+    "initial_equations": [
+      "-(5*B*H + 5*B*p**2 - 21*M*W**2)/7",
+      "-(5*B*r - 21*N*W**2)/7",
+      "-5*(A*r + B)/7",
+      "-(5*A - 21*N**2*W)/7",
+      "6*(-H*r**5 + p)",
+      "-6*Q*r**5 - 1"
+    ],
+    "normal_solution": {
+      "B": "21*N*W**2/(5*r)",
+      "A": "-21*N*W**2/(5*r**2)",
+      "M": "N*(p**2 + p/r**5)/r",
+      "H": "p/r**5",
+      "Q": "-1/(6*r**5)"
+    },
+    "conic": "N**2*W + N*W**2/r**2",
+    "normal_jacobian": "-8100*W**3*r**10*(2*N*r**2 + W)/49",
+    "exchange_scale_S_and_z": "e**2",
+    "exchange_cubic": "(21*N*R*W**2*r - 21*N*W**2 - 21*N*Z*r + 5*R**3*r - 21*R**2*W*Z*r + 7*Z**3*r)/(7*r)",
+    "full_divided_equations_polynomial": true,
+    "full_exchange_transform_polynomial": true,
+    "branch": "N=-W/r^2, not the other root N=0",
+    "geometric_result": "The nonzero branch is norm-smooth for every finite p. Its new exceptional surface is birational to the fixed smooth lambda=-3 elliptic curve times P1, hence pg=0."
+  },
+  "N_infinity_bridge": {
+    "line": [
+      [
+        "1",
+        "0"
+      ],
+      [
+        "H*e**7*p**10",
+        "Q*e**6*p**6 + r"
+      ],
+      [
+        "0",
+        "1"
+      ],
+      [
+        "B*e**4*p**4",
+        "A*e**6*p**6"
+      ],
+      [
+        "e**2*p**5",
+        "-e*p"
+      ]
+    ],
+    "norm_coefficients": [
+      "W",
+      "M*e**8*p**14",
+      "N*e**4*p**4"
+    ],
+    "variables_for_divisions": [
+      "e",
+      "p"
+    ],
+    "incidence_divisors": [
+      [
+        8,
+        14
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        6,
+        6
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        7,
+        10
+      ],
+      [
+        6,
+        6
+      ]
+    ],
+    "initial_equations": [
+      "-(5*B - 21*M*W**2)/7",
+      "-(5*B*r - 21*N*W**2)/7",
+      "-5*(A*r + B)/7",
+      "-(5*A - 21*N**2*W + 105*p**6)/7",
+      "-6*(H*r**5 - 1)",
+      "-6*Q*r**5 - 1"
+    ],
+    "normal_solution": {
+      "B": "21*N*W**2/(5*r)",
+      "A": "-21*N*W**2/(5*r**2)",
+      "M": "N/r",
+      "H": "r**(-5)",
+      "Q": "-1/(6*r**5)"
+    },
+    "conic": "N**2*W + N*W**2/r**2 - 5*p**6",
+    "normal_jacobian": "-8100*W**3*r**10*(2*N*r**2 + W)/49",
+    "exchange_scale_S_and_z": "e**2*p**2",
+    "exchange_cubic": "(21*N*R*W**2*r - 21*N*W**2 - 21*N*Z*r + 5*R**3*r - 21*R**2*W*Z*r + 7*Z**3*r)/(7*r)",
+    "full_divided_equations_polynomial": true,
+    "full_exchange_transform_polynomial": true,
+    "cover_to_core": "p_old=p^3, e_old=e*p, (A,B,N,M)_old=(A,B,N,M)/p^3",
+    "cover_to_tail": "e_tail=e*p, p_tail=e^-3, H_tail=H/e^3, M_tail=M/e^6",
+    "quotient_action": "(e,p,R,Z)->(zeta^-1*e,zeta*p,R,Z)",
+    "geometric_result": "Smooth covering threefold at e=p=0 on N=-W/r^2. The quotient is transverse A2 along the fixed smooth elliptic curve; its resolution adds two ruled surfaces with pg=0."
+  },
+  "finite_nodal_fibers": {
+    "pencil": "5*R**3/7 - 3*R**2*Z + Z**3 + lam*(R - Z - 1)",
+    "base_cubic": "-9*R**3/7 + 3*R - 1",
+    "base_cubic_resultant": "41553/343",
+    "lambda_derivative": "30*N*W/(N**2*W - 5)**2",
+    "four_nodal_parameters": "-83*tau**4 + 1350*tau**2 - 4275",
+    "result": "All four I1 fibers lie in the smooth total exceptional surface, hence in the smooth ambient threefold model."
+  },
+  "symmetry": {
+    "gamma": [
+      2,
+      4,
+      2,
+      4,
+      4,
+      0
+    ],
+    "target_weight_mod_6": 4,
+    "e_weight_mod_6": 2,
+    "R_Z_and_curve_parameters_weight": 0,
+    "existing_K3_target_H20": 0,
+    "additional_exceptional_surfaces": "ruled or rational, hence target H20 zero"
+  },
+  "dependencies": {
+    "norm-coordinate-infinity-k3.json": "25ea06cfdfb315ca52fa859da754b1cd71e29f9d36b77445ca4cfe152c998038"
+  },
+  "checks": "PASS: all four original-polynomial charts, every denominator division, five exact overlaps, normal Jacobians, the full D4 center, quotient actions, finite-node smoothness and protected character.",
+  "scope": "Closes the displayed coordinate-infinity K3 attachments on local birational models, up to the explicitly described rational/ruled quotient and D4 resolutions. Does not classify the whole norm-line boundary, the other special Fermat points, or establish HasCertificate. No Lean claim."
+}

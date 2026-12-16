@@ -1,0 +1,59 @@
+{
+  "prime": 67,
+  "fixed_K_L": [
+    1,
+    null
+  ],
+  "random_seed": 17,
+  "maximum_fibers": 64,
+  "eligible_endpoints": 4608,
+  "fibers": [
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 11,
+        "K": 1,
+        "L": 34,
+        "z": 66
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 120,
+      "discriminant_squared_rank": 120,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    },
+    {
+      "prime": 67,
+      "endpoint": {
+        "xi": 24,
+        "K": 1,
+        "L": 21,
+        "z": 31
+      },
+      "dimension": 120,
+      "macaulay_ranks": [
+        335,
+        440
+      ],
+      "discriminant_rank": 119,
+      "discriminant_squared_rank": 119,
+      "trace_pairing_rank": 120,
+      "checks": {
+        "commuting_multiplication_matrices": "PASS",
+        "original_reduced_equations": "PASS",
+        "basis_cyclicity": "PASS"
+      },
+      "scope": "Exact finite endpoint-fiber algebra only. No global good reduction, characteristic-zero sheet identification, or current claimed."
+    }
+  ],
+  "scope": "Finite modular rational endpoint-fiber screen only. Extension-field endpoints and a characteristic-zero discriminant divisor have not been analyzed."
+}

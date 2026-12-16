@@ -1,0 +1,59 @@
+{
+  "curve_equation": "beta - 3*u*z + z**3",
+  "delta": "beta**2 - 4*u**3",
+  "trace_free_basis": [
+    "z",
+    "z^2-2*u"
+  ],
+  "inverse_Gz": "(-beta*z + 4*u**2 - 2*u*z**2)/(3*beta**2 - 12*u**3)",
+  "connection_convention": "D(E)=E*M_D, E=(z,z^2-2*u); D(E*c)=E*(D(c)+M_D*c)",
+  "M_u": [
+    [
+      "-2*u**2/(beta**2 - 4*u**3)",
+      "-2*beta*u/(beta**2 - 4*u**3)"
+    ],
+    [
+      "-beta/(beta**2 - 4*u**3)",
+      "-4*u**2/(beta**2 - 4*u**3)"
+    ]
+  ],
+  "M_beta": [
+    [
+      "beta/(3*beta**2 - 12*u**3)",
+      "4*u**2/(3*beta**2 - 12*u**3)"
+    ],
+    [
+      "2*u/(3*beta**2 - 12*u**3)",
+      "2*beta/(3*beta**2 - 12*u**3)"
+    ]
+  ],
+  "simple_discriminant_residue_eigenvalues": [
+    "0",
+    "1/2"
+  ],
+  "simple_residue_form": "rho*z/G_z",
+  "simple_residue_coefficients": [
+    "-2*rho*u**2/(3*beta**2 - 12*u**3)",
+    "-beta*rho/(3*beta**2 - 12*u**3)"
+  ],
+  "normal_derivative_coefficients": [
+    "(-2*beta**2*rho*u*u_s - 2*beta**2*rho_s*u**2 + 2*beta*beta_s*rho*u**2 - 4*rho*u**4*u_s + 8*rho_s*u**5)/(3*beta**4 - 24*beta**2*u**3 + 48*u**6)",
+    "(-3*beta**3*rho_s + beta**2*beta_s*rho - 18*beta*rho*u**2*u_s + 12*beta*rho_s*u**3 + 8*beta_s*rho*u**3)/(9*beta**4 - 72*beta**2*u**3 + 144*u**6)"
+  ],
+  "fixed_target_transported_coefficients": [
+    "2*A*J*(beta**2 - 10*u**3)/(9*u**3*(beta**2 - 4*u**3)**2)",
+    "2*A*J*beta*(beta**2 - 7*u**3)/(9*u**5*(beta**2 - 4*u**3)**2)"
+  ],
+  "target_substitution": "A=X0^3*Y0^3, beta=(5/7)*B, u^3=C; J is the base evaluation Jacobian",
+  "checks": {
+    "inverse": "PASS",
+    "basis_derivatives": "PASS",
+    "flatness": "PASS",
+    "determinant_character": "PASS",
+    "normal_derivative_two_forms": "PASS",
+    "zero_field_trace": "PASS",
+    "fixed_source_variation": "PASS",
+    "independent_original_sextic_double_pole_trace": "PASS"
+  },
+  "scope": "Universal connection on the rank-two cubic function-field summand. This is not the rank-eight H1 connection of a genus-four curve and does not prove target exactness."
+}

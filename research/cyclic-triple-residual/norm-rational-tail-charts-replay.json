@@ -1,0 +1,14 @@
+{
+  "source_sha256": "2401b75201037df637fdaade8cac101811cb5dfeeea30f9d7648af113e12cfe5",
+  "dependency_sha256": {
+    "norm_boundary_residue_poles.py": "46d282e15ecf03bc68346f76f1613b32b1c918709cbd855ccc59c775f9e80b94"
+  },
+  "protected_target_sha256": "79ca990e5f76fc799a64081cc8b610e51b4a7b1b27843e33f1456ac01c85d41d",
+  "report_sha256": "ad603ae2dba6753a6cf6a2f423b4b4be8f0d9c505db09641a8ecc45d777c7526",
+  "independent_replay_identical": true,
+  "initial_seconds": 7.521,
+  "replay_seconds": 7.65,
+  "python_version": "Python 3.12.14",
+  "checks": "PASS: five original-polynomial charts, exact toric divisions, unit crossing Jacobians, rational components, canonical volumes, all 36 form bounds, full exchange critical-section/blowup checks, exact return to three old genus-four points",
+  "scope": "Local progress only. The next middle-component infinity, four new rational-curve omissions, five other old genus-four points, other exceptional endpoints, and possible other norm singularities remain. No global residue/duality or target Gysin conclusion, and no Lean HasCertificate proof."
+}

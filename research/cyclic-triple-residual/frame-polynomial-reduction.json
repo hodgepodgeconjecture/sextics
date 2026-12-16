@@ -1,0 +1,172 @@
+{
+  "fixed_cubic_discriminant": -24340,
+  "constant_relation_minor": -138,
+  "density_formula": "eta/Delta0^(5/6)=(7/46)*P*Omega; P=det([H7_Y0,H7_X0,H7_Y2,H7_X1,H7_Y1,T^2*H7_Z]_quintic)",
+  "pole_reduction": "R=P_s+div(V)+21*tr(B); beta=(7/138)*(R*Omega-d(i_(V-PW) Omega))",
+  "polynomial_degree_upper_bounds": {
+    "P": 28,
+    "V": 32,
+    "R": 31
+  },
+  "central_mu3_grades": {
+    "Q": 0,
+    "source_sextic_coefficients": 0,
+    "ordinary_gradient_columns": 2,
+    "cubic_gradient_columns": 0,
+    "P": 1,
+    "L": 2,
+    "Pi": 1,
+    "R": 1,
+    "divergence_of_Pi_times_homogeneous_degree_k_field": "k modulo 3"
+  },
+  "symbolic_checks": {
+    "protected_polynomial_and_source_binding": "PASS",
+    "target_incidence_derivative_relations": "PASS",
+    "universal_minor_ratio": "PASS",
+    "constant_cubic_orbit_inverse": "PASS",
+    "central_mu3_polynomial_grading": "PASS"
+  },
+  "rational_normal_identity_check": {
+    "point": [
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      1
+    ],
+    "density_numerator": "-32278805750",
+    "result": "PASS",
+    "scope": "Exact rational ambient identity check; this point is not asserted to lie on incidence."
+  },
+  "audits": [
+    {
+      "modulus": 13,
+      "point": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        8,
+        4,
+        10,
+        2,
+        7
+      ],
+      "on_incidence": true,
+      "polynomial_density_numerator": 7,
+      "source_normal_polynomial": [
+        6,
+        12,
+        6,
+        4,
+        8,
+        6,
+        7,
+        8,
+        12,
+        1
+      ],
+      "polynomial_residual": 2,
+      "density_partial_s": 7,
+      "ambient_divergence": 3,
+      "equation_trace_correction": 5,
+      "normal_equation_identity": "PASS",
+      "incidence_audit": {
+        "anchor_pole_cancellation": "PASS",
+        "density": 9,
+        "full_density_source_derivative": 5,
+        "explicit_tangent_current_before_factor": [
+          3,
+          3,
+          11,
+          3,
+          3,
+          11,
+          5,
+          8,
+          12,
+          1
+        ],
+        "tangent_divergence_relative_to_residue": 1,
+        "source_equals_polynomial_residual_minus_exact_current": "PASS",
+        "remaining_source_coefficient_in_free_coordinates": 12,
+        "extracted_exact_source_coefficient": 7
+      }
+    },
+    {
+      "modulus": 13,
+      "point": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "on_incidence": false,
+      "polynomial_density_numerator": 4,
+      "source_normal_polynomial": [
+        8,
+        1,
+        12,
+        8,
+        7,
+        6,
+        5,
+        5,
+        4,
+        4
+      ],
+      "polynomial_residual": 2,
+      "density_partial_s": 6,
+      "ambient_divergence": 7,
+      "equation_trace_correction": 2,
+      "normal_equation_identity": "PASS"
+    },
+    {
+      "modulus": 13,
+      "point": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        1,
+        4,
+        6,
+        8,
+        10
+      ],
+      "on_incidence": false,
+      "polynomial_density_numerator": 10,
+      "source_normal_polynomial": [
+        12,
+        10,
+        1,
+        0,
+        12,
+        8,
+        0,
+        12,
+        5,
+        6
+      ],
+      "polynomial_residual": 12,
+      "density_partial_s": 2,
+      "ambient_divergence": 9,
+      "equation_trace_correction": 1,
+      "normal_equation_identity": "PASS"
+    }
+  ],
+  "scope": "Explicit full-source rational current subtraction leaving a polynomial residue source; no primitive for the remainder or target certificate."
+}

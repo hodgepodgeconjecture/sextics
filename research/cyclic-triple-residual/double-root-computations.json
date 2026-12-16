@@ -1,0 +1,508 @@
+{
+  "date": "2026-11-28",
+  "solver": "msolve 0.11.0",
+  "prime_audit": {
+    "prime_13": "1+L^6=65=0 mod 13; a known boundary degenerates. Smooth local witness checks remain valid; global good reduction is not established.",
+    "prime_1009": "65 is nonzero; no complete good-reduction audit claimed."
+  },
+  "runs": [
+    {
+      "id": "critical-large-prime",
+      "input_generator": "msolve_probe.py --prime 1000003 --saturate",
+      "parameters": [
+        1,
+        2
+      ],
+      "prime": 1000003,
+      "saturation": "xi*(14*z+5)*Delta",
+      "threads": 4,
+      "timeout_seconds": 300,
+      "address_space_GiB": 6,
+      "status": "timeout",
+      "exit_code": null,
+      "elapsed_seconds": 300.233829419,
+      "peak_RSS_KiB": 2896980,
+      "scope": "No trace computed by this runner; saturation does not yet exclude every exceptional stratum."
+    },
+    {
+      "id": "factor-localized-60",
+      "input_generator": "double_root_trace.py --parametrize",
+      "parameters": [
+        1,
+        2
+      ],
+      "prime": 13,
+      "variables_with_inverse": 8,
+      "seconds_budget": 60,
+      "memory_GiB": 2,
+      "threads": 2,
+      "status": "timeout",
+      "exit_code": null,
+      "elapsed_seconds": 60.041140385999995,
+      "peak_RSS_KiB": 525324
+    },
+    {
+      "id": "factor-localized-300",
+      "input_generator": "double_root_trace.py --parametrize",
+      "parameters": [
+        1,
+        2
+      ],
+      "prime": 13,
+      "variables_with_inverse": 8,
+      "seconds_budget": 300,
+      "memory_GiB": 4,
+      "threads": 4,
+      "status": "timeout",
+      "exit_code": null,
+      "elapsed_seconds": 300.477612487,
+      "peak_RSS_KiB": 1483624
+    },
+    {
+      "id": "factor-unlocalized-180",
+      "input_generator": "double_root_trace.py --parametrize --no-localization",
+      "parameters": [
+        1,
+        2
+      ],
+      "input_sha256": "cb7b2b4a5cf9a709512d577743821649bb0cb5d146df5a0bf9c4a6214ea54da6",
+      "prime": 13,
+      "variables": [
+        "xi",
+        "a",
+        "b",
+        "c",
+        "F",
+        "G",
+        "u"
+      ],
+      "solver_options": [
+        "-g",
+        "2",
+        "-l",
+        "2",
+        "-v",
+        "2",
+        "-m",
+        "1000"
+      ],
+      "threads": 4,
+      "timeout_seconds": 180,
+      "address_space_GiB": 4,
+      "status": "timeout",
+      "exit_code": null,
+      "elapsed_seconds": 180.05664790499998,
+      "peak_RSS_KiB": 1076048,
+      "scope": "Output requires independent verification; no trace computed."
+    },
+    {
+      "id": "factor-unlocalized-dense-600",
+      "input_generator": "double_root_trace.py --parametrize --no-localization",
+      "parameters": [
+        1,
+        2
+      ],
+      "input_sha256": "cb7b2b4a5cf9a709512d577743821649bb0cb5d146df5a0bf9c4a6214ea54da6",
+      "prime": 13,
+      "variables": [
+        "xi",
+        "a",
+        "b",
+        "c",
+        "F",
+        "G",
+        "u"
+      ],
+      "solver_options": [
+        "-g",
+        "2",
+        "-l",
+        "1",
+        "-v",
+        "2",
+        "-m",
+        "1000"
+      ],
+      "threads": 4,
+      "timeout_seconds": 600,
+      "address_space_GiB": 4,
+      "status": "timeout",
+      "exit_code": null,
+      "elapsed_seconds": 600.2077331180001,
+      "peak_RSS_KiB": 1510568,
+      "scope": "Output requires independent verification; no trace computed."
+    },
+    {
+      "id": "normalized-13",
+      "input_generator": "double_root_trace.py --normalize-root --no-localization",
+      "parameters": [
+        1,
+        2
+      ],
+      "input_sha256": "4f1c2e9be1a6e41b691ea11e849a65cf90c5546f2fa33b4de95d327c5d03474c",
+      "prime": 13,
+      "variables": [
+        "xi",
+        "aa",
+        "bb",
+        "cc",
+        "P",
+        "R",
+        "h"
+      ],
+      "solver_options": [
+        "-g",
+        "2",
+        "-l",
+        "1",
+        "-v",
+        "2",
+        "-m",
+        "1000"
+      ],
+      "threads": 2,
+      "timeout_seconds": 180,
+      "address_space_GiB": 3,
+      "status": "timeout",
+      "exit_code": null,
+      "elapsed_seconds": 180.02002582599994,
+      "peak_RSS_KiB": 397832,
+      "scope": "Output requires independent verification; no trace computed."
+    },
+    {
+      "id": "normalized-1009-ordinary",
+      "input_generator": "double_root_trace.py --normalize-root --ordinary-only --prime 1009",
+      "parameters": [
+        1,
+        2
+      ],
+      "input_sha256": "d2fce24a4ae1addd9f033653ebfd547ed23c3b132ace1bf766285d997314eb97",
+      "prime": 1009,
+      "variables": [
+        "inv",
+        "xi",
+        "aa",
+        "bb",
+        "cc",
+        "P",
+        "R",
+        "h"
+      ],
+      "solver_options": [
+        "-g",
+        "2",
+        "-l",
+        "2",
+        "-v",
+        "2",
+        "-m",
+        "1000"
+      ],
+      "threads": 4,
+      "timeout_seconds": 300,
+      "address_space_GiB": 4,
+      "status": "timeout",
+      "exit_code": null,
+      "elapsed_seconds": 300.05148441000006,
+      "peak_RSS_KiB": 783812,
+      "scope": "Output requires independent verification; no trace computed."
+    },
+    {
+      "id": "infinite-13",
+      "input_generator": "double_root_boundary.py --stratum infinite",
+      "parameters": [
+        1,
+        2
+      ],
+      "input_sha256": "76d235eececee07373cbefbe9574870867a7e09a57a603dcb681744b63a3365c",
+      "prime": 13,
+      "variables": [
+        "xi",
+        "a",
+        "b",
+        "c",
+        "d",
+        "z"
+      ],
+      "solver_options": [
+        "-g",
+        "2",
+        "-l",
+        "2",
+        "-v",
+        "2",
+        "-m",
+        "1000"
+      ],
+      "threads": 2,
+      "timeout_seconds": 60,
+      "address_space_GiB": 2,
+      "status": "completed",
+      "exit_code": 0,
+      "elapsed_seconds": 2.179860758000018,
+      "peak_RSS_KiB": 40532,
+      "scope": "Output requires independent verification; no trace computed.",
+      "solver_basis": "[1]",
+      "independent_certificate": "Available separately only for zero-13; no extracted certificate for infinite or triple."
+    },
+    {
+      "id": "triple-13",
+      "input_generator": "double_root_boundary.py --stratum triple",
+      "parameters": [
+        1,
+        2
+      ],
+      "input_sha256": "ad81b09845f1bb3a68afcbbd62f344d90be4a40cfff36d74e6ff0cf2feafcd27",
+      "prime": 13,
+      "variables": [
+        "xi",
+        "a",
+        "b",
+        "c",
+        "f",
+        "u"
+      ],
+      "solver_options": [
+        "-g",
+        "2",
+        "-l",
+        "2",
+        "-v",
+        "2",
+        "-m",
+        "1000"
+      ],
+      "threads": 2,
+      "timeout_seconds": 60,
+      "address_space_GiB": 2,
+      "status": "completed",
+      "exit_code": 0,
+      "elapsed_seconds": 9.752843977999987,
+      "peak_RSS_KiB": 109620,
+      "scope": "Output requires independent verification; no trace computed.",
+      "solver_basis": "[1]",
+      "independent_certificate": "Available separately only for zero-13; no extracted certificate for infinite or triple."
+    },
+    {
+      "id": "zero-13-1GiB",
+      "input_generator": "double_root_boundary.py --stratum zero",
+      "parameters": [
+        1,
+        2
+      ],
+      "input_sha256": "fc0167e2587f1943dbd977d7cc856f194781c9797993c5d6e652d44967794f19",
+      "prime": 13,
+      "variables": [
+        "xi",
+        "a",
+        "b",
+        "c",
+        "e",
+        "f"
+      ],
+      "solver_options": [
+        "-g",
+        "2",
+        "-l",
+        "2",
+        "-v",
+        "2",
+        "-m",
+        "1000"
+      ],
+      "threads": 1,
+      "timeout_seconds": 60,
+      "address_space_GiB": 1,
+      "status": "solver_error",
+      "exit_code": -11,
+      "elapsed_seconds": 0.018344488999900932,
+      "peak_RSS_KiB": 7484,
+      "scope": "Output requires independent verification; no trace computed."
+    },
+    {
+      "id": "zero-13-2GiB",
+      "input_generator": "double_root_boundary.py --stratum zero",
+      "parameters": [
+        1,
+        2
+      ],
+      "input_sha256": "fc0167e2587f1943dbd977d7cc856f194781c9797993c5d6e652d44967794f19",
+      "prime": 13,
+      "variables": [
+        "xi",
+        "a",
+        "b",
+        "c",
+        "e",
+        "f"
+      ],
+      "solver_options": [
+        "-g",
+        "2",
+        "-l",
+        "2",
+        "-v",
+        "2",
+        "-m",
+        "1000"
+      ],
+      "threads": 1,
+      "timeout_seconds": 60,
+      "address_space_GiB": 2,
+      "status": "completed",
+      "exit_code": 0,
+      "elapsed_seconds": 0.07781639600011658,
+      "peak_RSS_KiB": 7488,
+      "scope": "Output requires independent verification; no trace computed.",
+      "solver_basis": "[1]",
+      "independent_certificate": "Available separately only for zero-13; no extracted certificate for infinite or triple."
+    },
+    {
+      "id": "normalized-boundary-13",
+      "input_generator": "double_root_boundary.py --stratum normalized-boundary",
+      "parameters": [
+        1,
+        2
+      ],
+      "input_sha256": "770e2e57cfa68a2ecfddf3d33fd9259ef91cda135a44358826f4ac2ed6f7fccc",
+      "prime": 13,
+      "variables": [
+        "xi",
+        "a",
+        "b",
+        "c",
+        "P",
+        "R"
+      ],
+      "solver_options": [
+        "-g",
+        "2",
+        "-l",
+        "2",
+        "-v",
+        "2",
+        "-m",
+        "1000"
+      ],
+      "threads": 1,
+      "timeout_seconds": 60,
+      "address_space_GiB": 2,
+      "status": "completed",
+      "exit_code": 0,
+      "elapsed_seconds": 0.16743992900001103,
+      "peak_RSS_KiB": 9156,
+      "scope": "Output requires independent verification; no trace computed.",
+      "basis_inspection": {
+        "prime": 13,
+        "variables": [
+          "xi",
+          "a",
+          "b",
+          "c",
+          "P",
+          "R"
+        ],
+        "basis_length": 103,
+        "leading_ideal_dimension": 1,
+        "pure_power_bounds": [
+          6,
+          6,
+          null,
+          null,
+          4,
+          null
+        ],
+        "standard_monomial_count": null,
+        "scope": "Conditional inspection of solver output, not an ideal-equality or Groebner-basis certificate."
+      }
+    },
+    {
+      "id": "normalized-boundary-1009",
+      "input_generator": "double_root_boundary.py --stratum normalized-boundary --prime 1009",
+      "parameters": [
+        1,
+        2
+      ],
+      "input_sha256": "aafda355c25423a30060ad3d502573c64efbf1fd4a09c0e199de4e715bee99aa",
+      "prime": 1009,
+      "variables": [
+        "xi",
+        "a",
+        "b",
+        "c",
+        "P",
+        "R"
+      ],
+      "solver_options": [
+        "-g",
+        "2",
+        "-l",
+        "2",
+        "-v",
+        "2",
+        "-m",
+        "1000"
+      ],
+      "threads": 1,
+      "timeout_seconds": 60,
+      "address_space_GiB": 2,
+      "status": "completed",
+      "exit_code": 0,
+      "elapsed_seconds": 0.3185426729999108,
+      "peak_RSS_KiB": 9656,
+      "scope": "Output requires independent verification; no trace computed.",
+      "basis_inspection": {
+        "prime": 1009,
+        "variables": [
+          "xi",
+          "a",
+          "b",
+          "c",
+          "P",
+          "R"
+        ],
+        "basis_length": 102,
+        "leading_ideal_dimension": 0,
+        "pure_power_bounds": [
+          6,
+          6,
+          4,
+          4,
+          4,
+          5
+        ],
+        "standard_monomial_count": 228,
+        "scope": "Conditional inspection of solver output, not an ideal-equality or Groebner-basis certificate."
+      }
+    },
+    {
+      "id": "sympy-infinite",
+      "input_generator": "SymPy groebner(input, modulus=13, order=grevlex, method=f5b)",
+      "parameters": [
+        1,
+        2
+      ],
+      "backend": "SymPy f5b",
+      "input": "double-root-infinite.ms",
+      "seconds_budget": 60,
+      "status": "timeout",
+      "exit_code": null,
+      "elapsed_seconds": 60.136180146000015
+    },
+    {
+      "id": "sympy-zero",
+      "input_generator": "SymPy groebner(input, modulus=13, order=grevlex, method=f5b)",
+      "parameters": [
+        1,
+        2
+      ],
+      "backend": "SymPy f5b",
+      "input": "double-root-zero.ms",
+      "seconds_budget": 60,
+      "status": "timeout",
+      "exit_code": null,
+      "elapsed_seconds": 60.0116158379999
+    }
+  ],
+  "mathematical_status": "No full trace or target certificate. The separate zero-root rank lift proves a characteristic-zero exclusion of one affine stratum. Solver outputs for other strata are not independently certified."
+}

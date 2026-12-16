@@ -1,0 +1,28 @@
+{
+  "geometry": {
+    "exact_line_incidence_over_Qce": "PASS",
+    "four_normal_gradients": "PASS",
+    "normal_bundle_syzygies_and_maximal_minors": "PASS",
+    "target_connecting_cocycle": "PASS",
+    "nonzero_normal_pairing_residue": "PASS"
+  },
+  "local_checks": [
+    {
+      "file": "special-line-obstruction-29.json",
+      "prime": 29,
+      "jet_order": 5,
+      "full_polynomial_replay": "PASS",
+      "explicit_nilpotence_identities": 6,
+      "nilpotence_degree": 5
+    },
+    {
+      "file": "special-line-obstruction-277.json",
+      "prime": 277,
+      "jet_order": 5,
+      "full_polynomial_replay": "PASS",
+      "explicit_nilpotence_identities": 6,
+      "nilpotence_degree": 5
+    }
+  ],
+  "scope": "Exact algebraic checks, not a Lean certificate."
+}

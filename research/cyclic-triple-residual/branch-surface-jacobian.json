@@ -1,0 +1,387 @@
+{
+  "prime": 13,
+  "candidate_ideal": [
+    "Y1",
+    "X0**2",
+    "X0*Y2 + X1*Y0",
+    "X1**6 + Y0**6 + Y2**6"
+  ],
+  "exact_containment_I_in_J": "PASS over Q",
+  "candidate_complete_intersection_degrees": [
+    1,
+    2,
+    2,
+    6
+  ],
+  "candidate_length": 24,
+  "candidate_regularity": 7,
+  "graded_checks": [
+    {
+      "degree": 7,
+      "quotient_dimension": 245,
+      "blocks": [
+        {
+          "character": [
+            0,
+            0
+          ],
+          "rows": 58,
+          "columns": 17,
+          "rank": 17,
+          "quotient_dimension": 41,
+          "matrix_sha256": "1483011efdb0255b7be375be862ac4d2f5bffe065e4f32681d7372856e6bde80"
+        },
+        {
+          "character": [
+            0,
+            1
+          ],
+          "rows": 62,
+          "columns": 18,
+          "rank": 18,
+          "quotient_dimension": 44,
+          "matrix_sha256": "d9d96a1144d2b103e6045b6eb3fe484ab5487b357556ba5c0732c3e982fa96bf"
+        },
+        {
+          "character": [
+            1,
+            0
+          ],
+          "rows": 52,
+          "columns": 14,
+          "rank": 14,
+          "quotient_dimension": 38,
+          "matrix_sha256": "aba82864b2817cf66639996141480e8bf39b9220de32c14821c9241a40755576"
+        },
+        {
+          "character": [
+            1,
+            1
+          ],
+          "rows": 53,
+          "columns": 11,
+          "rank": 11,
+          "quotient_dimension": 42,
+          "matrix_sha256": "597cc7aba75f2ce4cdb4c9fa9b68572d9c6ef425f66a180a001d94aa606ef417"
+        },
+        {
+          "character": [
+            2,
+            0
+          ],
+          "rows": 50,
+          "columns": 13,
+          "rank": 13,
+          "quotient_dimension": 37,
+          "matrix_sha256": "6e0a1f8c073db0f41914bc41b67808a289cd681563aca4fd1c4df0c6f2e307af"
+        },
+        {
+          "character": [
+            2,
+            1
+          ],
+          "rows": 55,
+          "columns": 12,
+          "rank": 12,
+          "quotient_dimension": 43,
+          "matrix_sha256": "e1f11fdd5fa90880181fd93fff10b7cf626938db5a22121cb6ee647af94b201f"
+        }
+      ],
+      "seconds": 0.002
+    },
+    {
+      "degree": 10,
+      "quotient_dimension": 384,
+      "blocks": [
+        {
+          "character": [
+            0,
+            0
+          ],
+          "rows": 179,
+          "columns": 133,
+          "rank": 112,
+          "quotient_dimension": 67,
+          "matrix_sha256": "4492ff2867a337270faa31f90ddd261175949e6fc3258665480936492ab4f3b3"
+        },
+        {
+          "character": [
+            0,
+            1
+          ],
+          "rows": 172,
+          "columns": 135,
+          "rank": 107,
+          "quotient_dimension": 65,
+          "matrix_sha256": "79725878d439cef1746547525ed7eaf1d7fb4cc38915a3dd4367d94e1fb2f805"
+        },
+        {
+          "character": [
+            1,
+            0
+          ],
+          "rows": 165,
+          "columns": 121,
+          "rank": 99,
+          "quotient_dimension": 66,
+          "matrix_sha256": "e73e0be33fcd407e9c8bac06e7ae30ba2757498242bb76089659814f47faaf03"
+        },
+        {
+          "character": [
+            1,
+            1
+          ],
+          "rows": 160,
+          "columns": 120,
+          "rank": 100,
+          "quotient_dimension": 60,
+          "matrix_sha256": "27c39778663c0afb2445d85101652196d968d945893203d10c9d9df497b3e0c2"
+        },
+        {
+          "character": [
+            2,
+            0
+          ],
+          "rows": 167,
+          "columns": 122,
+          "rank": 102,
+          "quotient_dimension": 65,
+          "matrix_sha256": "0e6b15f32dc40320ca661b41e7620e9df94bc60dcdb0d069f0d9b77974416533"
+        },
+        {
+          "character": [
+            2,
+            1
+          ],
+          "rows": 158,
+          "columns": 119,
+          "rank": 97,
+          "quotient_dimension": 61,
+          "matrix_sha256": "1d14a7826a3938044faf3fa2895ff137a68f3b292f32b726a862185c82e4e3df"
+        }
+      ],
+      "seconds": 0.016
+    },
+    {
+      "degree": 13,
+      "quotient_dimension": 275,
+      "blocks": [
+        {
+          "character": [
+            0,
+            0
+          ],
+          "rows": 405,
+          "columns": 588,
+          "rank": 357,
+          "quotient_dimension": 48,
+          "matrix_sha256": "ead0004f47d89482911729a249bf6851a8da59818b7124e139f2977969f9199d"
+        },
+        {
+          "character": [
+            0,
+            1
+          ],
+          "rows": 415,
+          "columns": 591,
+          "rank": 366,
+          "quotient_dimension": 49,
+          "matrix_sha256": "f3fbf1c739e30a48b650f8b0c74cd7cdde00997a0047c7b8c423b2476d601326"
+        },
+        {
+          "character": [
+            1,
+            0
+          ],
+          "rows": 387,
+          "columns": 563,
+          "rank": 344,
+          "quotient_dimension": 43,
+          "matrix_sha256": "e0a2df69a65c1ed056bdb45303cf7edb6d53ec0eb2a6e632041a7d9546878dc2"
+        },
+        {
+          "character": [
+            1,
+            1
+          ],
+          "rows": 393,
+          "columns": 563,
+          "rank": 347,
+          "quotient_dimension": 46,
+          "matrix_sha256": "7d3de43853399ce5211c29065456c7051dd7a5976e4debff64c665ac20b68beb"
+        },
+        {
+          "character": [
+            2,
+            0
+          ],
+          "rows": 384,
+          "columns": 560,
+          "rank": 341,
+          "quotient_dimension": 43,
+          "matrix_sha256": "7b6515b4871938f293146012b32bbe17d660427d68fb82bdc58f5838dba6adc0"
+        },
+        {
+          "character": [
+            2,
+            1
+          ],
+          "rows": 396,
+          "columns": 566,
+          "rank": 350,
+          "quotient_dimension": 46,
+          "matrix_sha256": "8c0b3c93c8b25978a15879fbdaa258b050be37ba3c8c9aca3afd0d4922aa1dd9"
+        }
+      ],
+      "seconds": 0.12
+    },
+    {
+      "degree": 16,
+      "quotient_dimension": 94,
+      "blocks": [
+        {
+          "character": [
+            0,
+            0
+          ],
+          "rows": 834,
+          "columns": 1786,
+          "rank": 815,
+          "quotient_dimension": 19,
+          "matrix_sha256": "e035d42a9f9598bc08598aab64c7a4cbfc61ece17f3cd7773a09e8bccfff1c2e"
+        },
+        {
+          "character": [
+            0,
+            1
+          ],
+          "rows": 819,
+          "columns": 1783,
+          "rank": 802,
+          "quotient_dimension": 17,
+          "matrix_sha256": "dc5f09139ce76fe577bce8a0644b1bd7e320ec1a69aa7d50579129ac940a6f12"
+        },
+        {
+          "character": [
+            1,
+            0
+          ],
+          "rows": 804,
+          "columns": 1744,
+          "rank": 788,
+          "quotient_dimension": 16,
+          "matrix_sha256": "ad70261f4dc2774ca5c4e0c85a6cfe13f9ed29c9e5f6e036e4ef82601a1a2f66"
+        },
+        {
+          "character": [
+            1,
+            1
+          ],
+          "rows": 792,
+          "columns": 1737,
+          "rank": 779,
+          "quotient_dimension": 13,
+          "matrix_sha256": "48838e70c0e1c96dc6b8653fc15121cc7693d675a1127a69f0494e769bac9398"
+        },
+        {
+          "character": [
+            2,
+            0
+          ],
+          "rows": 807,
+          "columns": 1747,
+          "rank": 792,
+          "quotient_dimension": 15,
+          "matrix_sha256": "b05bcc3be8930fec9d3136872aeaa3da7a69df0cd33a9cf56dd66abaae194ab2"
+        },
+        {
+          "character": [
+            2,
+            1
+          ],
+          "rows": 789,
+          "columns": 1734,
+          "rank": 775,
+          "quotient_dimension": 14,
+          "matrix_sha256": "66850846f9fc4057c9eed2777741a47eedf46ad9180173e2c6aa936c7faeb5a1"
+        }
+      ],
+      "seconds": 0.782
+    },
+    {
+      "degree": 19,
+      "quotient_dimension": 29,
+      "blocks": [
+        {
+          "character": [
+            0,
+            0
+          ],
+          "rows": 1492,
+          "columns": 4276,
+          "rank": 1487,
+          "quotient_dimension": 5,
+          "matrix_sha256": "754d11aa774d5de639277eaf8aafc5a5797af7b99dab84648757706f8c2ae291"
+        },
+        {
+          "character": [
+            0,
+            1
+          ],
+          "rows": 1511,
+          "columns": 4287,
+          "rank": 1505,
+          "quotient_dimension": 6,
+          "matrix_sha256": "6068db3dc1563cb459cec9ca79111e195ab072c7dc93f06634e26ecab4743347"
+        },
+        {
+          "character": [
+            1,
+            0
+          ],
+          "rows": 1456,
+          "columns": 4211,
+          "rank": 1452,
+          "quotient_dimension": 4,
+          "matrix_sha256": "9ddad12d037d499c1f1b15ec6642fc42700e6c7434cb5b020e4518d09d54c994"
+        },
+        {
+          "character": [
+            1,
+            1
+          ],
+          "rows": 1470,
+          "columns": 4220,
+          "rank": 1465,
+          "quotient_dimension": 5,
+          "matrix_sha256": "9ff156e7eec75b1e6a39616e41f0b1b297a4679fc003e8d2ece7655ccaa7c344"
+        },
+        {
+          "character": [
+            2,
+            0
+          ],
+          "rows": 1452,
+          "columns": 4206,
+          "rank": 1447,
+          "quotient_dimension": 5,
+          "matrix_sha256": "643ca938fe44290da82f12587e2d4a986618a2c1dbcd4ac86153efc853e32340"
+        },
+        {
+          "character": [
+            2,
+            1
+          ],
+          "rows": 1474,
+          "columns": 4225,
+          "rank": 1470,
+          "quotient_dimension": 4,
+          "matrix_sha256": "42056531a1864fa7ccd0f616c8482baf9e514cfdf57298152ff9fc462f9b6087"
+        }
+      ],
+      "seconds": 4.745
+    }
+  ],
+  "equality_after_saturation_certified": false,
+  "scope": "Characteristic-zero equality follows only if the structural rank bound is attained."
+}

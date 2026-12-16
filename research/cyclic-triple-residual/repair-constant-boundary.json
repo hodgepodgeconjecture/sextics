@@ -1,0 +1,58 @@
+{
+  "source": "X0^3*Y0^3",
+  "boundary_family": "constant cubic; rho^6=-1",
+  "coordinate": "v=7*w/K^3; K^6=-196/(v^2+171)",
+  "selector_polynomial": "4*v**8 + 2736*v**7 + 474012*v**6 - 1052676*v**5 + 275537943*v**4 - 1350056970*v**3 + 48602050920*v**2 - 323203638618*v + 623321303049",
+  "discriminant_initial_divided_by_K6": "-675*(v**2 + 171)**2*(4*v**8 + 2736*v**7 + 474012*v**6 - 1052676*v**5 + 275537943*v**4 - 1350056970*v**3 + 48602050920*v**2 - 323203638618*v + 623321303049)/(153664*v**10)",
+  "rho_times_h_order_four_coefficient": "-513*(v**2 + 171)*(4*v**4 + 4617*v**2 + 789507)/(112*v**6)",
+  "rho5_times_xi_shift_order_five_coefficient_divided_by_K": "171*(v**2 + 171)*(v**2 + 513)*(16*v**4 - 1539*v**2 - 789507)/(784*v**8)",
+  "coprimality_checks": {
+    "simple_roots": "1",
+    "v_nonzero": "1",
+    "endpoint_lift": "1",
+    "h_order_four_unit": "1",
+    "xi_shift_order_five_unit": "1"
+  },
+  "boundary_branch_count": 288,
+  "orders": {
+    "h": 4,
+    "xi_shift": 5,
+    "raw_discriminant_initial": 6,
+    "normalized_discriminant_generic": -18,
+    "K_derivative_in_fixed_Delta_coordinate": 18,
+    "endpoint_volume_density": 22,
+    "source_xi_at_fixed_b_lower_bound": 2,
+    "source_h_at_fixed_b_lower_bound": 1,
+    "source_raw_discriminant_at_fixed_b_lower_bound": 3,
+    "source_b_at_fixed_endpoints": -4,
+    "discriminant_b_at_fixed_K_L_on_repair_fiber_lower_bound": -18,
+    "source_discriminant_at_fixed_b_lower_bound": -21,
+    "source_discriminant_at_fixed_endpoints_lower_bound": -22,
+    "density_times_source_discriminant_lower_bound": 0,
+    "repair_differential_lower_bound": 0,
+    "source_discriminant_generic_fixed_endpoints_lower_bound": -23,
+    "generic_density_times_source_discriminant_lower_bound": -1,
+    "Delta_derivative_order_gain": 18,
+    "repair_differential_exact_order": 17
+  },
+  "repair_differential_leading_coefficient": "18*xi^3*K^3/(rho*w*A_K), where A=C/H4^6 and A=0 at the selected boundary point",
+  "primitive_jet": "g=g0+xi^3*K^3/(rho*w*A_K)*b^18+O(b^19)",
+  "translated_family_boundary_condition": "A finite normalized Delta can approach h=0 only if w=0, since Delta_raw=-27*kappa^2*w^2/16.",
+  "checks": {
+    "protected_target_and_source_binding": {
+      "protected_target_binding": "PASS",
+      "constant_cubic_boundary": "PASS",
+      "unit_local_Jacobian": "PASS",
+      "weighted_initial_equations": "PASS",
+      "leading_coefficient_equations": "PASS",
+      "generic_nonvanishing": "PASS",
+      "source_forcing_and_Jacobian_bounds": "PASS"
+    },
+    "coefficient_binding_to_prior_boundary": "PASS",
+    "selector_factorization": "PASS",
+    "simple_selector_roots_and_units": "PASS",
+    "binary_discriminant_covariance": "PASS",
+    "endpoint_Pluecker_ratio": "PASS"
+  },
+  "scope": "Exactly 288 branches on the constant-cubic boundary open set with finite nonzero K,w, for generic nonzero xi and finite Delta. Their repair differential is regular by the accompanying argument. This is not an exhaustive boundary classification, genus computation, rational primitive, Lean proof, or target certificate."
+}

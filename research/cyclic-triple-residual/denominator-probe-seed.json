@@ -1,0 +1,23 @@
+{
+  "prime": 13,
+  "parameters": {
+    "xi": 4,
+    "delta": 9,
+    "K": 1
+  },
+  "unknown_values": [
+    10,
+    8,
+    7,
+    9,
+    4,
+    10,
+    2,
+    1
+  ],
+  "J_determinant": 2,
+  "T_determinant": 3,
+  "volume_density": 5,
+  "search_rational_points_found": 1,
+  "scope": "Unit local projection chart only; no global good reduction at 13 asserted."
+}

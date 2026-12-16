@@ -1,0 +1,48 @@
+{
+  "status": "PASS",
+  "replays": [
+    {
+      "case": "frame-covariant-quartic-18",
+      "order": 1250,
+      "determinant_mod_13": 3,
+      "matrix_sha256": "7c1779dd2ce20cec35e213fa59d5357e2b6a852e2962fb5a353b5c525c2bda38",
+      "status": "PASS"
+    },
+    {
+      "case": "frame-covariant-plucker01",
+      "order": 376,
+      "determinant_mod_13": 6,
+      "matrix_sha256": "85b541b46e04bebb4921746c862e385e22876a7964e94f2f1aabe0061757573f",
+      "status": "PASS"
+    },
+    {
+      "case": "frame-covariant-plucker02",
+      "order": 376,
+      "determinant_mod_13": 8,
+      "matrix_sha256": "8ff438be79b8f8c3c62c09e3d6dd0f0e04649306f8c5f1699ec827e0d6a9c423",
+      "status": "PASS"
+    },
+    {
+      "case": "frame-covariant-plucker23",
+      "order": 376,
+      "determinant_mod_13": 6,
+      "matrix_sha256": "52dcac1e9a56b088226fb2180af1fda05289857154dbc017403bb801b7dfdb94",
+      "status": "PASS"
+    },
+    {
+      "case": "frame-covariant-character-quartic",
+      "order": 223,
+      "determinant_mod_13": 12,
+      "matrix_sha256": "c839a0ea39f6c95c9a1fa320c6050a60dacee5c6c70e2d445da1f2fcd5c8495e",
+      "status": "PASS"
+    },
+    {
+      "case": "frame-covariant-character-degree7",
+      "order": 3427,
+      "determinant_mod_13": 5,
+      "matrix_sha256": "d805af0f65f54c556fa9b45b299919e2f56125704370cd2a2000ae5a0fc5f346",
+      "status": "PASS"
+    }
+  ],
+  "seconds": 6.033
+}

@@ -1,0 +1,78 @@
+{
+  "prime": 1009,
+  "parameters": {
+    "xi": 1,
+    "delta": 469,
+    "K": 1
+  },
+  "variables": [
+    "a",
+    "b",
+    "c",
+    "k2",
+    "r"
+  ],
+  "point": [
+    100,
+    474,
+    850,
+    2,
+    517
+  ],
+  "endpoint_w": 888,
+  "equation_degrees": [
+    8,
+    15,
+    18,
+    21,
+    23
+  ],
+  "equation_term_counts": [
+    3,
+    305,
+    670,
+    1308,
+    3026
+  ],
+  "reconstruction_degrees": [
+    7,
+    7,
+    10,
+    13
+  ],
+  "jacobian_determinant": 891,
+  "verified_divisions": 18,
+  "checks": {
+    "first_four_square_coefficients": "PASS",
+    "inverse_endpoint_identity": "PASS",
+    "original_cubic_reconstructed": "PASS",
+    "fixed_discriminant": "PASS",
+    "unit_fiber_Jacobian": "PASS"
+  },
+  "scope": "Exact modular checks of the five-variable presentation on w!=0; no normalization or global exactness result.",
+  "input_sha256": "e6e60c268143619fec330111db99fb7fdd427198a60d311fed6339a24242b3f0",
+  "construction_seconds": 0.285,
+  "solver": {
+    "status": "timeout",
+    "exit_code": null,
+    "seconds_limit": 120,
+    "elapsed_seconds": 120.018,
+    "threads": 2,
+    "address_space_GiB": 3,
+    "peak_RSS_KiB": 575028,
+    "log_tail": [
+      " 16      80     837    1979 x 12625      19.91%       76 new       4 zero         0.26 | 0.41         ",
+      " 15       5    1056     281 x 7677        9.48%        5 new       0 zero         0.03 | 0.04         ",
+      " 16     225    1070    2370 x 13514      23.34%      180 new      45 zero         0.69 | 1.13         ",
+      " 16     503    1665    2896 x 13847      29.44%      276 new     229 zero         1.83 | 3.27         ",
+      " 16     894    2300    4002 x 15432      32.50%      417 new     487 zero         4.25 | 7.82         ",
+      " 16    1002    2792    4079 x 14821      39.81%      465 new     548 zero         6.27 | 11.67        ",
+      " 16    1000    3184    4109 x 14756      44.52%      475 new     537 zero         7.37 | 13.81        ",
+      " 16    1000    3979    4784 x 14983      46.06%      439 new     569 zero         9.06 | 16.96        ",
+      " 15     688    4240    3646 x 13987      51.98%      602 new      86 zero         7.71 | 14.33        ",
+      " 15    1001    5466    4360 x 13883      55.35%      493 new     508 zero        12.27 | 23.13        ",
+      " 15    1002    5819    4471 x 13609      58.33%      531 new     471 zero        12.48 | 23.35        ",
+      " 15    1001    6159"
+    ]
+  }
+}

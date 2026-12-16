@@ -1,0 +1,146 @@
+{
+  "status": "PASS",
+  "prime": 13,
+  "dependent_variables": [
+    "xi",
+    "a",
+    "b",
+    "c",
+    "r",
+    "g",
+    "u"
+  ],
+  "seed": [
+    9,
+    10,
+    12,
+    3,
+    3,
+    3,
+    10
+  ],
+  "base_parameters": [
+    1,
+    2
+  ],
+  "incidence_jacobian_determinant": 12,
+  "surface_tangents": [
+    [
+      12,
+      7
+    ],
+    [
+      7,
+      0
+    ],
+    [
+      11,
+      6
+    ],
+    [
+      8,
+      2
+    ],
+    [
+      9,
+      9
+    ],
+    [
+      11,
+      4
+    ],
+    [
+      11,
+      6
+    ]
+  ],
+  "ordinary_condition_r_times_u_plus_g": 7,
+  "normalization_parameter": 4,
+  "evaluated_point_X0_X1_X2_Y0_Y1_Y2": [
+    9,
+    1,
+    6,
+    7,
+    5,
+    4
+  ],
+  "evaluation_tangent_matrix": [
+    [
+      12,
+      5,
+      8
+    ],
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      2,
+      11,
+      2
+    ],
+    [
+      6,
+      10,
+      11
+    ],
+    [
+      5,
+      12,
+      5
+    ],
+    [
+      3,
+      8,
+      2
+    ]
+  ],
+  "evaluation_minor_rows": [
+    0,
+    2,
+    3
+  ],
+  "evaluation_minor_determinant": 1,
+  "source_deformation_lift": [
+    12,
+    8,
+    4,
+    8,
+    11,
+    9,
+    7
+  ],
+  "exact_checks": {
+    "protected_target_binding": "PASS",
+    "rational_parametrization": "PASS",
+    "rational_inverse": "PASS",
+    "cubic_action_on_normalization": "PASS"
+  },
+  "polars_at_evaluation": {
+    "H01": 9,
+    "H02": 12,
+    "H03": 4,
+    "H04": 10,
+    "H12": 8,
+    "H13": 0,
+    "H14": 12,
+    "H23": 8,
+    "H24": 10,
+    "H34": 1
+  },
+  "directions_of_polars_vanishing_at_seed": {
+    "H13": [
+      1,
+      4,
+      6
+    ]
+  },
+  "new_support_check": "The divisor is not contained in any X0,C7,Delta7,H_ij component: every pullback has a nonzero value or first jet.",
+  "norm_at_evaluation": 12,
+  "quadratic_discriminant_at_evaluation": 3,
+  "geometric_consequence": "An actual characteristic-zero surface of rational curves has three-dimensional evaluation image; its resolved universal family is birational to a P1-bundle with cubic action on the fiber alone.",
+  "character_limit": "The nontrivial cubic-character H2,0 of that ruled family, and hence of its divisor image resolution, is zero.",
+  "scope": "Ordinary double-root weighted-line components only; no claim about separate triple-root components or every rational curve on X.",
+  "seconds": 1.16
+}
