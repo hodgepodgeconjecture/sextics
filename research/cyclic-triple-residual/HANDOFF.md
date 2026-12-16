@@ -33,6 +33,32 @@ For an existing checkout on the research branch, fetch and inspect `git status -
 
 ## Active checkpoint and next calculation
 
+**[A holomorphic three-form times an elliptic differential](cyclic-prym-fano.md).** On the original line in $k$ the generic equation is equivalent to field exactness of $\Omega_{\mathcal F}\wedge X_E\,dX_E/Y_E$ on $\mathcal F\times E$, $Y_E^2=1+X_E^3$. The threefold uses lines $M(h)+aL(h)^2=q^3$ and $\xi^6=a^2(a+1/4)$. Formula (3) computes the nonzero holomorphic three-form at the two roots of $q$. The geometric test (7) asks for a generically finite cover $r\colon J\to\mathcal F$ and a map $l\colon J\to E$ with some holomorphic two-form $\theta$ giving
+$$
+           \int_J\theta\wedge l^*(dX_E/Y_E)\wedge r^*\overline{\Omega_{\mathcal F}}\ne0 .
+$$
+Generically in $k$, both $l$ and $\theta$ must restrict nontrivially to a general surface fiber over the Stein curve of $a$. That surface must have geometric genus at least 98. There is also a nonzero incidence trace directly at the protected member.
+
+**[Two sheets of the coefficient map](cyclic-prym-sheets.md).** The degree-72 map to $(\ell,m,n)$ has full symmetric monodromy. All 41 densities have zero total trace. A primitive on one ordered pair for the difference of the densities suffices. At fixed $\ell,m$ the coefficient curve has genus six. Its six holomorphic forms occur among the label factors. With $k$ free the pair space has a chart over a constant Fermat surface. Take differentials relative to $k$.
+
+### First unresolved calculation
+
+Find a nonzero pairing (7) or a rational primitive in (6) with poles mixing the two factors. Try marking a critical value of $L(h)^2/q^3$ along the line or using a moving elliptic point from the two cubic discriminants. Check any proposed pole on a smooth projective model. An alternative is to find a relation on the pair chart. In parallel, investigate whether a single nonzero $(3,1)$ relation at the fixed member suffices by testing the first crystalline slopes of the two characters at good primes.
+
+### Verification
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1
+d=research/cyclic-triple-residual
+for t in prym_line prym_graphs prym_parabolic prym_sheets prym_fano; do
+    python3 -B "$d/cyclic_$t.py" || exit 1
+done
+~~~
+
+Use NumPy, SymPy and PyYAML. Expect 90 distinct finite critical values modulo 1009 and 10007. The line trace sums are 23 and 63 modulo 59 and 71 at the reference member after scaling, and 10 modulo 11 at the protected member. The geometric, monodromy and cohomological arguments are for review. Neither test has supplied a primitive.
+
+## Previous one-parameter checkpoint
+
 **[One relation on the original line suffices](cyclic-prym-line.md).** Keep the six original mixed terms and let their common coefficient $k$ vary. Four Taylor orders at Fermat prove absolute simplicity of the 186-dimensional sector. Eight orders give the rank-95 auxiliary result. One can use all [five graph formulas](cyclic-prym-graphs.md) with $C=1$ and **no extra deformation coefficients**. An explicit sufficient test over $\mathbb C(k)$ is
 $$
  \sum_{i=r,c,d,p}(\partial_i H_i-H_i f_i/(6f))
