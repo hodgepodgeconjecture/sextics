@@ -33,6 +33,38 @@ For an existing checkout on the research branch, fetch and inspect `git status -
 
 ## Active checkpoint and next calculation
 
+**[One vanishing direction at Fermat](cyclic-prym-period-kernel.md).** Let $F_0$ be Fermat and $S$ the six mixed monomials summed with coefficient one, so the fixed equation is $F_0+(5/7)S$. On $X_0=(F_0=0)$ seek a family of smooth connected curves, with general member $C$ and $N=N_{C/X_0}$, satisfying the following.
+
+1. Its parameter open is smooth as an open of the **Hilbert scheme**, with a smooth projective compactification whose omitted set has codimension at least two. Arbitrary flat limits are allowed inside this open.
+2. At the general curve, $\bigwedge^2 H^0(N)\to H^0(\bigwedge^2 N)$ is onto.
+3. Writing $J_C$ for the normal image of $H^0(N_{C/\mathbb P^5})$ in $H^0(\mathcal O_C(6))$, check
+$$
+                 S|_C\in J_C,\qquad u^3x^3|_C\notin J_C .
+$$
+This would suffice for the fixed problem by [deformation and specialization](cyclic-prym-obstruction.md). The first membership is required generically for this fixed direction. One tangent computation does not certify the family.
+
+The [trace argument](cyclic-prym-variational-ext.md) forces the cylinder kernel at Fermat to contain conjugates of its triple products. Correct the pencil at orders two through 28 to make the central $(3,1)$ projection of the volume linear in the parameter. Its $(1,3)$ coefficients force 26 monomials into the kernel. Products then force **all 82** invariant numerators for the order-six group. A successful component detects all 208 odd-parity numerator labels jointly and has rank 208 or 344 on $H^{3,1}$. No nonidentity automorphism can preserve each general curve individually. For [elliptic curves](cyclic-prym-elliptic-symmetry.md) some symmetry tests also work without the compactification hypothesis.
+
+### First unresolved calculation
+
+Construct a family without individual curve symmetries. For a rational parametrization $h$ of degree $e$ with normal splitting $\mathcal O^2\oplus\mathcal O(-2)$, the test is membership and nonmembership in $\sum_i h_i^5 H^0(\mathcal O(e))$ in the binary forms of degree $6e$. For a covering elliptic family $N$ is trivial and the wedge test is automatic. Try mixed sextic identities on an elliptic normal curve, first checking full tangent rank and the two normal tests on the same component. Also investigate whether the obstruction two-form can be extended across singular parameter divisors after a ramified lift. The compactness argument in the theorem does not cover a general such boundary.
+
+On the fixed sextic, the [two-curve construction](cyclic-prym-two-curves.md) and [moving marks](cyclic-prym-frame-mark.md) remain independent alternatives. For mixed complementary planes use the [parity constraint](cyclic-prym-gap-six.md) at gap six and the [rotation test](cyclic-prym-rotation.md).
+
+### Verification
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1
+d=research/cyclic-triple-residual
+for t in obstruction elliptic_symmetry period_kernel; do
+    python3 -B "$d/cyclic_prym_$t.py" || exit 1
+done
+~~~
+
+Use Python 3.10 or later, NumPy, SymPy, PyYAML and a C++17 compiler. Expect determinants 88 and 1 modulo 101 and 109, closure sizes 40, 74, 82 and 416 singleton signatures plus five doubletons. The period check uses two gradient orders and a direct expansion through order six. Finite checks are exact. Geometric and Hodge arguments are proofs for review. No family satisfying the hypotheses and no Lean certificate have been found.
+
+## Previous variational and two-curve checkpoint
+
 **[A first-order test for a whole family of curves](cyclic-prym-obstruction.md).** One may work at Fermat, or at another smooth invariant sextic. Take an open of the Hilbert scheme which is smooth as a scheme and has smooth projective compactification with complement of codimension at least two. For a general smooth curve with normal bundle $N$, require $\bigwedge^2 H^0(N)\to H^0(\bigwedge^2 N)$ onto. Check that the 41 invariant numerator directions of type $(3,1)$ are in the image of the normal map to $H^0(\mathcal O_C(6))$. If so, the component moves with the original pencil. Detecting **one** protected direction outside the image would suffice. At Fermat the first 41 volume derivatives on that pencil already test all these invariant directions.
 
 The [deformation proof](cyclic-prym-variational-ext.md) uses the first possible obstruction to lifting. Pairing it with two tangent fields gives a holomorphic two-form, extending even across arbitrary flat limits inside the smooth Hilbert open. Its cohomology class off the boundary comes from the corresponding volume derivative. Vanishing of the $(2,0)$ part forces the obstruction form itself to vanish. This does not handle a divisorial singular locus of the Hilbert scheme. For a surface of rational curves with general splitting $\mathcal O^2\oplus\mathcal O(-2)$ the wedge condition holds. A complete family of smooth rational curves with everywhere immersive evaluation is impossible by a Chern number inequality.
