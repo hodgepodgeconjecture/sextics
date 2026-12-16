@@ -33,6 +33,32 @@ For an existing checkout on the research branch, fetch and inspect `git status -
 
 ## Active checkpoint and next calculation
 
+**[An arbitrary closed one-form and two-form](cyclic-prym-wedge.md).** Over the algebraic closure of the three-variable [frame field](cyclic-prym-frame-product.md#a-normalized-frame), the protected certificate exists exactly when the class of $\Omega=(v_0x_1+v_1x_0)\sigma$ belongs to the span of wedges $H^1\wedge H^2$ in field de Rham cohomology. Equation (3) allows arbitrary rational poles. Equivalently on some smooth projective generically finite cover $r\colon Y\to B$ the map $H^1(\mathcal O_Y)\to H^1(\omega_Y)$ by $r^*\Omega$ must have positive rank $m$. The [global group](cyclic-prym-global.md) forces the appropriate elliptic maps and $m$ copies of $V(1)$ in $H^2(Y)$. There is no need to choose the elliptic differential in advance.
+
+**[Any algebraic period suffices](cyclic-prym-algebraic-periods.md).** Choose a pencil $f$ on a finite cover of $B$. For $w=[\Omega/df]$, one nonzero algebraic solution of its minimal Picard–Fuchs equation suffices. The number $m$ of independent algebraic solutions costs $67m$ holomorphic two-forms and at least $372m+1$ second Betti dimensions on the full general surface fiber. If $m>0$ some solution has sixth power of degree at most $(3^m-1)/2$. This gives a finite test once the equation and surface bounds are available.
+
+For a specific elliptic mark one can use the [derivatives on one surface](cyclic-prym-mark-fiber.md) or the [second derivative interpolation](cyclic-prym-mark-hessian.md). For a binary direction polynomial of degree at least two the interpolation already succeeds, giving zero pairing, if the direction cover has only rational singularities before adjoining the cube root.
+
+### First unresolved calculation
+
+Try the [field equation](cyclic-prym-wedge.md#a-field-equation) on an explicit cover. One way to find candidates is to compute the map (2) using a cyclic cover of a spatial threefold, with character line bundles on a resolution of its branch divisor. Seek irregularity and failure of extension of the specific $\Omega$ on the same component. For rational functions on the frame, the [three-value linear test](cyclic-prym-mark-hessian.md#a-test-on-the-base-line-when-the-direction-is-rational) indicates how to use large multiplicities at three fibers. Check the [special surface bounds](cyclic-prym-mark-fiber.md#which-component-above-a-cyclic-branch-point) before a costly search.
+
+Other active approaches are marks on the [original genus-four curve](cyclic-prym-point.md) and covers in [Fermat gluing](cyclic-prym-join-edges.md). No positive pairing for the protected problem or Lean certificate is known.
+
+### Verification
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1
+d=research/cyclic-triple-residual
+for t in frame_product elliptic_poles mark_fiber mark_hessian algebraic_periods global; do
+    python3 -B "$d/cyclic_prym_$t.py" || exit 1
+done
+~~~
+
+Use Python 3.10 or later, NumPy, SymPy, PyYAML, python-flint and a C++17 compiler. The new examples give branch derivative coefficients $1,0,0,1$, interpolation ranks 2 and 3, sixth-root exponents $(4,3)$ and an exact quadratic test with a rejected perturbation. The arithmetic input also uses the [centralizer check](cyclic-prym-centralizer.md#replay). These are exact finite checks. The comparison, differential equation and geometric arguments are proofs for review.
+
+## Previous monodromy checkpoint
+
 **[Full connected Galois group at the fixed member](cyclic-prym-global.md).** The two 37-adic signs are absolutely irreducible for the **global** Galois group of every finite extension of $\mathbb Q(\omega)$. The Zariski closure on the pair is $(A,cA^{-t})$ with $A\in\mathrm{GL}_{186}$ and arbitrary similitude $c$. Each of the six first-block factors forces full middle rank. This orders the Hodge steps of local subobjects, so purity of a global determinant rules out any proper one. In particular no comparison-compatible construction using only abelian cohomology and its tensor subquotients can work. For products of curves and surfaces at least one surface must have $p_g\ge67$ and $b_2\ge373$.
 
 **[Geometric group on the original pencil](cyclic-prym-geometric.md).** The connected monodromy on a sign is $\mathrm{SL}_{186}$ by a separate complex argument. At a very general parameter, even a Hodge realization using tensor operations on curves, abelian varieties and surfaces requires a direct Hodge injection $V(1)\hookrightarrow H^2(D)$ into a single one of the surfaces. This last assertion about arbitrary Hodge structures is not claimed at $5/7$.
