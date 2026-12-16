@@ -33,6 +33,37 @@ For an existing checkout on the research branch, fetch and inspect `git status -
 
 ## Active checkpoint and next calculation
 
+**[A first-order test for a whole family of curves](cyclic-prym-obstruction.md).** One may work at Fermat, or at another smooth invariant sextic. Take an open of the Hilbert scheme which is smooth as a scheme and has smooth projective compactification with complement of codimension at least two. For a general smooth curve with normal bundle $N$, require $\bigwedge^2 H^0(N)\to H^0(\bigwedge^2 N)$ onto. Check that the 41 invariant numerator directions of type $(3,1)$ are in the image of the normal map to $H^0(\mathcal O_C(6))$. If so, the component moves with the original pencil. Detecting **one** protected direction outside the image would suffice. At Fermat the first 41 volume derivatives on that pencil already test all these invariant directions.
+
+The [deformation proof](cyclic-prym-variational-ext.md) uses the first possible obstruction to lifting. Pairing it with two tangent fields gives a holomorphic two-form, extending even across arbitrary flat limits inside the smooth Hilbert open. Its cohomology class off the boundary comes from the corresponding volume derivative. Vanishing of the $(2,0)$ part forces the obstruction form itself to vanish. This does not handle a divisorial singular locus of the Hilbert scheme. For a surface of rational curves with general splitting $\mathcal O^2\oplus\mathcal O(-2)$ the wedge condition holds. A complete family of smooth rational curves with everywhere immersive evaluation is impossible by a Chern number inequality.
+
+**[Two disjoint curves](cyclic-prym-two-curves.md).** With ideals $I,J$ as there, seek a homogeneous $C$ of degree $d-6$ with
+$$
+         FC\in I^a+J^b,\qquad AC\notin I^{a-2}+J^{b-2}+(F).
+$$
+This suffices even with multiplicities in the resulting divisor. The [rotation operator](cyclic-prym-rotation.md) excludes all pairs of ideals stable under $T\mapsto\rho T$ for a primitive cube root, including the original coordinate split. For complementary linear triples with smooth plane sections the gap $a+b-d$ must be at least six. At six, the divisor is prime and [both planes must preserve parity](cyclic-prym-gap-six.md). This uses the **odd** numerator parity of the protected labels.
+
+### First unresolved calculation
+
+Look for a moving family at Fermat passing the [first-order test](cyclic-prym-obstruction.md#the-test). For a rational parametrization $h$ of degree $e$ with the indicated splitting, the quotient of binary forms of degree $6e$ by $\sum h_i^5 H^0(\mathcal O(e))$ has dimension one. Test all 41 invariant monomials and at least one protected one there. For an elliptic curve with trivial normal bundle the wedge test also holds. Try curves with two commuting reflections, checking that no volume direction survives the cylinder and that the Hilbert open survives in codimension one. A tangent calculation alone does not prove any of the required Hilbert hypotheses.
+
+For the two-curve construction start at gap six with complementary mixed parity planes that are moved by rotation. Use the [contact restriction modulo $T^2$](cyclic-prym-rotation.md#4-unstable-ideals-and-cancellation-of-rotated-values) and the degree inequality on the axis surfaces. The [plane specialization test](cyclic-prym-planes.md) and [moving marks](cyclic-prym-frame-mark.md) remain alternatives.
+
+### Verification
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1
+d=research/cyclic-triple-residual
+python3 -B "$d/cyclic_prym_frobenius.py" --cross-check
+for t in single centralizer adjoint rotation gap_six obstruction; do
+    python3 -B "$d/cyclic_prym_$t.py" || exit 1
+done
+~~~
+
+Use Python 3.10 or later with NumPy, SymPy, PyYAML, python-flint and a C++17 compiler. The projected quadratic and cubic ranks are 119 and 739. The period minors are 841 modulo 1009 and 991 modulo 1013. The finite checks are exact. The deformation, Hodge and intersection arguments are proofs for review. Neither a successful component nor a Lean solution is known.
+
+## Previous intersection and specialization checkpoint
+
 **[A numerical test on a family of curves](cyclic-prym-intersections.md).** On the fixed fourfold let $K$ be the order-six subgroup with weights $(2,0,0,3,3,1)$, and $\gamma$ rotation of $T$ by a primitive cube root. Take any integral-coefficient correspondence $\Gamma$ of codimension three on $B\times X$ for a smooth projective surface $B$. Put
 $$
        S_j=\sum_{h\in K}\deg\big(\Gamma\cdot(1,h\gamma^j)_*\Gamma\big).
