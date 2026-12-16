@@ -33,6 +33,35 @@ For an existing checkout on the research branch, fetch and inspect `git status -
 
 ## Active checkpoint and next calculation
 
+**[A separated right side](cyclic-prym-scaling.md).** At the fixed $k=5/7$ use the coordinates $(r,c,d,a)$ and twist $g_-$ of the [26-label equation](cyclic-prym-dual.md#moving-the-coordinate-with-the-graphs). It suffices to solve
+$$
+ \sum_{i=r,c,d,a}\left(\partial_i H_i-\frac{\partial_i g_-}{6g_-}H_i\right)
+                     =\frac{400a^2+1739a+196}{a(4a+1)d}
+$$
+with arbitrary rational poles. The [second ruling](cyclic-prym-scaling.md#the-equation) gives an equivalent equation in $(L,C,D,a)$ with $D$ replacing $d$ and twist $a^4(a+1/4)^5 L^2 Q$. The differential in $L$ is holomorphic on the discriminant curve. A combination of nine labels removes the extra pole from a coefficient change. It is unique up to scale within the table of 19.
+
+**[Switching K3 rulings](cyclic-prym-rulings.md).** The [K3 surface](cyclic-prym-k3.md) common to the two genus-four projections has geometric generic Picard number six. There is an explicit correspondence of degrees 14 and 18 between its discriminant curves, with multiplier six on the distinguished differentials both ways. The switch removes two constant elliptic factors and leaves rank eight in the selected character. The single label $u^4Tw$ gives equation (1) of the switching note.
+
+**[Where to seek a support](cyclic-prym-pencils.md).** For the fixed member, on the fourfold of the two radical covers, a smooth fiber of any pencil contributes zero through ambient Gysin followed by any rational algebraic correspondence to $X$. This uses the [surface calculation](cyclic-prym-shape.md), which also excludes all correspondences from the stated threefolds imposing a relation between Fermat shape and twist. Separately, [four local traces](cyclic-prym-moving-trace.md) obstruct regular lifting of the specified nonzero Fermat pairing on all constant translates of the previous elliptic graph. These are geometric arguments for review. They leave special fibers, more general incidences and primitives with arbitrary poles open.
+
+### First unresolved calculation
+
+Work on the new equation in $L,C,D,a$. At $D=0$ the polynomial $Q$ becomes $-27(L^2+C^6)^2(L^2+1+ak^2)^2$. The [residue on both cubic branches](cyclic-prym-scaling.md#exact-residue-on-the-split-fiber) is exact. Seek a rational correction away from $D=0$ or a moving support through this degeneration, retaining the dependence of the ruling differential on $a$. Explore a splitting of the $L$ or $B$ sheets over a surface, including incidences that use the old $r$ sheet. For any proposed map directly to $X$ test the [fixed dual numerator](cyclic-prym-cm.md#one-fixed-numerator-suffices) and the [67-dimensional condition](cyclic-prym-single.md). The pair equation below and [elliptic product](cyclic-prym-fano.md) remain alternatives.
+
+### Verification
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1
+d=research/cyclic-triple-residual
+for t in single traces graphs dual six elliptic moving infinity moving_trace shape k3 rulings scaling; do
+    python3 -B "$d/cyclic_prym_$t.py" || exit 1
+done
+~~~
+
+Use Python 3.10 or later, SymPy, NumPy and PyYAML. Expect four trace bounds $1,2,2,3$, surface bounds $1,7,19$, K3 and ruling derivative minors 401 and 170 modulo 1009, both rational trace values six, and rank 18 at the additional pole. For full first-slope checks see the single-divisor checkpoint below. The protected certificate and Lean verification remain open.
+
+## Previous inverse-sheet and moving-graph checkpoint
+
 **[Two inverse sheets](cyclic-prym-six.md).** At $k=5/7$ the polynomial $P(r)=m+a\ell^2$ has six inverse sheets over $p$, with group $S_6$ even over the two radical covers. Of the 67 label traces in $r$, 64 vanish and three are exact. A primitive for **one pair difference** suffices. In (1) of the linked note this is a scalar equation in four rational variables with unrestricted poles. The [elliptic chart](cyclic-prym-elliptic.md) identifies the cover after $q^3=c^6+d^6$ with a degree-24 cover of a product of four fixed elliptic curves. Its equations include a split cubic candidate (5).
 
 **[A moving elliptic graph](cyclic-prym-moving.md).** On the original coefficient line let $e_\xi=e_\infty-e_N$ in the notation there. At Fermat the total Gysin pairing is nonzero on $2\sigma$ and the six rotations match forms on an adjacent chart over all three poles of $a$. This gives a starting class. There is no proof of an algebraic smoothing or nonvanishing at the protected point.
