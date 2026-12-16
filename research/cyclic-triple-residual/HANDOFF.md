@@ -33,6 +33,30 @@ For an existing checkout on the research branch, fetch and inspect `git status -
 
 ## Active checkpoint and next calculation
 
+**[A simultaneous smoothing of 1291 lines modulo 25](cyclic-prym-star.md).** Allow the contact mark to vary. Along a general line the 1296 returns from lines with marked quadratic kernel sum to zero by residues. On a new surface six contacts coalesce with the central line. The remaining **1290** lines solve all the smoothing equations together on that surface. At the displayed point over $\mathbb F_{125}$ the protected source has nonzero central trace, canceled by the other lines. On a dense open the star cycle is $-185$ times the central line family up to ambient terms, explaining the cancellation on every class.
+
+**[The next order fails](cyclic-prym-star-lift.md).** One rational map with 1290 simple poles handles the shared coefficients and ordinary rows. After elimination of the leaves, the next matrix has rank 6 and augmented rank 7. Direct substitution leaves 50 modulo 125 in the fourth power of the central parameter for $7F$. The two-dimensional first-order locus is smooth here, so ramification cannot produce an actual lift of its general configuration in this chart. This is a restriction on this particular family of maps. A different representation of a cycle is not excluded.
+
+### First unresolved calculation
+
+Switch from line smoothings to the [closed-form criterion](cyclic-prym-wedge.md) on the characteristic-zero frame field. The [completed chart](cyclic-prym-frame-surface.md#one-wedge-after-completion) adjoins $\xi^2=3AB$ to its two elliptic coordinates. Test the second elliptic differential $\eta/\xi$ there and on a general moving mark, using its poles on a projective model. Seek a nonzero cup product or an [algebraic period](cyclic-prym-algebraic-periods.md) of the resulting pencil. The original endpoint mark gives zero. A purely local splitting in the completed field is insufficient.
+
+For a separate incidence construction retain the [compact pair test](cyclic-prym-contact-pair.md) and [boundary correction](cyclic-prym-regular-model.md). The star calculation shows why cancellation of the lifting equation must be checked together with the sum of the traces. No lifting family with nonzero trace, algebraic wedge or protected certificate is known.
+
+### Verification
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1
+d=research/cyclic-triple-residual
+for t in line_trace line_nodes contact_pair star; do
+    python3 -X faulthandler -B "$d/cyclic_prym_$t.py" || exit 1
+done
+~~~
+
+Use Python 3.10 or later, SymPy, PyYAML, python-flint 0.9.0 and a C++17 compiler. The [star replay](cyclic-prym-star-lift.md#exact-replay) reconstructs its own input, verifies the 1290 distinct directions in a finite étale algebra, gives opposite source traces $2b^2+1$ and $3b^2+4$, and checks the two ranks and residual 50. These are exact checks. The general geometric and lifting arguments require review.
+
+## Previous shared node checkpoint
+
 **[The shared node equation](cyclic-prym-line-nodes.md).** One special line carries a nonzero trace for the protected source, equal to 2 at the seed with the stated sign. The single-node plane conic fails on a dense open by a rank-454 minor. On a separable family, a middle line with just one further node still fails. A [nonlinear rational tail must have degree at least six](cyclic-prym-rational-tail.md) through this mark. At degree five a polynomial kernel argument and the two independent surface derivatives exclude the first collision of exponents. A single cover of a line of any degree cannot supply the missing smoothing term modulo 25. For graphs of diagonal translates with all node parameters divisible by five, the protected source trace must cancel, as must 28 of the 67 protected traces including it.
 
 **[Pair correspondence](cyclic-prym-contact-pair.md).** The compact cycle of all marked contact lines, with the specified multiplicities, has pair action $-360$ on the entire primitive space at five. A characteristic-zero lift of the symmetric action for a combination of diagonal translates forces a constant Eisenstein norm on all 372 protected characters. In the indicated nodal graph model this forces **all** their coefficients to vanish modulo five. This condition needs control of the boundary. The [regular model test](cyclic-prym-regular-model.md) gives the full rank required on a special fiber, a correction for omitted curves, and a Picard number jump of at least 372 for a contributing smooth projective surface model.
