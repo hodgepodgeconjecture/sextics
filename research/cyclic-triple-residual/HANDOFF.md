@@ -33,6 +33,36 @@ For an existing checkout on the research branch, fetch and inspect `git status -
 
 ## Active checkpoint and next calculation
 
+**[Start with a surface](cyclic-prym-adjoint.md#2-starting-from-a-center).** For an integral surface $S\subset X$ and a degree $d$, find $\lambda\in H^0(S,\mathcal O_S(d-6))$ and a degree-$d$ polynomial $D$ such that
+$$
+       D_i|_S=\lambda F_i|_S\quad(0\le i\le5),\qquad
+       A\lambda\notin \operatorname{im}(S_d\to H^0(S,\mathcal O_S(d))) .
+$$
+Here $D_i,F_i$ are partials, $S_d$ denotes degree-$d$ polynomials and $A=u^3x^3$. These are linear tests. Success would give a prime support. For a given reduced divisor there is an **equivalence** using its full adjoint subscheme in place of $S$. If the divisor contributes, [one surface over its singular locus](cyclic-prym-adjoint.md#4-one-surface-over-the-singular-locus) must have at least 67 holomorphic two-forms. In particular ordinary isolated points alone require a point of multiplicity at least ten. The adjoint equations have [no degrees one through three and only five possible quartic directions](cyclic-prym-adjoint.md#3-saturation-and-the-jacobian-ring).
+
+**[The cubic quotient](cyclic-prym-contact.md#the-test).** An alternative exact test uses a morphism $g\colon Y^3\to W$ where $Z=T^3$ on the weighted quotient. Resolve $B=\operatorname{div}(g^*Z)$ and lift the adjunction form $vx$ on $R=\{Z=0\}$ locally. Its pullback modulo $\lfloor B/3\rfloor$ must **fail** to extend to a single global section of $\omega_Y\otimes g^*\mathcal O_W(1)$. One may use a [moving direction on a weighted line](cyclic-prym-frame-mark.md), without choosing a cubic frame. For a degree-$d$ prime support it suffices to look at directions of field degree at most $3d$. The compact frame correspondence acts by $2160$ on the two relevant types after composition. [All constant levels](cyclic-prym-tangency.md) of $[T^3:L]$ and elliptic sums of their marks give zero.
+
+**[Arithmetic input](cyclic-prym-node.md).** At $p=209306897$ the integral model is regular with one free orbit of 18 ordinary double points in the special fiber. The action on the vanishing cycles is a possible test of whether a proposed surface can contribute. The finite calculations are exact. The geometric criteria and bounds are proofs for review. There is no successful center, mark or protected certificate yet.
+
+### First unresolved calculation
+
+Compute the linear map $F\colon H^1(\mathcal I_S(d-6))\to H^1(\mathcal I_S^2(d))$ in projective space for smooth surfaces with a prescribed nonzero first space. Test $A$ on its kernel. One source to investigate is the rank-drop locus of three sections of $T_X(4)$ from skew matrices applied to $\nabla F$. When its cokernel sequence is $0\to\mathcal O_X(-4)^3\to T_X\to\mathcal I_{S/X}(12)\to0$, the first space for $d=12+j$ identifies with the Jacobian piece $R_j$ by the tangent and Euler sequences. Determine whether any equation vanishing doubly along $S$ gives a nonzero class. Also try rank-drop surfaces for kernels of other basepoint-free systems, where the corresponding module may be easier to control. On the line side try varying the direction so that cubic contact survives base resolution and the data in [equation (3)](cyclic-prym-contact.md#a-formula-on-marked-lines) fail simultaneous extension.
+
+### Verification
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1
+d=research/cyclic-triple-residual
+for t in single traces dual frame_product elliptic_poles area tangency frame_mark contact adjoint node; do
+    python3 -B "$d/cyclic_prym_$t.py" || exit 1
+done
+python3 -B "$d/cyclic_line_dimension.py"
+~~~
+
+Use Python 3.10 or later, SymPy, NumPy, PyYAML, python-flint (tested with 0.9.0) and a C++17 compiler. Expect the marked Jacobian and contraction checks, adjoint ranks $1,6,21,56,121,156,67$, ordinary threshold 10, logarithmic Hessian determinant $25725008$ and $(7F)/p=134723294$ modulo the node prime. See the [frame connectivity](frame-cover-connectivity.md#reproduction-and-credit), [incidence](incidence-irreducibility.md#reproduction-credit-and-limits) and [arithmetic](cyclic-prym-single.md#reproduction) replays for background.
+
+## Previous elliptic pencil and Riccati checkpoint
+
 **[A single elliptic pencil](cyclic-prym-area.md).** On the [fixed frame threefold](cyclic-prym-frame-product.md#a-normalized-frame) use $\Omega=(v_0x_1+v_1x_0)\sigma$ from (1)–(2). A protected certificate exists exactly when some generically finite $r\colon C\to B$, rational pencil $z$ on $C$ and holomorphic top form $\Psi$ satisfy
 $$
  z_*(i\Psi\wedge\bar\Psi)
