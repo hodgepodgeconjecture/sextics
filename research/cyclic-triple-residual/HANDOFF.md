@@ -33,6 +33,32 @@ For an existing checkout on the research branch, fetch and inspect `git status -
 
 ## Active checkpoint and next calculation
 
+**[Every contributing divisor dominates the spatial base](cyclic-prym-vertical.md).** For the projection $(r,c,d)=(uv/w^2,xv^2/w^3,yv^2/w^3)$ on the fixed member, this excludes all vertical supports and all zero-relative-residue primitives for the [67 tests (1)](cyclic-prym-leaves.md#representatives-with-a-holomorphic-last-factor). In particular [equation (6)](cyclic-prym-leaves.md#an-equation-allowing-both-moduli-to-move) with all four operators and arbitrary rational inputs cannot hold for a nonzero label combination. There are formal solutions of every order along $m=n=0$. The global obstruction uses [connectedness of the 72 sheets for every fixed pair of distinct Prym parameters](cyclic-prym-uniform.md), transport of the negative differential and an impossible order $2/3$. These are geometric arguments for review.
+
+**[One irreducible moving pole](cyclic-prym-one-pole.md).** Put $K=\mathbb C(r,c,d)$, $b=m-\ell^2/4$, $D(p)=p^2-4p^3-4n+18np-27n^2$ as in the [setup](cyclic-prym-leaves.md#representatives-with-a-holomorphic-last-factor). Let $\mathscr I$ be the sum of the four operator images in (6). The 26 negative classes $[S]$ are independent in $K/\mathscr I$. A certificate exists exactly when some point $t$ algebraic over $K$ with
+$$
+               y_t^6=f(t)=(t-b)^5(t-m)^4D(t)\ne0
+$$
+has a compact holomorphic two-form of the prescribed character with **nonzero** [correction (5)](cyclic-prym-residues.md#a-formula-without-interpolation) modulo $\mathscr I$. For that point the correction map then has rank 26. The two holomorphic eigenspaces on the six-sheet algebra over $K(t)$ must have dimensions at least 26 and 41. One can also work [directly on the genus-four curve](cyclic-prym-point.md) with a nine-column linear system that includes the ramified cases. The [general scalar correction](cyclic-prym-residues.md) permits arbitrary residues and gives the primitive explicitly once the adjoint equation is solved.
+
+### First unresolved calculation
+
+Use the [tangent field in (5)–(6)](cyclic-prym-residues.md#a-formula-without-interpolation) to construct $t$ and the residue together. Try to make (5) equal to a specific $S$ before reduction modulo $\mathscr I$. For instance the label $vxT^4$ uses $\partial_\ell(c/J)$ at fixed $m,n$. Solve for $G$ using (5) and check the two differential constraints on $t$. For proposed compact residues the [fixed dual numerator](cyclic-prym-cm.md#one-fixed-numerator-suffices) can test a nonzero contribution after transfer to $X$. The [Picard chart](cyclic-prym-picard.md) and the [K3 rulings](cyclic-prym-rulings.md) remain alternative routes. No contributing point, protected primitive or Lean solution is known here.
+
+### Verification
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1
+d=research/cyclic-triple-residual
+for t in single traces graphs dual sheets support leaves uniform vertical residues one_pole point; do
+    python3 -B "$d/cyclic_prym_$t.py" || exit 1
+done
+~~~
+
+Use Python 3.10 or later, SymPy, NumPy and PyYAML. Expect the degree-72 arithmetic fiber tests, the twelve simple origin sheets, the transport and order calculation, the filtered operator, the moving-root identities, all 67 homogeneous derivatives and three rank-nine systems. The [arithmetic inputs](cyclic-prym-single.md#reproduction) have further replays.
+
+## Previous two-moduli and Picard checkpoint
+
 **[A three-variable equation](cyclic-prym-leaves.md#an-equation-allowing-both-moduli-to-move).** In equation (6) one can work entirely in $\mathbb C(r,c,d)$ with arbitrary poles. Use $J=\det\partial(\ell,m,n)/\partial(r,c,d)$ from the [72 sheets](cyclic-prym-sheets.md), and $\partial_i$ the coefficient derivatives in $\ell,m,n$ order. For example it suffices to represent
 $$
  S=(\partial_1+\ell\partial_2/2)(c/J)
