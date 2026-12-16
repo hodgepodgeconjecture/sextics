@@ -33,6 +33,30 @@ For an existing checkout on the research branch, fetch and inspect `git status -
 
 ## Active checkpoint and next calculation
 
+**[Full connected Galois group at the fixed member](cyclic-prym-global.md).** The two 37-adic signs are absolutely irreducible for the **global** Galois group of every finite extension of $\mathbb Q(\omega)$. The Zariski closure on the pair is $(A,cA^{-t})$ with $A\in\mathrm{GL}_{186}$ and arbitrary similitude $c$. Each of the six first-block factors forces full middle rank. This orders the Hodge steps of local subobjects, so purity of a global determinant rules out any proper one. In particular no comparison-compatible construction using only abelian cohomology and its tensor subquotients can work. For products of curves and surfaces at least one surface must have $p_g\ge67$ and $b_2\ge373$.
+
+**[Geometric group on the original pencil](cyclic-prym-geometric.md).** The connected monodromy on a sign is $\mathrm{SL}_{186}$ by a separate complex argument. At a very general parameter, even a Hodge realization using tensor operations on curves, abelian varieties and surfaces requires a direct Hodge injection $V(1)\hookrightarrow H^2(D)$ into a single one of the surfaces. This last assertion about arbitrary Hodge structures is not claimed at $5/7$.
+
+### First unresolved calculation
+
+Construct a surface carrying the variation directly. In the [elliptic mark problem](cyclic-prym-frame-mark.md) let $r\colon J\to B$ be a generically finite cover of the frame threefold, $e\colon J\to E_f$ a nonconstant elliptic mark, $\Omega$ the prescribed top form on $B$ and $\eta$ the elliptic differential. Study the class of $r^*\Omega/e^*\eta$ on the surface fibers of $e$. Try to characterize the desired pairing by a **constant period** of this class. Check rigorously how to pass between the differential equation, compact classes and the fibers above the three cubic branch points. Look for marks on which the test reduces to a single surface computation. The group bound excludes any successful surface dominated by a product of curves.
+
+Another route is a cover in the [Fermat gluing problem](cyclic-prym-join-edges.md) as described in the preceding checkpoint below. The obstruction there uses the birational hypothesis. Neither direction gives a protected certificate yet.
+
+### Verification
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1
+d=research/cyclic-triple-residual
+for t in line global centralizer; do
+    python3 -B "$d/cyclic_prym_$t.py" || exit 1
+done
+~~~
+
+Use Python 3.10 or later, NumPy, SymPy, PyYAML, python-flint and a C++17 compiler. Expect Taylor ranks 119 and 1066 on the original pencil, all six middle ranks 119, minimum determinant deficit 2, no small-type weight of dimension 186, and 392001 independent coefficient checks. The scripts provide exact finite inputs. The comparisons, Lie algebra and Hodge arguments are proofs for review.
+
+## Previous endpoint and gluing checkpoint
+
 **[First-order motion with 100 independent evaluations](cyclic-prym-endpoint-grid.md).** In each coordinate plane of the parity split, select six of the twelve intersections of a conic and a Fermat sextic. Four transverse conditions on the conic suffice for first-order motion of the resulting degree-36 grids. The products of the two Abel–Jacobi traces jointly detect all 100 double poles of bidegree $(3,3)$, including 30 protected labels and the actual source. The [jet calculation](cyclic-prym-grid-jets.md) excludes a lift of the general grids in these samples modulo $z^{2e+1}$ over $t=z^e$, for every $e\ge1$. The proof allows symmetry breaking and does not assume that the lines or the two endpoint systems persist.
 
 **[Gluing the threefolds](cyclic-prym-join-edges.md).** For a simple normal crossings union of birational modifications of the ten Fermat joins and ninety cones, take different images on adjacent components and require every double surface to map to a surface. A nonzero paired contribution to $uvTxyw$ then prevents even a first-order lift along $S$. The key is that a triple locus cannot enlarge the quadratic residue on an exchange surface. By the [limit rank theorem](cyclic-prym-limit-rank.md), this rules out such an unramified limit with protected detection, even if every ruling disappears.
