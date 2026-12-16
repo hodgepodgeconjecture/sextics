@@ -33,6 +33,30 @@ For an existing checkout on the research branch, fetch and inspect `git status -
 
 ## Active checkpoint and next calculation
 
+**[Algebraic periods by linear equations on the parameter line](cyclic-prym-period-fibers.md).** For a pencil of surfaces on a threefold $Y$ with section $\Omega$, the canonical direct image has a flag at each nonreduced fiber. With these flags there is a finite linear test for *all* periods having a rational power. Any one nonzero output on a generically finite cover of the frame with the prescribed form would give existence of a protected certificate. There is also a test for an arbitrary specified curve cover and a [construction by a horizontal curve](cyclic-prym-period-fibers.md#constructing-a-map-by-a-curve). The sum of the allowed pole orders must be at least two, even for nonabelian monodromy. At equality only one radical needs testing.
+
+**[The second elliptic differential](cyclic-prym-reciprocal-mark.md).** The differential $\eta/\xi$ suggested by completion at five comes from the reciprocal elliptic point. Its five weights are $1/3,1/3,1/3,1/2,1/2$. A divisorial estimate for the frame volume gives an interpolation test and vanishing at the original endpoint, every spatial hyperplane and certain quadrics. General members of linear pencils of direction equations give zero for both elliptic points. These conclusions leave special members and other algebraic marks open.
+
+### First unresolved calculation
+
+Try a pencil on a cover obtained from two distinct weighted lines meeting at a common zero of $Z$. On each normalized frame take $x=h_0-h_1$ and $d=h_0+h_1$. Then $M(x)=0$ and the affine line $x+s d$ has $Z=54s+18s^3$. With $x_2=t x_1$ the second direction $t^2 d_2$ at $x_1$ has cubic $54s+18t^6s^3$. Derive the differential of the scale $t$ and the volume in these coordinates. Look for a horizontal curve satisfying (6) of the [fiber test](cyclic-prym-period-fibers.md), a closed two-form for the [wedge criterion](cyclic-prym-wedge.md), or a pole-order bound that changes the choice of pencil. Check the boundary of the frames and the diagonal. For a different construction one can use the two cup-product factors on a finite cover via the Euler sequence.
+
+The earlier [simultaneous smoothing](cyclic-prym-star-lift.md) obstructs at the next order and its protected trace cancels. The formal [completed wedge](cyclic-prym-frame-surface.md#one-wedge-after-completion) alone cannot give the field identity. No nonzero algebraic period on the required threefold or protected Lean certificate is known.
+
+### Verification
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1
+d=research/cyclic-triple-residual
+for t in frame_product frame_mark mark_fiber reciprocal_mark period_fibers; do
+    python3 -B "$d/cyclic_prym_$t.py" || exit 1
+done
+~~~
+
+Use Python 3.10 or later with SymPy and PyYAML. The last two checks verify the covariants, stationary point, logarithmic orders, local trace and 25,536 crossing slots. The positive example is a separate connected family with a genus-four cover. The geometric arguments require review, including the use of [invariant cycles](cyclic-prym-algebraic-periods.md) and [projection to the protected pair](cyclic-prym-centralizer.md#removing-every-other-character-at-the-same-prime).
+
+## Previous simultaneous smoothing checkpoint
+
 **[A simultaneous smoothing of 1291 lines modulo 25](cyclic-prym-star.md).** Allow the contact mark to vary. Along a general line the 1296 returns from lines with marked quadratic kernel sum to zero by residues. On a new surface six contacts coalesce with the central line. The remaining **1290** lines solve all the smoothing equations together on that surface. At the displayed point over $\mathbb F_{125}$ the protected source has nonzero central trace, canceled by the other lines. On a dense open the star cycle is $-185$ times the central line family up to ambient terms, explaining the cancellation on every class.
 
 **[The next order fails](cyclic-prym-star-lift.md).** One rational map with 1290 simple poles handles the shared coefficients and ordinary rows. After elimination of the leaves, the next matrix has rank 6 and augmented rank 7. Direct substitution leaves 50 modulo 125 in the fourth power of the central parameter for $7F$. The two-dimensional first-order locus is smooth here, so ramification cannot produce an actual lift of its general configuration in this chart. This is a restriction on this particular family of maps. A different representation of a cycle is not excluded.
