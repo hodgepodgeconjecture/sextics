@@ -33,6 +33,34 @@ For an existing checkout on the research branch, fetch and inspect `git status -
 
 ## Active checkpoint and next calculation
 
+**[A single elliptic pencil](cyclic-prym-area.md).** On the [fixed frame threefold](cyclic-prym-frame-product.md#a-normalized-frame) use $\Omega=(v_0x_1+v_1x_0)\sigma$ from (1)–(2). A protected certificate exists exactly when some generically finite $r\colon C\to B$, rational pencil $z$ on $C$ and holomorphic top form $\Psi$ satisfy
+$$
+ z_*(i\Psi\wedge\bar\Psi)
+   = c\frac{i\,ds\wedge d\bar s}{|s|^{4/3}|1+s|},
+          \qquad \int_C\Psi\wedge r^*\bar\Omega\ne0 .
+$$
+One can take $\mathbb C(C)=\mathbb C(B)(z)$. The forms satisfying the measure condition constitute a **vector space** $L_z$. It is equivalent to [Gauss–Manin equation (3)](cyclic-prym-area.md#equivalent-algebraic-tests). It also suffices to find a rational vector field $u$ on $B$ with $u(z)=3z(1+z)$ and $\operatorname{div}_\Omega u=(2+5z)/2$. See the [explicit primitive and finite trace version](cyclic-prym-elliptic-poles.md). If the pairing succeeds, $\dim L_z\ge26$ and at least 67 independent flat holomorphic two-forms occur on a smooth full fiber after elliptic base change. At each of $0,-1,\infty$ the [leading coefficients on divisible fiber components](cyclic-prym-area.md#the-three-special-fibers) must have joint rank at least 26. The [original spatial frame current](cyclic-prym-frame-product.md#why-an-entire-spatial-current-cannot-suffice) cannot suffice even with arbitrary spatial poles.
+
+**[Direct moving-point construction](cyclic-prym-riccati.md).** The preceding question about solving for the scalar and then the point is now a pair of Riccati equations with three free vector components. For regular $S$ a rational field regular and transverse at the generic point of $\ell=0$ cannot work. For each of the remaining three rows of the [negative table](cyclic-prym-leaves.md#representatives-with-a-holomorphic-last-factor) the natural choice in [the new table](cyclic-prym-riccati.md#the-other-three-coefficient-derivatives) cannot lift through the 72 spatial sheets. This covers all 26 basic fields, including arbitrary combinations within a row, for these choices of field and representative. The [one-pole criterion](cyclic-prym-one-pole.md) still allows general fields and correction modulo the full adjoint image. These are mathematical arguments for review.
+
+### First unresolved calculation
+
+Construct a rational $z$ from a marked direction $[S:T]$ of a fixed frame $h_0 S+h_1 T$. The Fermat elliptic quotient gives $z=-4S^3T^3/(S^3+T^3)^2$ on this chart. Try a moving direction for which the pole components acquire the needed multiplicity six on a resolution. Compute the leading two-forms there before trying (3). For a direct alternative on the sixth-root curve, choose $Q=0$ in [Riccati (1)](cyclic-prym-riccati.md#the-two-equations) with a field differing from the table by a divergence-free term. The residue field $V+tZ$ then fixes $(2-9t+27n)^2/(1-3t)^3$ when defined. Use this first integral to construct the other coefficient of a closed two-form and recover $Z$. No contributing pole, protected primitive or Lean certificate is known here.
+
+### Verification
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1
+d=research/cyclic-triple-residual
+for t in single traces graphs dual sheets support leaves uniform vertical residues one_pole point riccati frame_product elliptic_poles area; do
+    python3 -B "$d/cyclic_prym_$t.py" || exit 1
+done
+~~~
+
+Use Python 3.10 or later, SymPy, NumPy and PyYAML. In addition to the preceding checks, expect the two nonintegral orders and three lifted curve computations, the frame minor 11 and middle coefficient 1 modulo 13, the elliptic primitive and the branch indices 3, 2 and 6. The [arithmetic inputs](cyclic-prym-single.md#reproduction) have further replays.
+
+## Previous vertical support and moving-pole checkpoint
+
 **[Every contributing divisor dominates the spatial base](cyclic-prym-vertical.md).** For the projection $(r,c,d)=(uv/w^2,xv^2/w^3,yv^2/w^3)$ on the fixed member, this excludes all vertical supports and all zero-relative-residue primitives for the [67 tests (1)](cyclic-prym-leaves.md#representatives-with-a-holomorphic-last-factor). In particular [equation (6)](cyclic-prym-leaves.md#an-equation-allowing-both-moduli-to-move) with all four operators and arbitrary rational inputs cannot hold for a nonzero label combination. There are formal solutions of every order along $m=n=0$. The global obstruction uses [connectedness of the 72 sheets for every fixed pair of distinct Prym parameters](cyclic-prym-uniform.md), transport of the negative differential and an impossible order $2/3$. These are geometric arguments for review.
 
 **[One irreducible moving pole](cyclic-prym-one-pole.md).** Put $K=\mathbb C(r,c,d)$, $b=m-\ell^2/4$, $D(p)=p^2-4p^3-4n+18np-27n^2$ as in the [setup](cyclic-prym-leaves.md#representatives-with-a-holomorphic-last-factor). Let $\mathscr I$ be the sum of the four operator images in (6). The 26 negative classes $[S]$ are independent in $K/\mathscr I$. A certificate exists exactly when some point $t$ algebraic over $K$ with
