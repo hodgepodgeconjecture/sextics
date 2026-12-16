@@ -7,7 +7,7 @@ $$
                          d\beta=vx\,\Omega_X.                         \tag{1}
 $$
 One may use **any nonzero linear combination** of the following multipliers in place of $vx$ on this chart.
-$
+$$
    uw,\ vx,\ vy,\qquad
    w^3,\ y^3,\ xy^2,\ x^2y,\ x^3,\ v^2y,\ v^2x,\ uvw .
 $$
@@ -46,7 +46,7 @@ $$
                             f_-=(p-b)^5(p-m)^4D .
 $$
 Then (1) for $H$ is equivalent to the following scalar equation over $\mathbb C(r,c,d,p)$.
-$
+$$
  \boxed{\displaystyle
       \sum_{i=r,c,d,p}\left(\partial_i H_i-\frac{\partial_i f_-}{6f_-}H_i\right)
              =h\left(1+\frac{\ell^2}{3(p-m)}\right).}                  \tag{3}

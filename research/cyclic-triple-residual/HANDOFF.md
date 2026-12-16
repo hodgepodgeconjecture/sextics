@@ -2,7 +2,7 @@
 
 **Status:** open. The goal is a certificate for the [fixed instance](../../data/cyclic-triple-residual/instance.rec), with source $A=X_0^3Y_0^3$ and $q=1$. A solution must meet the [formal contract](../../formal/README.md). The active search is for one supported relation in either of two characters, now directly on this fixed fourfold. The fixed degree-eight search is parked. No proof in this checkpoint is a Lean solution of the protected instance.
 
-The [fixed-member argument](cyclic-prym-fixed.md) gives 67 possible directions for a single nonzero relation. The [one-parameter reduction](cyclic-prym-line.md) remains useful for a construction varying in the common mixed coefficient. No qualifying primitive or support pairing has been found. Earlier exclusions concern the specified families and hypotheses.
+The [single-support argument](cyclic-prym-single.md) shows that any contributing prime divisor supports all 67 directions. The [residue test](cyclic-prym-cm.md#one-fixed-numerator-suffices) needs only one fixed dual class. The [one-parameter reduction](cyclic-prym-line.md) remains useful for a construction varying in the common mixed coefficient. No qualifying primitive or support pairing has been found. Earlier exclusions concern the specified families and hypotheses.
 
 ## Starting a fresh chat
 
@@ -32,6 +32,31 @@ sha256sum data/cyclic-triple-residual/instance.rec
 For an existing checkout on the research branch, fetch and inspect `git status -sb` and `git log --left-right HEAD...origin/codex/cyclic-residual-currents` before synchronizing. A divergent checkout may contain other work. The protected record has SHA-256 `79ca990e5f76fc799a64081cc8b610e51b4a7b1b27843e33f1456ac01c85d41d`.
 
 ## Active checkpoint and next calculation
+
+**[A single prime divisor suffices](cyclic-prym-single.md).** At $k=5/7$, if any smooth projective threefold mapping to $X$ has nonzero projected Gysin image on holomorphic two-forms in the target pair, its actual image contains all 67 classes. The argument for review uses the split and inert calculations below, coprimality of 41 and 26 and a slope $1/2$ in the competing parity sector. Thus a successful divisor has a prime component that works alone, of class at least eight and with at least 67 holomorphic two-forms on its resolution.
+
+**[One finite test](cyclic-prym-cm.md#one-fixed-numerator-suffices).** For such a map it suffices to get a nonzero residue sum (1) with numerator $uv^4T^4xy^4w^4$ against one global holomorphic two-form. Vanishing for this numerator on a full basis excludes that map. For products of a curve with the constant elliptic curve of $j=0$ or a Fermat sextic curve, any algebraic correspondence of the required bidegree sends holomorphic two-forms to zero after projection to the target pair.
+
+**[A consequence for denominators](cyclic-prym-single.md#the-jacobian-ideal-and-the-octic-direction).** Every successful denominator of degree at most eleven lies in $J(F)$. In degree eight this excludes all $t\ne0$ adjustments of the exceptional direction, even isolated ones. Together with earlier work this closes the proper invariant `12345` chart. The full octic problem remains parked. In degree twelve the joint first-equation kernel modulo $J(F)$ consists of two explicit determinant classes.
+
+### First unresolved calculation
+
+Find a contributing threefold on the fixed member or a primitive for one of the [small multipliers](cyclic-prym-dual.md). Continue the elliptic difference graph from the Fermat limit through the poles of $a$, using the six inverse $r$ sheets of $p=m+a\ell^2$ and their differences to track the required trace. Look for two-forms involving the other base coordinates that extend to a smooth compact model. The [elliptic product test](cyclic-prym-fano.md#a-geometric-way-to-look-for-a-primitive) and the residue sum above are alternative ways to verify a positive construction. Separately test the degree-twelve determinants against the second equation.
+
+### Verification
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1
+d=research/cyclic-triple-residual
+python3 -B "$d/cyclic_prym_frobenius.py" --cross-check
+for t in single traces dual graphs fano sheets support; do
+    python3 -B "$d/cyclic_prym_$t.py" || exit 1
+done
+~~~
+
+Use Python 3.10 or later, SymPy, NumPy, PyYAML and a C++17 compiler. In addition to the split and inert checks below expect 423,596 central multinomials giving $55\bmod121$, two Frobenius steps giving $5\bmod11$ independently, and quotient dimensions 2 and 0 in degrees 12 and 13. These are exact finite calculations. The comparison, single-support and residue arguments are mathematical proofs for review. No positive pairing, rational primitive or Lean certificate has been found.
+
+## Previous fixed-member checkpoint
 
 **[One relation on the fixed sextic suffices](cyclic-prym-fixed.md).** On the two order-three sectors trivial under the other symmetries, the kernel of restriction to the function field in $F^3$ is zero or all 67 dimensions. The proof for review takes all conjugates of a support. At good split primes 37 and 67 the slope-one factor degrees on the 41-dimensional end give only the common subset sums $0,41$. At the inert prime 11 the two-step product fills the 26-dimensional end. This does not decide which kernel occurs.
 
