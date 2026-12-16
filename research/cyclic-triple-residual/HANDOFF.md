@@ -33,6 +33,30 @@ For an existing checkout on the research branch, fetch and inspect `git status -
 
 ## Active checkpoint and next calculation
 
+**[First-order motion with 100 independent evaluations](cyclic-prym-endpoint-grid.md).** In each coordinate plane of the parity split, select six of the twelve intersections of a conic and a Fermat sextic. Four transverse conditions on the conic suffice for first-order motion of the resulting degree-36 grids. The products of the two Abel–Jacobi traces jointly detect all 100 double poles of bidegree $(3,3)$, including 30 protected labels and the actual source. The [jet calculation](cyclic-prym-grid-jets.md) excludes a lift of the general grids in these samples modulo $z^{2e+1}$ over $t=z^e$, for every $e\ge1$. The proof allows symmetry breaking and does not assume that the lines or the two endpoint systems persist.
+
+**[Gluing the threefolds](cyclic-prym-join-edges.md).** For a simple normal crossings union of birational modifications of the ten Fermat joins and ninety cones, take different images on adjacent components and require every double surface to map to a surface. A nonzero paired contribution to $uvTxyw$ then prevents even a first-order lift along $S$. The key is that a triple locus cannot enlarge the quadratic residue on an exchange surface. By the [limit rank theorem](cyclic-prym-limit-rank.md), this rules out such an unramified limit with protected detection, even if every ruling disappears.
+
+### First unresolved calculation
+
+Try a **cover** in the gluing problem. On a join take a cone indexed by $a=\eta b$ across the split with $\eta^6=-1$. The intersection resolved on the join is a blowup of the product of the two plane curves. It maps with degree six to the base of the cone. Pull back the cone ruling to that blowup and use the distinguished section to glue it to the join. Base forms on the join can now extend to the other component without the invariance that killed $uvTxyw$. Compute the first-order smoothing line, the residue of the normal velocity and the paired image for this gluing. Look for additional sections with compatible residues. A successful construction must still pass the [two rank tests](cyclic-prym-limit-rank.md).
+
+An alternative is to change the endpoint schemes. The [three tests](cyclic-prym-grid-jets.md#three-finite-tests) indicate where to try ramification or overlapping components. Keep the cylinder nonzero on the same parameter family. A different approach on the fixed member is the [elliptic mark](cyclic-prym-frame-mark.md). No protected certificate has been found.
+
+### Verification
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1
+d=research/cyclic-triple-residual
+for t in endpoint_grid grid_jets join_edges limits; do
+    python3 -B "$d/cyclic_prym_$t.py" || exit 1
+done
+~~~
+
+Use Python 3.10 or later with NumPy, SymPy, PyYAML and python-flint. At 11 the two trace determinants are 3 and 7 and the marked entries for $A$ are 1 and 3. Expect 20 nonsquare kernels, 100 matrices of rank twelve, and nonzero counts 100 and 98. The join test removes 2, 1, 2, 4, 1 splits in order. The protected counts in degree six are 67, 51, 54. These are exact finite checks. The geometric arguments and the characteristic-zero implications require review.
+
+## Previous singular source checkpoint
+
 **[A lifting criterion for singular threefolds](cyclic-prym-lci.md).** At Fermat one can use a reduced locally complete intersection $Y$ in a smooth projective family mapping to the pencil. Pair the ordinary restriction of four-classes with compatible degree-two classes on $Y$. The obstruction at any order, after contraction with the volume and Serre trace against these classes, is exactly the pairing with the corresponding Taylor coefficient of the volume, up to normalization. For the specified test space, injectivity on invariant obstructions, vanishing on the 41 invariant double poles and detection of one protected double pole suffice. A version for finite maps allows the embedding to vary.
 
 **[Two necessary ranks](cyclic-prym-limit-rank.md).** On a limit with protected detection the ordinary restriction must see all 372 protected dimensions. For simple normal crossings the pairing with compatible forms must see all 67 protected double poles. These conditions allow cancellation of the unwanted sector between components.
