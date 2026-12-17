@@ -33,6 +33,27 @@ For an existing checkout on the research branch, fetch and inspect `git status -
 
 ## Active checkpoint and next calculation
 
+**[Two multiplier ideals in one space](cyclic-prym-two-ideals.md).** Use $L+C=\delta=e^6\Delta$, with mark $t=-L/\delta$. The splitting obstruction is tested in $K_Y+5H$ on the field of the parameter. For a sufficient test, prescribe sections $P,Q$, solve the linear system $\delta=P^3A+Q^2B$, and seek failure of the other linear system $\Lambda_0=P\alpha+Q\beta$. Formula (4) adds the exceptional conditions. The [six-component example](cyclic-prym-six-phases.md) leads to a moving coefficient in (5), now on the divided chart itself.
+
+**[Moving hyperplanes](cyclic-prym-moving-hyperplanes.md).** For a general spatial hyperplane the entire direction pencil on the frame has no algebraic period. Even an algebraic change chosen after the hyperplane cannot work. The argument covers a general hypersurface of each degree, including the six-coordinate system. It uses the motion of ordinary tangencies and the negative signs of their intersection forms. This does not cover a fixed special hyperplane such as $y=0$, nor dependence on further variables. Both new arguments are for mathematical review.
+
+### First unresolved calculation
+
+Construct a moving coefficient using more than the original elliptic point. In (5) of the two-ideal test on the divided chart, seek simultaneous factors in $a^2-12s q^2$ and $81a^2+144s p^3$ giving triple and double components, respectively. Check the residual bundles before using (2), then evaluate the remaining conditions of (4). Allow changes invisible at five. A different possibility suggested by the hyperplane calculation is a system with no moving ordinary tangency, for example one in which the images at fixed parameter are ruled by positive-dimensional linear spaces of contact. No protected certificate or Lean proof is known.
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+for t in double_interpolation two_ideals frame_product moving_hyperplanes; do
+    python3 -B "$d/cyclic_prym_$t.py" || exit 1
+done
+~~~
+
+Use Python 3.10 or later with SymPy. The new replays check 1,364 order triples, the pencil formulas and a second fundamental form of determinant 8 modulo 13. Direct substitution checks all eight binary directions through order two at seven values. The global monodromy argument uses the decomposition theorem, the projective Radon transform and Picard–Lefschetz theory.
+
+## Previous checkpoint on the double cover
+
 **[One interpolation on a double cover](cyclic-prym-double-interpolation.md).** Write $\delta=e^6\Delta$ and $C=\delta-P^3$ as sections of $6H$ on a smooth projective model of a finite extension of the unframed line field. Use the mark $t=-P^3/\delta$. A prescribed section modulo the multiplier ideal of $C/2$ always exists locally, including at the pencil base points. The desired result is **failure** of global extension in $K_Y+3H$. Both signs go to the same space, of dimension at least 67 in case of success. This is a mathematical argument for review.
 
 **[Six components in characteristic zero](cyclic-prym-six-phases.md).** On a separate example the same three-form and the same discriminant give zero and nonzero pairings for two different choices of cube roots. There are exactly six choices meeting the first jets out of 729. Three lead to nonextension by the residue theorem. The example does not supply a map to the fixed line field.
