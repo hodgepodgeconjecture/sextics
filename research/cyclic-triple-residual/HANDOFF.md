@@ -39,6 +39,25 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[One moving coordinate and a local period test](cyclic-prym-wave-critical.md).** The full wedge decomposition through one coordinate is equivalent to algebraicity of all the relative periods. A single nonzero algebraic period would already suffice by the pairing criterion. At the [moving elliptic point](cyclic-prym-wave-lines.md#one-moving-point-for-the-prescribed-scalar), two critical germs rule out the full decomposition through that coordinate on the indicated components, including arbitrary finite covers of the coordinate. This answers the closed-correction question there. The proof for review gives a product example with the same local behavior where one pairing succeeds. The pairing and protected certificate remain open.
+
+### First constructive step
+
+Aim for a single nonzero [pairing](cyclic-prym-wedge.md) on a cover of the line threefold. On the chosen pencil this is a search for one algebraic solution of the minimal relative equation. A different approach is to use more than one coordinate in the wedge decomposition. In [formula (4)](cyclic-prym-wave-critical.md#the-weighted-lines-and-the-pole-of-the-proposed-correction), the independent elliptic differential $da/\xi$ is regular and nonzero at both critical germs. Seek forms using the moving line coefficients and keep track of the trace. Reassess other geometric approaches to the full wave equation as well. The strategies and limits above remain in force.
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+for t in traces pairs wave_system wave_descent wave_inverse wave_targets wave_lines wave_critical; do
+    python3 -B "$d/cyclic_prym_$t.py" || exit 1
+done
+~~~
+
+Use Python 3.10 or later with SymPy, NumPy, PyYAML and python-flint. At the new seeds modulo $23,29$ the line determinants are $17,25$ and the normalized Hessian determinants are $5,19$. The leading variations for $N_9$ are $22,17$, checked in two ways.
+
+## Previous checkpoint on weighted lines
+
 **[Weighted lines on the wave cover](cyclic-prym-wave-lines.md).** A second elliptic map detects the compact targets. The new proof for review gives the trace of all 26 as holomorphic three-forms on one threefold, each computed by a seven-by-seven linear solve. Two étale seeds give nonzero values, also checked by two residue methods. This yields an equivalent product and wedge test. The prescribed $M$ gives an explicit moving elliptic point and a factorization (12). The two-form there has a nonzero derivative. A supporting relation and the protected certificate remain open.
 
 ### First constructive step
