@@ -33,6 +33,27 @@ For an existing checkout on the research branch, fetch and inspect `git status -
 
 ## Active checkpoint and next calculation
 
+**[Nine derivatives and one elliptic line](cyclic-prym-wave.md).** At $y=1$ the pair equation gives a three-parameter family with discriminant $p(v)=\operatorname{disc}_r(-r^3+\alpha r^2+\beta vr+v^6+\gamma v^2+1)$. Its holomorphic form and eight derivatives through order two span the kernel of trace to a fixed elliptic curve. Equation (8) gives a scalar test in three variables with a term for arbitrary moving poles. Two harmonic moments show that the wave operator alone cannot supply the source.
+
+**[A first-order system for two poles](cyclic-prym-wave-poles.md).** For two distinct nonzero ordinary points, cancellation of second derivatives before taking adjoints is controlled by one common line. The two flows have first integrals $U=I(t)/t^4,W=J(t)/t^6$. Equation (3) produces velocities using an arbitrary algebraic function of these integrals. The resulting scalar cannot equal the source using only the wave correction. The third derivatives and more general poles remain available. Both notes are for mathematical review.
+
+### First unresolved calculation
+
+Use the invariants $U,W$ of the two-point system as base coordinates of the total fourfold, with $t=v$. The remaining two coordinates can be taken to be $\alpha,t$ before the shape extension. On the actual inverse field of the shape parameters in (1) of the wave note, seek a moving curve on this surface giving a non-inherited divisor class. Compare to the connection test (8), in particular with non-exact residues involving the two first integrals. A second approach is to include the cubic operators (6) to match the harmonic moments and then use (2) of the two-point calculation. Keep the [moving coefficient on the line field](cyclic-prym-two-ideals.md) as an independent alternative. No protected certificate or Lean proof is known.
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+for t in pairs wave wave_poles; do
+    python3 -B "$d/cyclic_prym_$t.py" || exit 1
+done
+~~~
+
+Use Python 3.10 or later with SymPy, NumPy and PyYAML. The two new replays use SymPy only. Expected determinants modulo 1009 are $475,341$ for the two reductions and $689,180$ for the two-point calculation. The harmonic moment determinant is $6697909879/16420446000$. See the previous checkpoint for the transfer to the pair equation.
+
+## Previous checkpoint on quartic pairs and the Prym
+
 **[Quartic pairs followed by the Prym](cyclic-prym-pairs.md).** The pair parameter gives a genus-four curve to which the two finite traces apply. After cancellation, the polynomial $P$ in (1) has degrees $(12,12,8,3)$ in $x,y,z,a$. All 67 labels transfer. With $f=a^4(1+4a)^5P$, it suffices to find a rational twisted divergence with right side $xJ/P$, or use (3) which only depends on $y,a$. The latter has an explicit correction along $y=0$.
 
 **[The intrinsic pair parameter](cyclic-quartic-birational.md).** The pair space and its sign quotient have small birational automorphism groups. Neither admits a rational fibration by curves of genus at most two or by hyperelliptic curves. This limits a direct import from [`off-paired`](https://github.com/hodge-computer/sextics/pull/325). Both new arguments are for review.
