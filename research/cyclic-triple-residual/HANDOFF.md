@@ -39,6 +39,25 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[A two-variable system and an explicit closed pair](cyclic-prym-wave-jacobian.md).** The line correspondence detects all of a rank-41 character of a sextic threefold. A sufficient test for the full wave equation uses pairs of weight-five polynomials with 13 algebraic and 28 first-order equations in just $z,A$. It is equivalent to the wedge construction with one-forms from finite covers of the parameter surface. The common surface at infinity supplies one closed pair. Its multiplier for the nine-term target has the explicit defect (4). The argument is for review. **There is no protected certificate yet.**
+
+### First constructive step
+
+Construct coupled closed pairs and closed multipliers satisfying (2). The square pencil in $A$ and the universal pair (3) give a starting point. Try propagation by differentiating in auxiliary coefficients preserving a surface, and use finite differentiation to recover an unknown pair from its wedge with a chosen one-form. Retain the option of allowing one-forms from the entire [line family](cyclic-prym-wave-lines.md) or seeking [one nonzero elliptic trace](cyclic-prym-wave-moment.md). The two-variable restriction is a sufficient strategy.
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+for t in wave_targets wave_lines wave_jacobian; do
+    python3 -B "$d/cyclic_prym_$t.py" || exit 1
+done
+~~~
+
+Use Python 3.10 or later with python-flint, NumPy, SymPy and PyYAML. Both cylinder jet ranks are 41 on the combined columns. At the two samples modulo 1009 the joint ranks are 26 and 13, with second derivative minors 782 and 471.
+
+## Earlier checkpoint on degree and pullback
+
 **[A degree bound and an equivalent equality test](cyclic-prym-degree.md).** An effective correspondence acting on the protected sign by $c$ gives the certificate if $|c|^2>d_1d_2$, with $d_i$ the two projection degrees. In the case $d_1=d_2=c>0$ it suffices to show that the pullbacks of the fixed class differ on a resolution. Such an equality case with differing pullbacks is also necessary, by translation on the frame product. For three marked orbits of intersections with a rational curve there is a triangle test on degrees. The example computes two triples and shows why the fixed direction in that family forces the triangle anyway. This is a mathematical argument for review. **There is no protected certificate yet.**
 
 ### First constructive step
