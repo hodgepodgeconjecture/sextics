@@ -39,6 +39,25 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[A direct test for the full adjoints](cyclic-prym-wave-log.md) and [24 moving poles from one osculating quadratic](cyclic-prym-wave-osculation.md).** For logarithmic residue forms, zero modulo the wave operator and all seven third-order adjoints is equivalent to five linear equalities and a divergence identity. This uses a Hodge filtration argument with no bound on the poles of adjoint inputs. The new sum of 24 terms has rank three modulo the original differential and its first derivatives. It survives all adjoints for any nonzero logarithmic input before the required trace. The three choices of quadratic together span the four directions of weight through five in that quotient. A [different choice of two cubics](cyclic-prym-wave-split.md) in the smaller pencil lands in an elliptic direction. The geometric proofs are for review. The protected certificate remains open.
+
+### First constructive step
+
+Seek holomorphic two-forms in the character of (8) of the [osculating calculation](cyclic-prym-wave-osculation.md#the-prescribed-trace), allowing the point of osculation to vary. Apply the new test after the full trace and parity operation. To guide the construction, compute the restriction of the compact classes in $H^1$ of absolute three-forms on the generic proper curve. Check whether the four directions above are forced simultaneously by the [compact inverse theorem](cyclic-prym-wave-inverse.md). Use the [absolute lifts on the lines](cyclic-prym-wave-lines.md#why-this-is-a-compact-trace) for comparison. The strategic guidance above remains in force.
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+for t in wave wave_system wave_poles wave_seven wave_coefficients wave_nonic wave_split wave_osculation; do
+    python3 -B "$d/cyclic_prym_$t.py" || exit 1
+done
+~~~
+
+Use Python 3.10 or later with SymPy, NumPy, PyYAML and python-flint. Each of $1,374,634$ modulo $1009$ gives 24 simple moving positions, three successful comparisons to the original formula and rank ten including three exact and four initial columns. Their combined rank is eleven.
+
+## Earlier checkpoint on split levels
+
 **[Closed residues from a split level](cyclic-prym-wave-levels.md).** The determinant identity (1) produces a moving pole and a closed residue from $B=GH+C R^6$. On a model nonic family, seven independent compact contributions survive the proper connection quotient for generic moving positions. The proof uses specialization with arbitrary denominators. For the [protected nonic](cyclic-prym-wave-nonic.md) six leading branches give exactly the top weighted part of $x^3\partial_n p$. Their expansions show why using only levels $p=C(A,t)$ cannot extend this construction. The geometric arguments are for review. No full protected identity is known yet.
 
 ### First constructive step
