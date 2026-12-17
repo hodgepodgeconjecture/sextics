@@ -39,6 +39,25 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[Closed residues from a split level](cyclic-prym-wave-levels.md).** The determinant identity (1) produces a moving pole and a closed residue from $B=GH+C R^6$. On a model nonic family, seven independent compact contributions survive the proper connection quotient for generic moving positions. The proof uses specialization with arbitrary denominators. For the [protected nonic](cyclic-prym-wave-nonic.md) six leading branches give exactly the top weighted part of $x^3\partial_n p$. Their expansions show why using only levels $p=C(A,t)$ cannot extend this construction. The geometric arguments are for review. No full protected identity is known yet.
+
+### First constructive step
+
+Keep the leading solution (5) in view. Seek a moving level with the sixth-power factor or a change of the two base coordinates that gives a nonzero determinant. The coefficient of $x^{12}$ in $p$ is a cubic with a double root. A term in $x^2$ in $R$ can change it while keeping the six leading positions. Test whether the freedom in the other two directions of the [full simple-pole criterion](cyclic-prym-wave-nonic.md#two-algebraic-congruences-and-one-differential-congruence) can continue the leading identity. Reassess alternatives including the [original wave test](cyclic-prym-wave.md#the-moving-term) and the [single-period test](cyclic-prym-wave-critical.md). The strategic guidance above remains in force.
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+for t in traces pairs wave wave_system wave_seven wave_wedge wave_nonic wave_levels; do
+    python3 -B "$d/cyclic_prym_$t.py" || exit 1
+done
+~~~
+
+Use Python 3.10 or later with SymPy, NumPy, PyYAML and python-flint. The new replay checks the model identities and both weighted parts. At $A=38,t=3$ modulo $1009$ the two values on the bounded branches are $790,496$. Two proper nonempty subsets survive the first trace coefficient and none survive both.
+
+## Earlier checkpoint on the nonic projection
+
 **[A rational vector field with simple poles](cyclic-prym-wave-nonic.md).** The protected problem is equivalent to (2) on a rational four-variable field. All poles in one variable can be simple, away from the nine finite branch values. The prescribed entries at infinity give a polynomial test (8) with two algebraic congruences and one first-order congruence. The algebraic part can always be solved by adjoining eight displayed moving positions. This uses the full proper group for a new projection and absorbs the connection terms. The proof is for mathematical review. The closedness part remains open, and there is no protected certificate yet.
 
 ### First constructive step
