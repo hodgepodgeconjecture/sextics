@@ -39,6 +39,25 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[The compact product test](cyclic-prym-wave-compact.md).** The compact image of the two-variable system in the required characters is exactly the 26 targets. On any finite base change one holomorphic one-form and one compact class of type $(3,1)$ on a fivefold suffice if the projected product is nonzero in the generic fiber Jacobian ring. One can also use holomorphic two-forms on the family of lines. The proof uses adjunction on the total family and two rescalings at $D=0$. The argument is for review. **There is no protected certificate yet.**
+
+### First constructive step
+
+Seek a compact input on a finite cover or use the pole test at the end of the new note for meromorphic pairs. It suffices to make the projected product nonzero, with no prescribed numerator. In parallel with that strategy, recover the missing entry of a [closed pair](cyclic-prym-wave-jacobian.md) by differentiation along the kernel of a scalar one-form. Check recovery with the explicit pair (3) there. Use it to design a construction with coupled forms. The two-variable method is sufficient. Retain the option of [other moving points](cyclic-prym-wave-moment.md) for the full wave equation.
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+for t in wave_targets wave_lines wave_jacobian wave_compact; do
+    python3 -B "$d/cyclic_prym_$t.py" || exit 1
+done
+~~~
+
+Use Python 3.10 or later with python-flint, NumPy, SymPy and PyYAML. The basis counts are $16+3+3+4$. The ranks in the two rescalings are $19,10$, jointly 25 with three further columns at first order.
+
+## Earlier checkpoint on the two-variable test
+
 **[A two-variable system and an explicit closed pair](cyclic-prym-wave-jacobian.md).** The line correspondence detects all of a rank-41 character of a sextic threefold. A sufficient test for the full wave equation uses pairs of weight-five polynomials with 13 algebraic and 28 first-order equations in just $z,A$. It is equivalent to the wedge construction with one-forms from finite covers of the parameter surface. The common surface at infinity supplies one closed pair. Its multiplier for the nine-term target has the explicit defect (4). The argument is for review. **There is no protected certificate yet.**
 
 ### First constructive step
