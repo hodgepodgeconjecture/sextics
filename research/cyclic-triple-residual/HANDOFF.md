@@ -39,6 +39,25 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[One moving curve for all three elliptic moments](cyclic-prym-wave-evolution.md).** The [plane equations (1)–(2)](cyclic-prym-wave-plane.md#plane-calculation) test the full scalar (8) with all seven adjoints and moving poles. Any solution gives a squarefree plane denominator working for the 26 labels, with plane degree at most $10800d$ starting from a support of degree $d$ on the sextic. Conversely any one nonzero constant combination suffices. In degree 17 the two divisibilities admit a general family with eight free entries. The equation for closedness can be solved locally by evolving 147 curve coefficients. The poles for $Ru^3$ give $0,0,1/9$ in (7), even before closedness. **The remaining problem is algebraicity over the spatial parameters. The certificate remains open.**
+
+### First constructive step
+
+Keep $S$ from $Ru^3$ and look for an algebraic motion in the plane equations. Study the residue (5) on the family of complete cyclic curves and the six contacts at infinity. The residual equation (4) is exactly closedness on that family. Try to supply a geometric source of closed forms or a choice of the free data making the evolution algebraic. A useful construction can also use a special curve where the general minors fail. Keep the [all-order period criterion](cyclic-prym-wave-periods.md) available as a separate route. Follow the construction priorities above.
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+for t in pairs wave wave_targets wave_moment wave_plane wave_evolution; do
+    python3 -B "$d/cyclic_prym_$t.py" || exit 1
+done
+~~~
+
+Use Python 3.10 or later with python-flint 0.9, NumPy, SymPy and PyYAML. Expect triples of determinants $(726,620,671)$ and $(950,88,65)$, last normalized sums 897 and 788. The plane equivalence, rank upper bounds, residue regularity and convergence arguments require mathematical review.
+
+## Previous coefficient checkpoint
+
 **[Coefficient construction for a constant period](cyclic-prym-wave-periods.md).** The secant lift gives all Taylor coefficients (1) by a single slope derivative. Test the 26 labels together. A functional as in (2) or (5) suffices, even allowing different cycles for different labels. A moving double cover passes by a binomial identity. For the protected member a first Cartier functional at one point modulo 13 keeps order zero and cancels orders $3,6,\ldots,78$, but fails at 81. These finite checks do not give a rank in characteristic-zero cohomology. **The all-order construction, the full wave equation and the protected certificate remain open.**
 
 ### First constructive step
