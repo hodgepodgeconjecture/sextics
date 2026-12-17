@@ -39,6 +39,25 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[Simultaneous elliptic coordinates](cyclic-prym-simultaneous.md).** Use several weighted lines through one moving point of $X$. Four elliptic marks give independent coordinates by the determinant 11 modulo 13. The total relative degree in (5) is 864. The moving construction reduces to three constant-period tests (3)–(4) on surfaces over $E^2$. Passing one suffices. The geometry requires review. **The periods, the full wave equation and the protected certificate remain open.**
+
+### First constructive step
+
+For the first surface in (3) use the slice $g_3=p$. The contraction (7) gives a nonzero local product with the differential of the second mark, but the error (8) needs correction. Seek a closed two-form or a constant period in (4). Study the components over the common root and the double-root locus before computing a large system. Another approach is the [single branch sum](cyclic-prym-wave-branch.md) with the two moving coordinates from the [critical-value factorization](cyclic-prym-wave-critical.md#the-weighted-lines-and-the-pole-of-the-proposed-correction).
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+for t in root_lines frame_product frame_mark simultaneous; do
+    python3 -B "$d/cyclic_prym_$t.py" || exit 1
+done
+~~~
+
+Use Python 3.10 or later with python-flint 0.9, NumPy, SymPy and PyYAML. Expect total relative degree 864, evaluation minors $4,10,1,11$, ratio determinant 11, normalized motion 9 and closedness error 10. See the linked notes for prior checks.
+
+## Previous checkpoint on one branch sum
+
 **[One branch sum](cyclic-prym-wave-branch.md).** On a finite cover of the threefold of lines use a holomorphic one-form and two-form. Compute the scalar residue sum (2) on the generic curve, including trace and parity. A single fixed differential from $Bx^3$ and the single base direction $\partial_A$ detect all 26 compact outputs. A nonzero scalar for one pair suffices. The one-form must restrict nontrivially to the curve, even after arbitrary finite covers. Thus the [restricted two-variable test](cyclic-prym-wave-jacobian.md#the-test) is closed by the opposite-character calculation. The geometric arguments require review. **The full wave equation and the protected certificate remain open.**
 
 ### First constructive step
