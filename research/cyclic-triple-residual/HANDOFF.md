@@ -39,6 +39,25 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[Logarithmic vector fields and moving intersections](cyclic-prym-wave-log-lift.md).** A spatial polynomial division problem with a wedge condition on the residues is equivalent to the protected test. The field may include both base derivatives. A construction using only spatial derivatives and a common divisor of weighted degree at most 56,337,120 suffices in the converse. This is a bound on the auxiliary spatial divisor only. The argument is for review. **There is no protected certificate yet.**
+
+### First constructive step
+
+Use (1) together with the divergence identity (2) of the new note. Seek a moving section on which the residue is already a closed wedge, allowing the elliptic factor or the two-form to move in both base and spatial variables. The example gives trace $1/9$ in a different family. In the protected pencil the elementary field gives all targets but its residues fail closedness. Investigate corrections by zero-target fields, and whether a useful construction on a larger family can be propagated to the protected coefficients. Keep the [compact product test](cyclic-prym-wave-compact.md) as a way to accept any nonzero projected symbol without prescribing a target.
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+for t in wave_targets wave_lines wave_jacobian wave_compact wave_log_lift; do
+    python3 -B "$d/cyclic_prym_$t.py" || exit 1
+done
+~~~
+
+Use Python 3.10 or later with python-flint, NumPy, SymPy and PyYAML. The last replay gives $1/9$ over the rationals and 7 modulo 37 for the auxiliary examples. The two protected seeds give 8 and 12 for $xt^4$, with 26 comparisons each and 23 and 25 nonzero traces.
+
+## Earlier checkpoint on compact symbols
+
 **[The compact product test](cyclic-prym-wave-compact.md).** The compact image of the two-variable system in the required characters is exactly the 26 targets. On any finite base change one holomorphic one-form and one compact class of type $(3,1)$ on a fivefold suffice if the projected product is nonzero in the generic fiber Jacobian ring. One can also use holomorphic two-forms on the family of lines. The proof uses adjunction on the total family and two rescalings at $D=0$. The argument is for review. **There is no protected certificate yet.**
 
 ### First constructive step
