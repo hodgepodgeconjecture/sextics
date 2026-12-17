@@ -39,6 +39,25 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[One branch sum](cyclic-prym-wave-branch.md).** On a finite cover of the threefold of lines use a holomorphic one-form and two-form. Compute the scalar residue sum (2) on the generic curve, including trace and parity. A single fixed differential from $Bx^3$ and the single base direction $\partial_A$ detect all 26 compact outputs. A nonzero scalar for one pair suffices. The one-form must restrict nontrivially to the curve, even after arbitrary finite covers. Thus the [restricted two-variable test](cyclic-prym-wave-jacobian.md#the-test) is closed by the opposite-character calculation. The geometric arguments require review. **The full wave equation and the protected certificate remain open.**
+
+### First constructive step
+
+Study the successful example (11) in the new note. Find a covering curve with a map to the fixed elliptic curve and a second source for the relative component of a holomorphic two-form outside the cylinder. Try the two moving coordinates from [the factorization](cyclic-prym-wave-critical.md#the-weighted-lines-and-the-pole-of-the-proposed-correction) together or a new incidence with another curve. Use (2) to check interaction with the weighted lines. Another option is the previous [product test on a fourfold](cyclic-prym-products.md), which also allows arbitrary algebraic poles.
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+for t in wave_lines wave_jacobian wave_compact wave_branch_sum global; do
+    python3 -B "$d/cyclic_prym_$t.py" || exit 1
+done
+~~~
+
+Use Python 3.10 or later with python-flint 0.9, NumPy, SymPy, PyYAML and C++17. Expect the two branch sums to agree, the three opposite-character minors to be $894,422,955$ and the scalar test determinants to be 191 and 945 at 1009 and 1013. See the linked notes for the earlier arithmetic checks.
+
+## Previous checkpoint on products of two-forms
+
 **[Two closed two-forms on a cover](cyclic-prym-products.md).** The new test (2) asks for closed skew arrays with a sum of Pfaffians equal to the volume coefficient modulo ordinary divergence. Arbitrary algebraic entries and poles are allowed. Over the protected field use $vx\Omega_X/T^2$. The same test works for the four-form on the product with the elliptic curve in [the level integral](cyclic-prym-wave-integral.md#from-the-integral-to-moving-intersections). The compact test (3) just requires one nonzero cup map on $H^2(\mathcal O)$ of a cover. An extraction argument with the group at 37 gives the divisor in compact cohomology. The equivalences require mathematical review. **There is no protected certificate yet.**
 
 ### First constructive step
