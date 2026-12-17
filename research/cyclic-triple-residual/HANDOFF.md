@@ -39,6 +39,25 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[Moving secants at infinity](cyclic-prym-wave-secants.md).** Two transverse triple-root points give a line that lifts to all orders and moves with the coefficients. There is a single geometric family of 66 pairs. The limit (5) of the marked relative form on its open surface is the derivative of the slope times a common factor. The 26 derivatives are independent over the constants. The geometry requires review. **The global period, the full wave equation and the protected certificate remain open.**
+
+### First constructive step
+
+Try to lift a two-form from the secant surface or produce a constant period with nonzero value there. Use the [principal part calculation](cyclic-prym-wave-secants.md#a-way-to-use-the-special-fiber) for the elliptic mark. Include the other components of the fiber, in particular the limit $c\to\infty$ in the plane chart with $y=(x-st)/c$. In this chart the invariant $I$ has order at least two in $1/c$ and $J$ limits to $-(x^6+t^6)/z$. Compare their values at pairs of roots of the binary sextic. Keep the [simultaneous construction](cyclic-prym-simultaneous.md) available for another source of global two-forms.
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+for t in wave_targets wave_lines wave_secants; do
+    python3 -B "$d/cyclic_prym_$t.py" || exit 1
+done
+~~~
+
+Use Python 3.10 or later with python-flint 0.9, NumPy, SymPy and PyYAML. Expect Jacobians 11 and 5, agreement through order nine at both primes and secant velocity determinants 113 and 701. See the linked notes for prior checks.
+
+## Previous simultaneous checkpoint
+
 **[Simultaneous elliptic coordinates](cyclic-prym-simultaneous.md).** Use several weighted lines through one moving point of $X$. Four elliptic marks give independent coordinates by the determinant 11 modulo 13. The total relative degree in (5) is 864. The moving construction reduces to three constant-period tests (3)–(4) on surfaces over $E^2$. Passing one suffices. The geometry requires review. **The periods, the full wave equation and the protected certificate remain open.**
 
 ### First constructive step
