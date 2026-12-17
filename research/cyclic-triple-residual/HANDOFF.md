@@ -39,6 +39,25 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[A moving matrix relation](cyclic-prym-matrix-trace.md).** For an algebraic surface of cubic matrix factorizations with square the fixed equation, a single nonzero supertrace modulo the gradients in the protected sector suffices. The proof uses regularity at infinity as in the off-paired method and identifies the residue with the third Chern character. The same construction works over the [enlarged family](cyclic-prym-cubic-locus.md).
+
+On the **fixed** sextic the [64-dimensional calculation](cyclic-prym-matrix-motion.md) gives two tangent directions with nonzero pairing against $uv^2x^2w$. The vector direction integrates algebraically. Together they solve the matrix equation through order two. The chosen exterior degree-five direction has an unavoidable obstruction $63/200$ at order three. **An actual algebraic surface with nonzero pairing and the protected certificate are open.**
+
+### First constructive step
+
+Vary the second motion itself, allowing a vector part and a change of the exterior degree-five term. Use (3) in the calculation to check cubic compatibility and keep the exterior pairing nonzero. Try to construct an algebraic family by presenting the change in the square as a determinant, keeping the fourfold fixed during the two motions. On a transverse family one nonzero invariant trace will suffice. The [tritangent system](cyclic-prym-tritangents.md) and [full wave evolution](cyclic-prym-wave-evolution.md) remain alternative approaches to a global algebraic solution.
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+python3 -B "$d/cyclic_prym_matrix_motion.py"
+~~~
+
+Use Python 3.10 or later with SymPy. Expect $-70$, block counts $1,6,0$ and $63/200$, over the rationals. The geometric arguments need review.
+
+## Earlier checkpoint on the moving tritangents
+
 **[Three differences of tritangent contacts](cyclic-prym-tritangents.md).** On the original genus-four curve two tritangents absorb all proper derivatives in a chosen sign. One difference is an invertible $3\times3$ matrix. Equation (7), equivalent via the protected problem to the [full wave equation (8)](cyclic-prym-wave.md#the-moving-term), uses three fixed differences with exact weights and a trace from one closed point of arbitrary degree. Four tritangents absorb all proper derivatives in the full rank-eight group on the [enlarged family](cyclic-prym-cubic-locus.md). Both systems have local analytic solutions. **Algebraicity and the protected certificate are open.**
 
 The [sheet calculation](cyclic-prym-contact-sheets.md) gives all simultaneously closed weights in the twenty spatial functions supplied by the negative targets. They are exact, with a single free function of $n$. Adjoining first derivatives spans the entire trace-zero space of dimension 71.
