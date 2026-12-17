@@ -39,6 +39,23 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[A moving osculating quadratic transfers the entire wave system](cyclic-prym-wave-contact.md).** Move the center on the trigonal curve. The resulting correspondence with 24 moving poles pulls $du/W$ back to $-6\,dr_2/W_*$ and gives a scalar after applying its transpose. This propagates by differentiation to all nine classes. The [four-variable equation (7)](cyclic-prym-wave-contact.md#four-independent-rational-variables) is equivalent to the full (8), including all seven third-order adjoints. Alternatively, a **single group of 24 with a common holomorphic weight** suffices, allowing a finite field of definition with full trace. The [test on such a weight](cyclic-prym-wave-contact-trace.md) needs only the coefficients at the contact. Two moving fourth contacts have nonzero local values. **A holomorphic weight giving a nonzero traced value, or an exact primitive in (7), remains open.**
+
+### First constructive step
+
+Seek a contact field carrying holomorphic two-forms. Use the quartic coefficient test (1) to check the pairing. A concrete place to look is where the binary cubic discriminant simplifies, for instance through a prescribed factorization of the residual cubic or a contact where the square multiplying $A_0$ vanishes. Try to build a surface quotient for the sixth-root cover or propagate a relation for (7) by varying the cubic. Keep the differential of $r_2$ and the full field trace. A local nonzero value or a meromorphic weight alone is insufficient.
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+python3 -B "$d/cyclic_prym_wave_contact.py"
+~~~
+
+Use Python 3.10 or later with python-flint 0.9. Expect a rational fourth contact with three nonzero coefficients, then values 724, 532, the three coefficients 830, 689, 106 and squarefree product in degrees 12, 48, 288. The geometric arguments require review.
+
+## Earlier checkpoint on two moving directions
+
 **[Two moving directions on an enlarged family](cyclic-prym-lifted-jets.md).** Through a rational seed on a diagonal sextic, a family escaping the cubic locus and containing the line in its closure has plane cubics with two-parameter jets through degree four on general members. Their invariant normal pairing is nonzero. The constructed Hilbert point has length 25 and is isolated. This is a warning that even high-order jets with nonzero pairing need not give a surface. **A reduced moving relation and the protected certificate remain open.**
 
 ### First constructive step
