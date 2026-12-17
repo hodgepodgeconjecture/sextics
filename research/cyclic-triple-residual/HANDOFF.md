@@ -39,6 +39,25 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[One compact moving contribution suffices](cyclic-prym-wave-descent.md).** This is a sufficient criterion for review. In the full wave equation take the trace to the original point field, project to the primitive sixth-root character and average under $\beta$. If any sum from holomorphic two-forms survives modulo all adjoints, the pairing and Prym correspondences give a protected certificate. The proof includes the boundary at infinity, the inverse on two families of surfaces and the incidence product on a quasi-finite open. A qualifying sum and Lean solution remain open.
+
+### First constructive step
+
+Couple a logarithmic residue to the actual root $W$ by taking $d\log(A-A_0)\wedge d\log(B-B_0-s W_t)$, summing with the character weights and tracing the remaining scale choices. Test nonvanishing at a transverse collision after the trace. This tests the descent part of the criterion. For a solution require compact holomorphic residues at the same time, or a sum meeting the [cancellation condition](cyclic-prym-wave-descent.md#a-version-allowing-cancellations). The [auxiliary double planes](cyclic-prym-wave-motion.md) already give holomorphic input on a different cover.
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+for t in traces pairs wave wave_system wave_descent; do
+    python3 -B "$d/cyclic_prym_$t.py" || exit 1
+done
+~~~
+
+Use Python 3.10 or later with SymPy, NumPy, PyYAML and python-flint. The new surface check gives squarefree product of degree 48 and determinant 488 modulo 1009.
+
+## Previous checkpoint on the full wave system
+
 **[A single moving point outside every adjoint image](cyclic-prym-wave-motion.md).** The [full system](cyclic-prym-wave-system.md) gives explicit third-order operators, a first-order equivalent and a formula for arbitrary moving contributions. At $t=C$ a transverse collision proves that a residue survives modulo the combined images of all adjoints. Degeneration of a double plane gives whole spaces of independent contributions from holomorphic two-forms, including 78 in degree 28. The example has an auxiliary character and does not yet descend to the protected $M$. Geometric arguments are for review. No protected certificate or Lean proof is known.
 
 ### Next constructive step
