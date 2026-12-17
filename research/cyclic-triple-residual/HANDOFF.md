@@ -33,6 +33,31 @@ For an existing checkout on the research branch, fetch and inspect `git status -
 
 ## Active checkpoint and next calculation
 
+**[Reduced discriminant on the weighted line scheme](cyclic-prym-delta.md).** For the fixed polynomial the cubic discriminant has order one on every surface component on the threefold of unframed lines. A norm on spatial points has degree 8928. Its restriction to a test line is squarefree, with 317 further values agreeing after interpolation. Two checks at five exclude hidden plane families and positive-dimensional families of zero cubics.
+
+**[An exceptional curve is necessary for either small twist](cyclic-prym-delta-twists.md).** Mark a double root of the binary cubic. Call a point of this incidence bad if it is not smooth of dimension two, restricting to nonzero cubics. For either elliptic twist in the [degree-240 and degree-360 case](cyclic-prym-root-fields.md#what-to-try-at-the-smallest-degrees), a nonconstant map requires a bad curve and a transverse exceptional curve with an elliptic quotient. The intersection calculation treats both sign and standard components. At a good triple root all the relevant exceptional curves are rational. A [specific curve of triple roots](cyclic-prym-delta-twists.md#a-curve-where-smoothness-actually-fails) is bad.
+
+### First unresolved calculation
+
+Resolve the transverse singularity over $(t,1,\rho,0,\lambda t)$, $Z=q t^3$ with $\rho^6=-1$. Test the exceptional curves for the fixed elliptic factor on the two covers. Also examine lines through $(0,1,0,0,\rho)$, where two low coefficients disappear. To bound the rest of the bad locus on the double-root incidence, try the Plücker hyperplane of lines meeting the plane in the [zero-cubic test](cyclic-prym-delta.md#only-finitely-many-zero-cubics). In coordinates $aU+bV$ with $b$ the mark, use $Z=U^2(cU+e n V)$ with $e^2=5$. The coefficient $en$ is divisible by $e$ by the equation at position two. Divide positions two through four by five before reducing. For unit $c$ compare to the [surface at five](cyclic-prym-frame-surface.md#a-chart-near-a-triple-cubic). When $c$ reduces to zero, use the [covariant quadratic](cyclic-prym-frame-five.md#the-divided-equations) on spatial lines. Check boundary points and ranks, including $n=0$. If a bad curve persists, test for the required elliptic quotient on its transverse resolution.
+
+In parallel with this restriction the [wedge criterion](cyclic-prym-wedge.md) allows arbitrary finite covers. Seek a contributing pair on a larger cover, for example by prescribing a curve incidence in the Euler sequence. No protected certificate or Lean proof is known.
+
+### Verification
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1
+d=research/cyclic-triple-residual
+for t in root_lines delta_planes; do
+    python3 -B "$d/cyclic_prym_$t.py" || exit 1
+done
+python3 -B "$d/cyclic_prym_delta_norm.py" --jobs 3
+~~~
+
+Use Python 3.10 or later with NumPy, SymPy, PyYAML and python-flint 0.9.0. The [split replay](cyclic-prym-delta.md#replay) permits 24 separate parts for the longer norm check. The norm has leading coefficient 53042 modulo 65519. Both gcds are one. The arguments passing to characteristic zero, interpreting the resultant and studying the exceptional divisors require review.
+
+## Previous root monodromy checkpoint
+
 **[Full permutations and independent framing scales](cyclic-prym-root-lines.md).** At a common zero of the cubics on the spatial sextic the geometric group of the 120 lines with scales is $\mu_6^{120}\rtimes S_{120}$. On a line through $b$ normalized by $Z(b+z d)=z+Cz^3$, the prescribed top form is proportional to $C^{1/6}(vx(d)/(3C)-vx(b))\mu$, where $vx$ denotes the spatial quadratic and $\mu$ the local residue on $M=0$. The [difference of two directions](cyclic-prym-root-pair.md) has zero divergence on the cone. A determinant of order 90 excludes a single wedge using that direction and an algebraic differential of the scale ratio. Other two-forms and identities modulo exact forms remain possible.
 
 **[The two fields in a wedge](cyclic-prym-root-fields.md).** Measure degrees over the spatial sextic. If both degrees are below 720 and one is below 360, nonzero pairing requires precisely the degree-240 and degree-360 subfields of the same frame. For this case there are just two elliptic twists to test on the degree-120 marked line field. The point must also pass the cup-product test. These bounds apply to a pair of input fields in the [wedge criterion](cyclic-prym-wedge.md). They do not bound denominator degrees in the protected problem.
