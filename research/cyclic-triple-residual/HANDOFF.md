@@ -39,6 +39,24 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[Coefficient construction for a constant period](cyclic-prym-wave-periods.md).** The secant lift gives all Taylor coefficients (1) by a single slope derivative. Test the 26 labels together. A functional as in (2) or (5) suffices, even allowing different cycles for different labels. A moving double cover passes by a binomial identity. For the protected member a first Cartier functional at one point modulo 13 keeps order zero and cancels orders $3,6,\ldots,78$, but fails at 81. These finite checks do not give a rank in characteristic-zero cohomology. **The all-order construction, the full wave equation and the protected certificate remain open.**
+
+### First constructive step
+
+Look for a trace or a symmetry of the secant chart giving a functional as in (5) with an all-order cancellation of the positive terms. Consider multiple points and the two moving elliptic differentials in [the pole calculation](cyclic-prym-wave-fiber.md#localizing-the-marked-pairing). Use the double cover to test proposed mechanisms. Also return directly to [equation (8)](cyclic-prym-wave.md#the-moving-term) with its full adjoints, using the construction priorities above. A longer list of modular columns at the same point alone would not settle (2).
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+python3 -B "$d/cyclic_prym_wave_secants.py"
+python3 -B "$d/cyclic_prym_wave_periods.py"
+~~~
+
+Use Python 3.10 or later with python-flint 0.9, NumPy, SymPy, PyYAML and a C++17 compiler. Expect determinants 3 and 14 and the first failed order 81 with value 12. See the note for the samples, proof and limitations.
+
+## Previous pole fiber checkpoint
+
 **[Pole fiber of the elliptic mark](cyclic-prym-wave-fiber.md).** Over general $z,a$ the full normalized line curves have slope degree 891 and elliptic degree 2376 after the slope radical. The marked construction (5) on the stated threefold can be localized to the 66 finite secants and possible components over individual points on $a=0,-1/4$. Another 30 moving branches have only 20 available dimensions in the required character. The geometry requires review. **There is no global period, solution of the full wave equation or protected certificate yet.**
 
 ### First constructive step
