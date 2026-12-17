@@ -39,6 +39,25 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[The compact part of the wave quotient](cyclic-prym-wave-inverse.md).** The new argument for review identifies exactly 26 dimensions from compact $(3,1)$ forms with the required characters, modulo the wave operator and all seven third-order adjoints. It gives the converse of the [compact contribution test](cyclic-prym-wave-descent.md). One successful closed point would already furnish all 26 directions by varying its holomorphic two-form. The point and the protected certificate are still missing.
+
+### First constructive step
+
+Identify the [prescribed scalar](cyclic-prym-wave.md#normalization) $M$ inside this space. Track the nine-term variation and if possible all 26 labels on proper families. Blow up the pencil $[x:y]$ before taking the simple residue with numerator $T/y$. The volume contributes a compensating factor $y$. Try differentiating the two correspondences over the parameter of the deformation by $yN/T$ and control any boundary terms. Then use the compact image to test a construction, looking for a multisection with holomorphic two-forms and nonzero pairing or a universal moving relation that specializes.
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+for t in wave wave_system wave_descent wave_inverse; do
+    python3 -B "$d/cyclic_prym_$t.py" || exit 1
+done
+~~~
+
+Use Python 3.10 or later with SymPy and python-flint. The new check gives degrees $51,63$ and coprimality modulo 1009, rank two on the critical graph and at infinity, and resultant bidegrees $(96,178),(120,176)$ with the two stated gcds over the rationals.
+
+## Previous checkpoint on traced moving terms
+
 **[A moving term that survives the full trace](cyclic-prym-wave-trace.md).** The new construction for review uses all 18 scale choices and six marked roots. Its outputs are $M$ times rational functions in $x,z^2,a$. They are independent modulo the wave operator and all seven adjoints, even though differentiating in the pole parameter gives zero there. These two-forms give weight six after Gysin. The protected weight-four class and the certificate remain open.
 
 ### First constructive step
