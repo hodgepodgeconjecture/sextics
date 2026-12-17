@@ -39,6 +39,25 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[A moving solution in a spatial completion](cyclic-prym-wave-transport.md).** The new construction gives the full prescribed scalar of [wave equation (8)](cyclic-prym-wave.md#the-moving-term) and all 26 compact variations over $\mathbb Q(a)((z-8))(x,u)$. The vector before division by $W$ has denominator of degree at most 372 in $x,u$. There are 31 moving levels $J=d_j(z,a)r^3$ on $r^2=I$. At each level there are twelve positions. The residue is closed and regular on the complete curves over a small bidisc. The transport determinant is $967$ modulo $1009$. The argument for all orders is for review. **The coefficient series in the spatial variable $z$ have not been proved algebraic. The protected problem remains open.**
+
+### First constructive step
+
+Seek algebraic solutions or algebraic sums in (6)–(10) of the new note. Study the linear maps in the level parameter $d$, including what happens when levels coalesce. Try combining them by a trace or a correspondence on a curve of levels. A finite algebraic extension suffices. Permit extra levels, gauges and other supports. Equation (11) uses the original scalar, and targeting any one nonzero compact variation also suffices. Check actual closedness and the full traced contribution. Specialization of an auxiliary coefficient is different from evaluation of a series in a spatial variable. The [global moment](cyclic-prym-wave-moment.md) remains available for global holomorphic constructions.
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+for t in wave wave_system wave_descent wave_inverse wave_targets wave_lines wave_moment wave_transport; do
+    python3 -B "$d/cyclic_prym_$t.py" || exit 1
+done
+~~~
+
+Use Python 3.10 or later with SymPy, NumPy, PyYAML and python-flint. The last replay checks tangent determinants $22,310$, the 62 individual divergence tests, the transport determinant $967$ and both target solves. The tests are exact in $\mathbb F_{1009}$.
+
+## Earlier checkpoint on the single moment
+
 **[A single elliptic moment](cyclic-prym-wave-moment.md).** The new test for the fixed certificate is to construct a point with a holomorphic two-form $\sigma$ giving $\operatorname{Tr}(u^2\eta_e\wedge\sigma)\ne0$ after parity. The trace lies in the line (4). The same expressions with $1$ or $u$ vanish. This is a test on forms with no differentiation of $\sigma$ and no adjoint solving. The proof uses the full [compact inverse theorem](cyclic-prym-wave-inverse.md) and specialization of the elliptic pairing on a family of proper curves. For the previous 24 moving poles the new trace is calculated by (11). Fixed osculation at infinity leaves no holomorphic form on the indicated base with the required character. The geometric proofs are for review. There is no protected certificate yet.
 
 ### First constructive step
