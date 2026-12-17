@@ -39,6 +39,24 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[One extra direction](cyclic-prym-cubic-locus.md).** Let $F_k$ vary in the common mixed coefficient. To use a larger family, add $sH$ with **any fixed sextic invariant under the opposite cube roots on $u,w$ and simultaneous sign on $x,y,w$**, provided some term has $T$-exponent not divisible by three. The full invariant primitive sector of dimension 464 is then absolutely irreducible, even after generically finite base change. One moving relation anywhere in it suffices, even a trace on a $T^2$ input. The proof identifies the local Hodge locus of the projection onto the 92-dimensional cubic-cover summand. It has dimension 55 in the 92-dimensional coefficient space. There is no qualifying relation yet. **The protected certificate remains open.**
+
+### First constructive step
+
+Try to retain a moving curve with nonzero two-form when the degree-three covering is broken. The [four-product method](cyclic-complete-intersection.md) allows sparse monomial spaces. The base can be nonlinear if it contains the original line and escapes the cubic locus. For a plane try $T^4xy$ or $T^2 x^2 y^2$ as the extra term. Check actual motions and their alternating trace. Changes to the cubic in the same weighted double cover can leave the 92-dimensional summand intact, so verify transversality using (3). Also continue the full [plane wave construction](cyclic-prym-wave-plane.md) and the [one-slope test](cyclic-prym-wave-slopes.md) on the fixed instance.
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+python3 -B "$d/cyclic_prym_line.py"
+python3 -B "$d/cyclic_prym_cubic_locus.py"
+~~~
+
+Use Python 3.10 or later with NumPy, SymPy and PyYAML. Expect middle rank 66 and end-constraint rank 337 at both 101 and 109. The Hodge and specialization arguments need mathematical review.
+
+## Earlier checkpoint on one direction at infinity
+
 **[One direction at infinity](cyclic-prym-wave-slopes.md).** For the plane wave cover and **any** compact moving point, average with its parity translate and take the residues (1) of $x\eta_e\wedge\sigma$ over $x=\infty$, $u/x\to\xi$, for one prescribed root $\xi^6=-1$. The six answers have the form $(C_3/\xi^2+C_1/\xi^4)/54$ with two constants. Nonzero at that one slope suffices and is necessary as an existence test. The ordinary moment detects $C_3$ alone. The algebraic divisibilities in the [degree-17 construction](cyclic-prym-wave-evolution.md) give a basis of all 28 plane symbols. Its local $Ru^3$ input gives $C_3=1,C_1=0$ at the six slopes. **There is no compact holomorphic two-form with nonzero residue known here. The certificate remains open.**
 
 ### First constructive step
