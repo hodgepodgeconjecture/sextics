@@ -39,6 +39,25 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[A single moving point outside every adjoint image](cyclic-prym-wave-motion.md).** The [full system](cyclic-prym-wave-system.md) gives explicit third-order operators, a first-order equivalent and a formula for arbitrary moving contributions. At $t=C$ a transverse collision proves that a residue survives modulo the combined images of all adjoints. Degeneration of a double plane gives whole spaces of independent contributions from holomorphic two-forms, including 78 in degree 28. The example has an auxiliary character and does not yet descend to the protected $M$. Geometric arguments are for review. No protected certificate or Lean proof is known.
+
+### Next constructive step
+
+Build a moving relation that survives tracing to the specific cover in the [normalization](cyclic-prym-wave.md#normalization). For the new examples the extra square root changes the sign and averaging kills the output. Look for a geometric source tying the point and the two-form to the same twist as $M$, or a propagation argument on one family containing the prescribed member. Test actual nonvanishing after descent. In the [off-paired proof](https://github.com/hodge-computer/sextics/blob/01e2d01b0cf5a2fba39c1446c5fc478a3decb18f/data/off-paired/solution.md) the coefficient derivatives propagate an independent moving relation in the universal family before specialization. The auxiliary coefficient shifts used here still need such a relation in the protected component.
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+for t in wave wave_system wave_poles; do
+    python3 -B "$d/cyclic_prym_$t.py" || exit 1
+done
+~~~
+
+Use Python 3.10 or later with SymPy and python-flint. Expected row ranks are $8,57,157$, the leading determinant is $509$, the slice determinant is $884$ and the independent rational reduction gives minor $830$ modulo 1009.
+
+## Previous checkpoint on the exceptional conic
+
 **[The exceptional conic](cyclic-prym-conic-zero.md).** On $U/y^2=0$ the twelve zeros of $W$ give independent motion conditions of rank 11. There is no holomorphic two-form of the inverse character. This closes the case where $R$ is undefined. The geometric interpretation is for review. No protected certificate or Lean proof is known.
 
 ### First constructive calculation
