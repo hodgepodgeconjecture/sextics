@@ -33,6 +33,30 @@ For an existing checkout on the research branch, fetch and inspect `git status -
 
 ## Active checkpoint and next calculation
 
+**[Full permutations and independent framing scales](cyclic-prym-root-lines.md).** At a common zero of the cubics on the spatial sextic the geometric group of the 120 lines with scales is $\mu_6^{120}\rtimes S_{120}$. On a line through $b$ normalized by $Z(b+z d)=z+Cz^3$, the prescribed top form is proportional to $C^{1/6}(vx(d)/(3C)-vx(b))\mu$, where $vx$ denotes the spatial quadratic and $\mu$ the local residue on $M=0$. The [difference of two directions](cyclic-prym-root-pair.md) has zero divergence on the cone. A determinant of order 90 excludes a single wedge using that direction and an algebraic differential of the scale ratio. Other two-forms and identities modulo exact forms remain possible.
+
+**[The two fields in a wedge](cyclic-prym-root-fields.md).** Measure degrees over the spatial sextic. If both degrees are below 720 and one is below 360, nonzero pairing requires precisely the degree-240 and degree-360 subfields of the same frame. For this case there are just two elliptic twists to test on the degree-120 marked line field. The point must also pass the cup-product test. These bounds apply to a pair of input fields in the [wedge criterion](cyclic-prym-wedge.md). They do not bound denominator degrees in the protected problem.
+
+### First unresolved calculation
+
+Over the marked line field try the two equations $C Y^2=X^3+1$ and $C Y^2=X^3+C$ in the [twist table](cyclic-prym-root-fields.md#what-to-try-at-the-smallest-degrees). Seek a nonconstant elliptic map on the frame and evaluate its pairing, or test for these elliptic factors by restricting to a curve on the marked space. For the quadratic twist, ordering the other two roots gives an action of the full permutation group on three roots as the mark varies. Separate its sign and standard components. For the cubic twist, track the zeros and poles of the normalized coefficient $C$ using the discriminant and the marked derivative. A different approach to a larger cover is to use both cup-product factors in the Euler sequence.
+
+The [fiber test](cyclic-prym-period-fibers.md) is available for general pencils, including a curve construction that does not prescribe either factor field. No contributing pair, protected primitive or Lean proof is known.
+
+### Verification
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1
+d=research/cyclic-triple-residual
+for t in frame_product frame_mark root_lines root_pair; do
+    python3 -B "$d/cyclic_prym_$t.py" || exit 1
+done
+~~~
+
+Use Python 3.10 or later with NumPy, SymPy, PyYAML and python-flint 0.9.0. The last two replays check the [four fibers](cyclic-prym-root-lines.md#four-exact-fibers), the transverse zero of $C$, the field-bound arithmetic and the coefficient determinant 8 modulo 13. The geometric and group arguments require review.
+
+## Previous multiple fiber checkpoint
+
 **[Algebraic periods by linear equations on the parameter line](cyclic-prym-period-fibers.md).** For a pencil of surfaces on a threefold $Y$ with section $\Omega$, the canonical direct image has a flag at each nonreduced fiber. With these flags there is a finite linear test for *all* periods having a rational power. Any one nonzero output on a generically finite cover of the frame with the prescribed form would give existence of a protected certificate. There is also a test for an arbitrary specified curve cover and a [construction by a horizontal curve](cyclic-prym-period-fibers.md#constructing-a-map-by-a-curve). The sum of the allowed pole orders must be at least two, even for nonabelian monodromy. At equality only one radical needs testing.
 
 **[The second elliptic differential](cyclic-prym-reciprocal-mark.md).** The differential $\eta/\xi$ suggested by completion at five comes from the reciprocal elliptic point. Its five weights are $1/3,1/3,1/3,1/2,1/2$. A divisorial estimate for the frame volume gives an interpolation test and vanishing at the original endpoint, every spatial hyperplane and certain quadrics. General members of linear pencils of direction equations give zero for both elliptic points. These conclusions leave special members and other algebraic marks open.
