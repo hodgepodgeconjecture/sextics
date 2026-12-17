@@ -39,6 +39,25 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[A second quartic pencil with seven derivatives](cyclic-prym-wave-seven.md).** Pairing the roots of a different quartic gives a genus-four family with two new cube identities. Together with the usual section at infinity they account for three independent elliptic directions. The new full system has seven basis elements. It includes three second-order and three third-order adjoints, moving poles and a correction for the varying leading coefficient at infinity. Each of four protected targets uses only the derivative in the constant term on one chart. This is a mathematical equivalence for review. A moving relation and the protected certificate remain open.
+
+### First constructive step
+
+Use the smaller system to seek one nonzero combination of the four right sides in [test (7)](cyclic-prym-wave-seven.md#operators-elliptic-projection-and-moving-points). Study the constant-term variation via the cubic $w_1^3+w_1$ in [the section calculation](cyclic-prym-wave-seven.md#two-new-sections). In particular try the finite correspondences over the two critical values and the moving elliptic points above them. Test whether they can be combined with the full adjoints. Continue to consider the [product and single-period approach](cyclic-prym-wave-critical.md) and alternative universal constructions. The strategic guidance above remains in force.
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+for t in traces pairs wave wave_system wave_descent wave_targets wave_lines wave_seven; do
+    python3 -B "$d/cyclic_prym_$t.py" || exit 1
+done
+~~~
+
+Use Python 3.10 or later with SymPy, NumPy, PyYAML and python-flint. In the last replay the elliptic minor is $143$ and the two full determinants are $456,248$ modulo $1009$.
+
+## Earlier checkpoint on a single algebraic period
+
 **[One moving coordinate and a local period test](cyclic-prym-wave-critical.md).** The full wedge decomposition through one coordinate is equivalent to algebraicity of all the relative periods. A single nonzero algebraic period would already suffice by the pairing criterion. At the [moving elliptic point](cyclic-prym-wave-lines.md#one-moving-point-for-the-prescribed-scalar), two critical germs rule out the full decomposition through that coordinate on the indicated components, including arbitrary finite covers of the coordinate. This answers the closed-correction question there. The proof for review gives a product example with the same local behavior where one pairing succeeds. The pairing and protected certificate remain open.
 
 ### First constructive step
