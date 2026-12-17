@@ -39,6 +39,25 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[Weighted lines on the wave cover](cyclic-prym-wave-lines.md).** A second elliptic map detects the compact targets. The new proof for review gives the trace of all 26 as holomorphic three-forms on one threefold, each computed by a seven-by-seven linear solve. Two étale seeds give nonzero values, also checked by two residue methods. This yields an equivalent product and wedge test. The prescribed $M$ gives an explicit moving elliptic point and a factorization (12). The two-form there has a nonzero derivative. A supporting relation and the protected certificate remain open.
+
+### First constructive step
+
+Use [the moving point](cyclic-prym-wave-lines.md#one-moving-point-for-the-prescribed-scalar) to seek a correction to (12) by a closed two-form, possibly on a cover with additional markings. One can also aim for a sum of products or any nonzero pairing by [the wedge test](cyclic-prym-wedge.md). With $q=(a+1/k^2)/z^2$ constant along $V_0$, try separating the $s,q$ differentials from the elliptic motion, retaining the twist in $a$. A trace must account for all the radical characters. Use the new family as an opportunity to construct a genuinely moving term in [equation (8)](cyclic-prym-wave.md#the-moving-term). The strategies and limits above remain in force.
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+for t in traces pairs wave_system wave_descent wave_inverse wave_targets wave_lines; do
+    python3 -B "$d/cyclic_prym_$t.py" || exit 1
+done
+~~~
+
+Use Python 3.10 or later with SymPy, NumPy, PyYAML and python-flint. The line replay gives determinants $10,9$ and sums $8,12$ at $13,19$, respectively. For each prime it compares the branch sum, the sum at $b=0$ and the leading derivative for all 26 targets, and checks the sum from the first elliptic map vanishes.
+
+## Previous checkpoint on compact targets
+
 **[Explicit compact targets for the full wave equation](cyclic-prym-wave-targets.md).** The new proof for review uses a 26-parameter family preserving the section $y=0$. Its simple form extends over the pencil after blowing up $x_0=y=0$. Differentiation gives a basis of the compact part from the previous checkpoint. The prescribed $M$ is a nonzero combination, even modulo all seven adjoints and the wave operator. Thus genuine moving contributions are needed. Any nonzero constant combination of the displayed targets will suffice. The moving relation and certificate remain open.
 
 ### First constructive step
