@@ -39,6 +39,25 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[A moving term that survives the full trace](cyclic-prym-wave-trace.md).** The new construction for review uses all 18 scale choices and six marked roots. Its outputs are $M$ times rational functions in $x,z^2,a$. They are independent modulo the wave operator and all seven adjoints, even though differentiating in the pole parameter gives zero there. These two-forms give weight six after Gysin. The protected weight-four class and the certificate remain open.
+
+### First constructive step
+
+Seek a source of compact two-forms on the actual point fields. One approach is a correspondence with a surface carrying the requisite character. Use the full equation $R^6=hP(x,u,z,a)$ for a point of the [curve family](cyclic-prym-wave-descent.md#the-space-and-the-trace). For a graph $u=f(x,z,a)$ write $F=hP(x,f,z,a)$ and test $\theta=\iota_b(dx\wedge dz\wedge da)/R$ using $6F\operatorname{div}b=b(F)$ and compact regularity. A multisection or another surface fibration may give more room. Look for a relation that survives trace in the same construction, using the [compact criterion](cyclic-prym-wave-descent.md). To use coefficient differentiation, vary the ambient equation as in the accepted proof.
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+for t in wave wave_system wave_descent wave_trace; do
+    python3 -B "$d/cyclic_prym_$t.py" || exit 1
+done
+~~~
+
+Use Python 3.10 or later with SymPy and python-flint. The new check gives $339,859$ for the scaled Jacobian and $D$, $756,536$ for the collision derivatives and $146$ for the slice determinant modulo 1009.
+
+## Previous checkpoint on compact descent
+
 **[One compact moving contribution suffices](cyclic-prym-wave-descent.md).** This is a sufficient criterion for review. In the full wave equation take the trace to the original point field, project to the primitive sixth-root character and average under $\beta$. If any sum from holomorphic two-forms survives modulo all adjoints, the pairing and Prym correspondences give a protected certificate. The proof includes the boundary at infinity, the inverse on two families of surfaces and the incidence product on a quasi-finite open. A qualifying sum and Lean solution remain open.
 
 ### First constructive step
