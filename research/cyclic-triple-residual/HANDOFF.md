@@ -33,6 +33,27 @@ For an existing checkout on the research branch, fetch and inspect `git status -
 
 ## Active checkpoint and next calculation
 
+**[Plane covers and the opposite-point quintic](cyclic-prym-plane-covers.md).** In the plane $(x,v,y)$ over $Z,a$, use $Y^6=G=4U^3-W^2$. At opposite elliptic points the equal values of $W$ give a smooth quintic. Its pulled-back threefold has no holomorphic two-form transforming as $1/Y$. The same holds for vertical limits retaining the full plane. The primitive pair of sixth-root characters on these threefolds has zero protected projection by the rank argument.
+
+**[All moving lines](cyclic-prym-plane-lines.md).** Every line algebraic over the two parameters fails the holomorphic projection test for this pair. The maximal minors of (2) cut out a scheme of length 31, and the actual motion test accounts for every candidate. For rational plane curves of arbitrary degree, wedging with an elliptic differential forces the velocity equations (2) and (3) even with repeated branch roots. Both notes are for review.
+
+### First unresolved calculation
+
+Test smooth moving conics using the [24 by 21 matrix](cyclic-prym-plane-lines.md#a-test-for-rational-curves-of-any-degree). For a conic $F$ of deficient rank, require $V(F)=0$ on $F$ with parameter derivatives compatible with motion inside the rank locus. Identify components with enough independent directions before attempting lifts. Look for a genuine holomorphic projection or a moving term in (8) of the [wave calculation](cyclic-prym-wave.md). Higher genus, exceptional geometry over smaller subsets of a special plane and the [line field](cyclic-prym-two-ideals.md) remain open. No protected certificate or Lean proof is known.
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+for t in pairs fibers plane_covers plane_lines; do
+    python3 -B "$d/cyclic_prym_$t.py" || exit 1
+done
+~~~
+
+Use Python 3.10 or later with SymPy, NumPy, PyYAML and python-flint. Expected ranks modulo 1009 for the new replays include 212 for the quintic, 132 for the ordered pairs, and 204 and 369 on the two line charts.
+
+## Previous checkpoint on elliptic fibers and multisections
+
 **[An elliptic curve behind the first integrals](cyclic-prym-fibers.md).** At fixed $U,Z,a$, completing a square gives $E:H^2=U+h^2y^2-\ell y^3$. The function $W$ on $E$ has degree 24. The cover of the parameter surface over geometric generic $(U,W)$ has full symmetric group. The resulting curve above $E$ has genus 121, with just eight holomorphic forms of the character in (2). The group of rational sections of $E$ is infinite cyclic over the indicated field.
 
 **[Multisections depending on the elliptic parameter](cyclic-prym-multisections.md).** For any algebraic point varying only with $S=\sqrt U$ and $\delta=S\ell/h^3$ as specified there, the geometric generic $W$ fiber on the resulting surface is integral. In particular holomorphic two-forms with coefficients algebraic over $(U,W)$ multiplying $dU\wedge dW$ cannot give the required projection on those threefolds. Both notes are for review.
