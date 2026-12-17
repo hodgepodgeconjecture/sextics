@@ -33,6 +33,27 @@ For an existing checkout on the research branch, fetch and inspect `git status -
 
 ## Active checkpoint and next calculation
 
+**[Quartic pairs followed by the Prym](cyclic-prym-pairs.md).** The pair parameter gives a genus-four curve to which the two finite traces apply. After cancellation, the polynomial $P$ in (1) has degrees $(12,12,8,3)$ in $x,y,z,a$. All 67 labels transfer. With $f=a^4(1+4a)^5P$, it suffices to find a rational twisted divergence with right side $xJ/P$, or use (3) which only depends on $y,a$. The latter has an explicit correction along $y=0$.
+
+**[The intrinsic pair parameter](cyclic-quartic-birational.md).** The pair space and its sign quotient have small birational automorphism groups. Neither admits a rational fibration by curves of genus at most two or by hyperelliptic curves. This limits a direct import from [`off-paired`](https://github.com/hodge-computer/sextics/pull/325). Both new arguments are for review.
+
+### First unresolved calculation
+
+Use the scaling variable $b=z^2/(4+4ak^2)$, which is fixed by $V$. Try extending the split boundary correction in the pair equation, allowing poles that move with $b$. Track the cubic $Q$ as well as its discriminant to keep the cusp explicit. Seek a new curve transfer or special pencil after the substitution. Another route is to realize a moving parameter (5) of the [two-ideal test](cyclic-prym-two-ideals.md) on a finite cover of the line field. No protected certificate or Lean proof is known.
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+for t in quartic_pencil quartic_pairs prym_traces prym_scaling prym_pairs; do
+    python3 -B "$d/cyclic_$t.py" || exit 1
+done
+~~~
+
+Use Python 3.10 or later with SymPy, NumPy and PyYAML. The final replay checks both normalizations, the open conditions on the genus-four curve, polynomial jets and parity for 67 labels, the protected source, a single dual numerator, and the nine-term combination. The birational argument uses the smooth toric model of the first replay.
+
+## Previous checkpoint on moving hyperplanes and two ideals
+
 **[Two multiplier ideals in one space](cyclic-prym-two-ideals.md).** Use $L+C=\delta=e^6\Delta$, with mark $t=-L/\delta$. The splitting obstruction is tested in $K_Y+5H$ on the field of the parameter. For a sufficient test, prescribe sections $P,Q$, solve the linear system $\delta=P^3A+Q^2B$, and seek failure of the other linear system $\Lambda_0=P\alpha+Q\beta$. Formula (4) adds the exceptional conditions. The [six-component example](cyclic-prym-six-phases.md) leads to a moving coefficient in (5), now on the divided chart itself.
 
 **[Moving hyperplanes](cyclic-prym-moving-hyperplanes.md).** For a general spatial hyperplane the entire direction pencil on the frame has no algebraic period. Even an algebraic change chosen after the hyperplane cannot work. The argument covers a general hypersurface of each degree, including the six-coordinate system. It uses the motion of ordinary tangencies and the negative signs of their intersection forms. This does not cover a fixed special hyperplane such as $y=0$, nor dependence on further variables. Both new arguments are for mathematical review.
