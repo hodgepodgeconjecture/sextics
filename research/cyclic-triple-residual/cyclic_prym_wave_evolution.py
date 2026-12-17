@@ -146,9 +146,11 @@ def test(p, seed):
     # Check all 31 right sides by substitution into the two congruences.
     target = [12*val(I)**2*g for g in mons(3)]+[-2*val(J)*g for g in mons(5)]
     answers = project([remainders(t*H0, zero) for t in target])
+    lifts = []
     for row, t in zip(answers.tolist(), target):
         v = vec(row)
         assert not remainders(dot(v, gP)-t*H0, dot(v, gH))
+        lifts.append(v)
 
     def zcoords(g):
         # Degree < n-1 and the first n-6 coefficients of degree n-1.
@@ -218,6 +220,8 @@ def test(p, seed):
     assert moments == [0, 0, inv(9)]
     print(p, "normalized sums", moments)
     print(p, "all pairs, second derivatives and cleared divergence OK", flush=True)
+    # Supply the checked fields for the independent expansion at infinity.
+    return H0, P0, val(I), val(J), grad(I), grad(J), lifts, V
 
 
 if __name__ == "__main__":

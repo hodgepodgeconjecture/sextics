@@ -39,6 +39,25 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[One direction at infinity](cyclic-prym-wave-slopes.md).** For the plane wave cover and **any** compact moving point, average with its parity translate and take the residues (1) of $x\eta_e\wedge\sigma$ over $x=\infty$, $u/x\to\xi$, for one prescribed root $\xi^6=-1$. The six answers have the form $(C_3/\xi^2+C_1/\xi^4)/54$ with two constants. Nonzero at that one slope suffices and is necessary as an existence test. The ordinary moment detects $C_3$ alone. The algebraic divisibilities in the [degree-17 construction](cyclic-prym-wave-evolution.md) give a basis of all 28 plane symbols. Its local $Ru^3$ input gives $C_3=1,C_1=0$ at the six slopes. **There is no compact holomorphic two-form with nonzero residue known here. The certificate remains open.**
+
+### First constructive step
+
+Use the local formula (3) at $\xi^2=-1$ and the resolved plane family. Look for a global source of the mixed coefficient or the restriction of the two-form there. Study how the elliptic curve lying over the slope and the marked divisor vary with $z,a$. The [plane equations](cyclic-prym-wave-plane.md) remain a direct alternative, where an algebraic solution with closedness would suffice without checking compact extension. Keep the [period test](cyclic-prym-wave-periods.md) and the construction priorities above.
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+for t in wave_targets wave_lines wave_jacobian wave_compact wave_moment wave_plane wave_slopes; do
+    python3 -B "$d/cyclic_prym_$t.py" || exit 1
+done
+~~~
+
+Use Python 3.10 or later with python-flint 0.9, NumPy, SymPy and PyYAML. Expect septic rank 23 and $Ru^3$ values $355v^4,544v^4$ in the slope algebra at 1009 and 1013. The replay imports and runs the evolution checks as well. The surface resolution, symbols and compactness arguments require mathematical review.
+
+## Previous plane checkpoint
+
 **[One moving curve for all three elliptic moments](cyclic-prym-wave-evolution.md).** The [plane equations (1)–(2)](cyclic-prym-wave-plane.md#plane-calculation) test the full scalar (8) with all seven adjoints and moving poles. Any solution gives a squarefree plane denominator working for the 26 labels, with plane degree at most $10800d$ starting from a support of degree $d$ on the sextic. Conversely any one nonzero constant combination suffices. In degree 17 the two divisibilities admit a general family with eight free entries. The equation for closedness can be solved locally by evolving 147 curve coefficients. The poles for $Ru^3$ give $0,0,1/9$ in (7), even before closedness. **The remaining problem is algebraicity over the spatial parameters. The certificate remains open.**
 
 ### First constructive step
