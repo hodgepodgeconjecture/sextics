@@ -31,7 +31,32 @@ sha256sum data/cyclic-triple-residual/instance.rec
 
 For an existing checkout on the research branch, fetch and inspect `git status -sb` and `git log --left-right HEAD...origin/codex/cyclic-residual-currents` before synchronizing. A divergent checkout may contain other work. The protected record has SHA-256 `79ca990e5f76fc799a64081cc8b610e51b4a7b1b27843e33f1456ac01c85d41d`.
 
+### Research priorities across restarts
+
+The priority is a **construction**. Start from the accepted [off-paired proof](https://github.com/hodge-computer/sextics/blob/01e2d01b0cf5a2fba39c1446c5fc478a3decb18f/data/off-paired/solution.md) by `fqlx`. Study the moving geometric relation, propagation by coefficient differentiation, universal exactness and specialization. A structural existence proof can suffice even when expanding the denominator is impractical.
+
+Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), including the third-order adjoints and genuinely moving poles beyond the two-point cancellation. Seek an enlarged family with a relation that propagates and specializes to the fixed instance. Look for a geometric interpretation, correspondence, symmetry, differential system or existence theorem that could supply the relation. Alternate theory with small exact experiments. Reassess whether each step increases the ability to construct a certificate. Use exclusions when they give substantial structure, narrow the unrestricted problem or directly inform a construction. Avoid proceeding through higher degrees by default. Preserve the existing privacy, authorization, verification and resource limits across restarts.
+
 ## Active checkpoint and next calculation
+
+**[The exceptional conic](cyclic-prym-conic-zero.md).** On $U/y^2=0$ the twelve zeros of $W$ give independent motion conditions of rank 11. There is no holomorphic two-form of the inverse character. This closes the case where $R$ is undefined. The geometric interpretation is for review. No protected certificate or Lean proof is known.
+
+### First constructive calculation
+
+Compare the [off-paired relation and propagation](https://github.com/hodge-computer/sextics/pull/325) with the [nine relative classes](cyclic-prym-wave.md#the-ten-relative-classes). Use the full third-order system to search for the first exact relation and test a moving contribution in (8). Seek parameters in which that relation differentiates to the required density and verify the specialization hypotheses. The other conic collisions and the separate study of algebraic curve classes on linear surface sections are paused.
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+python3 -B "$d/cyclic_prym_conic_zero.py"
+python3 -B "$d/cyclic_prym_wave.py"
+python3 -B "$d/cyclic_prym_wave_poles.py"
+~~~
+
+Use Python 3.10 or later with SymPy, NumPy, PyYAML and python-flint. The new test gives degree twelve, squarefree, rank eleven in both characteristics.
+
+## Previous checkpoint on moving conics
 
 **[Moving conics](cyclic-prym-conic-quotients.md).** On every smooth conic algebraic over $Z,a$ where $U$ has six distinct zeros and is coprime to $W$, the threefold $Y^6=4U^3-W^2$ has at most six holomorphic two-forms of character $\zeta^{-1}$. The primitive pair therefore has zero protected projection. This allows repeated roots of $W$ and of the branch polynomial. The geometric arguments are for review.
 
