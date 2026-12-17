@@ -39,6 +39,23 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[One determinant on a curve](cyclic-prym-curve-test.md).** For a threefold mapping to the protected sextic, test the pullback of $u^3x^3$ by a function on a single complete curve. With a suitable projection to projective three-space its poles have order bounded by twice the fiber of infinity over one line. There is also a version with fixed projection and simple poles allowed at intersections with other lines. The same tests work for the elliptic pairing from the full wave equation. On the Fermat join a small example gives $32/63$ and one larger curve detects 100 directions. These examples use different coefficients. **The protected certificate is open.**
+
+### First constructive step
+
+Try the [weighted lines](cyclic-prym-wave-lines.md) with the moving elliptic point. Cut a complete curve and compute the sections of the normal determinant by integral closure in one variable. Remove restrictions from the whole threefold when both defining equations are global. Use the elliptic trace (6) on the remainder. In the direct test (2) look for a curve meeting the exceptional set on a resolution of a candidate divisor, as in the example. Keep the [degree-17 construction](cyclic-prym-wave-evolution.md) for the full equation and the [enlarged family](cyclic-prym-cubic-locus.md) available as well.
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+python3 -B "$d/cyclic_prym_curve_test.py"
+~~~
+
+Python 3.10 or later suffices. Expect $32/63$ at parameter two and the final counts 900, 42, 100. The geometric arguments need mathematical review.
+
+## Earlier checkpoint on an extra coefficient direction
+
 **[One extra direction](cyclic-prym-cubic-locus.md).** Let $F_k$ vary in the common mixed coefficient. To use a larger family, add $sH$ with **any fixed sextic invariant under the opposite cube roots on $u,w$ and simultaneous sign on $x,y,w$**, provided some term has $T$-exponent not divisible by three. The full invariant primitive sector of dimension 464 is then absolutely irreducible, even after generically finite base change. One moving relation anywhere in it suffices, even a trace on a $T^2$ input. The proof identifies the local Hodge locus of the projection onto the 92-dimensional cubic-cover summand. It has dimension 55 in the 92-dimensional coefficient space. There is no qualifying relation yet. **The protected certificate remains open.**
 
 ### First constructive step
