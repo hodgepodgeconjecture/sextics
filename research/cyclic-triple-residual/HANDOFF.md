@@ -39,6 +39,25 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[Explicit compact targets for the full wave equation](cyclic-prym-wave-targets.md).** The new proof for review uses a 26-parameter family preserving the section $y=0$. Its simple form extends over the pencil after blowing up $x_0=y=0$. Differentiation gives a basis of the compact part from the previous checkpoint. The prescribed $M$ is a nonzero combination, even modulo all seven adjoints and the wave operator. Thus genuine moving contributions are needed. Any nonzero constant combination of the displayed targets will suffice. The moving relation and certificate remain open.
+
+### First constructive step
+
+Seek a geometric construction producing one of these classes. Work over the actual cover, using a multisection carrying holomorphic two-forms and testing one pairing by [the inverse theorem](cyclic-prym-wave-inverse.md#how-to-use-the-result), or construct a moving relation on an enlarged family. One possibility is to use $4I^3-J^2=27z^2D^3P$ to make a correspondence with a surface. Account for the elliptic trace projector. Also try producing one relation by varying a presentation of the whole equation, as in the accepted off-paired proof. Check the [earlier construction](cyclic-complete-intersection.md) and [fixed quadric example](cyclic-determinant.md) before repeating those methods.
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+for t in pairs wave_system wave_descent wave_inverse wave_targets; do
+    python3 -B "$d/cyclic_prym_$t.py" || exit 1
+done
+~~~
+
+Use Python 3.10 or later with SymPy, NumPy, PyYAML and python-flint. The last test checks all 26 variations, 676 quadratic terms, the nine-label divergence and the ranks $3,11,12$ modulo 1009.
+
+## Previous checkpoint on the compact image
+
 **[The compact part of the wave quotient](cyclic-prym-wave-inverse.md).** The new argument for review identifies exactly 26 dimensions from compact $(3,1)$ forms with the required characters, modulo the wave operator and all seven third-order adjoints. It gives the converse of the [compact contribution test](cyclic-prym-wave-descent.md). One successful closed point would already furnish all 26 directions by varying its holomorphic two-form. The point and the protected certificate are still missing.
 
 ### First constructive step
