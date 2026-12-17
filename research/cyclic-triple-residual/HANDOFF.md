@@ -33,6 +33,28 @@ For an existing checkout on the research branch, fetch and inspect `git status -
 
 ## Active checkpoint and next calculation
 
+**[Moving conics](cyclic-prym-conic-quotients.md).** On every smooth conic algebraic over $Z,a$ where $U$ has six distinct zeros and is coprime to $W$, the threefold $Y^6=4U^3-W^2$ has at most six holomorphic two-forms of character $\zeta^{-1}$. The primitive pair therefore has zero protected projection. This allows repeated roots of $W$ and of the branch polynomial. The geometric arguments are for review.
+
+The [ordinary motion calculation](cyclic-prym-conics.md) rules out infinitesimal preservation of both plane invariants on any smooth conic. The [limit at infinity](cyclic-prym-conic-limits.md) bounds stationary ramification. Together these force a [quadratic or cubic intermediate map](cyclic-prym-conic-critical.md) if there are at least seven forms. The final calculation excludes both by exact resultants.
+
+### First unresolved calculation
+
+Test the remaining conics. At a collision of two zeros of $U$ with $U,W$ still coprime, the stationary bound loses one unit. Examine the limiting contact patterns and possible intermediate maps there. For common zeros of $U,W$, include the extra order and motion conditions at the roots of $G$ and recompute the degree of $R$. The conic $U/y^2=0$ is a separate case. Seek a construction with a nonzero protected image, or a moving term in (8) of the [wave calculation](cyclic-prym-wave.md). Higher genus and the [line field](cyclic-prym-two-ideals.md) remain open. No protected certificate or Lean proof is known.
+
+### Verification
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1
+d=research/cyclic-triple-residual
+for t in plane_covers plane_lines conics conic_limits conic_profiles conic_quotients; do
+    python3 -B "$d/cyclic_prym_$t.py" || exit 1
+done
+~~~
+
+Use Python 3.10 or later with SymPy, NumPy and python-flint. Expected new ranks modulo 1009 include 4526 on the reduced matrix, 525 on the limiting lines and five on the six tangent matrices. The final pairs of resultant degrees are 124 and 122, then 304 and 362.
+
+## Previous checkpoint on plane covers and moving lines
+
 **[Plane covers and the opposite-point quintic](cyclic-prym-plane-covers.md).** In the plane $(x,v,y)$ over $Z,a$, use $Y^6=G=4U^3-W^2$. At opposite elliptic points the equal values of $W$ give a smooth quintic. Its pulled-back threefold has no holomorphic two-form transforming as $1/Y$. The same holds for vertical limits retaining the full plane. The primitive pair of sixth-root characters on these threefolds has zero protected projection by the rank argument.
 
 **[All moving lines](cyclic-prym-plane-lines.md).** Every line algebraic over the two parameters fails the holomorphic projection test for this pair. The maximal minors of (2) cut out a scheme of length 31, and the actual motion test accounts for every candidate. For rational plane curves of arbitrary degree, wedging with an elliptic differential forces the velocity equations (2) and (3) even with repeated branch roots. Both notes are for review.
