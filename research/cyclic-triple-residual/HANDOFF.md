@@ -33,6 +33,33 @@ For an existing checkout on the research branch, fetch and inspect `git status -
 
 ## Active checkpoint and next calculation
 
+**[Three subspaces on unframed weighted lines](cyclic-prym-three-values.md).** A nonconstant algebraic parameter $t$ now gives a linear interpolation test on the field $\mathbf K(t)$ alone. No plane projection is needed. Use weights $2,3,1$ at $0,-1,\infty$ with the sixth-root discriminant correction. The desired result is **failure** to split one top form between two intersections. Partial sets of exceptional valuations suffice for a positive result. A successful exact test forces a quotient of dimension at least 26. This proposal is for mathematical review.
+
+**[Polynomial choices at five](cyclic-prym-mark-five.md).** On the special chart with free $q$, fixed plane, separable $t=-12P(q)^3/\delta$ and proportional tuple $d_i=t^i d_0$, precisely $P=p$ and $P=p+9q^2/p^2$ work up to cube roots of unity. The traces in the given normalizations are $3,2$ modulo five. The second comes from an isogeny, so changing the original characteristic-zero mark by that formula still fails. For a [fixed additive change](cyclic-prym-mark-change.md) over characteristic zero, only a finite set of parameters can work. Compute a set containing them via three critical-value problems. Neither calculation excludes the general plane syzygy or a deformation specializing to the original mark.
+
+**[Quartic pair pencils](cyclic-quartic-pencil.md).** Motivated by [upstream Section 3D.9 by `fqlx`](https://github.com/hodge-computer/sextics/blob/90dfe98cf0aabf0ac8812afbda3137257e355a99/docs/03d-hodge-loci.md#3d9-weierstrass-pencils-moving-curves-and-singular-pencil-specialization), a toric compactification gives six boundary loci that a pencil would have to meet horizontally to avoid a holomorphic three-form of the restricted protected character. Every Laurent monomial in the seven displayed coordinates retains one. The proof does not treat proper subspaces of the sector.
+
+### First unresolved calculation
+
+Seek a successful three-space test. Start with an explicit pencil having $t=0$ of multiplicity three, $t=-1$ with a double component and $t=\infty$ on the discriminant. Use formula (3) of [the test](cyclic-prym-three-values.md#testing-before-resolution) to design a dependence of evaluation functionals. In particular, try imposing different cube-root choices on components of the double fiber and track the base ideal. Study the dual test on actual characteristic-zero fields and the effect of specialization on the three subspaces. A general parameter in a fixed additive family is insufficient. The [full four-entry syzygy](cyclic-prym-plane-trace.md) remains available. No protected certificate or Lean result is known.
+
+### Verification
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1
+d=research/cyclic-triple-residual
+for t in quartic_five plane_trace three_values; do
+    python3 -B "$d/cyclic_prym_$t.py" || exit 1
+done
+for t in pairs pencil; do
+    python3 -B "$d/cyclic_quartic_$t.py" || exit 1
+done
+~~~
+
+Use Python 3.10 or later, SymPy, NumPy and PyYAML. The new checks cover the signed orders, algebraic identities, two trace constants and separating functionals, and the three interior and six boundary forms on the pair space. There are 378 active faces, with 14 unit ideals, one invertible monomial and five coordinate sections after linear filtering. Geometric arguments and the classification require review.
+
+## Previous plane trace checkpoint
+
 **[An unframed trace with one algebraic parameter](cyclic-prym-plane-trace.md).** In the field of weighted lines let $\Delta$ be the discriminant of the cubic. Take two rational functions $U,V$ and one algebraic function $t$ as independent parameters. The test is a linear relation on four entries, their pole bounds using $\Delta t^4(1+t)^3$, and a nonzero scalar trace. A successful degree-$d$ divisor allows $[\mathbf K(t):\mathbf K]\le3d$. On the [special chart at five](cyclic-prym-plane-trace.md#a-rational-solution-on-the-surface-chart-at-five) a rational tuple gives trace $3$ in this normalization. It uses the previous plane projection. The original mark cannot supply a characteristic-zero lift.
 
 **[A matrix on the dual octic](cyclic-prym-quartic-matrix.md).** In the quartic test one may remove the elliptic point entirely. The normal row of a twisted endomorphism must vanish along each component over the dual surface to at least half its multiplicity, rounded up. The scalar is obtained by a trace of the matrix. A scalar matrix cannot work. These two tests are alternative proposed equivalences, with no known successful input in characteristic zero.
