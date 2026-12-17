@@ -39,6 +39,27 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[Three differences of tritangent contacts](cyclic-prym-tritangents.md).** On the original genus-four curve two tritangents absorb all proper derivatives in a chosen sign. One difference is an invertible $3\times3$ matrix. Equation (7), equivalent via the protected problem to the [full wave equation (8)](cyclic-prym-wave.md#the-moving-term), uses three fixed differences with exact weights and a trace from one closed point of arbitrary degree. Four tritangents absorb all proper derivatives in the full rank-eight group on the [enlarged family](cyclic-prym-cubic-locus.md). Both systems have local analytic solutions. **Algebraicity and the protected certificate are open.**
+
+The [sheet calculation](cyclic-prym-contact-sheets.md) gives all simultaneously closed weights in the twenty spatial functions supplied by the negative targets. They are exact, with a single free function of $n$. Adjoining first derivatives spans the entire trace-zero space of dimension 71.
+
+### First constructive step
+
+Use the larger space to seek a global two-form on a moving contact cover, testing extension across the discriminant and at infinity, or solve the closedness system of (7) directly. Check whether the contact field supplies one holomorphic weight with nonzero Gysin image. On a transverse plane even a single invariant relation in the full group suffices. Keep the [wave evolution](cyclic-prym-wave-evolution.md) with all third-order adjoints and the [elliptic leading periods](cyclic-prym-wave-flex.md) as alternative routes to algebraization.
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+for t in tritangents contact_sheets sheets point cubic_locus; do
+    python3 -B "$d/cyclic_prym_$t.py" || exit 1
+done
+~~~
+
+Use Python 3.10 or later with python-flint, SymPy, NumPy and PyYAML. Expect wedge ranks up to 9, 9 and 24, then ranks 20, 71 and 1595 at both primes and a gain of 26 for each of the eight individual inversions at 29. The geometric arguments need review.
+
+## Earlier checkpoint on the leading period
+
 **[An elliptic leading period at slope zero](cyclic-prym-wave-flex.md).** At the fixed coefficient a family of 27 lines comes from the flexes of a plane cubic. On an explicit curve in the family the slope has order three. After cubic base change we get a nonzero leading coefficient of an actual period of order $s^{-1/3}$ for two targets. The two curve differentials extend over the complete cover of $2u^3=1+c^6$. In the [determinant test](cyclic-prym-curve-test.md) with the original elliptic mark, all preimages of $Q=0$ on this particular curve lose four orders. Its ordinary trace alone is zero. The leading period gives local data. **The protected certificate is open.**
 
 ### First constructive step
