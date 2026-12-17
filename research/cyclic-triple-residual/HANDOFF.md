@@ -33,6 +33,28 @@ For an existing checkout on the research branch, fetch and inspect `git status -
 
 ## Active checkpoint and next calculation
 
+**[Twelve endpoints](cyclic-prym-delta-endpoints.md).** The double-root incidence has curves of singular points for roots at $(0,1,\rho,0,0)$ and $(0,1,0,0,\rho)$ with $\rho^6=-1$. At ordinary double roots the generic transverse discriminant is a node, checked by two coprime polynomials of degrees nine and sixteen. Over the [two triple families](cyclic-prym-delta-triples.md) the exceptional curves on the two small covers reduce to two elliptic curves and a genus-nine curve in each case. At 2017 a Cartier calculation excludes the fixed elliptic factor over the algebraic closure. These curves cannot supply the [necessary local contribution](cyclic-prym-delta-twists.md). This does not exhaust the bad locus.
+
+### First unresolved calculation
+
+Return to a positive construction on an arbitrary finite cover. The [wedge test](cyclic-prym-wedge.md) asks for a nonzero product $H^1(\mathcal O)\otimes H^2(\mathcal O)$ against the prescribed three-form. Try representing both classes by sections using the Euler sequence over a finite map to projective three-space. In particular, prescribe the first class by incidence with a curve and try to solve for the other factor while keeping a nonzero trace. Another option is the [pencil criterion](cyclic-prym-period-fibers.md).
+
+The unresolved small-cover calculation is to bound the other bad curves of the marked double-root incidence and check their transverse quotients. In a reduction at five keep the divided equations and include limits with zero cubic. An exceptional curve with the elliptic factor would still require a global map and a nonzero pairing. No protected certificate or Lean proof is known.
+
+### Verification
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1
+d=research/cyclic-triple-residual
+for t in delta_doubles delta_triples; do
+    python3 -B "$d/cyclic_prym_$t.py" || exit 1
+done
+~~~
+
+Use Python 3.10 or later with NumPy, SymPy, PyYAML and python-flint 0.9.0. The genus-nine point counts over the prime field are 1960 and 1911. The replay checks the Cartier blocks by local power series at four points in each case. The geometry and passage from the finite test to the geometric generic point require review.
+
+## Previous discriminant checkpoint
+
 **[Reduced discriminant on the weighted line scheme](cyclic-prym-delta.md).** For the fixed polynomial the cubic discriminant has order one on every surface component on the threefold of unframed lines. A norm on spatial points has degree 8928. Its restriction to a test line is squarefree, with 317 further values agreeing after interpolation. Two checks at five exclude hidden plane families and positive-dimensional families of zero cubics.
 
 **[An exceptional curve is necessary for either small twist](cyclic-prym-delta-twists.md).** Mark a double root of the binary cubic. Call a point of this incidence bad if it is not smooth of dimension two, restricting to nonzero cubics. For either elliptic twist in the [degree-240 and degree-360 case](cyclic-prym-root-fields.md#what-to-try-at-the-smallest-degrees), a nonconstant map requires a bad curve and a transverse exceptional curve with an elliptic quotient. The intersection calculation treats both sign and standard components. At a good triple root all the relevant exceptional curves are rational. A [specific curve of triple roots](cyclic-prym-delta-twists.md#a-curve-where-smoothness-actually-fails) is bad.
