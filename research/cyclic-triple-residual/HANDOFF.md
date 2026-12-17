@@ -39,6 +39,25 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[A rational vector field with simple poles](cyclic-prym-wave-nonic.md).** The protected problem is equivalent to (2) on a rational four-variable field. All poles in one variable can be simple, away from the nine finite branch values. The prescribed entries at infinity give a polynomial test (8) with two algebraic congruences and one first-order congruence. The algebraic part can always be solved by adjoining eight displayed moving positions. This uses the full proper group for a new projection and absorbs the connection terms. The proof is for mathematical review. The closedness part remains open, and there is no protected certificate yet.
+
+### First constructive step
+
+Try to construct a pole divisor and a closed residue with nonzero compact image. For example, examine a level $B=C(u,v)$ on which $du\wedge dv/C^{1/6}$ is available. Look for splitting or another mechanism to keep a nonzero image after trace. Test the effect of the special cubic-discriminant form (1), including through a family of presentations with motion at fixed coefficients. Keep the [single-period approach](cyclic-prym-wave-critical.md) and the [original full wave test](cyclic-prym-wave.md#the-moving-term) in view. The strategic guidance above remains in force.
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+for t in traces pairs wave wave_system wave_seven wave_wedge wave_nonic; do
+    python3 -B "$d/cyclic_prym_$t.py" || exit 1
+done
+~~~
+
+Use Python 3.10 or later with SymPy, NumPy, PyYAML and python-flint. The new replay checks the degrees nine and six, squarefreeness and moving determinants $331,518,470,557$. Independently the tangency and branch interpolation determinant is $951$ modulo $1009$.
+
+## Earlier checkpoint on the seven coefficients
+
 **[A seven-coefficient basis and a test of the critical positions](cyclic-prym-wave-coefficients.md).** The kernel in the second wave system is computed from sixteen polynomial coefficients by a change of basis with determinant $248832 b^2(b^2-c)$. Six moving positions associated to the critical values of $w^3+w$ plus one further position generate all the adjoint corrections by exact residues. However, on the marked cover with the actual twist the six positions give no holomorphic two-form in the required character. These arguments are for review. There is no protected certificate yet.
 
 ### First constructive step
