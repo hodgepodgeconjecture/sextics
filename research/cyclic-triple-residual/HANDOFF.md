@@ -39,6 +39,25 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[Nine moving points absorb all adjoints](cyclic-prym-wave-wedge.md).** In [equation (8)](cyclic-prym-wave.md#the-moving-term) an explicit choice of nine moving positions with exact residue two-forms generates exactly the image of the wave operator and all seven third-order adjoints. Seven positions work in the [second quartic pencil](cyclic-prym-wave-seven.md). The proof for review gives a first-order system (6) and an equivalent test (5) by direct matching against closed residues. The [compact target](cyclic-prym-wave-targets.md) still needs a non-exact contribution. No protected certificate is claimed.
+
+### First constructive step
+
+Use the freedom in the additional positions to construct closed residues for (5). In the smaller system the critical points of $w_1^3+w_1$ suggest the six positions with $Q(-3,t)=0$. Test whether these can carry the desired two-forms. Seek a polynomial version of (6) with simple denominators by varying the coefficients of the cubic. Continue to reassess other constructions, including the [single-period criterion](cyclic-prym-wave-critical.md). The strategic guidance above remains in force.
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+for t in traces pairs wave wave_system wave_descent wave_targets wave_lines wave_seven wave_wedge; do
+    python3 -B "$d/cyclic_prym_$t.py" || exit 1
+done
+~~~
+
+Use Python 3.10 or later with SymPy, NumPy, PyYAML and python-flint. The two moving determinants in the last replay should be $406,66$ modulo $1009$.
+
+## Earlier checkpoint on the second quartic pencil
+
 **[A second quartic pencil with seven derivatives](cyclic-prym-wave-seven.md).** Pairing the roots of a different quartic gives a genus-four family with two new cube identities. Together with the usual section at infinity they account for three independent elliptic directions. The new full system has seven basis elements. It includes three second-order and three third-order adjoints, moving poles and a correction for the varying leading coefficient at infinity. Each of four protected targets uses only the derivative in the constant term on one chart. This is a mathematical equivalence for review. A moving relation and the protected certificate remain open.
 
 ### First constructive step
