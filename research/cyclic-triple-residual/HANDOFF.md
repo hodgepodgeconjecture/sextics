@@ -39,6 +39,25 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[Linear equations for sums of moving levels](cyclic-prym-wave-series.md).** The new recurrence (6) in $n$ uses two base derivatives and no unknown positions. Algebraic generating functions for the 56 input coefficients of its lift would give a protected certificate by (8). The sums of the [preceding moving solution](cyclic-prym-wave-transport.md) give rational generating functions over a spatial completion. The remaining task is control of their coefficient field. The new note also gives a model with an explicit rational primitive and a nonzero elliptic moment, allowing a family of curves varying with $a$. Its rescaling in $z$ does not directly match our fixed data. The arguments are for mathematical review. The protected certificate remains open.
+
+### First constructive step
+
+Study (6)–(8) in the new note. Try constructing the generating functions over the actual base by transporting the example (9), or use a different algebraic family. Look for a structural proof of rationality after tracing. Exploit the freedom of the first-order linear system and of the target. The scalar pair in the previous note gives the prescribed $M$ directly. A single nonzero compact target, for instance the pair for $Ru^3$, also suffices. Verify candidate primitives by direct divergence. The earlier [global moment criterion](cyclic-prym-wave-moment.md) is useful for finding or testing a geometric construction.
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+for t in wave wave_system wave_descent wave_inverse wave_targets wave_lines wave_moment wave_transport wave_series; do
+    python3 -B "$d/cyclic_prym_$t.py" || exit 1
+done
+~~~
+
+Use Python 3.10 or later with SymPy, NumPy, PyYAML and python-flint. The new determinants are $350,17,370,20$ modulo $1009$. The last script also checks the transport minor $967$, telescoping for symbolic $n$ and the model primitive.
+
+## Earlier checkpoint on the spatial completion
+
 **[A moving solution in a spatial completion](cyclic-prym-wave-transport.md).** The new construction gives the full prescribed scalar of [wave equation (8)](cyclic-prym-wave.md#the-moving-term) and all 26 compact variations over $\mathbb Q(a)((z-8))(x,u)$. The vector before division by $W$ has denominator of degree at most 372 in $x,u$. There are 31 moving levels $J=d_j(z,a)r^3$ on $r^2=I$. At each level there are twelve positions. The residue is closed and regular on the complete curves over a small bidisc. The transport determinant is $967$ modulo $1009$. The argument for all orders is for review. **The coefficient series in the spatial variable $z$ have not been proved algebraic. The protected problem remains open.**
 
 ### First constructive step
