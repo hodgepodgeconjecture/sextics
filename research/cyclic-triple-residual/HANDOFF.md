@@ -39,6 +39,25 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[Two closed two-forms on a cover](cyclic-prym-products.md).** The new test (2) asks for closed skew arrays with a sum of Pfaffians equal to the volume coefficient modulo ordinary divergence. Arbitrary algebraic entries and poles are allowed. Over the protected field use $vx\Omega_X/T^2$. The same test works for the four-form on the product with the elliptic curve in [the level integral](cyclic-prym-wave-integral.md#from-the-integral-to-moving-intersections). The compact test (3) just requires one nonzero cup map on $H^2(\mathcal O)$ of a cover. An extraction argument with the group at 37 gives the divisor in compact cohomology. The equivalences require mathematical review. **There is no protected certificate yet.**
+
+### First constructive step
+
+Use the split example (7) to look for a mixed relation that extends away from the split locus. Try changing the two surfaces together or using sums with mixed terms in (2). Include the quartic pair coordinates of [the three quadratic labels](cyclic-prym-wave-integral.md#three-targets-with-no-correction). Another possibility is to construct a cover directly by controlling the direct image of its structure sheaf and the cup map. Seek a relation with room for differentiation and specialization. The weight and rank restrictions in the new proof can help identify which covers to try.
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+for t in dual global wave_lines wave_integral products; do
+    python3 -B "$d/cyclic_prym_$t.py" || exit 1
+done
+~~~
+
+Use Python 3.10 or later with python-flint, NumPy, SymPy and PyYAML. The new replay checks the split determinant, Pfaffian identity, widths and five exact examples for divisor extraction. See the linked notes for the comparison arguments and further arithmetic replays.
+
+## Previous checkpoint on closed level integrals
+
 **[An elliptic integral of closed moving residues](cyclic-prym-wave-integral.md).** There is a closed construction at each general level. Vary the level on one elliptic curve and its integral in rational de Rham cohomology gives exactly the 26 protected coefficients. Equations (5) and (7) give the remaining contribution. For three quadratic labels the identity holds directly with no exact correction. The spatial two-form in (8) there is holomorphic on a general surface. The geometric arguments are for review. **There is no protected certificate yet.**
 
 ### First constructive step
