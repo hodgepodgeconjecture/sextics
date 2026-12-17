@@ -39,6 +39,25 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[An elliptic integral of closed moving residues](cyclic-prym-wave-integral.md).** There is a closed construction at each general level. Vary the level on one elliptic curve and its integral in rational de Rham cohomology gives exactly the 26 protected coefficients. Equations (5) and (7) give the remaining contribution. For three quadratic labels the identity holds directly with no exact correction. The spatial two-form in (8) there is holomorphic on a general surface. The geometric arguments are for review. **There is no protected certificate yet.**
+
+### First constructive step
+
+Work with (8) of the new note for $M=tx$ or either other quadratic. Investigate representing this four-form by products of two absolutely closed algebraic two-forms modulo exacts on a finite cover. Test the sufficiency of such products by the large group at 37 and polarizations on degree two. Also try combinations of relative forms, allowing cancellation between levels and varying the auxiliary family. The new elliptic integral explains the required coefficient and the motion of the six marks. The trace of the remaining term still needs a primitive.
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+for t in wave_targets wave_lines wave_jacobian wave_log_lift wave_integral; do
+    python3 -B "$d/cyclic_prym_$t.py" || exit 1
+done
+~~~
+
+Use Python 3.10 or later with python-flint, NumPy, SymPy and PyYAML. Expect matrix rank 282 and 13 generators at each of eight specializations, the exact elliptic identities, the 26 affine coefficient checks and the three simplifications. Both six-point comparisons at 13 and 19 are included.
+
+## Earlier checkpoint on the log field
+
 **[Logarithmic vector fields and moving intersections](cyclic-prym-wave-log-lift.md).** A spatial polynomial division problem with a wedge condition on the residues is equivalent to the protected test. The field may include both base derivatives. A construction using only spatial derivatives and a common divisor of weighted degree at most 56,337,120 suffices in the converse. This is a bound on the auxiliary spatial divisor only. The argument is for review. **There is no protected certificate yet.**
 
 ### First constructive step
