@@ -39,6 +39,25 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[A degree bound and an equivalent equality test](cyclic-prym-degree.md).** An effective correspondence acting on the protected sign by $c$ gives the certificate if $|c|^2>d_1d_2$, with $d_i$ the two projection degrees. In the case $d_1=d_2=c>0$ it suffices to show that the pullbacks of the fixed class differ on a resolution. Such an equality case with differing pullbacks is also necessary, by translation on the frame product. For three marked orbits of intersections with a rational curve there is a triangle test on degrees. The example computes two triples and shows why the fixed direction in that family forces the triangle anyway. This is a mathematical argument for review. **There is no protected certificate yet.**
+
+### First constructive step
+
+Seek a correspondence near or beyond equality with the two blocks of projective directions both moving. Use the degree and divisibility tests, including multiple maps on a common source. Look for geometric relations or specializations that can be proved without constructing a high-degree denominator. Retain the alternative of [recovering moving poles from the target](cyclic-prym-wave-recovery.md), or constructing [one nonzero elliptic trace](cyclic-prym-wave-moment.md). The goal on either side is a positive relation.
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+for t in frame_product frame_mark contacts; do
+    python3 -B "$d/cyclic_prym_$t.py" || exit 1
+done
+~~~
+
+Use Python 3.10 or later with python-flint, NumPy, SymPy and PyYAML. The new replay checks the directions $12,336,36,96,420$ modulo $1009$ and the two triangle discriminants $221184,414720$.
+
+## Earlier checkpoint on finite recovery
+
 **[Recovery by differentiating the desired output](cyclic-prym-wave-recovery.md).** Given the polynomial of the levels, a rank condition gives the coefficients of the moving primitive by finite differentiation. It holds with two derivatives for two general levels and three derivatives for three. An analytic solution with these prescribed algebraic levels then gives a rational primitive. The extra compatibility equations are essential. Independently, a successful support in the smooth construction must carry at least 19 independent solutions invisible to the absolute one-form tests. These are two different ranks. The arguments are for review. The protected certificate is still open.
 
 ### First constructive step
