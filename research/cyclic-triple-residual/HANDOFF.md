@@ -39,6 +39,25 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[A single elliptic moment](cyclic-prym-wave-moment.md).** The new test for the fixed certificate is to construct a point with a holomorphic two-form $\sigma$ giving $\operatorname{Tr}(u^2\eta_e\wedge\sigma)\ne0$ after parity. The trace lies in the line (4). The same expressions with $1$ or $u$ vanish. This is a test on forms with no differentiation of $\sigma$ and no adjoint solving. The proof uses the full [compact inverse theorem](cyclic-prym-wave-inverse.md) and specialization of the elliptic pairing on a family of proper curves. For the previous 24 moving poles the new trace is calculated by (11). Fixed osculation at infinity leaves no holomorphic form on the indicated base with the required character. The geometric proofs are for review. There is no protected certificate yet.
+
+### First constructive step
+
+Use (10) of the new note. With three finite positions their individual weights are prescribed by the differences of the coordinates. Try to realize them simultaneously on a covering threefold. Inspect the pole of (4) at $x=\infty$ to find the useful branches, and consider the freedom to vary the osculation or use another elliptic comparison. Check the full traced moment on any candidate. The goal is to construct a nonzero moment, with any number of positions. The strategic guidance above remains in force.
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+for t in wave wave_system wave_descent wave_inverse wave_targets wave_lines wave_osculation wave_moment; do
+    python3 -B "$d/cyclic_prym_$t.py" || exit 1
+done
+~~~
+
+Use Python 3.10 or later with SymPy, NumPy, PyYAML and python-flint. The last replay checks the universal coefficient functionals, the seven contributing labels, residue ranks $3,4,8,9$, the 26 moment pairs and the tangency minor $205$ modulo $1009$.
+
+## Earlier checkpoint on the logarithmic test and osculation
+
 **[A direct test for the full adjoints](cyclic-prym-wave-log.md) and [24 moving poles from one osculating quadratic](cyclic-prym-wave-osculation.md).** For logarithmic residue forms, zero modulo the wave operator and all seven third-order adjoints is equivalent to five linear equalities and a divergence identity. This uses a Hodge filtration argument with no bound on the poles of adjoint inputs. The new sum of 24 terms has rank three modulo the original differential and its first derivatives. It survives all adjoints for any nonzero logarithmic input before the required trace. The three choices of quadratic together span the four directions of weight through five in that quotient. A [different choice of two cubics](cyclic-prym-wave-split.md) in the smaller pencil lands in an elliptic direction. The geometric proofs are for review. The protected certificate remains open.
 
 ### First constructive step
