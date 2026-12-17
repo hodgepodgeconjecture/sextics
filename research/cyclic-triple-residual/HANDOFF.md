@@ -33,6 +33,27 @@ For an existing checkout on the research branch, fetch and inspect `git status -
 
 ## Active checkpoint and next calculation
 
+**[One interpolation on a double cover](cyclic-prym-double-interpolation.md).** Write $\delta=e^6\Delta$ and $C=\delta-P^3$ as sections of $6H$ on a smooth projective model of a finite extension of the unframed line field. Use the mark $t=-P^3/\delta$. A prescribed section modulo the multiplier ideal of $C/2$ always exists locally, including at the pencil base points. The desired result is **failure** of global extension in $K_Y+3H$. Both signs go to the same space, of dimension at least 67 in case of success. This is a mathematical argument for review.
+
+**[Six components in characteristic zero](cyclic-prym-six-phases.md).** On a separate example the same three-form and the same discriminant give zero and nonzero pairings for two different choices of cube roots. There are exactly six choices meeting the first jets out of 729. Three lead to nonextension by the residue theorem. The example does not supply a map to the fixed line field.
+
+### First unresolved calculation
+
+Try to realize a nonzero obstruction on a finite cover of the actual unframed field. For $C=Q^2R$ and reduced $Z=(Q=0)$ start with (4) of the double-cover test. Seek a section $P$ before computing any space of forms, by prescribing the jets of $P$ on the components of $Z$. Try pulling the two quartics of the example back by a rational function, with a moving coefficient in the residual divisor, or use torsion on the normalized binary cubic to obtain several components. Track the class $3H-Z$ and test the trace down to the protected input. Also try the divided chart at five with a change of the mark disappearing on reduction. No protected certificate or Lean proof is known.
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+for t in frame_mark mark_fiber three_values double_interpolation; do
+    python3 -B "$d/cyclic_prym_$t.py" || exit 1
+done
+~~~
+
+Use Python 3.10 or later with SymPy. The new replay checks 4,809 signed order comparisons, both character cancellations, the identities of the two quartics and the full phase enumeration. Of the 90 value solutions only six meet the jets. The geometric descent and cohomology arguments require review.
+
+## Previous checkpoint on three subspaces
+
 **[Three subspaces on unframed weighted lines](cyclic-prym-three-values.md).** A nonconstant algebraic parameter $t$ now gives a linear interpolation test on the field $\mathbf K(t)$ alone. No plane projection is needed. Use weights $2,3,1$ at $0,-1,\infty$ with the sixth-root discriminant correction. The desired result is **failure** to split one top form between two intersections. Partial sets of exceptional valuations suffice for a positive result. A successful exact test forces a quotient of dimension at least 26. This proposal is for mathematical review.
 
 **[Polynomial choices at five](cyclic-prym-mark-five.md).** On the special chart with free $q$, fixed plane, separable $t=-12P(q)^3/\delta$ and proportional tuple $d_i=t^i d_0$, precisely $P=p$ and $P=p+9q^2/p^2$ work up to cube roots of unity. The traces in the given normalizations are $3,2$ modulo five. The second comes from an isogeny, so changing the original characteristic-zero mark by that formula still fails. For a [fixed additive change](cyclic-prym-mark-change.md) over characteristic zero, only a finite set of parameters can work. Compute a set containing them via three critical-value problems. Neither calculation excludes the general plane syzygy or a deformation specializing to the original mark.
