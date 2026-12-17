@@ -33,6 +33,27 @@ For an existing checkout on the research branch, fetch and inspect `git status -
 
 ## Active checkpoint and next calculation
 
+**[An elliptic curve behind the first integrals](cyclic-prym-fibers.md).** At fixed $U,Z,a$, completing a square gives $E:H^2=U+h^2y^2-\ell y^3$. The function $W$ on $E$ has degree 24. The cover of the parameter surface over geometric generic $(U,W)$ has full symmetric group. The resulting curve above $E$ has genus 121, with just eight holomorphic forms of the character in (2). The group of rational sections of $E$ is infinite cyclic over the indicated field.
+
+**[Multisections depending on the elliptic parameter](cyclic-prym-multisections.md).** For any algebraic point varying only with $S=\sqrt U$ and $\delta=S\ell/h^3$ as specified there, the geometric generic $W$ fiber on the resulting surface is integral. In particular holomorphic two-forms with coefficients algebraic over $(U,W)$ multiplying $dU\wedge dW$ cannot give the required projection on those threefolds. Both notes are for review.
+
+### First unresolved calculation
+
+Seek points on $E$ using a second parameter on the surface. Test the equality $W(H)=W(-H)$ away from $H=0$ by writing $W=(P_0+H P_1)/y^6$. The equation $P_1=0$ is quadratic in $U$. Study the resulting threefold, including the two sheets over $H^2$ and the sixth root $Y$. Check for a holomorphic two-form giving a nonzero projection, or a moving term in (8) of the [wave calculation](cyclic-prym-wave.md). More generally consider $W(Q)=W(nP-Q)$ with $P=(0,\sqrt U)$ on $E$ in $(y,H)$ coordinates. The full third-order adjoint test and the [line field](cyclic-prym-two-ideals.md) remain independent alternatives. No protected certificate or Lean proof is known.
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+for t in pairs wave wave_poles fibers; do
+    python3 -B "$d/cyclic_prym_$t.py" || exit 1
+done
+~~~
+
+Use Python 3.10 or later with SymPy, NumPy and PyYAML. The new replay uses SymPy only. At both specializations the 27 critical values are distinct, with coefficient checks $(677,719)$ and $(279,224)$ modulo 1009.
+
+## Previous checkpoint on the wave equation
+
 **[Nine derivatives and one elliptic line](cyclic-prym-wave.md).** At $y=1$ the pair equation gives a three-parameter family with discriminant $p(v)=\operatorname{disc}_r(-r^3+\alpha r^2+\beta vr+v^6+\gamma v^2+1)$. Its holomorphic form and eight derivatives through order two span the kernel of trace to a fixed elliptic curve. Equation (8) gives a scalar test in three variables with a term for arbitrary moving poles. Two harmonic moments show that the wave operator alone cannot supply the source.
 
 **[A first-order system for two poles](cyclic-prym-wave-poles.md).** For two distinct nonzero ordinary points, cancellation of second derivatives before taking adjoints is controlled by one common line. The two flows have first integrals $U=I(t)/t^4,W=J(t)/t^6$. Equation (3) produces velocities using an arbitrary algebraic function of these integrals. The resulting scalar cannot equal the source using only the wave correction. The third derivatives and more general poles remain available. Both notes are for mathematical review.
