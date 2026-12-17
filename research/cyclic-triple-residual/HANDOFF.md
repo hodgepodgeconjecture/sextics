@@ -39,6 +39,24 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[Two moving directions on an enlarged family](cyclic-prym-lifted-jets.md).** Through a rational seed on a diagonal sextic, a family escaping the cubic locus and containing the line in its closure has plane cubics with two-parameter jets through degree four on general members. Their invariant normal pairing is nonzero. The constructed Hilbert point has length 25 and is isolated. This is a warning that even high-order jets with nonzero pairing need not give a surface. **A reduced moving relation and the protected certificate remain open.**
+
+### First constructive step
+
+Use (3) and (4) in that note to seek a common divisor of the three residuals on the weighted line threefold, with a reason for the divisor to persist in the full equations (2). The leading equations evaluate at the three contacts $C=0$. Seek a geometric incidence making those conditions dependent or a correspondence producing the same nonzero normal pairing. An actual surface on a transverse family would suffice by [propagation and specialization](cyclic-prym-cubic-locus.md). Return to the [tritangent system](cyclic-prym-tritangents.md) or [full wave evolution](cyclic-prym-wave-evolution.md) when this ceases to improve the construction.
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+python3 -B "$d/cyclic_prym_lifted_jets.py"
+python3 -B "$d/cyclic_prym_lifted_rank.py"
+~~~
+
+Use Python 3.10 or later with NumPy, SymPy and python-flint 0.9. Expect quartic trace rank 3, contraction on 45 coordinates, quintic resultant between 26582 and 26583, and rank 268 at both primes. The geometric conclusions require review.
+
+## Earlier checkpoint on moving matrices
+
 **[A moving matrix relation](cyclic-prym-matrix-trace.md).** For an algebraic surface of cubic matrix factorizations with square the fixed equation, a single nonzero supertrace modulo the gradients in the protected sector suffices. The proof uses regularity at infinity as in the off-paired method and identifies the residue with the third Chern character. The same construction works over the [enlarged family](cyclic-prym-cubic-locus.md).
 
 On the **fixed** sextic the [64-dimensional calculation](cyclic-prym-matrix-motion.md) gives two tangent directions with nonzero pairing against $uv^2x^2w$. The vector direction integrates algebraically. Together they solve the matrix equation through order two. The chosen exterior degree-five direction has an unavoidable obstruction $63/200$ at order three. **An actual algebraic surface with nonzero pairing and the protected certificate are open.**
