@@ -39,6 +39,25 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[Recovery by differentiating the desired output](cyclic-prym-wave-recovery.md).** Given the polynomial of the levels, a rank condition gives the coefficients of the moving primitive by finite differentiation. It holds with two derivatives for two general levels and three derivatives for three. An analytic solution with these prescribed algebraic levels then gives a rational primitive. The extra compatibility equations are essential. Independently, a successful support in the smooth construction must carry at least 19 independent solutions invisible to the absolute one-form tests. These are two different ranks. The arguments are for review. The protected certificate is still open.
+
+### First constructive step
+
+Seek a geometric source of the closed two-forms, including the 19 directions in (6) of the new note. One possibility is a moving relation from an auxiliary presentation as in the off-paired proof. Another is to build a family of curves on a surface supplying these forms. Use (2) to reconstruct coefficients if level equations are prescribed, or the [linear recurrence](cyclic-prym-wave-series.md#a-linear-recurrence-in-place-of-the-separate-levels) if only sums are accessible. For a global construction the [one elliptic trace](cyclic-prym-wave-moment.md) suffices. Vary the geometry if it offers a better route than the complete intersections. General motions already realize many low derivatives, so prioritize algebraic or structural constructions over matching more jets.
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+for t in wave wave_system wave_descent wave_inverse wave_targets wave_lines wave_moment wave_transport wave_series wave_recovery; do
+    python3 -B "$d/cyclic_prym_$t.py" || exit 1
+done
+~~~
+
+Use Python 3.10 or later with SymPy, NumPy, PyYAML and python-flint. The last replay compares all 25 tangent columns at the first level, checks the scalar determinant $595$ modulo $1009$, and gives the two recovery rank tables.
+
+## Earlier checkpoint on sums of moving levels
+
 **[Linear equations for sums of moving levels](cyclic-prym-wave-series.md).** The new recurrence (6) in $n$ uses two base derivatives and no unknown positions. Algebraic generating functions for the 56 input coefficients of its lift would give a protected certificate by (8). The sums of the [preceding moving solution](cyclic-prym-wave-transport.md) give rational generating functions over a spatial completion. The remaining task is control of their coefficient field. The new note also gives a model with an explicit rational primitive and a nonzero elliptic moment, allowing a family of curves varying with $a$. Its rescaling in $z$ does not directly match our fixed data. The arguments are for mathematical review. The protected certificate remains open.
 
 ### First constructive step
