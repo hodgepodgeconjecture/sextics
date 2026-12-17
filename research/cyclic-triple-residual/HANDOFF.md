@@ -39,6 +39,23 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[An elliptic leading period at slope zero](cyclic-prym-wave-flex.md).** At the fixed coefficient a family of 27 lines comes from the flexes of a plane cubic. On an explicit curve in the family the slope has order three. After cubic base change we get a nonzero leading coefficient of an actual period of order $s^{-1/3}$ for two targets. The two curve differentials extend over the complete cover of $2u^3=1+c^6$. In the [determinant test](cyclic-prym-curve-test.md) with the original elliptic mark, all preimages of $Q=0$ on this particular curve lose four orders. Its ordinary trace alone is zero. The leading period gives local data. **The protected certificate is open.**
+
+### First constructive step
+
+Use the cubic calculation to test local leading coefficients of proposed wedges. For the determinant test with the original mark, work with a curve crossing $Q=0$ where $b$ has a nonzero lower coefficient or include matching principal parts on several curves. Also try to transport a lower-dimensional construction by [coefficient differentiation and specialization](cyclic-prym-cubic-locus.md). The [degree-17 evolution](cyclic-prym-wave-evolution.md) still solves the full wave equation locally, with algebraicity in $z,a$ missing.
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+python3 -B "$d/cyclic_prym_wave_flex.py"
+~~~
+
+Use Python 3.10 or later with python-flint, SymPy, NumPy and PyYAML. Expect two 26-residue checks, the symbolic checks and four cubic checks with determinants 25, 56, 216, 499. The geometric arguments need mathematical review.
+
+## Earlier checkpoint on a determinant on one curve
+
 **[One determinant on a curve](cyclic-prym-curve-test.md).** For a threefold mapping to the protected sextic, test the pullback of $u^3x^3$ by a function on a single complete curve. With a suitable projection to projective three-space its poles have order bounded by twice the fiber of infinity over one line. There is also a version with fixed projection and simple poles allowed at intersections with other lines. The same tests work for the elliptic pairing from the full wave equation. On the Fermat join a small example gives $32/63$ and one larger curve detects 100 directions. These examples use different coefficients. **The protected certificate is open.**
 
 ### First constructive step
