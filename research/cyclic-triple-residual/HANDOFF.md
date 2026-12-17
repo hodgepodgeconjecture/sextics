@@ -39,6 +39,25 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[A seven-coefficient basis and a test of the critical positions](cyclic-prym-wave-coefficients.md).** The kernel in the second wave system is computed from sixteen polynomial coefficients by a change of basis with determinant $248832 b^2(b^2-c)$. Six moving positions associated to the critical values of $w^3+w$ plus one further position generate all the adjoint corrections by exact residues. However, on the marked cover with the actual twist the six positions give no holomorphic two-form in the required character. These arguments are for review. There is no protected certificate yet.
+
+### First constructive step
+
+Use the polynomial basis in the [closedness system](cyclic-prym-wave-wedge.md#first-order-equations-for-the-remaining-residues). Seek positions giving a cover with a holomorphic two-form, guided by the [branch tangency condition](cyclic-prym-wave-coefficients.md#a-tangency-condition-for-constructing-positions). Try arranging a factorization or a new projection that provides the form directly. The goal is a non-exact term with a surviving compact image. Reassess other constructions, including the [single-period criterion](cyclic-prym-wave-critical.md) and enlarged moving presentations. The strategic guidance above remains in force.
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+for t in traces pairs wave wave_system wave_seven wave_wedge wave_coefficients wave_branch; do
+    python3 -B "$d/cyclic_prym_$t.py" || exit 1
+done
+~~~
+
+Use Python 3.10 or later with SymPy, NumPy, PyYAML and python-flint. The last two replays give the proper minor $266$, coefficient reduction rank $49$, moving determinant $542$, squarefree degree $59$ and plane rank $760$ modulo $1009$.
+
+## Earlier checkpoint on the moving generators
+
 **[Nine moving points absorb all adjoints](cyclic-prym-wave-wedge.md).** In [equation (8)](cyclic-prym-wave.md#the-moving-term) an explicit choice of nine moving positions with exact residue two-forms generates exactly the image of the wave operator and all seven third-order adjoints. Seven positions work in the [second quartic pencil](cyclic-prym-wave-seven.md). The proof for review gives a first-order system (6) and an equivalent test (5) by direct matching against closed residues. The [compact target](cyclic-prym-wave-targets.md) still needs a non-exact contribution. No protected certificate is claimed.
 
 ### First constructive step
