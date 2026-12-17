@@ -33,6 +33,28 @@ For an existing checkout on the research branch, fetch and inspect `git status -
 
 ## Active checkpoint and next calculation
 
+**[An unframed trace with one algebraic parameter](cyclic-prym-plane-trace.md).** In the field of weighted lines let $\Delta$ be the discriminant of the cubic. Take two rational functions $U,V$ and one algebraic function $t$ as independent parameters. The test is a linear relation on four entries, their pole bounds using $\Delta t^4(1+t)^3$, and a nonzero scalar trace. A successful degree-$d$ divisor allows $[\mathbf K(t):\mathbf K]\le3d$. On the [special chart at five](cyclic-prym-plane-trace.md#a-rational-solution-on-the-surface-chart-at-five) a rational tuple gives trace $3$ in this normalization. It uses the previous plane projection. The original mark cannot supply a characteristic-zero lift.
+
+**[A matrix on the dual octic](cyclic-prym-quartic-matrix.md).** In the quartic test one may remove the elliptic point entirely. The normal row of a twisted endomorphism must vanish along each component over the dual surface to at least half its multiplicity, rounded up. The scalar is obtained by a trace of the matrix. A scalar matrix cannot work. These two tests are alternative proposed equivalences, with no known successful input in characteristic zero.
+
+### First unresolved calculation
+
+Try to construct the parameter $t$ and the four sections simultaneously. In the divided chart one can keep the pole divisor of $t$ and deform its numerator, preserving triple and double components at $0,-1$. Check the entire bound on the normalization and the total trace. Also reassess [the quartic pairs](cyclic-quartic-pairs.md) in light of the [singular-pencil method of `fqlx` in upstream Section 3D.9](https://github.com/hodge-computer/sextics/blob/90dfe98cf0aabf0ac8812afbda3137257e355a99/docs/03d-hodge-loci.md#3d9-weierstrass-pencils-moving-curves-and-singular-pencil-specialization). The sign exchanges the fibers of the direct pair pencil, so another presentation would be needed. The [extreme-character test](cyclic-pencil-characters.md) applies to several direct pencils on the original sextic. No protected certificate or Lean result is known.
+
+### Verification
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1
+d=research/cyclic-triple-residual
+for t in trace_bundle frame_mark frame_surface quartic_five quartic_matrix plane_trace; do
+    python3 -B "$d/cyclic_prym_$t.py" || exit 1
+done
+~~~
+
+Use Python 3.10 or later, SymPy and PyYAML. The new replays check the inverse matrix, octic determinant, traces in three quartic algebras, normal-order inequalities through index 64, linear equations and special-fiber constants. The geometry, descent and valuation arguments require mathematical review.
+
+## Previous quartic trace checkpoint
+
 **[A fixed quartic incidence and one scalar](cyclic-prym-quartic-trace.md).** The [Euler equations](cyclic-prym-trace-bundle.md) encode the wedge pairing by two systems of linear equations on a finite cover. One can fix the first class using a quartic on the elliptic curve $y^2=x^3+1$. Work over its incidence with projective three-space. Choose a generic frame over a finite extension, then four sections of degree three killed by the row of projective coordinates. The weighted trace of the first entry, times the derivative of the quartic along the curve, must be a nonzero constant. The proposed equivalence allows arbitrary finite degree.
 
 **[A global section in characteristic five](cyclic-prym-quartic-five.md).** On the normalized closure of the surface through the seed, a determinant of order eight isolates this point in a fiber of a projection to the plane. A section constructed from the determinant gives plane trace $4$ and quartic trace $2\bmod 5$ in the specified scale, including a quadratic extension and an isogeny. This is a calculation on one special diagram. Other sheets could cancel it. The unchanged mark from $y=0$ cannot work in characteristic zero.
