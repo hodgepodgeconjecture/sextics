@@ -33,6 +33,28 @@ For an existing checkout on the research branch, fetch and inspect `git status -
 
 ## Active checkpoint and next calculation
 
+**[A fixed quartic incidence and one scalar](cyclic-prym-quartic-trace.md).** The [Euler equations](cyclic-prym-trace-bundle.md) encode the wedge pairing by two systems of linear equations on a finite cover. One can fix the first class using a quartic on the elliptic curve $y^2=x^3+1$. Work over its incidence with projective three-space. Choose a generic frame over a finite extension, then four sections of degree three killed by the row of projective coordinates. The weighted trace of the first entry, times the derivative of the quartic along the curve, must be a nonzero constant. The proposed equivalence allows arbitrary finite degree.
+
+**[A global section in characteristic five](cyclic-prym-quartic-five.md).** On the normalized closure of the surface through the seed, a determinant of order eight isolates this point in a fiber of a projection to the plane. A section constructed from the determinant gives plane trace $4$ and quartic trace $2\bmod 5$ in the specified scale, including a quadratic extension and an isogeny. This is a calculation on one special diagram. Other sheets could cancel it. The unchanged mark from $y=0$ cannot work in characteristic zero.
+
+### First unresolved calculation
+
+Push the four sections down along the four elliptic marks. Test whether a traceless tuple can be encoded by an endomorphism of the projective tangent bundle twisted by degree four, with its normal component vanishing to half the order of the pulled back discriminant, rounded up. If so, use this to seek a moving mark and regular sections with nonzero trace. In a mixed-characteristic lift include the base points of the plane projection and all contributions to the trace. The smaller-cover questions of the previous checkpoints remain open. There is no protected certificate or Lean proof.
+
+### Verification
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1
+d=research/cyclic-triple-residual
+for t in trace_bundle frame_surface quartic_five line_trace contact_pair; do
+    python3 -B "$d/cyclic_prym_$t.py" || exit 1
+done
+~~~
+
+Use Python 3.10 or later with NumPy, SymPy, PyYAML and python-flint 0.9.0. The new replays check the cup coefficient three, the principal parts, the quartic derivative, the divided differences, the seed determinant and the plane trace calculation. The geometric arguments require review.
+
+## Previous endpoint checkpoint
+
 **[Twelve endpoints](cyclic-prym-delta-endpoints.md).** The double-root incidence has curves of singular points for roots at $(0,1,\rho,0,0)$ and $(0,1,0,0,\rho)$ with $\rho^6=-1$. At ordinary double roots the generic transverse discriminant is a node, checked by two coprime polynomials of degrees nine and sixteen. Over the [two triple families](cyclic-prym-delta-triples.md) the exceptional curves on the two small covers reduce to two elliptic curves and a genus-nine curve in each case. At 2017 a Cartier calculation excludes the fixed elliptic factor over the algebraic closure. These curves cannot supply the [necessary local contribution](cyclic-prym-delta-twists.md). This does not exhaust the bad locus.
 
 ### First unresolved calculation
