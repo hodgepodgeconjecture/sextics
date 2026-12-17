@@ -39,6 +39,25 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[Pole fiber of the elliptic mark](cyclic-prym-wave-fiber.md).** Over general $z,a$ the full normalized line curves have slope degree 891 and elliptic degree 2376 after the slope radical. The marked construction (5) on the stated threefold can be localized to the 66 finite secants and possible components over individual points on $a=0,-1/4$. Another 30 moving branches have only 20 available dimensions in the required character. The geometry requires review. **There is no global period, solution of the full wave equation or protected certificate yet.**
+
+### First constructive step
+
+Seek a constant period using the [finite secant surface](cyclic-prym-wave-secants.md#the-relative-two-form-on-the-secant-surface). Work in its étale lift (2) with $1/p_0$ as parameter. The relative form is a slope derivative divided by $3Zm_0\theta$ at the origin. Look for a single functional killing the positive derivatives, or a geometric way to construct a global two-form. An argument on compact cycles in this open can succeed without resolving the remaining point contributions. Alternate with the [full moving residue construction](cyclic-prym-wave.md#the-moving-term) and keep the [simultaneous marks](cyclic-prym-simultaneous.md) available.
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+for t in wave_lines wave_targets wave_secants wave_fiber; do
+    python3 -B "$d/cyclic_prym_$t.py" || exit 1
+done
+~~~
+
+Use Python 3.10 or later with python-flint 0.9, NumPy, SymPy, PyYAML and Singular 4.4 on `PATH`. Expect eight checks of length 284 with zero singular length and the two degrees above.
+
+## Previous secant checkpoint
+
 **[Moving secants at infinity](cyclic-prym-wave-secants.md).** Two transverse triple-root points give a line that lifts to all orders and moves with the coefficients. There is a single geometric family of 66 pairs. The limit (5) of the marked relative form on its open surface is the derivative of the slope times a common factor. The 26 derivatives are independent over the constants. The geometry requires review. **The global period, the full wave equation and the protected certificate remain open.**
 
 ### First constructive step
