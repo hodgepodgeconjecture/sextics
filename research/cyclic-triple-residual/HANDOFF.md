@@ -39,6 +39,23 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[A fixed family of moving positions with a linear closedness equation](cyclic-prym-wave-fifth.md).** The fifth-power graph on the two tangent rulings gives a genus-50 curve. Weights regular over this complete generic curve prescribe the whole slope trace, including $s^3/(9(1+s^6))$. Closedness is a first-order linear system of 55 equations with 56 effective coefficients after fixing the trace. The leading projection is surjective in every direction. This gives closed weights on a small bidisc with the full slope trace, using positions already algebraic over the spatial field. **A rational closed weight with this trace, compact extension and the protected certificate remain open.**
+
+### First constructive step
+
+Try the adjoint construction (9) in that note for rational solutions, using several constants $\tau$ if useful. Prolong the 60 rows with 55 auxiliary unknowns per curve and four shared scalar inputs. Test whether the four inputs can be recovered by differential operators. Allow the solutions of the homogeneous adjoint supplied by the fiber cohomology. A rank test for generic recovery needs a matching upper bound on the auxiliary rank. An operator lifting the slope trace would still need a compact comparison or control of the other plane symbols. Keep that distinction when judging whether a lift helps with the [full wave equation (8)](cyclic-prym-wave.md#the-moving-term).
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+python3 -B "$d/cyclic_prym_wave_fifth.py"
+~~~
+
+Use Python 3.10 or later with python-flint 0.9. Expect discriminant degree 110, residual degree 90, odd entries 425, 11, 816, 823 and ranks 261 and 265. All 64 defects belong to dimension 55. Both leading projections and the cyclic span have rank 55. Geometric arguments require review.
+
+## Earlier checkpoint on a tangent pair
+
 **[A single pair on a tangent line](cyclic-prym-wave-tangent-pair.md).** Make the conic invariant a square. The positions with the same elliptic value and opposite weights are parametrized by a genus-three curve. With the full field trace and a holomorphic weight, (5) gives a scalar test equivalent to the whole [wave equation (8)](cyclic-prym-wave.md#the-moving-term), including all seven third-order adjoints. This changes the projection and allows arbitrary finite extensions. The [explicit point and closed weight](cyclic-prym-wave-tangent-weight.md) realize the prescribed local values $1/(54\xi^2)$ at all six slopes. **The weight has additional logarithmic poles. The compact condition and protected certificate remain open.**
 
 ### First constructive step
