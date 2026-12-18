@@ -39,6 +39,24 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[Finding a support by interpolation on moving arcs](cyclic-prym-contact-jets.md).** For the fixed member a single rank inequality (2) on truncated arcs is equivalent to the certificate when the data are allowed to vary. The longer evaluations find the denominator, and a Jacobian order specifies the shorter evaluations testing the normal derivative. Repeated factors are allowed. Two weighted arc families on a comparison sextic retaining five mixed terms detect three independent supported classes for all powers of a hyperplane. The comparison changes the binary part and other terms. The protected certificate is open.
+
+### First constructive step
+
+Seek an actual configuration of simultaneous jet conditions. Try the two-ideal construction (4), or vary the centers together on the enlarged invariant family where a single contributing relation would propagate. The [separated parameter in the moving weight](cyclic-prym-transverse.md#moving-the-parameter-independently) is still available for a split correspondence. Keep the [strategic guidance](#research-priorities-across-restarts).
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+python3 -B "$d/cyclic_prym_contact_jets.py"
+python3 -B "$d/cyclic_prym_adjoint.py"
+~~~
+
+Use Python 3.10 or later with SymPy and python-flint. The three rank increases are from 5 to 8, 20 to 23 and 125 to 128 at each of two primes. The geometric arguments are for review.
+
+## Earlier checkpoint on the independent weight parameter
+
 **[Separating the marked position and the weight parameter](cyclic-prym-transverse.md).** A rank-208 calculation forces all 67 protected directions to be detected on a general $u/w$ surface fiber of a supporting threefold. A weight containing the differential of this ratio has zero projected Gysin image. The independent parameter in (4) gives arbitrarily many holomorphic weights on one point, independent on this fiber and modulo all compact adjoints before tracing. The protected certificate remains open.
 
 ### First constructive step
