@@ -74,7 +74,7 @@ def slopes(equations, p):
     return matrices, normal[pos[0, 0, 0]]
 
 
-def directions(p, point):
+def all_directions(p, point):
     k = 5*pow(7, -1, p) % p
     m, ell = (v % p for v in pair(point, k))
     assert not m and ell and point[1] == 1
@@ -135,6 +135,11 @@ def directions(p, point):
     for s in range(7):
         A = [u+s*b for u, b in zip(point, values)]
         assert equation(A, s+z*s**3, k) % poly == 0
+    return poly, values
+
+
+def directions(p, point):
+    poly, values = all_directions(p, point)
     return poly, [int(v[0]) for v in values]
 
 

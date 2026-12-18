@@ -39,6 +39,22 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[Two elliptic tails at different fixed points](cyclic-prym-conic-roots.md).** On a second smoothing the whole leading conic calculation is determined by one explicit rational two-form on a pair of lines. The sum over all 119 choices for the second line gives a two-form on a single marked line field. The three derivatives stay independent after this trace. This is an intermediate calculation. Closed weights giving a **supported physical trace on the sextic** are still needed. The protected certificate is open.
+
+### First constructive step
+
+Seek a correction to (8) of that note. For scalar correction (9) ask for a homogeneous rational first integral of the mean-subtracted direction field, with a check for holomorphicity and a compact period. One can change the field direction as well. A different way to construct a two-form is to find an elliptic quotient on the generic curve of a surface fibration of a frame space, then compute the fiber trace of the frame top form. Keep the [strategic guidance](#research-priorities-across-restarts).
+
+### Verification
+
+~~~sh
+python3 -B research/cyclic-triple-residual/cyclic_prym_conic_roots.py
+~~~
+
+Use Python 3.10 or later, NumPy, PyYAML, SymPy and python-flint 0.9.0. Expect direction minor 2, endpoints $9,11$ and trace minor 9 at 13. The geometric and differential arguments are for review.
+
+## Earlier checkpoint on specialization to line pairs
+
 **[Specialization to two distinct framed lines](cyclic-prym-conic-collision.md).** Two rotated collisions recover both compact period coefficients. Either an ordinary conic cylinder contributes, or the compact endpoint is exactly twice the point evaluation and the only needed collision terms in (1) are pairs of lines through the same point with the same elliptic mark. The two frame periods on each pair agree in compact cohomology. We give a smoothable example with a nonzero sum of relative forms. The **constant period** needed for support is still open.
 
 ### First constructive step
