@@ -39,6 +39,24 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[Two moving sheets and a linear equation](cyclic-prym-darboux.md).** A three by three pencil acts on the moving point and its differential. The Euler–Poisson–Darboux equation (2) makes two weights closed, giving just the desired direction. A construction with 27 moving positions and non-exact weights has a nonzero traced output. Its density is different from the protected one. The certificate remains open.
+
+### First constructive step
+
+Solve the scalar volume condition (3). Try to split a family of positions over the spatial sheets, or exploit the freedom in (9) beyond the two-weight ansatz (10). Derive the transform of a general potential and study how its singularities can recover the spatial density. Seek one relation for a surviving label, using the [strategic guidance](#research-priorities-across-restarts).
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+python3 -B "$d/cyclic_prym_logarithm.py"
+python3 -B "$d/cyclic_prym_darboux.py"
+~~~
+
+Use Python 3.10 or later with SymPy. Expect the trace $(1-8C)/(24BN^2)$ and values $486875/15876,-9/20$ at the first comparison point. The cohomological arguments and the proof of non-exactness are for review.
+
+## Earlier checkpoint on the single-sheet logarithm
+
 **[A logarithm at one sheet](cyclic-prym-logarithm.md).** Linear Taylor filtering and a regular correction reduce the moving output to six Laurent coefficients. They give the three compact dimensions and three boundary residues. Six fixed sections absorb the entire punctured connection. One additional point with a closed weight and its trace suffices for equivalence. The protected certificate remains open.
 
 ### First constructive step
