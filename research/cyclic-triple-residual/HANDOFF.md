@@ -39,6 +39,27 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[Holomorphic weights from varying periods](cyclic-prym-compact-periods.md).** Three independent holomorphic one-forms from a definite sixth-root character have a genuinely varying holomorphic subspace. They give holomorphic two-forms for moving poles. With a complementary marking a class survives **all the compact adjoints before the final trace**. The weight can lie in the point field itself. On the fourfold the sum over the whole principal divisor cancels. The protected certificate remains open.
+
+The [moving potential](cyclic-prym-potential.md) also gives a two-coefficient formula at arbitrary positions. Its boundary identity (5) realizes a quadratic adjoint on path integrals without needing an algebraic primitive. A generating function couples positions.
+
+### First constructive step
+
+Seek a divisor on the period cover with nonzero weighted pushforward. In the chart $uw=1$ project to $(a,L,M)$ and study divisor classes of the remaining curve over the period extension. Look for a split relation or a correspondence that separates one component and survives the point trace. Vary the setup if this loses the protected character. Keep the [strategic guidance](#research-priorities-across-restarts).
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+python3 -B "$d/cyclic_prym_triangle.py"
+python3 -B "$d/cyclic_prym_potential.py"
+python3 -B "$d/cyclic_prym_compact_periods.py"
+~~~
+
+Use Python 3.10 or later with SymPy. The new replays give jet rank 36, all 512 ranks equal to 25, variation ranks 6 and 7 and slice determinant 498 modulo 1009. The geometry and cohomology arguments are for review.
+
+## Earlier checkpoint on the triangle
+
 **[A triangle with eight moving coefficients](cyclic-prym-triangle.md).** Freeing and eliminating one extra coefficient gives two quadratic and four cubic operators in three variables. The unrestricted equation (7) includes every adjoint and moving point. Equivalently match eight polynomial coefficients by closed weights in (9). Eight specified moving points absorb the entire compact correction. Three pairs realize the pure cubic adjoint by interpolation. The protected density remains unmatched.
 
 ### First constructive step
