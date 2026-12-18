@@ -39,6 +39,22 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[Strict certificates](cyclic-prym-strict.md).** A projection lemma makes $qU(F)=A,\ \operatorname{div}U=0$ equivalent to the general formal certificate for $q>0$. On the protected instance one can insist on term variables, or solve (3) for two spatial divergence-free fields. Equivalently there are two coupled equations (5) in four rational variables. Their integrating rows give a single divergence equation (7) over a finite extension. These are reductions only. The certificate remains open.
+
+### First constructive step
+
+Use (5) or (7) to seek a rational transport for $m,l$ with the indicated volume. Allow both fields and poles moving on the genus-four curve. Try to construct a seed on a family through the instance and propagate as in the [transverse argument](cyclic-prym-cubic-locus.md). Also compare the derivative of the algebraic row to the remaining divergence in the [full wave calculation](cyclic-prym-wave-balance.md). Preserve the [strategic guidance](#research-priorities-across-restarts).
+
+### Verification
+
+~~~sh
+python3 -B research/cyclic-triple-residual/cyclic_prym_strict.py
+~~~
+
+Use Python 3.10 or later with SymPy and PyYAML. Expect Fermat checks for $q=1,2,3$, term index 108, spatial identities and both integrating-row equations. The general projection and trace arguments are for review.
+
+## Earlier checkpoint on balancing the moving wave source
+
 **[Algebraic motions with one divergence left](cyclic-prym-wave-balance.md).** In the original [wave equation (8)](cyclic-prym-wave.md#the-moving-term) the full third-order adjoints can change the actual source so it fits (3) with algebraic moving points. The residue at infinity and the moving ones close automatically. At zero there remains one linear equation (6), a single $C$ derivative (8) for the initial prescription. A double residue forces the use of more than the wave operator in this scheme. The universal operator solutions with zero defect described in the note give only sources in the proper adjoint image. The protected certificate remains open.
 
 ### First constructive step
