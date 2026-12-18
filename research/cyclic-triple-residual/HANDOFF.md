@@ -39,6 +39,24 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[Four motions with six independent traces](cyclic-prym-determinant-motion.md)** on the cubic family. The [new trace test](cyclic-prym-determinant-pair.md) uses two matrix products modulo the four cubics. On a general member of the 49-coefficient family each tangent plane in a smooth four-space contributes. All six classes first obtained are in the rotation-invariant summand $W$. Every plane has an explicit simultaneous displacement transverse to the cubic pullbacks through first order. **An actual surface off this locus and the [protected certificate](../../data/cyclic-triple-residual/instance.rec) remain open.**
+
+### First constructive step
+
+Use the last two sections before verification in the motion note. Solve for a surface by displacing the presentation together with the two vertical directions. In particular the normal velocity must be the same over the surface, so first study the fibers of the map from general tangent planes to their one allowed normal line modulo trivial motions. Look for a family where the normal choice integrates. Allow changes in the central presentation. Check the [propagation criterion](cyclic-prym-cubic-locus.md) before claiming any implication from a surface. In parallel as a mathematical approach, keep searching for a direct compact weight or an algebraic primitive on the [reciprocal sections](cyclic-prym-wave-reciprocal.md).
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+python3 -B "$d/cyclic_prym_determinant_pair.py"
+python3 -B "$d/cyclic_prym_determinant_direct.py"
+~~~
+
+Use Python 3.10 or later with python-flint 0.9 and NumPy. Expect boundary ranks 161 and 167, normal ranks 20 and 9 and independent spatial ranks 806 and 812 at each of two primes. The complex, support and deformation arguments are for review.
+
+## Earlier checkpoint on two motions of a section
+
 **[Two motions of one section](cyclic-prym-wave-affine.md)** give a common formula at infinity for the absolute moments in a 30-position affine construction and a 24-position two-cube construction. The latter [deforms the moving contacts](cyclic-prym-wave-reciprocal.md) by the involution $U\mapsto\epsilon/U$. For fixed general involution the quadratic choices are given by a septic and a sign. The generator and both moments are explicit, including at the contact limit. On one [elliptic example](cyclic-prym-wave-elliptic-weight.md) regular weights on the complete generic curve prescribe the constant trace but none survive closedness. This concerns only the section $d=l=r=0$. **The [protected certificate](../../data/cyclic-triple-residual/instance.rec) remains open.**
 
 ### First constructive step
