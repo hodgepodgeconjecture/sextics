@@ -39,6 +39,22 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[Moving reciprocal triples](cyclic-prym-wave-reciprocal-triples.md).** Collinearity in $(u,1/W)$ transfers a compact input with multiplier 168. Equal $W$ forces vanishing for the 43 triples by restriction to small boundary surfaces and four critical points. A moving reciprocal line supplies exactly the missing velocity. The formal lift with zero tangential restriction realizes all five tests and six residues at the critical points, and field correction works for the same general motion. No global holomorphic extension has been proved. The [protected problem](../../data/cyclic-triple-residual/instance.rec) remains open.
+
+### Next calculation
+
+Use the second velocity for a global construction. Seek a lift of the mixed terms over the complete boundary, or a special moving reciprocal line carrying a compact class. The formal solutions show how to avoid using an impossible tangential restriction. Retain the [constructive strategy](#research-priorities-across-restarts).
+
+### Verification
+
+~~~sh
+python3 -B research/cyclic-triple-residual/cyclic_prym_wave_reciprocal_triples.py
+~~~
+
+Use Python 3.10 or later with SymPy and python-flint 0.9. Expect ranks five and four at all four critical points. The geometric and formal arguments are for review.
+
+## Earlier checkpoint on simultaneous interpolation
+
 **[Simultaneous interpolation at infinity](cyclic-prym-wave-triple-boundary.md).** Common closed meromorphic weights on the 43 triples now realize all six prescribed residues and the five absolute tests together after the physical trace, regular over general points of $x=\infty$. Formal solutions are regular along a complete genus-13 curve for general $q$ in a rescaled normal coordinate. Exact corrections can retain a nonzero class of noncompact origin. The [protected problem](../../data/cyclic-triple-residual/instance.rec) remains open.
 
 ### Next calculation
