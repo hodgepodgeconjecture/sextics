@@ -39,6 +39,22 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[Simultaneous interpolation at infinity](cyclic-prym-wave-triple-boundary.md).** Common closed meromorphic weights on the 43 triples now realize all six prescribed residues and the five absolute tests together after the physical trace, regular over general points of $x=\infty$. Formal solutions are regular along a complete genus-13 curve for general $q$ in a rescaled normal coordinate. Exact corrections can retain a nonzero class of noncompact origin. The [protected problem](../../data/cyclic-triple-residual/instance.rec) remains open.
+
+### Next calculation
+
+At critical values of $F=0$ over $q$, try using a nonzero restriction of the two-form to $s=0$ and the normal derivative of the elliptic map. Study extension over these fibers and then whether the local solution can come from a compact model. Keep the [constructive strategy](#research-priorities-across-restarts).
+
+### Verification
+
+~~~sh
+python3 -B research/cyclic-triple-residual/cyclic_prym_wave_triple_boundary.py
+~~~
+
+Use Python 3.10 or later with SymPy and python-flint 0.9. Expect exact slope and logarithmic sums, ranks 15, 4 and 12, and the pole check at 66 and 67. The formal and geometric arguments are for review.
+
+## Earlier checkpoint on the triple ranks
+
 **[One relation on triples](cyclic-prym-wave-triple-rank.md).** The equal-$W$ triples span 24 tensor and 26 primitive directions. The differential $\eta\wedge d\log R$ explains the whole defect. The wave symbol completes the primitive map and the deformation $W_i=W_*+\kappa u_i^2$ recovers all 27 tensor directions. We can now use triples with a common interpolation coefficient for the non-exact input and every adjoint correction. Exact weights can set all five absolute tests simultaneously. The [protected problem](../../data/cyclic-triple-residual/instance.rec) remains open.
 
 ### Next calculation
