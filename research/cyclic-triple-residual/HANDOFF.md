@@ -39,6 +39,26 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[Separating the marked position and the weight parameter](cyclic-prym-transverse.md).** A rank-208 calculation forces all 67 protected directions to be detected on a general $u/w$ surface fiber of a supporting threefold. A weight containing the differential of this ratio has zero projected Gysin image. The independent parameter in (4) gives arbitrarily many holomorphic weights on one point, independent on this fiber and modulo all compact adjoints before tracing. The protected certificate remains open.
+
+### First constructive step
+
+Seek a split relation using independent parameters as in (4) or a correspondence giving a nonzero trace on the fourfold. Use the fixed part of the surface family to test whether the required Hodge structure can occur. A relation on an enlarged family that propagates and specializes remains a priority. Keep the [strategic guidance](#research-priorities-across-restarts).
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+scratch=$(mktemp -d)
+g++ -O3 -std=c++17 -Wall -Wextra "$d/cyclic_prym_transverse.cpp" -o "$scratch/replay"
+"$scratch/replay"
+python3 -B "$d/cyclic_prym_compact_periods.py"
+~~~
+
+Expect Taylor ranks $4,123,206,207,208$ at both primes and agreement of all entries in reverse order. The Python replay requires Python 3.10 or later with SymPy. The geometric arguments are for review.
+
+## Earlier checkpoint on holomorphic weights
+
 **[Holomorphic weights from varying periods](cyclic-prym-compact-periods.md).** Three independent holomorphic one-forms from a definite sixth-root character have a genuinely varying holomorphic subspace. They give holomorphic two-forms for moving poles. With a complementary marking a class survives **all the compact adjoints before the final trace**. The weight can lie in the point field itself. On the fourfold the sum over the whole principal divisor cancels. The protected certificate remains open.
 
 The [moving potential](cyclic-prym-potential.md) also gives a two-coefficient formula at arbitrary positions. Its boundary identity (5) realizes a quadratic adjoint on path integrals without needing an algebraic primitive. A generating function couples positions.
