@@ -39,6 +39,22 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[Specialization to two distinct framed lines](cyclic-prym-conic-collision.md).** Two rotated collisions recover both compact period coefficients. Either an ordinary conic cylinder contributes, or the compact endpoint is exactly twice the point evaluation and the only needed collision terms in (1) are pairs of lines through the same point with the same elliptic mark. The two frame periods on each pair agree in compact cohomology. We give a smoothable example with a nonzero sum of relative forms. The **constant period** needed for support is still open.
+
+### First constructive step
+
+Use (7) on the explicit threefold of pairs, allowing two-forms intrinsic to it. Seek a constant period after the cubic base change, or construct a new moving mark for the [two-mark test (8)](cyclic-prym-conic-marks.md#a-top-form-with-two-one-form-slots). A degree-four return and a pointwise nonzero two-form do not yet supply the protected contribution from degree two. Keep the [strategic guidance](#research-priorities-across-restarts).
+
+### Verification
+
+~~~sh
+python3 -B research/cyclic-triple-residual/cyclic_prym_conic_collision.py
+~~~
+
+Use Python 3.10 or later with python-flint. Expect minors $6,8$, volumes $1,7$ and sum $(5,7,2)$ at 11. The geometric and cohomological arguments are for review.
+
+## Earlier checkpoint on two moving conic marks
+
 **[Two moving conic marks](cyclic-prym-conic-marks.md).** The new correspondence (6) has a strictly positive return on the protected pair after tracing both moving sheets back to the physical sextic, including compactification. This is a degree-four input. The **supported contribution from degree two is still needed**. There are three independent residue rows at an étale witness. Both marked evaluations dominate the fixed fourfold. We obtain an equivalent test (8) using a holomorphic two-form and two one-forms on a cover. In the field version the forms may be closed with arbitrary poles and one needs a sum identity in cohomology. The protected certificate remains open.
 
 ### First constructive step
