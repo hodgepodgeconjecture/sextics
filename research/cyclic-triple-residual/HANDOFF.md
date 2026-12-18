@@ -39,6 +39,24 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[One polynomial for the full wave equation](cyclic-prym-wave-one-polynomial.md).** Test (4) uses $F=1+Qg$ for the monic discriminant $Q$. For review it is equivalent to field exactness, with the full adjoints included. A single $g=u^6+x-1$ gives a linear evolution solving the exact divergence and the physical moments $0,0,1/9$ over a completion in **any one** of $x,z,a$. The 18 positions span all 30 proper correction entries including the elliptic direction.
+
+**[Rational closed weights](cyclic-prym-wave-one-trace.md).** On those positions the projected class can survive the full trace modulo all adjoints while the projected moments are exact and the scalar error is rational and vanishes to arbitrary prescribed order on several $z$ planes. The logarithmic seed leaves the class noncompact at every order. A rational or algebraic solution of the exact equation is missing. The [protected problem](../../data/cyclic-triple-residual/instance.rec) remains open.
+
+### Next calculation
+
+Change the class. Work with the new linear evolution or the unrestricted polynomial identity. Seek a rational state by moving the coefficients of $g$, using a geometric family or exploiting relations among the direction matrices. The open determinant permits motion. More exact corrections of the same logarithmic seed alone cannot succeed. Keep the [constructive strategy](#research-priorities-across-restarts).
+
+### Verification
+
+~~~sh
+python3 -B research/cyclic-triple-residual/cyclic_prym_wave_one_polynomial.py
+~~~
+
+Use Python 3.10 or later with SymPy and python-flint 0.9. Expect determinants 56, 962, 314 and 139, 383, 982, all 30 primitive entries and the separated logarithmic pole. The script checks the divergence before cancellation and the 18-position moments by direct trace. The field reduction, evolution and approximation proofs are for review.
+
+## Earlier checkpoint on rational traces
+
 **[Rational traces on the wave curve](cyclic-prym-wave-rational-traces.md).** Over $\overline{\mathbb C(x,a)}(z)$ the primitive part of the Jacobian up to isogeny on rational points is generated over the sixth-root field by the boundary elliptic point. For review, the result removes every common closed weight on a trace by a logarithmic derivative and the full adjoints. All five absolute tests vanish on unweighted traces. The [protected problem](../../data/cyclic-triple-residual/instance.rec) remains open.
 
 ### Next calculation
