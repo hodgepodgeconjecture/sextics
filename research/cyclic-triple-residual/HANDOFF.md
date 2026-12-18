@@ -39,6 +39,22 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[Three lifting tests on a residual surface](cyclic-prym-link.md).** Start from $Z$ in a complete intersection $Z\cup W$ on the actual fourfold. A section of a twist of $2K_Z$ gives three first-order tests. Two obstructions must vanish and the third must survive multiplication by $u^3x^3$. Then the construction produces an algebraic divisor singular along $W$ with nonzero support pairing. The related calculation with curves works on a split model retaining $u^3T^3$. At the protected coefficients the 67 interpolation tests can be independent before the lift. That lift fails in the displayed example. The [protected problem](../../data/cyclic-triple-residual/instance.rec) is open.
+
+### First constructive step
+
+Seek a surface with $H^1$ in positive twists. Try a union meeting along a curve with nonextendible sections, or use residual intersections to engineer the cohomology. For equal degrees use the alternating map after (2) of the new note to select the two equations. In parallel with this geometric approach keep the [nonzero complete rational moment](cyclic-prym-wave-reconstruct.md) as a benchmark for the [wave construction](cyclic-prym-wave.md#the-moving-term). The goal there is closed weights giving the compact output. Follow the [strategic guidance](#research-priorities-across-restarts).
+
+### Verification
+
+~~~sh
+python3 -B research/cyclic-triple-residual/cyclic_prym_link.py
+~~~
+
+Use Python 3.10 or later with python-flint. Expect the split and protected checks and ranks $6,41,108$ at both primes. The lifting and duality arguments are for review.
+
+## Earlier checkpoint on two conjugate levels
+
 **[Recovering the weights of two moving levels](cyclic-prym-wave-reconstruct.md).** On the protected coefficients an explicit conjugate pair allows algebraic matching and an **exact second moment** of $1/9$ in the usual units, with all 24 moving positions, sixth-root sheets and parity included. The forms are regular on the complete curves over a spatial open. Closedness is missing. At the chosen center eight independent targets allow matching through order two and closedness through order one. The next order rules out every nonzero target for this pair. Under the hypotheses in the note even compact weights on finite covers would have to pass the test. The [protected instance](../../data/cyclic-triple-residual/instance.rec) remains open.
 
 ### First constructive step
