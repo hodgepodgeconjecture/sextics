@@ -39,6 +39,22 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[Polynomial moments after the full trace](cyclic-prym-wave-summed.md).** For review, cancellation is allowed between all poles of a rational generating function. Only its initial class has to come from compact cohomology. **Algebraicity** of the series of classes suffices, even if they are nonzero in every other degree. The proof uses a tuple in a single Gauss–Manin system and then a differential of the third kind. There are tests directly on the wave cover and in the original six variables. A pair of conjugate sheets works in the elliptic example while each separate sheet retains a holomorphic obstruction. A scaling gives the required formal identities on the protected sextic but fails at parameter infinity, carrying the entire original class there. The [protected problem](../../data/cyclic-triple-residual/instance.rec) remains open.
+
+### Next calculation
+
+Seek a rational generating function with a genuine cancellation between its poles. Try a homogeneous Mellin calculation with all six mixed monomials. Use the Cartan identity (10) to organize the equations and keep the coefficient at infinity, including its first normal derivative. Another possibility is a rational motion whose excess terms have algebraic generating series in cohomology. Retain the [constructive strategy](#research-priorities-across-restarts), full physical projection and the [18-position calculation](cyclic-prym-wave-one-trace.md).
+
+### Verification
+
+~~~sh
+python3 -B research/cyclic-triple-residual/cyclic_prym_wave_summed.py
+~~~
+
+Use Python 3.10 or later with SymPy. Expect checks of two conjugate poles, 17 moments, 17 residues, three parameter values and scaling coefficients $0,9,8,5,8,9$ with both endpoints. The mixed Hodge and residue arguments need independent review.
+
+## Earlier checkpoint on polynomial moments
+
 **[A polynomial moment test](cyclic-prym-wave-powers.md).** For review, a constant-coefficient recurrence for the powers of any nonconstant rational function times a compact top class forces the starting class to vanish in the field. There is a finite propagation test and a monodromy rank criterion. On the [wave curve](cyclic-prym-wave-one-polynomial.md) it suffices to kill all positive powers of $F$ times **one** corrected target. Each calculation can use just polynomial numerators on the curve. Matching two ratios does this on a product of elliptic curves. On the protected member any finite block can be killed by changing the correction, so a propagation argument is essential. The [protected problem](../../data/cyclic-triple-residual/instance.rec) remains open.
 
 ### Next calculation
