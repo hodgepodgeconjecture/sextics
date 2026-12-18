@@ -39,6 +39,25 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[Three moving poles](cyclic-prym-wave-cubic.md)** can match the actual coefficient $M$ in the original [wave equation (8)](cyclic-prym-wave.md#the-moving-term) locally analytically. A cubic and a quadratic evolve by (4), (5). The elliptic correction is forced by (2). Any algebraic solution on the given open set suffices. Separately, [logarithmic interpolation](cyclic-prym-wave-interpolation.md) gives an equivalent *unrestricted* test with a field primitive formula. It includes the full proper connection by an isomorphism on ten moving points from a single decic. No algebraic solution with the protected output is known.
+
+### First constructive step
+
+Look for algebraic motions solving (1), (4), (5), using the forced elliptic moments to design the three weights together. Try prescribing the cubic first and solving the three tangencies for the free quadratic. Test closedness separately. Look for an interpretation via a single algebraic correspondence that forces closedness. Keep the [rank-three reflected construction](cyclic-prym-wave-moving.md) available for comparison, and the [strategic priorities](#research-priorities-across-restarts).
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+for t in wedge interpolation cubic; do
+    python3 -B "$d/cyclic_prym_wave_$t.py" || exit 1
+done
+~~~
+
+Use Python 3.10 or later with SymPy and python-flint 0.9. Expect the rational determinant of order 39 to reduce to $51,301$ at $1009,1013$ and all three initial speeds to be nonzero. The equivalence, elliptic projection and analytic construction are for mathematical review.
+
+## Earlier checkpoint on first-order equations on the reflection
+
 **[Only first-order equations on moving poles](cyclic-prym-wave-moving.md)** are needed on the [reflection](cyclic-prym-wave-reflection.md). Match two algebraic functions at fixed shape coordinates $I,J,z$ by adding outputs of (5). The test is equivalent to the protected certificate. It retains the full scope of [wave equation (8)](cyclic-prym-wave.md#the-moving-term) through the earlier transfers. The [nine-graph lemma](cyclic-prym-wave-nine.md) constructs the whole zero-residue part using prescribed moving graphs, by an adjoint rank of 17 with three independent periods. Arbitrary residues can be put in the same first-order form. The nine graphs alone are not asserted sufficient for the protected source.
 
 We have [algebraic motions with holomorphic residue classes](cyclic-prym-wave-moving.md#actual-algebraic-motions) for a family of outputs, and a [local analytic solution](cyclic-prym-wave-moving.md#prescribing-the-protected-output-locally) for the actual output. An algebraic solution for that output or a nonzero supported trace in the required character remains open.
