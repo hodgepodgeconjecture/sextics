@@ -39,6 +39,22 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[Moving poles at all 37 critical levels](cyclic-prym-wave-nodal.md).** Use the fixed rational plane denominator of degree 444. Regular weights on the complete normalized curves give the exact physical moment $1/9$ after full trace with closedness through order 886 at the center. Alternatively match all projected outputs exactly with closedness through order 29. Allowing logarithmic poles on the two branches of the nodes gives an actual solution for each of the 26 targets over a spatial completion with this same rational denominator. Over the field the remaining test (13) is a top de Rham class of a flat connection of rank at most 47,973. The [protected problem](../../data/cyclic-triple-residual/instance.rec) remains open.
+
+### First constructive step
+
+Find the part of the connection reached by the targets. Compare it with the relative periods of the [resolved plane](cyclic-prym-wave-slopes.md) with the nodal curves removed. The extra logarithmic terms give 37 inputs with rank 31 after the physical sum. Use the trace equation and the 900 remaining equations together. Seek an actual rational construction with the same denominator, or a geometric replacement for this connection. The [surface and ribbon](cyclic-prym-ribbon.md) give a separate approach. Follow the [strategic guidance](#research-priorities-across-restarts).
+
+### Verification
+
+~~~sh
+python3 -B research/cyclic-triple-residual/cyclic_prym_wave_nodal.py
+~~~
+
+Use Python 3.10 or later with python-flint 0.9, NumPy and SymPy. Expect regular ranks $28,868,888$, determinant $483$ and filtered ranks $918,925$. The proof and connection construction are for mathematical review.
+
+## Earlier checkpoint on the surface and its first thickening
+
 **[The surface and its first thickening](cyclic-prym-ribbon.md).** If the surface moves with the sextic, the pairing on the surface is zero. One can still get a nonzero pairing by obstructing its **normal line**. Formula (2) gives the exact test on the ribbon, with a quotient independent of the chosen motion. On the split join a surface can stay fixed, with the one missing product recovered on the first thickening. On the [protected member](../../data/cyclic-triple-residual/instance.rec) a pencil on a smooth surface gives a nonzero obstruction to the prescribed variation even modulo every motion of the surface. The local threefold fails to extend to order two. The protected problem is open.
 
 ### First constructive step
