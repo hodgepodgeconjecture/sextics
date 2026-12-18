@@ -39,6 +39,27 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[Only first-order equations on moving poles](cyclic-prym-wave-moving.md)** are needed on the [reflection](cyclic-prym-wave-reflection.md). Match two algebraic functions at fixed shape coordinates $I,J,z$ by adding outputs of (5). The test is equivalent to the protected certificate. It retains the full scope of [wave equation (8)](cyclic-prym-wave.md#the-moving-term) through the earlier transfers. The [nine-graph lemma](cyclic-prym-wave-nine.md) constructs the whole zero-residue part using prescribed moving graphs, by an adjoint rank of 17 with three independent periods. Arbitrary residues can be put in the same first-order form. The nine graphs alone are not asserted sufficient for the protected source.
+
+We have [algebraic motions with holomorphic residue classes](cyclic-prym-wave-moving.md#actual-algebraic-motions) for a family of outputs, and a [local analytic solution](cyclic-prym-wave-moving.md#prescribing-the-protected-output-locally) for the actual output. An algebraic solution for that output or a nonzero supported trace in the required character remains open.
+
+### First constructive step
+
+Use the family (7) and charts related by interchanging the branch points. Work out how to trace a weight back to the reflected source, including the radical $S$ and the change of the moving point with the three spatial parameters. Look for a geometric family that produces one surviving class. Another approach is to split the prescribed pair (1) among several graphs before solving the evolution (8), using the nine graphs to absorb proper derivatives. Check algebraicity separately from any local analytic or modular test. Keep the [strategic priorities](#research-priorities-across-restarts).
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+for t in reflection moving nine; do
+    python3 -B "$d/cyclic_prym_wave_$t.py" || exit 1
+done
+~~~
+
+Use Python 3.10 or later with SymPy and python-flint 0.9. Expect the source pairs divided by $S$ to be $(3,9),(65,42)$, initial speeds $30,2$, and a nonzero rational minor of size 17 reducing to $97,736$ at $1009,1013$. The equivalence and analytic existence proofs are for mathematical review.
+
+## Earlier checkpoint on reflection across the pencil
+
 **[A reflection along the whole pencil](cyclic-prym-wave-reflection.md)** gives an equivalent test for the [protected certificate](../../data/cyclic-triple-residual/instance.rec). It uses a moving line and a quadratic independent of the pencil variable $t$. The discriminant becomes a cubic in $t$. In the resulting [equation (5)](cyclic-prym-wave-reflection.md#two-equivalent-tests) the proper relative system has rank three. The protected variation changes just the constant coefficient $E$ of the factor $DV+E$. We give a [direct trace of multiplier six](cyclic-prym-wave-reflection-trace.md) using all 24 moving positions. A volume and transpose argument proves faithfulness after differentiation at the fixed member.
 
 The correspondence transfers the test. A primitive of (5), a compact weight giving a nonzero support pairing, or another construction is still required. The [full wave problem (8)](cyclic-prym-wave.md#the-moving-term) remains open.
