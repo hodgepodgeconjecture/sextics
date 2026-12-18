@@ -39,6 +39,22 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[The physical boundary product](cyclic-prym-wave-base-factor.md).** The boundary volume factors as an elliptic differential times a holomorphic differential on $L^6=a^4(1+4a)^5(1+ak^2)^2$. Twelve positions give the full physical $1/9$ trace and both residue patterns with holomorphic mixed coefficients. The chosen elliptic parameter gives 218 compact surface forms, but this space has no horizontal combination. The [protected problem](../../data/cyclic-triple-residual/instance.rec) remains open.
+
+### Next calculation
+
+Preserve this boundary product and vary the interior motion. Seek a geometric way to make the surface form horizontal or to obtain a compact two-form directly. An elliptic summand vanishing at infinity can change the motion without changing the limiting product. Keep the [constructive strategy](#research-priorities-across-restarts).
+
+### Verification
+
+~~~sh
+python3 -B research/cyclic-triple-residual/cyclic_prym_wave_base_factor.py
+~~~
+
+Use Python 3.10 or later with SymPy, python-flint 0.9, NumPy, PyYAML and Singular 4.4. Expect the factor and interpolation identities, 16 facets, 79 smooth face systems, 218 forms and first derivative rank 436. The geometric arguments are for review.
+
+## Earlier checkpoint on reciprocal triples
+
 **[Moving reciprocal triples](cyclic-prym-wave-reciprocal-triples.md).** Collinearity in $(u,1/W)$ transfers a compact input with multiplier 168. Equal $W$ forces vanishing for the 43 triples by restriction to small boundary surfaces and four critical points. A moving reciprocal line supplies exactly the missing velocity. The formal lift with zero tangential restriction realizes all five tests and six residues at the critical points, and field correction works for the same general motion. No global holomorphic extension has been proved. The [protected problem](../../data/cyclic-triple-residual/instance.rec) remains open.
 
 ### Next calculation
