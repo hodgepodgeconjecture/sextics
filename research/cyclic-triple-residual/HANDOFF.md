@@ -39,6 +39,25 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[A surface at the fixed member](cyclic-prym-cone.md)** with nonzero trace in the rotation-invariant summand $W$. All 22 normalized displacements with one power of $T$ now lift through first order on a common surface open. In the specified cone model three of their coefficients admit a simultaneous extension over an algebra with nonzero second products, but no nonzero ordinary scalar first displacement extends through second order over the entire germ. The [local calculation for the preceding determinant](cyclic-prym-determinant-local.md) identifies exactly the cubic family near a general presentation with at least two free motions. **The [protected certificate](../../data/cyclic-triple-residual/instance.rec) and [full wave equation (8)](cyclic-prym-wave.md#the-moving-term) remain open.**
+
+### First constructive step
+
+Use the cone quotient $V=w^2/u,\ B_0=u^2/w$. In (2) allow both linear forms to involve all of $v,x,y$, and take three general ternary cubics for $D,f,g$. The completed sextic is then a double plane. Seek a surface of presentations in which the first transverse displacement can be integrated by moving the linear forms too. Check that averaging the trace still gives a nonzero class. Also consider changing the base of the wave construction so a moving pole can carry a compact weight on a surface. The key criterion is still the [absolute moment](cyclic-prym-wave-moment.md).
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+python3 -B "$d/cyclic_prym_cone.py"
+python3 -B "$d/cyclic_prym_cone_trace.py"
+python3 -B "$d/cyclic_prym_determinant_local.py"
+~~~
+
+Use Python 3.10 or later with python-flint 0.9 and NumPy. Expect second ranks $4,12,84,264,267$ and trace ranks 806 and 807 at 37 and 61. For the local test expect restricted rank 4201 at 1009 and 1013. The geometric arguments and characteristic-zero consequences are for review.
+
+## Earlier checkpoint on four determinant motions
+
 **[Four motions with six independent traces](cyclic-prym-determinant-motion.md)** on the cubic family. The [new trace test](cyclic-prym-determinant-pair.md) uses two matrix products modulo the four cubics. On a general member of the 49-coefficient family each tangent plane in a smooth four-space contributes. All six classes first obtained are in the rotation-invariant summand $W$. Every plane has an explicit simultaneous displacement transverse to the cubic pullbacks through first order. **An actual surface off this locus and the [protected certificate](../../data/cyclic-triple-residual/instance.rec) remain open.**
 
 ### First constructive step
