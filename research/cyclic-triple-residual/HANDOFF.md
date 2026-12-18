@@ -39,11 +39,26 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
-**[An elliptic addition law for moving endpoints](cyclic-prym-elliptic-endpoint.md).** A fixed elliptic curve couples two holomorphic pairs. A third, exact pair makes the unwanted coefficient vanish identically for any generating function in (6). One algebraic solution of (7) would suffice. Formula (8) gives a local linear equation with an inverse. For every finite order there is an algebraic construction matching the protected scalar through that order. This gives no single algebraic solution for all orders. The physical trace and certificate remain open.
+**[Point and line transform and matching singular values](cyclic-prym-flag.md).** The exact finite-order fits below have a global limit. The holomorphic weights with $dt_i$ on their own marking have zero protected geometric projection by the earlier transverse result. The new test (3) also rules out an algebraic scalar match for the polynomial branches, even allowing the quadratic adjoint and exact correcting pairs. The full adjoints and other weights are still available. The protected certificate is open.
 
 ### First constructive step
 
-Seek algebraicity of the inverse in (8), or an algebraic moving relation to which the remaining compact adjoints can be applied. Study how the stationary equation (6) can pick a component that retains the physical spatial root. A relation covering all conjugates may cancel in the trace. Keep the [strategic guidance](#research-priorities-across-restarts).
+Use (10) to match the moving branches to critical values of $p,q$ of the actual spatial family. Study how the translation formula (6) can be adapted to distinct weight and position parameters. Seek a geometric transform or relation using all adjoints. Keep the [strategic guidance](#research-priorities-across-restarts).
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+python3 -B "$d/cyclic_prym_flag.py"
+~~~
+
+Use Python 3.10 or later with SymPy and python-flint. Expect the transform identities and the two disjoint critical schemes of lengths 125 and 108 at each prime. The geometric argument is for review.
+
+## Earlier checkpoint on finite-order matching
+
+**[An elliptic addition law for moving endpoints](cyclic-prym-elliptic-endpoint.md).** A fixed elliptic curve couples two holomorphic pairs. A third, exact pair makes the unwanted coefficient vanish identically for any generating function in (6). One algebraic solution of (7) would suffice. Formula (8) gives a local linear equation with an inverse. For every finite order there is an algebraic construction matching the protected scalar through that order. This gives no single algebraic solution for all orders. The physical trace and certificate remain open.
+
+The point and line test above supersedes the proposal to seek algebraicity for this choice of branches.
 
 ### Verification
 

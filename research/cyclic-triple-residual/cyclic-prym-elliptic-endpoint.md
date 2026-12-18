@@ -1,5 +1,7 @@
 # An elliptic addition law for moving endpoints
 
+**Update.** The [point and line calculation](cyclic-prym-flag.md) rules out a single algebraic solution of (7) with the polynomial branches and open conditions used here. It also explains why the [transverse condition](cyclic-prym-transverse.md) already precludes a protected geometric trace from (3) on its own marking. The analytic and finite-order constructions below remain valid.
+
 **Construction at the protected coefficients, for review.** The leading coefficients of the [two interpolants](cyclic-prym-four-lifts.md#the-two-directions) give a point of a **fixed elliptic curve**. Its invariant differential is exactly the differential needed for the [potential construction](cyclic-prym-potential.md#an-arbitrary-endpoint). This gives the following results.
 
 1. Two distinct moving positions with two sheets each give closed holomorphic weights. Elliptic inversion cancels the unwanted coefficient and the remaining scalar is nonzero at an explicit sample. This is a statement before reduction and trace.
@@ -161,4 +163,4 @@ python3 -B "$d/cyclic_prym_elliptic_endpoint.py"
 
 Use Python 3.10 or later, SymPy and python-flint (tested with 0.9.0). The program first checks the raw polynomial rule, then (5). For $n=4$ it computes the implicit branches by lifting the four polynomial equations at each position and using the elliptic group law at their sum. The chosen branch coefficients of $G$ are constant through degree six. The use of $W_z$ for $W_H$ is valid through degree five. It tests (4) and (7) independently of the linear correction formula. Expect all 35 coefficients with constants 435 and 748 at primes 1009 and 1013, respectively. These modular tests illustrate the construction. The characteristic-zero argument is the local inversion and Taylor calculation above.
 
-The main question is global. In (8) one needs a solution with **algebraic inverse $W$**, or enough moving terms with a remaining compact correction. Local approximation also gives no control over conjugates away from the chosen branch. In particular a nonzero scalar such as (5) can be lost on reduction or in the [physical trace](cyclic-prym-compact-periods.md#putting-the-weight-in-the-point-field).
+The main question is global. Local approximation gives no control over conjugates away from the chosen branch. The [point and line test](cyclic-prym-flag.md) gives an obstruction to algebraicity here and a rule for changing the branches. The full compact correction and other moving weights remain available.
