@@ -39,6 +39,22 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[Adding elliptic points](cyclic-prym-wave-addition.md).** The point now moves in $x,z,a$. The displayed form gives $1/9$ after the entire physical trace and is regular on smooth proper models of the general surfaces at fixed elliptic point. For **any** prescription $\Phi$ of an elliptic point over a finite base cover, a smooth fiber of the proper fourfold map $p-\Phi$ contributes zero for every compact input. A successful translation must be exceptional. The surface calculation alone therefore leaves the [protected problem](../../data/cyclic-triple-residual/instance.rec) open.
+
+### Next construction
+
+Arrange a split special fiber. Look for a moving family on the wave cover in which a proper surface supplies a two-form and the components give different weighted sums of $u^2$. Test that trace first, with parity and all the scale choices retained. Another route is to arrange a singular fiber with new degree two classes and test the Gysin image there. Continue the [constructive strategy](#research-priorities-across-restarts).
+
+### Verification
+
+~~~sh
+python3 -B research/cyclic-triple-residual/cyclic_prym_wave_addition.py
+~~~
+
+Use Python 3.10 or later with SymPy, python-flint 0.9 and Singular 4.4 on `PATH`. Expect moment $1/9$, the fixed $z$ checks and 19 facets with 120 smooth systems at fixed $x$. The $a$ slice also uses the tripling replay below. The geometric arguments are for review.
+
+## Earlier checkpoint on levels over the a-line
+
 **[A pencil for arbitrary levels over the a-line](cyclic-prym-wave-level-pencil.md).** The full compact problem for any number of levels $\lambda$ algebraic over $\mathbb C(a)$ reduces to two scaling relations, both with zero moment. This uses all $z$ dependence permitted by compactness. The argument includes the adjoints and arbitrary pole orders there. The [protected problem](../../data/cyclic-triple-residual/instance.rec) remains open.
 
 ### First constructive step
