@@ -39,6 +39,24 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[Raising and lowering the pole order](cyclic-prym-ladder.md).** A single Euler–Poisson–Darboux operator modulo divergences on the spatial fibers works in both signs. The raising identity recovers the source after arbitrary differentiation. At pole order four the spatial numerators span all 67 directions of type $(1,3)$. A single surviving relation in (8) suffices. Examples with a nonzero first derivative work on a split family. The protected certificate remains open.
+
+### First constructive step
+
+Seek a spatial polynomial passing both tests of (8). One can combine rational terms killed by powers of any of the three derivatives. Try to construct the fields over a varying family and retain one nonzero Jacobian class on specialization. Also pursue the [moving-sheet volume condition](cyclic-prym-darboux.md#a-scalar-construction-rule) and keep the [strategic guidance](#research-priorities-across-restarts).
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+python3 -B "$d/cyclic_prym_darboux.py"
+python3 -B "$d/cyclic_prym_ladder.py"
+~~~
+
+Use Python 3.10 or later with SymPy. Expect spatial ranks $37,25,119,118,26,41$ in the second replay. The propagation and cohomological arguments are for review.
+
+## Earlier checkpoint on the two moving sheets
+
 **[Two moving sheets and a linear equation](cyclic-prym-darboux.md).** A three by three pencil acts on the moving point and its differential. The Euler–Poisson–Darboux equation (2) makes two weights closed, giving just the desired direction. A construction with 27 moving positions and non-exact weights has a nonzero traced output. Its density is different from the protected one. The certificate remains open.
 
 ### First constructive step
