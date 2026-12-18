@@ -39,6 +39,22 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[A polynomial moment test](cyclic-prym-wave-powers.md).** For review, a constant-coefficient recurrence for the powers of any nonconstant rational function times a compact top class forces the starting class to vanish in the field. There is a finite propagation test and a monodromy rank criterion. On the [wave curve](cyclic-prym-wave-one-polynomial.md) it suffices to kill all positive powers of $F$ times **one** corrected target. Each calculation can use just polynomial numerators on the curve. Matching two ratios does this on a product of elliptic curves. On the protected member any finite block can be killed by changing the correction, so a propagation argument is essential. The [protected problem](../../data/cyclic-triple-residual/instance.rec) remains open.
+
+### Next calculation
+
+Seek a matching pair of recurrences or a shift identity for one fixed representative on the protected member. Allow functions other than the polynomial $F$ for sufficiency. Try a shape variable and the twist, or two functions on an enlarged family. Keep the [constructive strategy](#research-priorities-across-restarts) and the [18-position calculation](cyclic-prym-wave-one-trace.md).
+
+### Verification
+
+~~~sh
+python3 -B research/cyclic-triple-residual/cyclic_prym_wave_powers.py
+~~~
+
+Use Python 3.10 or later with SymPy and python-flint 0.9. Expect two matching ratios and the seven rows of the table, with determinant 611 and next constant 83 for the block of length ten. The mixed Hodge proof needs independent review.
+
+## Earlier checkpoint on a single polynomial
+
 **[One polynomial for the full wave equation](cyclic-prym-wave-one-polynomial.md).** Test (4) uses $F=1+Qg$ for the monic discriminant $Q$. For review it is equivalent to field exactness, with the full adjoints included. A single $g=u^6+x-1$ gives a linear evolution solving the exact divergence and the physical moments $0,0,1/9$ over a completion in **any one** of $x,z,a$. The 18 positions span all 30 proper correction entries including the elliptic direction.
 
 **[Rational closed weights](cyclic-prym-wave-one-trace.md).** On those positions the projected class can survive the full trace modulo all adjoints while the projected moments are exact and the scalar error is rational and vanishes to arbitrary prescribed order on several $z$ planes. The logarithmic seed leaves the class noncompact at every order. A rational or algebraic solution of the exact equation is missing. The [protected problem](../../data/cyclic-triple-residual/instance.rec) remains open.
