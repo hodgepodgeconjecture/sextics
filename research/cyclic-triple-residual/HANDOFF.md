@@ -39,6 +39,22 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[One moment and a congruence](cyclic-prym-wave-mellin.md).** For review, a single moment identity propagates all positive powers by shifts in six auxiliary variables. There is an explicit parametrization of its entire kernel. A first-order congruence on the original sextic completes an equivalent test for the [protected certificate](../../data/cyclic-triple-residual/instance.rec). The slope $S$ can always be chosen in the pure sixth powers along four directions. The conversion to and from a rational field primitive is direct. A product of 432 translates on the protected member gives all the moment identities and the order-zero part of the congruence. The first-order error is nonzero and the protected problem remains open.
+
+### Next calculation
+
+Use the free coefficients in (7),(8) of the new test to correct the first-order error of (11). In particular try the three directions preserving the two extreme coefficients up to scale in the Laurent variable of weight one, and compare them with the relative calculation on the resulting cubic. Keep the [constructive strategy](#research-priorities-across-restarts), full physical projection, [summed trace](cyclic-prym-wave-summed.md) and [18-position calculation](cyclic-prym-wave-one-trace.md). Formal propagation on its own omits the critical first-order test.
+
+### Verification
+
+~~~sh
+python3 -B research/cyclic-triple-residual/cyclic_prym_wave_mellin.py
+~~~
+
+Use Python 3.10 or later with SymPy and python-flint 0.9. Expect counts 67 and 432, nine propagated sums, the mixed coefficients $9,0,8,5,8,9$, four pairs of ranks ending in $1155,210$, and five inverse checks ending in $462,341,793,366$. The general algebraic arguments need independent review.
+
+## Earlier checkpoint on the summed trace
+
 **[Polynomial moments after the full trace](cyclic-prym-wave-summed.md).** For review, cancellation is allowed between all poles of a rational generating function. Only its initial class has to come from compact cohomology. **Algebraicity** of the series of classes suffices, even if they are nonzero in every other degree. The proof uses a tuple in a single Gauss–Manin system and then a differential of the third kind. There are tests directly on the wave cover and in the original six variables. A pair of conjugate sheets works in the elliptic example while each separate sheet retains a holomorphic obstruction. A scaling gives the required formal identities on the protected sextic but fails at parameter infinity, carrying the entire original class there. The [protected problem](../../data/cyclic-triple-residual/instance.rec) remains open.
 
 ### Next calculation
