@@ -39,6 +39,23 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[Fitting both Higgs arrows to the surface of moving weights](cyclic-prym-surface-higgs.md).** At the protected coefficient both signs embed with their mutual pairing on the associated graded spaces in the original line direction. One sign fits three directions with ranks $41,119,26$. Equations (3)–(4) compute the two arrows using just the velocities of the branch crossings. The opposite sign requires special second images for more than one direction. This construction does not give a flat map. The protected certificate is open.
+
+### First constructive step
+
+Work on the original line first. Study the higher jets of a flat map preserving the filtrations. Allow the branch sections to have adjustable higher derivatives, or look for an intrinsic geometric choice from the wave cubic. Seek a relation that survives the physical trace and propagates. Keep the [strategic guidance](#research-priorities-across-restarts).
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+python3 -B "$d/cyclic_prym_surface_higgs.py"
+~~~
+
+Use Python 3.10 or later with NumPy, SymPy, PyYAML and python-flint. Expect the ranks $119,78,41,267,156$, lift rank 294, 384 conditions, 292 free entries, the three injection ranks and joint rank 265 at each prime. The geometric formulas and characteristic-zero argument are for review.
+
+## Earlier checkpoint on the four lifts
+
 **[Four lifts of a line give the moving weights](cyclic-prym-four-lifts.md).** Equations (1)–(5) turn a weight into four points of a genus-seven curve and give the reverse trace with multiplier eight. The choices use a degree-nine elliptic equation and radicals, or four linear interpolation equations starting in the other direction. A family of these curves gives the compact weights (7)–(8) with no auxiliary double cover in the parameter. The first 67 outputs can be independent on one moving point before tracing to the spatial field. This internal transfer has not established a nonzero protected trace. The protected problem is open.
 
 ### First constructive step
