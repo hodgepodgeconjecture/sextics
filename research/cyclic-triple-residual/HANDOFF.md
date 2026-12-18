@@ -39,6 +39,23 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[A single pair on a tangent line](cyclic-prym-wave-tangent-pair.md).** Make the conic invariant a square. The positions with the same elliptic value and opposite weights are parametrized by a genus-three curve. With the full field trace and a holomorphic weight, (5) gives a scalar test equivalent to the whole [wave equation (8)](cyclic-prym-wave.md#the-moving-term), including all seven third-order adjoints. This changes the projection and allows arbitrary finite extensions. The [explicit point and closed weight](cyclic-prym-wave-tangent-weight.md) realize the prescribed local values $1/(54\xi^2)$ at all six slopes. **The weight has additional logarithmic poles. The compact condition and protected certificate remain open.**
+
+### First constructive step
+
+Seek a weight regular on the complete curve over generic $z,a$ keeping the nonzero slope data. Start from (1) in the local construction. On the unordered pair field use the twist $(E^2-4P)^3 b_0^6$ and impose extension of the absolute two-form (4) at the branch places. Determine the effect on the six residues. Then address closedness and the remaining divisors over the parameter surface. Allow changes of $P$ or propagation from a universal relation if necessary. A sum of pure logarithmic wedges by itself cannot give the required weight. Retain the full trace in every test.
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+python3 -B "$d/cyclic_prym_wave_tangent_pair.py"
+~~~
+
+Use Python 3.10 or later with SymPy and python-flint 0.9. Expect an ordinary pair with positions 602, 176 and elliptic parameter 163 modulo 1009, then twelve simple tangents and residues 591, 63, 355, 355, 63, 591 in increasing order of slope representatives. Both local branches are lifted. The geometric arguments require review.
+
+## Earlier checkpoint on a moving osculating quadratic
+
 **[A moving osculating quadratic transfers the entire wave system](cyclic-prym-wave-contact.md).** Move the center on the trigonal curve. The resulting correspondence with 24 moving poles pulls $du/W$ back to $-6\,dr_2/W_*$ and gives a scalar after applying its transpose. This propagates by differentiation to all nine classes. The [four-variable equation (7)](cyclic-prym-wave-contact.md#four-independent-rational-variables) is equivalent to the full (8), including all seven third-order adjoints. Alternatively, a **single group of 24 with a common holomorphic weight** suffices, allowing a finite field of definition with full trace. The [test on such a weight](cyclic-prym-wave-contact-trace.md) needs only the coefficients at the contact. Two moving fourth contacts have nonzero local values. **A holomorphic weight giving a nonzero traced value, or an exact primitive in (7), remains open.**
 
 ### First constructive step
