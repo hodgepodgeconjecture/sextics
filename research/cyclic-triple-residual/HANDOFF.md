@@ -43,7 +43,7 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ### First constructive step
 
-Use (8) to design a moving logarithm and a cofactor, keeping the tangent field available. Try lifting a closed residue on a contributing component through (9), or generating a universal relation that can propagate and specialize. The two fixed hyperplane logarithms of (3) would need further poles in the fields. Keep the [strategic guidance](#research-priorities-across-restarts).
+The constructive priority is a **nonzero contribution after the full physical trace**. Use (8) to design a moving logarithm and a cofactor, keeping the tangent field available. Try lifting a closed residue on a contributing component through (9), or generating a universal relation that can propagate and specialize. The two fixed hyperplane logarithms of (3) would need further poles in the fields. Keep the [strategic guidance](#research-priorities-across-restarts).
 
 ### Verification
 
@@ -53,6 +53,16 @@ python3 -B "$d/cyclic_prym_two_logs.py"
 ~~~
 
 Use Python 3.10 or later with SymPy. Expect the line and connection identities, determinant $2115/784$, two moving quartics, rank eight and the cofactor example. The field and Hodge arguments are for review.
+
+### Review of the earlier square section
+
+The [two-direction test](cyclic-prym-wave-square-weights.md) supplied by `hodgepodgeconjecture` is confirmed for the shared weight in [the earlier square calculation](#earlier-checkpoint-on-a-square-plus-a-constant). Tangency to $E$ and either cubic leaves exactly two dimensions in each case. The two planes have zero intersection. The local constant-moment identities stand, but no common holomorphic weight gives it on this center cover. Separate weights remain open. The earlier next steps there are historical. Keep the current constructive priority above.
+
+~~~sh
+python3 -B research/cyclic-triple-residual/cyclic_prym_wave_square_weights.py
+~~~
+
+Expect two rational ranks 72 and joint rank 74 with minor $3617$ modulo $10007$. Use SymPy and python-flint.
 
 ## Earlier checkpoint on elliptic inversion
 
@@ -512,11 +522,11 @@ Use Python 3.10 or later with python-flint 0.9. Expect a nonzero rational transf
 
 ## Earlier checkpoint on a square plus a constant
 
-**[A square plus a constant](cyclic-prym-wave-square.md)** replaces third-order contact and gives a group of 24 moving positions with one logarithmic differential for the second moment. The [outer trace](cyclic-prym-wave-square-trace.md) prescribes the nonzero constant after the center trace and parity. Regularity on complete generic curves is imposed. The constant cannot be prescribed separately for each cube root with closed weights, by a seventh-order jet calculation. With the three choices together there are convergent closed weights over a small bidisc. **Algebraic, compact weights with nonzero moment and the [protected certificate](../../data/cyclic-triple-residual/instance.rec) remain open.**
+**[A square plus a constant](cyclic-prym-wave-square.md)** replaces third-order contact and gives a group of 24 moving positions with one logarithmic differential for the second moment. The [outer trace](cyclic-prym-wave-square-trace.md) prescribes the nonzero constant after the center trace and parity. Regularity on complete generic curves is imposed. The constant cannot be prescribed separately for each cube root with closed weights, by a seventh-order jet calculation. With the three choices together there are convergent closed weights over a small bidisc. **Update.** The [second generic curve](cyclic-prym-wave-square-weights.md) rules out a shared compact weight with nonzero moment on this family. This leaves the local construction intact.
 
-### First constructive step
+### Historical directions
 
-Use (8) in the outer trace note. Seek a class extending across the base, accounting for the [vanishing of free differential lifts](cyclic-prym-wave-lift.md#why-this-lift-has-zero-cohomology-class). One way to enlarge the family is to allow a cubic square in (1) of the inner note. With the level $E$ free, the identity $q(g,u)=H(u)^2+E$ with $g$ quadratic and $H$ cubic is a section of a degree-one del Pezzo surface, as in the [exceptional curve construction](cyclic-prym-exceptional-lines.md). Check the changed behavior at infinity and use the motion in $E$ to seek a surviving class. On the existing family test which two-forms can extend by viewing the weight field as a family of surfaces in $x,d$ over $\rho$. The needed two-form must come from a source satisfying the [width restriction](cyclic-prym-global.md#a-restriction-on-sources-for-a-construction).
+The following suggestions predate the two-direction result. Use (8) in the outer trace note. Seek a class extending across the base, accounting for the [vanishing of free differential lifts](cyclic-prym-wave-lift.md#why-this-lift-has-zero-cohomology-class). One way to enlarge the family is to allow a cubic square in (1) of the inner note. With the level $E$ free, the identity $q(g,u)=H(u)^2+E$ with $g$ quadratic and $H$ cubic is a section of a degree-one del Pezzo surface, as in the [exceptional curve construction](cyclic-prym-exceptional-lines.md). Check the changed behavior at infinity and use the motion in $E$ to seek a surviving class. On the existing family test which two-forms can extend by viewing the weight field as a family of surfaces in $x,d$ over $\rho$. The needed two-form must come from a source satisfying the [width restriction](cyclic-prym-global.md#a-restriction-on-sources-for-a-construction).
 
 ### Verification
 
@@ -524,6 +534,7 @@ Use (8) in the outer trace note. Seek a class extending across the base, account
 d=research/cyclic-triple-residual
 python3 -B "$d/cyclic_prym_wave_square.py"
 python3 -B "$d/cyclic_prym_wave_square_jets.py"
+python3 -B "$d/cyclic_prym_wave_square_weights.py"
 ~~~
 
 Use Python 3.10 or later with python-flint 0.9. Expect tangency and trace ranks 9 and 2, leading ranks 4, 8, 12, jet ranks 392 and 505, and joint rank 41. The [calculation](cyclic-prym-wave-square-trace.md#verification) includes two prime checks for the joint system. The geometric and analytic arguments require review.
