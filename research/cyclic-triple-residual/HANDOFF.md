@@ -39,6 +39,22 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[Tripling and compact surface forms](cyclic-prym-wave-tripling.md).** A single rational level gives the exact physical moment $1/9$ with twelve moving positions. Formula (4) is holomorphic on the compact surfaces at fixed general $a$. There are 25 independent choices in (5), also regular on proper models of the two limiting equations at the twist divisors. The lift to a compact threefold would follow from horizontality (7). For this level, (8) precludes that lift within the 25 directions with coefficients algebraic in $a$ alone. The [protected problem](../../data/cyclic-triple-residual/instance.rec) remains open.
+
+### First constructive step
+
+Find a surface form on the fixed part with nonzero physical moment. Start by allowing all $z$ dependence permitted by compactness. Use the algebraic tangencies to write the equation for the surface coefficients. For general $\lambda(a)$ its dependence on $\lambda_a$ is affine if one prescribes $f_a$. Use this to look for a relation between the two motions or to design a different fibration with a constant part. The [elliptic cover](cyclic-prym-wave-ramified.md) and the [strategic guidance](#research-priorities-across-restarts) remain useful.
+
+### Verification
+
+~~~sh
+python3 -B research/cyclic-triple-residual/cyclic_prym_wave_tripling.py
+~~~
+
+Use Python 3.10 or later with python-flint 0.9, SymPy, NumPy, PyYAML and Singular 4.4 on `PATH`. Expect the two determinants $958,741$ modulo $1009$ and face system counts $86,52,74$. The geometric arguments are for review.
+
+## Earlier checkpoint on ramified levels
+
 **[Ramified motion at the two twist divisors](cyclic-prym-wave-ramified.md).** Use the elliptic curve $y^3-y=4b^3$ to cancel both fractional exponents. The 31-level construction works through both divisors. Two more levels from elliptic translations give rational weights with exact physical trace $1/9$ and closedness to any prescribed order there, with the weights and levels allowed to vary with the order. The 37 critical levels from the preceding calculation cannot work over the field, by the boundary condition (3) with node regularity and the compact image argument. The [protected problem](../../data/cyclic-triple-residual/instance.rec) remains open.
 
 ### First constructive step
