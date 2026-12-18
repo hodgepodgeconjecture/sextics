@@ -39,6 +39,23 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[Recovering the weights of two moving levels](cyclic-prym-wave-reconstruct.md).** On the protected coefficients an explicit conjugate pair allows algebraic matching and an **exact second moment** of $1/9$ in the usual units, with all 24 moving positions, sixth-root sheets and parity included. The forms are regular on the complete curves over a spatial open. Closedness is missing. At the chosen center eight independent targets allow matching through order two and closedness through order one. The next order rules out every nonzero target for this pair. Under the hypotheses in the note even compact weights on finite covers would have to pass the test. The [protected instance](../../data/cyclic-triple-residual/instance.rec) remains open.
+
+### First constructive step
+
+Choose levels by geometry. Seek a built-in transport of the elliptic mark or a singular level with a simpler normalization. In the smooth case try to prescribe the levels so the 26 targets satisfy the consistency conditions identically. When the order-two matrix has full column rank, the order-three solve in the field automatically reconstructs algebraic weights. Alternatively change the geometry of the support using the [surface criterion](cyclic-prym-surface.md). Keep the [strategic guidance](#research-priorities-across-restarts).
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+python3 -B "$d/cyclic_prym_wave_reconstruct.py"
+~~~
+
+Use Python 3.10 or later with python-flint, SymPy, NumPy and PyYAML. Expect the ranks $31,143,318,530$ before adjoining the targets, then $31,143,336,556$ with them, and the two independent leading coefficients. The geometry and the reconstruction argument are for review.
+
+## Earlier checkpoint on a surface criterion
+
 **[A surface and one normal direction](cyclic-prym-surface.md).** The certificate has a first-order test with cohomology vanishings, allowing an auxiliary factor for necessity. In the fourfold itself seek a locally complete intersection surface with line subbundle $B$ of its normal bundle satisfying positivity, the subbundle condition in that note and $H^1(kB)=0$ for $k\ge3$. The trace must survive in the dual of $H^1(B)$. The auxiliary version works on a blowup at 900 points in the Fermat example, where $H^1(B)$ has dimension 128, the pairing has rank 100 and one trace for $u^3x^3$ is $1/518400$ up to sign. The [protected instance](../../data/cyclic-triple-residual/instance.rec) is open.
 
 ### First constructive step
