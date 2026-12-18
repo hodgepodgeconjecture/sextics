@@ -39,6 +39,22 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[Two moving conic marks](cyclic-prym-conic-marks.md).** The new correspondence (6) has a strictly positive return on the protected pair after tracing both moving sheets back to the physical sextic, including compactification. This is a degree-four input. The **supported contribution from degree two is still needed**. There are three independent residue rows at an étale witness. Both marked evaluations dominate the fixed fourfold. We obtain an equivalent test (8) using a holomorphic two-form and two one-forms on a cover. In the field version the forms may be closed with arbitrary poles and one needs a sum identity in cohomology. The protected certificate remains open.
+
+### First constructive step
+
+Take the two one-forms already supplied. Seek a nonzero invariant period in (9) on the surface of conics with both branch values prescribed. Try the diagonal of the two marks, where the double cover of a line can break into two lines with a common point. Track both signs and the full physical trace. Alternatively try a new moving mark in (8) or an algebraic relation for the [logarithmic cofactor](cyclic-prym-two-logs.md). Keep the [strategic guidance](#research-priorities-across-restarts).
+
+### Verification
+
+~~~sh
+python3 -B research/cyclic-triple-residual/cyclic_prym_conic_marks.py
+~~~
+
+Use Python 3.10 or later with python-flint. Expect minors $5,10$ and the matrix with rows $(4,7),(8,7),(2,5)$ at 11. The geometric, cohomological and arithmetic arguments are for review.
+
+## Earlier checkpoint on two logarithms
+
 **[Two logarithms or one cofactor](cyclic-prym-two-logs.md).** The elliptic formula now has the full nonlinear graph correction. On the original graph two rational divergence-free fields and two scalar equalities give an equivalent certificate test (3). With exact input forms, (5) cancels one equality automatically. A second equivalent equation (8) uses one logarithm with a freely chosen moving graph and a field tangent to $M/L^2$. Its correction (9) preserves prescribed closed residues and removes the graph pole from the output. All rational poles of the unknown fields are allowed. The nonzero example has a different density. The protected certificate is open.
 
 ### First constructive step
