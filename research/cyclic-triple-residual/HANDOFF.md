@@ -39,6 +39,24 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[A logarithm at one sheet](cyclic-prym-logarithm.md).** Linear Taylor filtering and a regular correction reduce the moving output to six Laurent coefficients. They give the three compact dimensions and three boundary residues. Six fixed sections absorb the entire punctured connection. One additional point with a closed weight and its trace suffices for equivalence. The protected certificate remains open.
+
+### First constructive step
+
+Solve (3) of the logarithm note. The first two matrices together are invertible, leaving two scalar closedness equations after elimination. Look for a trace contribution that gives the source modulo exact-weight terms. Use the explicit coefficients to build and differentiate a relation over a family, and compare the [full wave calculation](cyclic-prym-wave-balance.md). Keep the [strategic guidance](#research-priorities-across-restarts).
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+python3 -B "$d/cyclic_prym_scalar.py"
+python3 -B "$d/cyclic_prym_logarithm.py"
+~~~
+
+Use Python 3.10 or later with SymPy and PyYAML. Expect shape Jacobian $760/7$, normalized target $(0,91,826,288,590,978)$ and determinants $1003,911$ at 1009 in the second replay. The equivalence and cohomological proofs are arguments for review.
+
+## Earlier checkpoint on the scalar pencil
+
 **[A scalar equation on a sextic pencil](cyclic-prym-scalar.md).** Solve (2) modulo tangent divergences, with reconstruction (6) giving an actual strict field. At the protected coefficients the moving solution (8) has nonzero relative class but zero source. On a smooth split member the label $T^3uvw$ gives a nonzero source where the scalar term is essential. The protected certificate remains open.
 
 ### First constructive step
