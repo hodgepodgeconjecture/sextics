@@ -39,6 +39,24 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[A scalar equation on a sextic pencil](cyclic-prym-scalar.md).** Solve (2) modulo tangent divergences, with reconstruction (6) giving an actual strict field. At the protected coefficients the moving solution (8) has nonzero relative class but zero source. On a smooth split member the label $T^3uvw$ gives a nonzero source where the scalar term is essential. The protected certificate remains open.
+
+### First constructive step
+
+Use the moving kernel (7) with weights on a pole surface depending on its algebraic coordinate, allowing a motion $s$ other than the displayed example. Compute the regular source when lifting such a weight. A contribution must survive the tangent divergences. Compare with the [full adjoint correction](cyclic-prym-wave-balance.md). For (3) any one nonzero label in the indicated character would suffice. Keep the [strategic guidance](#research-priorities-across-restarts).
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+python3 -B "$d/cyclic_prym_strict.py"
+python3 -B "$d/cyclic_prym_scalar.py"
+~~~
+
+Use Python 3.10 or later with SymPy and PyYAML. The second replay checks the pencil and determinant 18, reconstruction with a free density, the moving identity, two rational evaluations of the full field and the split example. The equivalence and nonvanishing arguments are for review.
+
+## Earlier checkpoint on strict normalization
+
 **[Strict certificates](cyclic-prym-strict.md).** A projection lemma makes $qU(F)=A,\ \operatorname{div}U=0$ equivalent to the general formal certificate for $q>0$. On the protected instance one can insist on term variables, or solve (3) for two spatial divergence-free fields. Equivalently there are two coupled equations (5) in four rational variables. Their integrating rows give a single divergence equation (7) over a finite extension. These are reductions only. The certificate remains open.
 
 ### First constructive step
