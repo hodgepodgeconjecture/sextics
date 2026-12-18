@@ -39,6 +39,23 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[Two logarithms or one cofactor](cyclic-prym-two-logs.md).** The elliptic formula now has the full nonlinear graph correction. On the original graph two rational divergence-free fields and two scalar equalities give an equivalent certificate test (3). With exact input forms, (5) cancels one equality automatically. A second equivalent equation (8) uses one logarithm with a freely chosen moving graph and a field tangent to $M/L^2$. Its correction (9) preserves prescribed closed residues and removes the graph pole from the output. All rational poles of the unknown fields are allowed. The nonzero example has a different density. The protected certificate is open.
+
+### First constructive step
+
+Use (8) to design a moving logarithm and a cofactor, keeping the tangent field available. Try lifting a closed residue on a contributing component through (9), or generating a universal relation that can propagate and specialize. The two fixed hyperplane logarithms of (3) would need further poles in the fields. Keep the [strategic guidance](#research-priorities-across-restarts).
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+python3 -B "$d/cyclic_prym_two_logs.py"
+~~~
+
+Use Python 3.10 or later with SymPy. Expect the line and connection identities, determinant $2115/784$, two moving quartics, rank eight and the cofactor example. The field and Hodge arguments are for review.
+
+## Earlier checkpoint on elliptic inversion
+
 **[An elliptic kernel and local inversion](cyclic-prym-radon.md).** On the actual graph, two explicit maps to a fixed elliptic curve recover the two sextic residue coefficients. On a line the same form separates completely as (4). At either ordinary tangency the whole local vanishing period of the physical surface form can be reconstructed by (5)–(8). There is an explicit rational critical section on the coefficient line. The amplitude uses a spatial period and its algebraicity is unknown. No protected certificate yet.
 
 ### First constructive step
