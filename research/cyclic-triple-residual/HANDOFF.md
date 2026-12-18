@@ -39,6 +39,22 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[Collinear triples](cyclic-prym-wave-triples.md).** The general correspondence preserves the physical trace with multiplier 96. For the 43 equal-$W$ choices there are closed algebraic weights with moments $0,0,1/9$ and nonzero class after the full trace and all adjoints. The distinction is essential. A logarithmic seed with a pole gives the nonzero class. Exact meromorphic corrections set the moments. The pole of the seed proves this class lies outside the compact image, so the [protected problem](../../data/cyclic-triple-residual/instance.rec) remains open.
+
+### Next calculation
+
+Use the [wedge map](cyclic-prym-wave-wedge.md) on the 43 triples to determine how much of the full system can be prescribed. At $(x,z,a)=(2,3,1)$ modulo 1009 the exploratory rank is 26 of 27, with the wave symbol completing it. Recheck with the shape scalings and use this for all five absolute tests. For compact input vary the interpolation condition on $W$ or seek a relation on the threefold of triples. Keep the [constructive strategy](#research-priorities-across-restarts).
+
+### Verification
+
+~~~sh
+python3 -B research/cyclic-triple-residual/cyclic_prym_wave_triples.py
+~~~
+
+Use Python 3.10 or later with SymPy and python-flint 0.9. Expect factor degree 43, contact 143, sixth power 66, pole test 530 and rank eight. The correspondence and Hodge arguments are for review.
+
+## Earlier checkpoint on elliptic addition
+
 **[Adding elliptic points](cyclic-prym-wave-addition.md).** The point now moves in $x,z,a$. The displayed form gives $1/9$ after the entire physical trace and is regular on smooth proper models of the general surfaces at fixed elliptic point. For **any** prescription $\Phi$ of an elliptic point over a finite base cover, a smooth fiber of the proper fourfold map $p-\Phi$ contributes zero for every compact input. A successful translation must be exceptional. The surface calculation alone therefore leaves the [protected problem](../../data/cyclic-triple-residual/instance.rec) open.
 
 ### Next construction
