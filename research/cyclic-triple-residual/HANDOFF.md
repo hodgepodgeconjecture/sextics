@@ -39,6 +39,22 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[A nonzero trace on a curve and all formal orders](cyclic-prym-formal-curve.md).** At $k=5/7$ there is a smooth degree-34 genus-128 curve and a formal hypersurface along it whose determinant pairing detects the **original** numerator $u^3x^3$. The construction uses two lines in the fixed Fermat surface $T=y=0$. Their ambient obstructions cancel on seven quadrics while their source traces add on $ux$. An elementary modification on the curve kills the higher gluing obstructions. The trace here is the Serre trace along the curve. It still requires an algebraic image to give a support and a nonzero physical trace in the [wave equation](cyclic-prym-wave-moment.md). The protected certificate is open.
+
+### First constructive step
+
+Seek one algebraic equation for the branch, allowing other branches. In particular try extending the crossings in the slice $T=y=0$ over a double surface. Or arrange a positive normal bundle along the curve and control the new obstructions, so that dimension growth on the formal image forces the equation. A third route uses a surface family of curves in the field of [marked roots](cyclic-prym-root-lines.md) carrying a point on the elliptic curve $U^3=C+h^2$ with nonzero trace of the frame form to the elliptic parameter. Keep the [strategic guidance](#research-priorities-across-restarts).
+
+### Verification
+
+~~~sh
+python3 -B research/cyclic-triple-residual/cyclic_prym_formal_curve.py
+~~~
+
+Use Python 3.10 or later with PyYAML and SymPy. Expect ranks 7, 3, 4 and the trace on the line pair multiplied by 36 equal to $2r^2-1$. The formal gluing and implication of algebraization are mathematical arguments for review.
+
+## Earlier checkpoint on conics at two roots
+
 **[Two elliptic tails at different fixed points](cyclic-prym-conic-roots.md).** On a second smoothing the whole leading conic calculation is determined by one explicit rational two-form on a pair of lines. The sum over all 119 choices for the second line gives a two-form on a single marked line field. The three derivatives stay independent after this trace. This is an intermediate calculation. Closed weights giving a **supported physical trace on the sextic** are still needed. The protected certificate is open.
 
 ### First constructive step
