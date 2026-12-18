@@ -39,6 +39,23 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[An elliptic kernel and local inversion](cyclic-prym-radon.md).** On the actual graph, two explicit maps to a fixed elliptic curve recover the two sextic residue coefficients. On a line the same form separates completely as (4). At either ordinary tangency the whole local vanishing period of the physical surface form can be reconstructed by (5)–(8). There is an explicit rational critical section on the coefficient line. The amplitude uses a spatial period and its algebraicity is unknown. No protected certificate yet.
+
+### First constructive step
+
+Use (3) over the physical graph with the full compact adjoints and moving poles. Investigate a family of line transforms (4) whose moving boundary can supply a relation on the nonlinear graph. The discrepancy between a tangent line and the moving graph matters. Keep the [strategic guidance](#research-priorities-across-restarts).
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+python3 -B "$d/cyclic_prym_radon.py"
+~~~
+
+Use Python 3.10 or later with SymPy and python-flint. Expect the elliptic pullbacks, critical section, kernel and four amplitude rows. The geometric and analytic arguments are for review.
+
+## Earlier checkpoint on the point and line transform
+
 **[Point and line transform and matching singular values](cyclic-prym-flag.md).** The exact finite-order fits below have a global limit. The holomorphic weights with $dt_i$ on their own marking have zero protected geometric projection by the earlier transverse result. The new test (3) also rules out an algebraic scalar match for the polynomial branches, even allowing the quadratic adjoint and exact correcting pairs. The full adjoints and other weights are still available. The protected certificate is open.
 
 ### First constructive step
