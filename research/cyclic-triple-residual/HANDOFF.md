@@ -39,6 +39,23 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[Exceptional curves over a moving line](cyclic-prym-exceptional-lines.md)** give a generically finite elliptic presentation of the quartic pair space. The 240 exceptional curves on each geometric degree-one del Pezzo surface are sections. A single component suffices. The [compact trace](cyclic-prym-exceptional-trace.md) identifies the 26 negative directions with normal velocities of a threefold in a fixed product of four curves. The first two are elliptic. We have three small equivalent field tests and a direct rank witness on one branch. **A nonzero supported contribution and the [protected certificate](../../data/cyclic-triple-residual/instance.rec) remain open.**
+
+### First constructive step
+
+Use the normal motion in (5) of the compact trace. Seek an [algebraic period](cyclic-prym-wave-critical.md#the-two-constructions-on-a-pencil) over an elliptic coordinate or a sum of the two. A nonzero pairing with a holomorphic one-form times a holomorphic two-form on any finite cover would suffice. Examine the other exceptional sections through a point of the pair space for a correspondence producing a two-form. Keep the [width restriction](cyclic-prym-global.md#a-restriction-on-sources-for-a-construction) in view. Products of forms just from the four ambient curves cannot suffice. If this route stalls, look for a moving relation on an enlarged family which specializes to the same compact test. The preceding differential lift describes the distinction between trace matching and a class contributing in cohomology.
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+python3 -B "$d/cyclic_prym_exceptional_lines.py"
+~~~
+
+Use Python 3.10 or later with python-flint 0.9. Expect leading derivative and coefficient 1 and 12, three product coefficients 2, 3 and 10, and determinant 3 modulo 13 in dimension 26. The finite checks verify the local computations. The compact comparison and geometric implications are arguments for review.
+
+## Earlier checkpoint on lifting the full slope trace
+
 **[A rational lift of the entire slope trace](cyclic-prym-wave-lift.md).** Five fifth-power graphs suffice for arbitrary rational slope inputs, with closed weights regular over the entire generic curves. The construction uses differential operators of order at most 24. The geometric period bound on the auxiliary rank and two exact specializations give the lift without expanding its rational minors. **Every such free differential lift is cohomologically zero over a base open.** Thus even the full rational trace with closed weights does not certify the compact input. A nonzero compact contribution and the [protected certificate](../../data/cyclic-triple-residual/instance.rec) remain open.
 
 ### First constructive step
