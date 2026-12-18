@@ -39,6 +39,25 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[Algebraic motions with one divergence left](cyclic-prym-wave-balance.md).** In the original [wave equation (8)](cyclic-prym-wave.md#the-moving-term) the full third-order adjoints can change the actual source so it fits (3) with algebraic moving points. The residue at infinity and the moving ones close automatically. At zero there remains one linear equation (6), a single $C$ derivative (8) for the initial prescription. A double residue forces the use of more than the wave operator in this scheme. The universal operator solutions with zero defect described in the note give only sources in the proper adjoint image. The protected certificate remains open.
+
+### First constructive step
+
+Seek a **non-exact** residue. Try the moving terms of the [three-point system](cyclic-prym-wave-cubic.md) in combination with the algebraic adjustment, allowing transverse changes of the elliptic coordinate. The unrestricted [interpolation criterion](cyclic-prym-wave-interpolation.md) is available. Another direction is to use the $Ru^3$ variation, since its second [elliptic moment](cyclic-prym-wave-moment.md) detects the protected sector. Study how the first integrals change when the elliptic moment is prescribed. Keep the [strategic guidance](#research-priorities-across-restarts).
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+for t in wave wave_poles wave_balance wave_cyclic; do
+    python3 -B "$d/cyclic_prym_$t.py" || exit 1
+done
+~~~
+
+Use Python 3.10 or later with SymPy and python-flint 0.9. Expect stationary ranks 9 and 10, double residue multiple 143, and the determinant of order 73 reducing to 982 and 533 at 1009 and 1013. The adjoint change, free operator construction and field obstruction are arguments for review.
+
+## Earlier checkpoint on logarithmic interpolation and the moving cubic
+
 **[Three moving poles](cyclic-prym-wave-cubic.md)** can match the actual coefficient $M$ in the original [wave equation (8)](cyclic-prym-wave.md#the-moving-term) locally analytically. A cubic and a quadratic evolve by (4), (5). The elliptic correction is forced by (2). Any algebraic solution on the given open set suffices. Separately, [logarithmic interpolation](cyclic-prym-wave-interpolation.md) gives an equivalent *unrestricted* test with a field primitive formula. It includes the full proper connection by an isomorphism on ten moving points from a single decic. No algebraic solution with the protected output is known.
 
 ### First constructive step
