@@ -39,6 +39,26 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[A rational lift of the entire slope trace](cyclic-prym-wave-lift.md).** Five fifth-power graphs suffice for arbitrary rational slope inputs, with closed weights regular over the entire generic curves. The construction uses differential operators of order at most 24. The geometric period bound on the auxiliary rank and two exact specializations give the lift without expanding its rational minors. **Every such free differential lift is cohomologically zero over a base open.** Thus even the full rational trace with closed weights does not certify the compact input. A nonzero compact contribution and the [protected certificate](../../data/cyclic-triple-residual/instance.rec) remain open.
+
+### First constructive step
+
+Aim directly at the missing cohomology class. In the notation of (5) in the lift note seek a closed mixed part whose class in first cohomology of the moving curve system is nonzero and has nonzero Gysin image. A locally defined potential with locally constant period differences on overlaps is one way to formulate the task. Look for a geometric source or a universal family in which those differences can be computed and the class propagated. Another route is to lift a full prescribed plane symbol, keeping the obstruction from periods. Rational trace matching alone can now be imposed by adding exact terms and should not be used as a success criterion. Retain the compact [single-slope test](cyclic-prym-wave-slopes.md) for holomorphic forms on proper models.
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+export OPENBLAS_NUM_THREADS=1
+python3 -B "$d/cyclic_prym_wave_fifth.py"
+python3 -B "$d/cyclic_prym_wave_lift.py"
+python3 -B "$d/cyclic_prym_wave_lift.py" --second
+~~~
+
+Use Python 3.10 or later with NumPy and python-flint 0.9. Each run should give 105 auxiliary directions and 300 independent input conditions per graph, with combined rank 1300 at order 24. Allow about one GiB of working memory per run. The second check transposes the elimination and changes the spatial point and prime. The geometric and operator arguments require review.
+
+## Earlier checkpoint on fixed moving positions
+
 **[A fixed family of moving positions with a linear closedness equation](cyclic-prym-wave-fifth.md).** The fifth-power graph on the two tangent rulings gives a genus-50 curve. Weights regular over this complete generic curve prescribe the whole slope trace, including $s^3/(9(1+s^6))$. Closedness is a first-order linear system of 55 equations with 56 effective coefficients after fixing the trace. The leading projection is surjective in every direction. This gives closed weights on a small bidisc with the full slope trace, using positions already algebraic over the spatial field. **A rational closed weight with this trace, compact extension and the protected certificate remain open.**
 
 ### First constructive step
