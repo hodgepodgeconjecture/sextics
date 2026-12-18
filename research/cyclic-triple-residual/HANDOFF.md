@@ -39,6 +39,22 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[A pencil for arbitrary levels over the a-line](cyclic-prym-wave-level-pencil.md).** The full compact problem for any number of levels $\lambda$ algebraic over $\mathbb C(a)$ reduces to two scaling relations, both with zero moment. This uses all $z$ dependence permitted by compactness. The argument includes the adjoints and arbitrary pole orders there. The [protected problem](../../data/cyclic-triple-residual/instance.rec) remains open.
+
+### First constructive step
+
+Move the elliptic point in both directions. In the [tripling construction](cyclic-prym-wave-tripling.md) add a second point with $U=z$ and a constant translation. The extra term $dz/V_z$ in the elliptic differential preserves the trace with the displayed two-form. Use the sum point as the new surface parameter for the invariant cycle criterion. Check compactness by restricting first at fixed $a$, then at fixed $z$ using the fact that the cubic changes by a multiple of a square. Continue the [constructive strategy](#research-priorities-across-restarts).
+
+### Verification
+
+~~~sh
+python3 -B research/cyclic-triple-residual/cyclic_prym_wave_level_pencil.py
+~~~
+
+Use Python 3.10 or later with python-flint 0.9, SymPy and NumPy. Expect dimensions $124,149$, ranks $953,396$ and stacked ranks ending at 286. The field and geometric arguments are for review.
+
+## Earlier checkpoint on compact surface forms
+
 **[Tripling and compact surface forms](cyclic-prym-wave-tripling.md).** A single rational level gives the exact physical moment $1/9$ with twelve moving positions. Formula (4) is holomorphic on the compact surfaces at fixed general $a$. There are 25 independent choices in (5), also regular on proper models of the two limiting equations at the twist divisors. The lift to a compact threefold would follow from horizontality (7). For this level, (8) precludes that lift within the 25 directions with coefficients algebraic in $a$ alone. The [protected problem](../../data/cyclic-triple-residual/instance.rec) remains open.
 
 ### First constructive step
