@@ -39,6 +39,25 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[Two motions of one section](cyclic-prym-wave-affine.md)** give a common formula at infinity for the absolute moments in a 30-position affine construction and a 24-position two-cube construction. The latter [deforms the moving contacts](cyclic-prym-wave-reciprocal.md) by the involution $U\mapsto\epsilon/U$. For fixed general involution the quadratic choices are given by a septic and a sign. The generator and both moments are explicit, including at the contact limit. On one [elliptic example](cyclic-prym-wave-elliptic-weight.md) regular weights on the complete generic curve prescribe the constant trace but none survive closedness. This concerns only the section $d=l=r=0$. **The [protected certificate](../../data/cyclic-triple-residual/instance.rec) remains open.**
+
+### First constructive step
+
+Use (3)–(5) of the reciprocal note. The two-dimensional motion allows one to prescribe a direction in the kernel of one form with the other still nonzero. Seek an algebraic family with a compact contribution, accounting for the full trace. One approach is to vary the involution with the pencil parameter to absorb the sixth-root factor. Another is to construct a relation on an enlarged coefficient family from the two motions themselves, using the determinant formula and checking its survival before specializing. Reassess against the [cubic-locus propagation theorem](cyclic-prym-cubic-locus.md), the [off-paired proof](https://github.com/hodge-computer/sextics/blob/01e2d01b0cf5a2fba39c1446c5fc478a3decb18f/data/off-paired/solution.md) and the [vanishing of free differential lifts](cyclic-prym-wave-lift.md#why-this-lift-has-zero-cohomology-class).
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+for t in reciprocal affine elliptic_weight; do
+    python3 -B "$d/cyclic_prym_wave_$t.py" || exit 1
+done
+~~~
+
+Use Python 3.10 or later with python-flint 0.9. Expect rational transfers $-36,-3/5$, seven affine cases and ranks $54,2,171$ at each of two primes. The proof notes give the points and interpretations. The geometric arguments require review.
+
+## Earlier checkpoint on the free level and the root representation
+
 **[A free level and 30 positions](cyclic-prym-wave-level.md)** transfer the entire wave system to sections of $A^2=q(R,u)-E$. At fixed level there are 240 choices. At fixed point on the elliptic boundary there are only [ten choices](cyclic-prym-wave-roots.md#ten-choices-over-the-elliptic-point) before taking a sixth root. The root representation in one primitive character gives exactly the nine directions by the [monodromy calculation](cyclic-prym-wave-roots.md#counting-the-root-part). The compact test (6) needs the first velocity of the section at infinity. **The [protected certificate](../../data/cyclic-triple-residual/instance.rec) remains open.**
 
 ### First constructive step
