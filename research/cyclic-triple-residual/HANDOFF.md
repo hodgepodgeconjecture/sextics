@@ -39,6 +39,24 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[The mixed cone](cyclic-prym-cone-mixed.md)** gives a family leaving the cubic pullbacks with two motions through quadratic order and nonzero invariant trace. The sextic itself moves algebraically. The two surface coordinates are truncated, and the two particular branches in the replay have isolated solutions by the next cubic terms. On the central sextic a general fixed first displacement lifts over a whole fourfold, with six independent averaged traces on its general tangent space. A [closed holomorphic two-form](cyclic-prym-cone-form.md) now gives the six exact remaining equations for ordinary nearby sextics. Its entire value must vanish along a surface. **The [protected certificate](../../data/cyclic-triple-residual/instance.rec) and [full wave equation (8)](cyclic-prym-wave.md#the-moving-term) remain open.**
+
+### First constructive step
+
+Use the extra freedom of the first displacement $H$ and the odd tangent plane together. Seek a geometric reason for a surface of zeros of the full closed form. For the explicit two branches moving just the two graph coordinates cannot work. The two odd cubic equations must disappear identically if their tangent plane is to extend. Test the simultaneous conditions on $H$ with the six quadratic graph coefficients and a single second displacement $G$. Also seek a new source of moving poles carrying compact two-forms with nonzero [absolute moment](cyclic-prym-wave-moment.md). The earlier [contact test](cyclic-prym-wave-contact.md) provides a finite algebraic model for part of that search.
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+python3 -B "$d/cyclic_prym_cone.py"
+python3 -B "$d/cyclic_prym_cone_mixed.py"
+~~~
+
+Use Python 3.10 or later with python-flint 0.9 and NumPy. Expect wedge rank six and lift ranks 8, 2, 20 at 37 and 61. Expect Sylvester determinants 9 and 2. The finite computations are exact. The analytic and geometric arguments and characteristic-zero conclusions are for review.
+
+## Earlier checkpoint on the parity surface
+
 **[A surface at the fixed member](cyclic-prym-cone.md)** with nonzero trace in the rotation-invariant summand $W$. All 22 normalized displacements with one power of $T$ now lift through first order on a common surface open. In the specified cone model three of their coefficients admit a simultaneous extension over an algebra with nonzero second products, but no nonzero ordinary scalar first displacement extends through second order over the entire germ. The [local calculation for the preceding determinant](cyclic-prym-determinant-local.md) identifies exactly the cubic family near a general presentation with at least two free motions. **The [protected certificate](../../data/cyclic-triple-residual/instance.rec) and [full wave equation (8)](cyclic-prym-wave.md#the-moving-term) remain open.**
 
 ### First constructive step
