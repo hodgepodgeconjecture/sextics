@@ -39,6 +39,22 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[The surface and its first thickening](cyclic-prym-ribbon.md).** If the surface moves with the sextic, the pairing on the surface is zero. One can still get a nonzero pairing by obstructing its **normal line**. Formula (2) gives the exact test on the ribbon, with a quotient independent of the chosen motion. On the split join a surface can stay fixed, with the one missing product recovered on the first thickening. On the [protected member](../../data/cyclic-triple-residual/instance.rec) a pencil on a smooth surface gives a nonzero obstruction to the prescribed variation even modulo every motion of the surface. The local threefold fails to extend to order two. The protected problem is open.
+
+### First constructive step
+
+Try an auxiliary surface as for (3) of the new note, keeping the test with $A$ vanishing on the proposed surface. In the split example the factor $l_1^2l_2^2$ comes from the two endpoint curves. Look for the corresponding structure over the two plane triples on the protected polynomial, using its even binary equation. A smooth complete intersection pencil inside the fourfold alone cannot give the construction through all orders. Keep the [nonzero rational moment after full trace](cyclic-prym-wave-reconstruct.md) as the benchmark for constructing **closed** weights on the [wave side](cyclic-prym-wave.md#the-moving-term). Follow the [strategic guidance](#research-priorities-across-restarts).
+
+### Verification
+
+~~~sh
+python3 -B research/cyclic-triple-residual/cyclic_prym_ribbon.py
+~~~
+
+Use Python 3.10 or later with SymPy. Expect split dimensions $100,1,0$ and protected ranks $5,6$. The formal, cohomological and geometric arguments are for review.
+
+## Earlier checkpoint on lifting from the residual surface
+
 **[Three lifting tests on a residual surface](cyclic-prym-link.md).** Start from $Z$ in a complete intersection $Z\cup W$ on the actual fourfold. A section of a twist of $2K_Z$ gives three first-order tests. Two obstructions must vanish and the third must survive multiplication by $u^3x^3$. Then the construction produces an algebraic divisor singular along $W$ with nonzero support pairing. The related calculation with curves works on a split model retaining $u^3T^3$. At the protected coefficients the 67 interpolation tests can be independent before the lift. That lift fails in the displayed example. The [protected problem](../../data/cyclic-triple-residual/instance.rec) is open.
 
 ### First constructive step
