@@ -39,6 +39,24 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[A surface and one normal direction](cyclic-prym-surface.md).** The certificate has a first-order test with cohomology vanishings, allowing an auxiliary factor for necessity. In the fourfold itself seek a locally complete intersection surface with line subbundle $B$ of its normal bundle satisfying positivity, the subbundle condition in that note and $H^1(kB)=0$ for $k\ge3$. The trace must survive in the dual of $H^1(B)$. The auxiliary version works on a blowup at 900 points in the Fermat example, where $H^1(B)$ has dimension 128, the pairing has rank 100 and one trace for $u^3x^3$ is $1/518400$ up to sign. The [protected instance](../../data/cyclic-triple-residual/instance.rec) is open.
+
+### First constructive step
+
+Try surfaces meeting along a special curve on the fixed fourfold. Determine the first-order compatibility on their common curve and how the total trace arises from both components. Seek a geometry permitting the vanishing test, or apply (6) in the note to the [elliptic problem](cyclic-prym-wave-moment.md). Keep the [strategic guidance](#research-priorities-across-restarts).
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+python3 -B "$d/cyclic_prym_curve_test.py"
+python3 -B "$d/cyclic_prym_surface.py"
+~~~
+
+Use Python 3.10 or later. Expect the grid, dimensions and trace above. The geometry and formal arguments are for review.
+
+## Earlier checkpoint on the positive curve
+
 **[Positive normal bundle with a finite continuation test](cyclic-prym-positive-curve.md).** Changing the quotient at one point keeps the nonzero Serre trace of $u^3x^3$ on the degree-34 curve. Now continuation forces an algebraic image. On this same curve we get **every order through 126**. There is no free choice in an individual continuation past order 506. This does not prove that the obstructions vanish. The degree bound is 104811 and the explicit sufficient contact length is about $1.56$ times $10^{23}$. The [protected certificate](../../data/cyclic-triple-residual/instance.rec) remains open.
 
 ### First constructive step
