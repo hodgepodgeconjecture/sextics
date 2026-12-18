@@ -39,6 +39,24 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[Four lifts of a line give the moving weights](cyclic-prym-four-lifts.md).** Equations (1)–(5) turn a weight into four points of a genus-seven curve and give the reverse trace with multiplier eight. The choices use a degree-nine elliptic equation and radicals, or four linear interpolation equations starting in the other direction. A family of these curves gives the compact weights (7)–(8) with no auxiliary double cover in the parameter. The first 67 outputs can be independent on one moving point before tracing to the spatial field. This internal transfer has not established a nonzero protected trace. The protected problem is open.
+
+### First constructive step
+
+Use the surface $h^6=G_\xi(u)/u$ in (7). Seek a correspondence to the protected fourfold with nonzero pairing, allowing special choices of $G_\xi$. Compare the cubic on the wave family at the end of the note. Try matching the line interpolation to the actual spatial variables so a lift remains distinguished after trace. In particular, track any twist of the leading coefficient and check whether the relevant part of surface cohomology is large enough. Keep the [strategic guidance](#research-priorities-across-restarts).
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+python3 -B "$d/cyclic_prym_four_lifts.py"
+python3 -B "$d/cyclic_prym_compact_periods.py"
+~~~
+
+Use Python 3.10 or later with SymPy. Expect 16 inversions and the signed trace `[-28/15, 1/15]`, the Taylor and residue checks, and the earlier period and collision tests. The arguments using compact models and residues are for review.
+
+## Earlier checkpoint on interpolation on moving arcs
+
 **[Finding a support by interpolation on moving arcs](cyclic-prym-contact-jets.md).** For the fixed member a single rank inequality (2) on truncated arcs is equivalent to the certificate when the data are allowed to vary. The longer evaluations find the denominator, and a Jacobian order specifies the shorter evaluations testing the normal derivative. Repeated factors are allowed. Two weighted arc families on a comparison sextic retaining five mixed terms detect three independent supported classes for all powers of a hyperplane. The comparison changes the binary part and other terms. The protected certificate is open.
 
 ### First constructive step
