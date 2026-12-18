@@ -39,6 +39,24 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[A square plus a constant](cyclic-prym-wave-square.md)** replaces third-order contact and gives a group of 24 moving positions with one logarithmic differential for the second moment. The [outer trace](cyclic-prym-wave-square-trace.md) prescribes the nonzero constant after the center trace and parity. Regularity on complete generic curves is imposed. The constant cannot be prescribed separately for each cube root with closed weights, by a seventh-order jet calculation. With the three choices together there are convergent closed weights over a small bidisc. **Algebraic, compact weights with nonzero moment and the [protected certificate](../../data/cyclic-triple-residual/instance.rec) remain open.**
+
+### First constructive step
+
+Use (8) in the outer trace note. Seek a class extending across the base, accounting for the [vanishing of free differential lifts](cyclic-prym-wave-lift.md#why-this-lift-has-zero-cohomology-class). One way to enlarge the family is to allow a cubic square in (1) of the inner note. With the level $E$ free, the identity $q(g,u)=H(u)^2+E$ with $g$ quadratic and $H$ cubic is a section of a degree-one del Pezzo surface, as in the [exceptional curve construction](cyclic-prym-exceptional-lines.md). Check the changed behavior at infinity and use the motion in $E$ to seek a surviving class. On the existing family test which two-forms can extend by viewing the weight field as a family of surfaces in $x,d$ over $\rho$. The needed two-form must come from a source satisfying the [width restriction](cyclic-prym-global.md#a-restriction-on-sources-for-a-construction).
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+python3 -B "$d/cyclic_prym_wave_square.py"
+python3 -B "$d/cyclic_prym_wave_square_jets.py"
+~~~
+
+Use Python 3.10 or later with python-flint 0.9. Expect tangency and trace ranks 9 and 2, leading ranks 4, 8, 12, jet ranks 392 and 505, and joint rank 41. The [calculation](cyclic-prym-wave-square-trace.md#verification) includes two prime checks for the joint system. The geometric and analytic arguments require review.
+
+## Earlier checkpoint on exceptional curves and normal motion
+
 **[Exceptional curves over a moving line](cyclic-prym-exceptional-lines.md)** give a generically finite elliptic presentation of the quartic pair space. The 240 exceptional curves on each geometric degree-one del Pezzo surface are sections. A single component suffices. The [compact trace](cyclic-prym-exceptional-trace.md) identifies the 26 negative directions with normal velocities of a threefold in a fixed product of four curves. The first two are elliptic. We have three small equivalent field tests and a direct rank witness on one branch. **A nonzero supported contribution and the [protected certificate](../../data/cyclic-triple-residual/instance.rec) remain open.**
 
 ### First constructive step
