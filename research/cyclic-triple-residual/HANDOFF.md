@@ -39,6 +39,23 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[A constant map through two derivatives](cyclic-prym-surface-flat.md).** A translated twist of the surface of moving weights admits a split match to both protected filtrations through quadratic order on the original line. The maps are constant in complex flat coordinates. The third span has dimension 244, exceeding the limit 224 for this specific family. Equations (6)–(9) give a rank-three connection and the transport of residues at any order. The protected certificate is open.
+
+### First constructive step
+
+Return to the full wave equation. Try to obtain a persistent geometric relation from its cubic and the moving weights. Use the rank-three transport or a convolution interpretation to choose motions intrinsically tied to the protected coefficients. Look for a trace that survives projection to the physical field. A finite match alone is insufficient. Keep the [strategic guidance](#research-priorities-across-restarts).
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+python3 -B "$d/cyclic_prym_surface_flat.py"
+~~~
+
+Use Python 3.10 or later with NumPy, SymPy, PyYAML and python-flint. Expect surface ranks `(61, 122, 41, 20, 142, 20)` and third span 244, protected ranks `(41, 26, 15, 56, 15)` at both primes. The geometric interpretation and jet construction are for review.
+
+## Earlier checkpoint on the two Higgs arrows
+
 **[Fitting both Higgs arrows to the surface of moving weights](cyclic-prym-surface-higgs.md).** At the protected coefficient both signs embed with their mutual pairing on the associated graded spaces in the original line direction. One sign fits three directions with ranks $41,119,26$. Equations (3)–(4) compute the two arrows using just the velocities of the branch crossings. The opposite sign requires special second images for more than one direction. This construction does not give a flat map. The protected certificate is open.
 
 ### First constructive step
