@@ -39,6 +39,22 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[Rational traces on the wave curve](cyclic-prym-wave-rational-traces.md).** Over $\overline{\mathbb C(x,a)}(z)$ the primitive part of the Jacobian up to isogeny on rational points is generated over the sixth-root field by the boundary elliptic point. For review, the result removes every common closed weight on a trace by a logarithmic derivative and the full adjoints. All five absolute tests vanish on unweighted traces. The [protected problem](../../data/cyclic-triple-residual/instance.rec) remains open.
+
+### Next calculation
+
+Keep the varying part of the weights over the $z$-line. Seek a compact contribution to the full physical trace by pairing different sheets with holomorphic forms on a moving cover. Exploit the elliptic boundary product and look for a propagating relation in a larger family. Keep the [constructive strategy](#research-priorities-across-restarts).
+
+### Verification
+
+~~~sh
+python3 -B research/cyclic-triple-residual/cyclic_prym_wave_rational_traces.py
+~~~
+
+Use Python 3.10 or later with SymPy and python-flint 0.9. Expect the pair and infinity identities, ranks 20 and 5 twice, then rank 96 including 87 exact columns. The geometric argument needs independent review.
+
+## Earlier checkpoint on the physical boundary product
+
 **[The physical boundary product](cyclic-prym-wave-base-factor.md).** The boundary volume factors as an elliptic differential times a holomorphic differential on $L^6=a^4(1+4a)^5(1+ak^2)^2$. Twelve positions give the full physical $1/9$ trace and both residue patterns with holomorphic mixed coefficients. The chosen elliptic parameter gives 218 compact surface forms, but this space has no horizontal combination. The [protected problem](../../data/cyclic-triple-residual/instance.rec) remains open.
 
 ### Next calculation
