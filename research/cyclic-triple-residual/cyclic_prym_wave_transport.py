@@ -33,7 +33,7 @@ def unpack(col, n):
     return sum((int(c)*mon(t) for c, t in zip(col, basis(n))), zero)
 
 
-def fixed():
+def fixed(z_value=8, a_value=1):
     # Take derivatives before specialization, using the original coefficients.
     z, a, X, U = s.symbols("z a X U")
     k = s.Rational(5, 7)
@@ -48,7 +48,7 @@ def fixed():
 
     def val(f):
         return sum((int(h.p)*inv(h.q)*u**i*x**j
-                    for (i, j), h in s.Poly(f.subs({z: 8, a: 1}), U, X).terms()), zero)
+                    for (i, j), h in s.Poly(f.subs({z: z_value, a: a_value}), U, X).terms()), zero)
 
     return [[val(f), val(f.diff(z)), val(f.diff(a))] for f in (I, J, Q)]
 

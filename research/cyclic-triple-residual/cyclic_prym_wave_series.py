@@ -18,7 +18,7 @@ def plane6():
     return [t for t in plane(6) if t[1] <= 5]
 
 
-def level_free():
+def level_free(I=I, J=J, Iz=Iz, Jz=Jz, Ia=Ia, Ja=Ja, det=350):
     # Block order p_u,p_x,p_z,p_a, q_u,q_x,q_z,q_a, s,b,C,h, A,B.
     polynomials = [plane6(), plane6(), plane(4), plane(4),
                    plane(5), plane(5)[:-1], plane(3), plane(3),
@@ -43,13 +43,14 @@ def level_free():
 
     M = nmod_mat([column(i, t) for i, t in unknowns], p).transpose()
     N = nmod_mat([column(i, t) for i, t in inputs], p).transpose()
-    assert M.nrows() == M.ncols() == 180 and M.det() == 350
+    assert M.nrows() == M.ncols() == 180 and M.det() == det != 0
     T = -M.inv()*N
     assert M*T == -N
     positions = {t: i for i, t in enumerate(unknowns)}
     cap = nmod_mat([T.tolist()[positions[10, (0, j, 5-j)]] for j in range(6)], p)
-    assert nmod_mat([v[25:31] for v in cap.tolist()], p).det() == 17
-    print("linear system 180, determinant 350, first six output columns 17")
+    if det == 350:
+        assert nmod_mat([v[25:31] for v in cap.tolist()], p).det() == 17
+        print("linear system 180, determinant 350, first six output columns 17")
     return T, cap, positions
 
 

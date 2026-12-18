@@ -32,7 +32,7 @@ def entry(f):
     return nmod_poly([int(f)], p)
 
 
-def critical():
+def critical(I=I, J=J, common=common):
     H = [2 * I * J.derivative(i) - 3 * I.derivative(i) * J for i in (1, 2)]
     R = uni(H[0].resultant(H[1], 1))
     assert R.degree() == 49 and R.gcd(R.derivative()) == 1 and R % uni(common) == 0
@@ -41,7 +41,7 @@ def critical():
     return H, f
 
 
-def quotient(H, f):
+def quotient(H, f, I=I, J=J, Iz=Iz, Jz=Jz, Ia=Ia, Ja=Ja):
     N = f.degree()
 
     def iv(h):

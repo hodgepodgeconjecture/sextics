@@ -39,6 +39,22 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[Ramified motion at the two twist divisors](cyclic-prym-wave-ramified.md).** Use the elliptic curve $y^3-y=4b^3$ to cancel both fractional exponents. The 31-level construction works through both divisors. Two more levels from elliptic translations give rational weights with exact physical trace $1/9$ and closedness to any prescribed order there, with the weights and levels allowed to vary with the order. The 37 critical levels from the preceding calculation cannot work over the field, by the boundary condition (3) with node regularity and the compact image argument. The [protected problem](../../data/cyclic-triple-residual/instance.rec) remains open.
+
+### First constructive step
+
+Use the isomorphism of the elliptic base change with the curve in the moment test. Study the moving levels from the group law and the periods of the complete curves. Try to obtain a global two-form giving (10), or a rational solution of (2) and (8). Check what variation in $z$ this requires. The exact matching of (8) near the divisors uses only the invariant differential and the 31 independent directions of motion. A new construction must address closedness over the field. Preserve the [strategic guidance](#research-priorities-across-restarts).
+
+### Verification
+
+~~~sh
+python3 -B research/cyclic-triple-residual/cyclic_prym_wave_ramified.py
+~~~
+
+Use Python 3.10 or later with python-flint 0.9, NumPy and SymPy. Expect joint determinants $521,156$ and nodal determinant $256$ modulo $1009$. The geometric proof is for review.
+
+## Earlier checkpoint on all critical levels
+
 **[Moving poles at all 37 critical levels](cyclic-prym-wave-nodal.md).** Use the fixed rational plane denominator of degree 444. Regular weights on the complete normalized curves give the exact physical moment $1/9$ after full trace with closedness through order 886 at the center. Alternatively match all projected outputs exactly with closedness through order 29. Allowing logarithmic poles on the two branches of the nodes gives an actual solution for each of the 26 targets over a spatial completion with this same rational denominator. Over the field the remaining test (13) is a top de Rham class of a flat connection of rank at most 47,973. The [protected problem](../../data/cyclic-triple-residual/instance.rec) remains open.
 
 ### First constructive step
