@@ -39,6 +39,24 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[Positive normal bundle with a finite continuation test](cyclic-prym-positive-curve.md).** Changing the quotient at one point keeps the nonzero Serre trace of $u^3x^3$ on the degree-34 curve. Now continuation forces an algebraic image. On this same curve we get **every order through 126**. There is no free choice in an individual continuation past order 506. This does not prove that the obstructions vanish. The degree bound is 104811 and the explicit sufficient contact length is about $1.56$ times $10^{23}$. The [protected certificate](../../data/cyclic-triple-residual/instance.rec) remains open.
+
+### First constructive step
+
+Look for a structural continuation across the higher obstructions in (3), or directly for an algebraic branch with the specified first derivative. One route is to control the interaction of the first corrections with the higher ones using the extension (1) of that note. A different idea is to use the pencil $y,T$ normal to the Fermat surface and to let the curve break into components in a degeneration. The [elliptic trace and wave problem](cyclic-prym-wave-moment.md) is still a priority. Keep the [strategic guidance](#research-priorities-across-restarts).
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+python3 -B "$d/cyclic_prym_formal_curve.py"
+python3 -B "$d/cyclic_prym_positive_curve.py"
+~~~
+
+Use Python 3.10 or later with PyYAML and SymPy. For $n=6$ expect genus 128, degree bound 104811 and sufficient length 156397958112070944251011. The sheaf and analytic arguments are for review.
+
+## Earlier checkpoint on a formal hypersurface along a curve
+
 **[A nonzero trace on a curve and all formal orders](cyclic-prym-formal-curve.md).** At $k=5/7$ there is a smooth degree-34 genus-128 curve and a formal hypersurface along it whose determinant pairing detects the **original** numerator $u^3x^3$. The construction uses two lines in the fixed Fermat surface $T=y=0$. Their ambient obstructions cancel on seven quadrics while their source traces add on $ux$. An elementary modification on the curve kills the higher gluing obstructions. The trace here is the Serre trace along the curve. It still requires an algebraic image to give a support and a nonzero physical trace in the [wave equation](cyclic-prym-wave-moment.md). The protected certificate is open.
 
 ### First constructive step
