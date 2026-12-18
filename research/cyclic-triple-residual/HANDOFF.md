@@ -39,6 +39,26 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[Two motions through degree four](cyclic-prym-cone-four.md)** on a family of dimension at least 62. Its closure contains the entire 55-dimensional cubic family. Seven transverse coefficients are free. The ambient sextic moves algebraically. The motion parameters are taken modulo $(s_1,s_2)^5$. The invariant trace is nonzero. A [scalar function of a plane](cyclic-prym-cone-scalar.md) gives the first two transverse tests by vanishing to order three along a three-plane of tangent directions. For ordinary displacements there are ten local scalar coordinates before eliminating the plane variables.
+
+The previous isolated quadratic jets have thus been surpassed. A **reduced surface** carrying the trace, or another construction giving a supported class, is still required. The [protected certificate](../../data/cyclic-triple-residual/instance.rec) and [full wave equation (8)](cyclic-prym-wave.md#the-moving-term) remain open.
+
+### First constructive step
+
+Use the geometry of the scalar condition (2) to look for a surface of solutions with a common displacement. The test comes from a single local hypersurface in nine variables, with first and second derivatives prescribed in three special directions. Seek an identity or a geometric family forcing these conditions. Avoid simply accumulating higher-order failures of individual jets. Also return to the [absolute moment](cyclic-prym-wave-moment.md) and look for an algebraic mechanism producing the needed contribution of moving poles in the full equation (8). The accepted off-paired proof and the strategic priorities above remain relevant.
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+python3 -B "$d/cyclic_prym_cone_mixed.py"
+OPENBLAS_NUM_THREADS=1 python3 -B "$d/cyclic_prym_cone_four.py"
+~~~
+
+Use Python 3.10 or later with python-flint 0.9 and NumPy. For the fourth-order construction expect ranks 36, 27, 28 and 90, 91, 105. The residual bound is $2^{-215}$, with inverse tests at sizes 470 and 486. The analytic, algebraic and cohomological arguments are for review.
+
+## Earlier checkpoint on the mixed cone
+
 **[The mixed cone](cyclic-prym-cone-mixed.md)** gives a family leaving the cubic pullbacks with two motions through quadratic order and nonzero invariant trace. The sextic itself moves algebraically. The two surface coordinates are truncated, and the two particular branches in the replay have isolated solutions by the next cubic terms. On the central sextic a general fixed first displacement lifts over a whole fourfold, with six independent averaged traces on its general tangent space. A [closed holomorphic two-form](cyclic-prym-cone-form.md) now gives the six exact remaining equations for ordinary nearby sextics. Its entire value must vanish along a surface. **The [protected certificate](../../data/cyclic-triple-residual/instance.rec) and [full wave equation (8)](cyclic-prym-wave.md#the-moving-term) remain open.**
 
 ### First constructive step
