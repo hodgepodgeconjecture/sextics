@@ -39,6 +39,22 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[One relation on triples](cyclic-prym-wave-triple-rank.md).** The equal-$W$ triples span 24 tensor and 26 primitive directions. The differential $\eta\wedge d\log R$ explains the whole defect. The wave symbol completes the primitive map and the deformation $W_i=W_*+\kappa u_i^2$ recovers all 27 tensor directions. We can now use triples with a common interpolation coefficient for the non-exact input and every adjoint correction. Exact weights can set all five absolute tests simultaneously. The [protected problem](../../data/cyclic-triple-residual/instance.rec) remains open.
+
+### Next calculation
+
+Seek a compact contribution on a special threefold of triples. Use the common elliptic plane line as a map to a surface. The contact expression for the moment singles out the component of the two-form along its curve fibers. Alternatively vary the interpolation coefficient and study the special fibers with new two-forms. A meromorphic match of the five tests alone cannot settle the remaining scalar. Keep the [constructive strategy](#research-priorities-across-restarts).
+
+### Verification
+
+~~~sh
+python3 -B research/cyclic-triple-residual/cyclic_prym_wave_triple_rank.py
+~~~
+
+Use Python 3.10 or later with SymPy and python-flint 0.9. Expect ranks 24 and 26, annihilator rank three, wave pairing 364 and first derivative rank three. The geometric and connection arguments are for review.
+
+## Earlier checkpoint on the three-point correspondence
+
 **[Collinear triples](cyclic-prym-wave-triples.md).** The general correspondence preserves the physical trace with multiplier 96. For the 43 equal-$W$ choices there are closed algebraic weights with moments $0,0,1/9$ and nonzero class after the full trace and all adjoints. The distinction is essential. A logarithmic seed with a pole gives the nonzero class. Exact meromorphic corrections set the moments. The pole of the seed proves this class lies outside the compact image, so the [protected problem](../../data/cyclic-triple-residual/instance.rec) remains open.
 
 ### Next calculation
