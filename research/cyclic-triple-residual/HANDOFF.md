@@ -39,6 +39,23 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[An elliptic addition law for moving endpoints](cyclic-prym-elliptic-endpoint.md).** A fixed elliptic curve couples two holomorphic pairs. A third, exact pair makes the unwanted coefficient vanish identically for any generating function in (6). One algebraic solution of (7) would suffice. Formula (8) gives a local linear equation with an inverse. For every finite order there is an algebraic construction matching the protected scalar through that order. This gives no single algebraic solution for all orders. The physical trace and certificate remain open.
+
+### First constructive step
+
+Seek algebraicity of the inverse in (8), or an algebraic moving relation to which the remaining compact adjoints can be applied. Study how the stationary equation (6) can pick a component that retains the physical spatial root. A relation covering all conjugates may cancel in the trace. Keep the [strategic guidance](#research-priorities-across-restarts).
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+python3 -B "$d/cyclic_prym_elliptic_endpoint.py"
+~~~
+
+Use Python 3.10 or later with SymPy and python-flint. Expect scalar `-16352/12303` in the inverse pair example, then 35 coefficients with constants 435 and 748 on the protected branches at the two primes. The period interpretation, local inverse and general finite-order construction are for review.
+
+## Earlier checkpoint on the first two flat derivatives
+
 **[A constant map through two derivatives](cyclic-prym-surface-flat.md).** A translated twist of the surface of moving weights admits a split match to both protected filtrations through quadratic order on the original line. The maps are constant in complex flat coordinates. The third span has dimension 244, exceeding the limit 224 for this specific family. Equations (6)–(9) give a rank-three connection and the transport of residues at any order. The protected certificate is open.
 
 ### First constructive step
