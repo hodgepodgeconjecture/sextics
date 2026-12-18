@@ -39,6 +39,23 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[A triangle with eight moving coefficients](cyclic-prym-triangle.md).** Freeing and eliminating one extra coefficient gives two quadratic and four cubic operators in three variables. The unrestricted equation (7) includes every adjoint and moving point. Equivalently match eight polynomial coefficients by closed weights in (9). Eight specified moving points absorb the entire compact correction. Three pairs realize the pure cubic adjoint by interpolation. The protected density remains unmatched.
+
+### First constructive step
+
+Use the normalization and planes of (10), now allowing the position and the sheet value to move independently. Seek closed weights with a non-exact contribution that cancels the unwanted coefficients of (6). Try a family in which a surviving polynomial relation propagates, retaining the [strategic guidance](#research-priorities-across-restarts).
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+python3 -B "$d/cyclic_prym_triangle.py"
+~~~
+
+Use Python 3.10 or later with SymPy. Expect symbol dimensions $3,4,0$, ranks $16,64,92,92$ and wedge ranks $16,24$ with moving determinant $213$ modulo 1009. The cohomology and equivalence arguments are for review.
+
+## Earlier checkpoint on spatial derivatives
+
 **[Raising and lowering the pole order](cyclic-prym-ladder.md).** A single Euler–Poisson–Darboux operator modulo divergences on the spatial fibers works in both signs. The raising identity recovers the source after arbitrary differentiation. At pole order four the spatial numerators span all 67 directions of type $(1,3)$. A single surviving relation in (8) suffices. Examples with a nonzero first derivative work on a split family. The protected certificate remains open.
 
 ### First constructive step
