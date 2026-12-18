@@ -39,6 +39,23 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[A free level and 30 positions](cyclic-prym-wave-level.md)** transfer the entire wave system to sections of $A^2=q(R,u)-E$. At fixed level there are 240 choices. At fixed point on the elliptic boundary there are only [ten choices](cyclic-prym-wave-roots.md#ten-choices-over-the-elliptic-point) before taking a sixth root. The root representation in one primitive character gives exactly the nine directions by the [monodromy calculation](cyclic-prym-wave-roots.md#counting-the-root-part). The compact test (6) needs the first velocity of the section at infinity. **The [protected certificate](../../data/cyclic-triple-residual/instance.rec) remains open.**
+
+### First constructive step
+
+Use the ten-choice equations and the moment (5). The section variables before taking the sixth root depend on $z,m,b,c$ and the elliptic point, while $n$ enters only through $E=n-zr^3+mr^2-e^2$. Seek a moving choice yielding a compact weight with nonzero (6), or construct a primitive in (4) by varying the level. One way to enlarge the sections is to use the threefold $A^2=q(R,u)-T^6$ and allow $T$ affine in $u$. Track the change at infinity and test whether the motion gives a class surviving the [compact criterion](cyclic-prym-wave-moment.md). Compare with the existing analytic solution in the previous checkpoint. Retain the [restriction on possible sources](cyclic-prym-global.md#a-restriction-on-sources-for-a-construction).
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+python3 -B "$d/cyclic_prym_wave_level.py"
+~~~
+
+Use Python 3.10 or later with python-flint 0.9. Expect a nonzero rational transfer and rows `1009 298 832 263 143` and `1013 811 928 321 275`. These include determinants on eight opposite forms, critical level checks and the degree-ten elimination. The [replay details](cyclic-prym-wave-level.md#verification) distinguish these from the geometric arguments, which need review.
+
+## Earlier checkpoint on a square plus a constant
+
 **[A square plus a constant](cyclic-prym-wave-square.md)** replaces third-order contact and gives a group of 24 moving positions with one logarithmic differential for the second moment. The [outer trace](cyclic-prym-wave-square-trace.md) prescribes the nonzero constant after the center trace and parity. Regularity on complete generic curves is imposed. The constant cannot be prescribed separately for each cube root with closed weights, by a seventh-order jet calculation. With the three choices together there are convergent closed weights over a small bidisc. **Algebraic, compact weights with nonzero moment and the [protected certificate](../../data/cyclic-triple-residual/instance.rec) remain open.**
 
 ### First constructive step
