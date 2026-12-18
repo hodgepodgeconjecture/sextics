@@ -39,6 +39,27 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[A reflection along the whole pencil](cyclic-prym-wave-reflection.md)** gives an equivalent test for the [protected certificate](../../data/cyclic-triple-residual/instance.rec). It uses a moving line and a quadratic independent of the pencil variable $t$. The discriminant becomes a cubic in $t$. In the resulting [equation (5)](cyclic-prym-wave-reflection.md#two-equivalent-tests) the proper relative system has rank three. The protected variation changes just the constant coefficient $E$ of the factor $DV+E$. We give a [direct trace of multiplier six](cyclic-prym-wave-reflection-trace.md) using all 24 moving positions. A volume and transpose argument proves faithfulness after differentiation at the fixed member.
+
+The correspondence transfers the test. A primitive of (5), a compact weight giving a nonzero support pairing, or another construction is still required. The [full wave problem (8)](cyclic-prym-wave.md#the-moving-term) remains open.
+
+### First constructive step
+
+Use the freedom to translate $E$ while keeping the reflection, the cubic $P$ and the pencil parameter fixed. Look for a primitive on the new five-point cover with genuinely moving points. One can work directly with the genus-four equation (4) as well. Track the changes of the reflected spatial parameters when differentiating. Test any proposed construction by an absolute trace or by a field identity, since nonzero motion alone need not give support. The [off-paired strategy and the priorities](#research-priorities-across-restarts) continue to apply.
+
+### Verification
+
+~~~sh
+d=research/cyclic-triple-residual
+for t in traces pairs wave wave_affine wave_reciprocal wave_reflection; do
+    python3 -B "$d/cyclic_prym_$t.py" || exit 1
+done
+~~~
+
+Use Python 3.10 or later with SymPy, NumPy, PyYAML and python-flint 0.9. Expect reflection derivatives of determinant 17 and 3, shape determinants 20 and 37, 24 moving positions at each example, and trace and target $24,4$ and $27,38$. The transfer arguments are for mathematical review.
+
+## Earlier checkpoint on fourth-order motions
+
 **[Two motions through degree four](cyclic-prym-cone-four.md)** on a family of dimension at least 62. Its closure contains the entire 55-dimensional cubic family. Seven transverse coefficients are free. The ambient sextic moves algebraically. The motion parameters are taken modulo $(s_1,s_2)^5$. The invariant trace is nonzero. A [scalar function of a plane](cyclic-prym-cone-scalar.md) gives the first two transverse tests by vanishing to order three along a three-plane of tangent directions. For ordinary displacements there are ten local scalar coordinates before eliminating the plane variables.
 
 The previous isolated quadratic jets have thus been surpassed. A **reduced surface** carrying the trace, or another construction giving a supported class, is still required. The [protected certificate](../../data/cyclic-triple-residual/instance.rec) and [full wave equation (8)](cyclic-prym-wave.md#the-moving-term) remain open.
