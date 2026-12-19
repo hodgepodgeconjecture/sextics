@@ -39,6 +39,22 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[A two by two matrix for the full contact sum](cyclic-prym-contact-matrix.md).** For review, the surface correspondence route is equivalent to (1). On the inverse image of a moving spatial complete intersection, find a matrix of homogeneous forms of equal degree with determinant zero. The linear term of the column line at $T=0$ measures the whole residue sum in a one-dimensional quotient. There is an exact Fermat solution. On the protected member degree ten works **modulo $T^7$** with the three prospective quadratic evaluations independent. Releasing earlier choices removes nine order-six obstructions by nine quadrics. Scaling on a cover makes all three candidate outputs holomorphic. The rank-one identity on the complete surface is missing. The example of 30 and six contacts at the end shows a separate actual cancellation. The [protected certificate](../../data/cyclic-triple-residual/instance.rec) remains open.
+
+### Next calculation
+
+Seek an actual matrix via (2), the three equations on the spatial double cover. Try to realize the linear contact by a divisor class on a moving surface. The class must survive variation of the two parameters. Test this requirement via restriction of its first Chern class to the contact curve and differentiation of the surface periods. Allow the two spatial cuts to move beyond the illustrative plane family. Use the three probe evaluations to guide a construction, and retain the [full wave test](cyclic-prym-wave-moment.md). Avoid treating a lift to any fixed smaller order as a solution.
+
+### Verification
+
+~~~sh
+python3 -B research/cyclic-triple-residual/cyclic_prym_contact_matrix.py
+~~~
+
+Use Python 3.10 or later with SymPy, PyYAML and python-flint 0.9. Expect the protected evaluations $1,s,t$, the Fermat identities, ranks $6,12,20,21$ and Hilbert function $1,9,36,84,126,126,84,36,9,1,0$. The algebraic lift over the function field, equivalence and trace arguments are mathematical results for review.
+
+## Earlier checkpoint on horizontal lifts through prescribed finite orders
+
 **[Horizontal jets for all 67 contacts](cyclic-prym-horizontal-jets.md).** For review, on the protected member the ratio $r=T/T'$ gives an explicit contact formula (8) including every partner, one double pole and three simple poles. For any $N\ge2$ we construct a section of degree $(N+2)(5N+12)$ with 67 independent vectors of holomorphic two-forms on the four smooth central surfaces. They extend as absolute closed two-forms through order $N$. Formula (10) transports the prescribed coefficients through ramification. Pairing with their local conjugates gives a positive definite sum after including all sheets. The chosen smooth completion has **zero** global trace. No test class from a single global two-form has been found. The protected certificate remains open.
 
 ### Next calculation
