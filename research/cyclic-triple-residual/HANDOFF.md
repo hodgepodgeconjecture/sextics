@@ -39,6 +39,25 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[Two normal speeds](cyclic-prym-spatial-branches.md).** For review, a quartic chosen by a 19-row linear system and two branches with speeds $v,\omega v$ give a third-order lift of all thirteen protected infinitesimal trace directions along the spatial determinant curve. The common cube absorbs the old obstruction. The difference $1-\omega$ survives the full alternating trace. The spatial square can be solved algebraically to all orders.
+
+There is a separate commutator condition. At order four its coefficient for this jet cannot be removed even by general matrix corrections. Thus we still need actual motions on the fourfold. Neither the surface nor the protected certificate has been obtained.
+
+### Next calculation
+
+Try to make the relative normal action commute with the spatial family. Allow earlier changes to the jet, additional summands and a moving spectral equation. Test the two off-diagonal equations together with the ordinary trace. Compare [equation (8)](cyclic-prym-wave.md#the-moving-term) and the [enlarged family](cyclic-prym-cubic-locus.md).
+
+### Verification
+
+~~~sh
+python3 -B research/cyclic-triple-residual/cyclic_prym_spatial_determinant.py
+python3 -B research/cyclic-triple-residual/cyclic_prym_spatial_branches.py
+~~~
+
+Use Python 3.10 or later, NumPy and python-flint 0.9. The second program uses the first and gives the minor 7 with quartic coefficients $12,10,1,2$. The lifting and trace arguments require mathematical review.
+
+## Earlier checkpoint on the spatial determinant curve
+
 **[Spatial determinant curve](cyclic-prym-spatial-determinant.md).** For review, on $T=0$ an actual determinant curve supplies the invariant 32-dimensional part of degree three for the two spatial symmetries. The supported projector specializes across the smooth 17-coefficient family. Pairing with $T=t v$ gives the full **infinitesimal** alternating trace $vT(2T^3+L)P$ up to a nonzero factor. It detects all thirteen spatial sextic probes of weight $(3,0)$ as the curve varies, including $u^3x^3$.
 
 This time the mixed matrix expression reaches the protected sector. The normal motion is only through order two. For this determinant presentation the term $v^3uwy$ obstructs continuation on $T=t v$ in order three. Along the whole curve the only common first-order displacements of the two symmetry-breaking weights are in the Jacobian ideal. No actual surface or protected certificate follows yet.
