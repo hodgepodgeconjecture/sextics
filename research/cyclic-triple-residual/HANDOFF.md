@@ -39,6 +39,24 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[Commuting pencils](cyclic-prym-commuting-pencils.md).** For review, any successful surface correspondence can be sought as four commuting linear matrix pencils on the sextic, with the nonzero ordinary trace (2) over $T=0$. Conversely this suffices. The test permits arbitrary size and ramification. For distinct boundary points the off-diagonal terms can change the higher equations while keeping the first trace. After solving through order five, each connected block has one last scalar to kill.
+
+The constructed size-five block passes through the fixed fourfold. The sum is nonzero on the two-parameter contact space, where the last scalar varies. For the motions inside the fixed member all five terms are nonzero but cancel. A Fermat example has nonzero complete trace for two motions on one fixed comparison member. The general fixed-member construction is open.
+
+### Next calculation
+
+Seek a component with two contributing motions in the **zero fiber** of the last scalar. Use the explicit off-diagonal equations (3) and the boundary sum (4). Try allowing movement of the presentation beyond plane curves, or extending bundles from the hyperplane with a normal deformation. Compare the [unframed surface test](cyclic-prym-surface-trace.md), [closed weights](cyclic-prym-normal-weights.md) and [full wave equation](cyclic-prym-wave.md#the-moving-term).
+
+### Verification
+
+~~~sh
+python3 -B research/cyclic-triple-residual/cyclic_prym_commuting_pencils.py
+~~~
+
+Use Python 3.10 or later and python-flint 0.9. Expect Jacobian determinant 28, scalar differential $(30,33)$, gradient rank 66, interpolation determinant 5, contact sum 15 and fixed-member sum 0 modulo 37. The geometric arguments and transfer need independent review.
+
+## Earlier checkpoint on the discriminant sum
+
 **[A rational trace on the discriminant](cyclic-prym-surface-trace.md).** For review, a surface parametrizing a successful family of curves in $X$ is equivalent to a point on a sextic twist over a curve of weighted lines, with nonzero ordinary trace (1). The parameters of the surface are allowed to be algebraic over the field of lines. All extra covers of the generic curve can be removed. Equivalently one can seek an algebraic period for a specified relative one-form. This suffices for the protected certificate. The converse from general divisor support is open.
 
 On the fixed member the discriminant terms in (3) give 26 independent coefficients on one germ. The sum over all branches can still vanish. A separate exact example has nonzero trace and shows how additional moving poles enter after duplication.
