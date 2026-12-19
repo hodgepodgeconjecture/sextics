@@ -39,6 +39,22 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[One missing direction among surface periods](cyclic-prym-surface-period.md).** For review, the [surface correspondence condition](cyclic-prym-surface-trace.md#the-test) is equivalent to the two determinants in (2) for a pair of moving polynomials. Differentiate a single holomorphic two-form on their smooth section in one direction. Seek corank one, with the last column from $u^3x^3$ restoring full rank. The missing rational line gives a divisor. A Lefschetz pencil inside the motion proves necessity for this route. We give complete nonzero traces on three comparison families with four mixed terms each, and support of all 416 sign classes in the family with opposite sixth roots. At the protected member the earlier [plane family](cyclic-prym-contact-matrix.md#a-lift-over-the-protected-plane-family) cannot give any of its three traces, even after arbitrary finite base change. Other cuts are open. The [protected certificate](../../data/cyclic-triple-residual/instance.rec) remains open.
+
+### Next calculation
+
+Use the new positive models to design moving cuts that keep an algebraic part visible to (3) as the omitted terms return. In the first row use $U=u^3,W=w^3,p=uw$ with $UW=p^3$. At zero coefficient of $U(T^3+vxy)$ the two squares $(U\pm W)^2$ lead to degree-one del Pezzo surfaces after a plane cut. Look for a replacement through [the quartic pairs](cyclic-quartic-pairs.md), including a moving cut or a correspondence. Check the full trace after any auxiliary cover. Also try direct constructions of the missing line in (2), retaining the [full wave test](cyclic-prym-wave-moment.md).
+
+### Verification
+
+~~~sh
+python3 -B research/cyclic-triple-residual/cyclic_prym_surface_period.py
+~~~
+
+Use Python 3.10 or later with SymPy and PyYAML. Expect surface rank 16, fourfold ranks 48, 320, 48, and determinant residues 9 and 787 modulo 1009 from the two rational Taylor calculations. The global trace, rank criterion, monodromy, propagation and specialization require mathematical review.
+
+## Earlier checkpoint on the matrix for a complete contact sum
+
 **[A two by two matrix for the full contact sum](cyclic-prym-contact-matrix.md).** For review, the surface correspondence route is equivalent to (1). On the inverse image of a moving spatial complete intersection, find a matrix of homogeneous forms of equal degree with determinant zero. The linear term of the column line at $T=0$ measures the whole residue sum in a one-dimensional quotient. There is an exact Fermat solution. On the protected member degree ten works **modulo $T^7$** with the three prospective quadratic evaluations independent. Releasing earlier choices removes nine order-six obstructions by nine quadrics. Scaling on a cover makes all three candidate outputs holomorphic. The rank-one identity on the complete surface is missing. The example of 30 and six contacts at the end shows a separate actual cancellation. The [protected certificate](../../data/cyclic-triple-residual/instance.rec) remains open.
 
 ### Next calculation
