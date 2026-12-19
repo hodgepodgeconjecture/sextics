@@ -39,6 +39,22 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[Quaternion norm](cyclic-prym-quaternion.md).** For review, four actual motions at the protected member have five independent full traces in the rotation-fixed summand $W$. The sixth pair keeps the rank-three quadric fixed and contributes zero. Any other tangent plane works in this slice. For such a plane there is an enlarged family of dimension at least 59 carrying both infinitesimal motions and the nonzero matrix test. It leaves the cubic pullbacks and admits the propagation argument. Actual surfaces with the member fixed on that enlarged family are still missing.
+
+### Next calculation
+
+Keep the nonzero pair and allow the **full graded matrix equations** to lift away from the rotation-fixed construction. In the endomorphism complex, try first reducing modulo $Y,f,g,h,i$ using the five Koszul directions. This leaves the commutator and anticommutator with the four by four quaternion matrix. Check regularity, the lift of compatible motions and the actual trace. Compare [finite normal lifts](cyclic-prym-bundle-lifts.md) and [the full wave problem](cyclic-prym-wave.md#the-moving-term). The protected pair $V$ and the certificate remain open.
+
+### Verification
+
+~~~sh
+python3 -B research/cyclic-triple-residual/cyclic_prym_quaternion.py
+~~~
+
+Use Python 3.10 or later, NumPy and python-flint 0.9. Expect Jacobian ranks $49,22,10$, slice determinant one and trace minor three modulo five. The geometric proof and the transfer need independent review.
+
+## Earlier checkpoint on normal bundle lifts
+
 **[Finite normal lifts](cyclic-prym-bundle-lifts.md).** For review, the surface route is equivalent to finding an ACM bundle on the spatial sextic with a finite lift and nonzero Serre pairing (1). Only the first normal derivative enters the pairing. Simple bundles require lifts just through order six. For a simple bundle other than a line bundle a chosen fifth lift determines the last coefficient of the sextic uniquely.
 
 The Clifford example lifts through order three at the protected coefficients. At this jet there is a rank-four $vx$ form on the first-order motions, which vanishes on imposing even the scalar part of order two. The open problem is to keep a **nonzero complete trace on the fixed member**.
