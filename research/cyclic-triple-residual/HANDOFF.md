@@ -39,6 +39,22 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[Three fibers and one coefficient](cyclic-prym-three-fibers.md).** For review, the protected test is equivalent to a mismatch of two canonical extensions on a threefold over $h^6-t^6=4s^6$. Use $M=e^6s^6$, $L=e^3h^3$. Both extensions exist by Kollár injectivity. Formula (6) identifies the two components of the obstruction with the two full cubic covers. After pushforward against a two-form with the indicated torsion twist, read just $s h^5t^2$ or $s^5h^2t^2$. Formula (9) identifies the dual with restrictions to a general surface fiber. The two coefficient functionals are nonzero on the model spaces. The prescribed protected output is still open.
+
+### Next calculation
+
+Use $j=1$, $Q=vx$ or $uw$, $Q'=0$ in (3). Construct a threefold over this curve or its étale cover with a fixed part over the pencil, starting from the spatial determinant motion at $s=0$. Another useful base after taking both roots is $[a:b]=[T:T']$, giving $M=a^3b^3 e^6$, $L=-(a^3+b^3)e^3$. Investigate lifting a contribution in this family and transporting one moving relation to the [full wave equation](cyclic-prym-wave.md#the-moving-term). Keep the complete pushforward in (7).
+
+### Verification
+
+~~~sh
+python3 -B research/cyclic-triple-residual/cyclic_prym_three_fibers.py
+~~~
+
+Use Python 3.10 or later with SymPy and PyYAML. Expect 22 independent inputs and ranks 38, 39 and 48, 49 for both signs. The geometric comparison, extensions and Serre duality arguments require mathematical review.
+
+## Earlier checkpoint on complementary pairs
+
 **[A quadratic return and one spatial trace](cyclic-prym-complementary-pair.md).** For review, pair $T$ with each root $T'$ of $T'^3=-L-T^3$. Returning both points for all three partners acts by three on every contact probe. This works through ramification. The surface route is equivalent to finding a curve on the fixed Fano fourfold $b^3=M$ with a section $t$ of $t^3-3bt+L=0$ and one nonzero residue sum (5). The threefold criterion (2) is equivalent to existence of a certificate.
 
 All five probes singled out below have independent complete returns for the comparison member. For moving sums $a$ and products $q$ with a determinant or two products, (7) reduces the full matrix test to one spatial coefficient. An actual Fermat family with a different probe checks this against the eight-slot determinant including its normalization. The protected certificate remains open.
