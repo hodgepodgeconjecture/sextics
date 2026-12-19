@@ -39,6 +39,22 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[Two opposite motions on a family of dimension 72](cyclic-prym-seventy-pair.md).** For review, a 72-dimensional irreducible family in the 92-dimensional invariant space contains the 49-dimensional rotation-fixed system in its closure. It escapes the cubic pullbacks. There are two opposite infinitesimal motions with nonzero invariant trace that lift through the mixed term. Both pure quadratic terms fail at the general presentation on this branch. The displacement of the fourfold itself is algebraic. The [preceding construction](cyclic-prym-seventy.md) supplies actual motions for all 70 rotation-fixed directions.
+
+### Next calculation
+
+Seek actual relations. Take the cubic covering $T^3=Z-k(u^3+uyw+vxy)/2$ on the double cover used in the 70-direction construction. Look for a family where the inverse images split over a normalization and a nonconstant weight distinguishes them after full trace. Compare with the [moving poles](cyclic-prym-wave-first-order.md) where the missing step is a compact contribution. Keep the [original wave problem](cyclic-prym-wave.md#the-moving-term) and the [constructive strategy](#research-priorities-across-restarts).
+
+### Verification
+
+~~~sh
+python3 -B research/cyclic-triple-residual/cyclic_prym_seventy_pair.py
+~~~
+
+Use Python 3.10 or later with NumPy and python-flint 0.9. Expect ranks 92, 59, 60, 87, 60, 59, trace ranks 321 and 322, quadric rank 11, joint rank 138 and two ranks 62. The dimension, lifting and trace arguments need independent review.
+
+## Earlier checkpoint on seventy directions
+
 **[Seventy directions from eight cubics](cyclic-prym-seventy.md).** For review, at the fixed member we smooth a singular presentation by breaking the order-six symmetry of the cubics. The sextic stays fixed. At each of two points of the resulting family the alternating traces of actual motions span 35 dimensions. Together they give the full 70-dimensional rotation-fixed $(1,3)$ part, including all 13 directions in $W$ after averaging. The construction also works for a general rotation-fixed sextic. The protected directions still require breaking the rotation of $T$.
 
 ### Next calculation
