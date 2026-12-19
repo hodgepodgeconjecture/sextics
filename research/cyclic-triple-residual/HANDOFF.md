@@ -39,6 +39,25 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[A surface on a 38-coefficient family](cyclic-prym-spatial-family.md).** For review, deleting just $kT^3uwy$ gives actual surface motions detecting all 32 invariant top classes for the extra spatial symmetry. These include $u^3x^3$. Differentiation and specialization give divisor support of all 168 invariant primitive directions throughout the smooth comparison family. Formula (2) also tests varying hyperplanes.
+
+In the direction of the missing term, multiplication on the 32 classes has rank 27. On the other five the natural continuations have an explicit derivative (5) and five independent middle symbols at the next step. The protected member is outside the comparison family. Its certificate remains open.
+
+### Next calculation
+
+Work on the five probes in (4)–(5), especially $Tuw$, or realize a different moving divisor beyond $T=c v$. Track the full trace using both pencils below. Try to absorb the transverse derivative using a correspondence with moving poles as in the [full wave equation](cyclic-prym-wave.md#the-moving-term). A promising alternative is to split the cubic cover on the determinant curves via a second spatial equation.
+
+### Verification
+
+~~~sh
+python3 -B research/cyclic-triple-residual/cyclic_prym_spatial_determinant.py
+python3 -B research/cyclic-triple-residual/cyclic_prym_spatial_family.py
+~~~
+
+Use Python 3.10 or later, NumPy and python-flint 0.9. Expect diagonal block determinant 2 at 13 and ranks 255 increasing by 27 and five at both primes. The propagation and specialization arguments need mathematical review.
+
+## Earlier checkpoint on the spatial pencil
+
 **[Pencil of spatial sections](cyclic-prym-spatial-pencil.md).** For review, the two invariant holomorphic three-forms generate all 96 invariant directions on $T=c v$ under differentiation. The Gysin projection of a threefold factors through the fixed part of the surface sections. A contributing map needs a quotient $V(1)$ there. A positive test uses the $x$-volume on the branch, the spatial velocity and one restricted class, with a scheme version at singular fibers.
 
 In particular any curve family in this pencil has zero protected trace, including integrations of the two speeds that preserve the spectral support. The infinitesimal result below still holds. The protected certificate remains open.
