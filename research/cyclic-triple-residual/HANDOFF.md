@@ -39,6 +39,25 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[A quadratic return and one spatial trace](cyclic-prym-complementary-pair.md).** For review, pair $T$ with each root $T'$ of $T'^3=-L-T^3$. Returning both points for all three partners acts by three on every contact probe. This works through ramification. The surface route is equivalent to finding a curve on the fixed Fano fourfold $b^3=M$ with a section $t$ of $t^3-3bt+L=0$ and one nonzero residue sum (5). The threefold criterion (2) is equivalent to existence of a certificate.
+
+All five probes singled out below have independent complete returns for the comparison member. For moving sums $a$ and products $q$ with a determinant or two products, (7) reduces the full matrix test to one spatial coefficient. An actual Fermat family with a different probe checks this against the eight-slot determinant including its normalization. The protected certificate remains open.
+
+### Next calculation
+
+Use (5) and (7) to construct a varying pair with nonzero trace retaining $kT^3uwy$. Try a surface of curves on $b^3=M$ on which to split the cubic, using the spatial determinant or another correspondence. Seek a deformation of the positive comparison example allowing the curves themselves to vary away from $T=c v$. Alternatively transfer the weighted section to [wave equation (8)](cyclic-prym-wave.md#the-moving-term) with moving poles, keeping the full adjoints.
+
+### Verification
+
+~~~sh
+python3 -B research/cyclic-triple-residual/cyclic_prym_complementary_pair.py
+python3 -B research/cyclic-triple-residual/cyclic_prym_spatial_family.py
+~~~
+
+Use Python 3.10 or later, SymPy, NumPy and python-flint 0.9. Expect full determinant values 805, 565, 132 and the comparison checks below. The geometric arguments require mathematical review.
+
+## Earlier checkpoint on the 38-coefficient family
+
 **[A surface on a 38-coefficient family](cyclic-prym-spatial-family.md).** For review, deleting just $kT^3uwy$ gives actual surface motions detecting all 32 invariant top classes for the extra spatial symmetry. These include $u^3x^3$. Differentiation and specialization give divisor support of all 168 invariant primitive directions throughout the smooth comparison family. Formula (2) also tests varying hyperplanes.
 
 In the direction of the missing term, multiplication on the 32 classes has rank 27. On the other five the natural continuations have an explicit derivative (5) and five independent middle symbols at the next step. The protected member is outside the comparison family. Its certificate remains open.
