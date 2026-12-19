@@ -39,6 +39,22 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[Seventy directions from eight cubics](cyclic-prym-seventy.md).** For review, at the fixed member we smooth a singular presentation by breaking the order-six symmetry of the cubics. The sextic stays fixed. At each of two points of the resulting family the alternating traces of actual motions span 35 dimensions. Together they give the full 70-dimensional rotation-fixed $(1,3)$ part, including all 13 directions in $W$ after averaging. The construction also works for a general rotation-fixed sextic. The protected directions still require breaking the rotation of $T$.
+
+### Next calculation
+
+Test a common displacement $T H_5$ along a smaller surface of the new presentations. For $T^2 H_4$, lifting both points forces an infinitesimal coordinate change. Seek a single actual surface with useful trace off the [cubic locus](cyclic-prym-cubic-locus.md). Keep the [constructive priority](#research-priorities-across-restarts), the [original wave problem](cyclic-prym-wave.md#the-moving-term) and the [first-order system with moving poles](cyclic-prym-wave-first-order.md) below. A compact contribution after the physical return is still needed in that approach.
+
+### Verification
+
+~~~sh
+python3 -B research/cyclic-triple-residual/cyclic_prym_seventy.py
+~~~
+
+Use Python 3.10 or later with NumPy and python-flint 0.9. Expect differential ranks 49, 37, 39, 45, 38, 37 and final ranks 201, 235, 471, 40, 75. The lifting and trace arguments need independent review.
+
+## Earlier checkpoint on the first-order system
+
 **[A first-order system with moving poles](cyclic-prym-wave-first-order.md).** For review, in the new genus-ten family an invertible commutator reduces the full proper correction to two first-order operators on ten functions each. Equations (4),(5) retain arbitrary moving poles. Logarithmic weights give **twelve independent classes modulo all proper corrections**. They descend through all eleven companions, and four survive in each nontrivial rotation character. This calculation concerns the new proper curve quotient. It uses iterated residues and lines on sextic surfaces. Those same residues vanish on the compact target, so the examples by themselves cannot give the protected certificate.
 
 ### Next calculation
