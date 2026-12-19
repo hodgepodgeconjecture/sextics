@@ -39,6 +39,22 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[A first-order system with moving poles](cyclic-prym-wave-first-order.md).** For review, in the new genus-ten family an invertible commutator reduces the full proper correction to two first-order operators on ten functions each. Equations (4),(5) retain arbitrary moving poles. Logarithmic weights give **twelve independent classes modulo all proper corrections**. They descend through all eleven companions, and four survive in each nontrivial rotation character. This calculation concerns the new proper curve quotient. It uses iterated residues and lines on sextic surfaces. Those same residues vanish on the compact target, so the examples by themselves cannot give the protected certificate.
+
+### Next calculation
+
+Seek weights with a compact contribution, keeping the new commutator and [return over all companions](cyclic-prym-wave-elliptic-pairs.md#a-single-weighted-moment-after-the-return). Compare two graphs with matching specializations at the line flags. Use absolute logarithmic differentials to track the other moving corrections when the graphs are compared. Pure products of logarithmic derivatives have a weight issue in a comparison with a compact class. Look for two-forms on proper models in a construction where the weight varies across the three roots. Keep the [constructive strategy](#research-priorities-across-restarts) and [original wave problem](cyclic-prym-wave.md#the-moving-term).
+
+### Verification
+
+~~~sh
+python3 -B research/cyclic-triple-residual/cyclic_prym_wave_first_order.py
+~~~
+
+Use Python 3.10 or later with python-flint 0.9. Expect a ten-vector beginning with 94 and ending in 39, determinants 67, 8, 9, 31 and six smooth tests with 36 quadratics. The operator and geometric proofs need independent review.
+
+## Earlier checkpoint on two elliptic points
+
 **[Two points on one elliptic curve](cyclic-prym-wave-elliptic-pairs.md).** For review, the full problem has a test on a family of genus-ten curves. Move the second point on a plane cubic, solve a 55 by 55 system and differentiate once. The new representative (7) has a holomorphic last factor. Its ordinary field trace over all eleven companion points gives twelve times the starting residue class. A single further weighted moment of the specified forms detects all 67 inputs, with determinant 17 modulo 101. This proves nonvanishing of the traced **representatives**. The multiplier is proved before the last weighting. There is no nonvanishing claim for their field classes and no supporting divisor yet.
 
 ### Next calculation
