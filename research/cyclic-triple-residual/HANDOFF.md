@@ -39,6 +39,22 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[A constant period on a polar pencil](cyclic-prym-polar-period.md).** For review, on a proposed prime $F=D=0$ use the full surface $F=D=F_{a-sb}=0$ for two general constant directions $a,b$. The residue with numerator $u^3x^3D_{a-sb}$ contributes precisely when its minimal Picard–Fuchs equation has the constant solution one. In a sufficiently ample pencil on a resolution a single auxiliary residue generates the varying part by differentiation. Appending the 67 protected columns gives rank gain zero or 67. On the ratio pencil $[T:T']$ with complementary root use (6)–(8), taking the leading coefficient of an affine period for a double pole. All tests include the complete trace. The Fermat join gives a nonzero answer on all 100 products of cubics. The protected certificate is open.
+
+### Next calculation
+
+Try to realize a nonzero constant period by a spatial motion over the ratio pencil. At $r=T/T'=0$ use $M=r^3e^6$, $L=-(1+r^3)e^3$. One constructive target is a family of surfaces over $r$ with a horizontal holomorphic two-form specializing to the $j=1$ coefficient (6) divided by $dr$, nonzero there. This would give the pairing by positivity. Look also for algebraic mechanisms on the polar pencil using the one auxiliary column. A nonzero two-form on a moving surface alone does not suffice. Keep the [wave tests](cyclic-prym-wave-moment.md) in play.
+
+### Verification
+
+~~~sh
+python3 -B research/cyclic-triple-residual/cyclic_prym_polar_period.py
+~~~
+
+Use Python 3.10 or later with SymPy and PyYAML. Expect 36 plus 67 independent columns, the two complementary roots and a degree-five trace retaining 30 labels on the Fermat join. The geometric and period arguments require mathematical review.
+
+## Earlier checkpoint on three fibers
+
 **[Three fibers and one coefficient](cyclic-prym-three-fibers.md).** For review, the protected test is equivalent to a mismatch of two canonical extensions on a threefold over $h^6-t^6=4s^6$. Use $M=e^6s^6$, $L=e^3h^3$. Both extensions exist by Kollár injectivity. Formula (6) identifies the two components of the obstruction with the two full cubic covers. After pushforward against a two-form with the indicated torsion twist, read just $s h^5t^2$ or $s^5h^2t^2$. Formula (9) identifies the dual with restrictions to a general surface fiber. The two coefficient functionals are nonzero on the model spaces. The prescribed protected output is still open.
 
 ### Next calculation
