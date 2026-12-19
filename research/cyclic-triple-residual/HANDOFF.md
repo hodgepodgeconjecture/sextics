@@ -39,6 +39,22 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[Ten elliptic traces generate every rational divergence](cyclic-prym-elliptic-hessian.md).** For review, the full trace of second derivatives along elliptic curves through a variable point recovers the entire Hessian of one connection. Curvature gives back the differential. By adjunction the ten images give exactly the rational divergences. Equation (6) is equivalent to the [full wave test](cyclic-prym-wave.md#the-moving-term). For one traced representative of $vx$ all linear spatial multiples are simultaneously exact. The next three powers give three different kinds of elliptic contributions. The starting primitive remains open.
+
+### Next calculation
+
+Use **successive** elliptic moves with a new choice of line at the moving point. Test dominance of four moves, compute how the compact test returns under an independent translation at the fourth step, and look for a nonzero correction from a prefix of the chain. Also try to match the [moment ratios](cyclic-prym-wave-powers.md) in the full trace using powers on different lines or different marks. Keep the [constructive strategy](#research-priorities-across-restarts).
+
+### Verification
+
+~~~sh
+python3 -B research/cyclic-triple-residual/cyclic_prym_elliptic_hessian.py
+~~~
+
+Use Python 3.10 or later, NumPy and python-flint 0.9. Expect ten-row determinants 147 and 573 and individual determinants 808, 616, 560 and 183, 88, 989 modulo 1009. The geometric, field and family arguments need independent review.
+
+## Earlier checkpoint on two opposite motions
+
 **[Two opposite motions on a family of dimension 72](cyclic-prym-seventy-pair.md).** For review, a 72-dimensional irreducible family in the 92-dimensional invariant space contains the 49-dimensional rotation-fixed system in its closure. It escapes the cubic pullbacks. There are two opposite infinitesimal motions with nonzero invariant trace that lift through the mixed term. Both pure quadratic terms fail at the general presentation on this branch. The displacement of the fourfold itself is algebraic. The [preceding construction](cyclic-prym-seventy.md) supplies actual motions for all 70 rotation-fixed directions.
 
 ### Next calculation
