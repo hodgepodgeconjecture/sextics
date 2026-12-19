@@ -39,6 +39,24 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[Finite normal lifts](cyclic-prym-bundle-lifts.md).** For review, the surface route is equivalent to finding an ACM bundle on the spatial sextic with a finite lift and nonzero Serre pairing (1). Only the first normal derivative enters the pairing. Simple bundles require lifts just through order six. For a simple bundle other than a line bundle a chosen fifth lift determines the last coefficient of the sextic uniquely.
+
+The Clifford example lifts through order three at the protected coefficients. At this jet there is a rank-four $vx$ form on the first-order motions, which vanishes on imposing even the scalar part of order two. The open problem is to keep a **nonzero complete trace on the fixed member**.
+
+### Next calculation
+
+Try a coupled quadratic form in two variables with a third square times its discriminant, allowing the Gram matrix of the binary form to vary independently. Seek a motion in a family large enough for [propagation](cyclic-prym-cubic-locus.md), or a normal lift with two contributing motions along the prescribed last coefficient. Compare the [commuting pencils](cyclic-prym-commuting-pencils.md) and the [full wave equation](cyclic-prym-wave.md#the-moving-term).
+
+### Verification
+
+~~~sh
+python3 -B research/cyclic-triple-residual/cyclic_prym_bundle_lifts.py
+~~~
+
+Use Python 3.10 or later and python-flint 0.9. Expect norm coefficient $-2800/390513$, 14 terms at order four, projected dimensions $145,95,90$ and $vx$ ranks $8,4,0$ over the rationals. The geometric equivalence and comparison with the physical trace need independent review.
+
+## Earlier checkpoint on commuting pencils
+
 **[Commuting pencils](cyclic-prym-commuting-pencils.md).** For review, any successful surface correspondence can be sought as four commuting linear matrix pencils on the sextic, with the nonzero ordinary trace (2) over $T=0$. Conversely this suffices. The test permits arbitrary size and ramification. For distinct boundary points the off-diagonal terms can change the higher equations while keeping the first trace. After solving through order five, each connected block has one last scalar to kill.
 
 The constructed size-five block passes through the fixed fourfold. The sum is nonzero on the two-parameter contact space, where the last scalar varies. For the motions inside the fixed member all five terms are nonzero but cancel. A Fermat example has nonzero complete trace for two motions on one fixed comparison member. The general fixed-member construction is open.
