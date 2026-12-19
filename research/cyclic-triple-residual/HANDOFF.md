@@ -39,6 +39,24 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[Four critical values](cyclic-prym-critical-marks.md) and [closed weights in normal coordinates](cyclic-prym-normal-weights.md).** For review, the conjugate cubics on a weighted line give four genuinely moving elliptic points. The new equations are a symmetric matrix contraction and a double divergence in three algebraic coordinates. Allowing a change of just the fourth mark over finite extensions and finite sums gives an equivalent test for the full certificate. With the four specified marks the sum of forms can match all 26 compact inputs exactly, including after the ordering trace. Two diagonal corrections give closedness through Taylor degree four at a specified branch. The scalar restriction fails, and global closedness remains open.
+
+A compact example has a nonzero trace using the fourth mark, where the first three cannot work. It uses an inverse character on a surface and a moving elliptic sum. This example is separate from the protected member.
+
+### Next calculation
+
+Seek this surface contribution on the protected frame or an enlargement. Use the diagonal identity (5) of the normal coordinate note to construct a globally closed correction. In particular try a fourth mark that separates after passing to a surface and a curve, or use the full symmetric matrix. Aim for an identity of functions that propagates, since a finite Taylor block alone does not give a certificate. Keep the [full wave problem](cyclic-prym-wave.md#the-moving-term) and [constructive strategy](#research-priorities-across-restarts).
+
+### Verification
+
+~~~sh
+python3 -B research/cyclic-triple-residual/cyclic_prym_critical_marks.py
+~~~
+
+Use Python 3.10 or later with NumPy and python-flint 0.9. Expect determinants 8 and 9, critical values 2, 5, 16, 13, Hessian determinant 4 and ranks 26, 26, 35 with correction determinant 7. The geometric, cohomological and lifting arguments need independent review.
+
+## Earlier checkpoint on paths and pairings
+
 **[Paths between the labels in a paired elliptic trace](cyclic-prym-mark-paths.md).** For review, with locally quasi-finite evaluations, distinct curves and the full sum over independent point and line rotations, the paired matrix is positive semidefinite on an arbitrary incidence graph. Dimension forces a path in each nonzero mixed pairing. This still applies after cutting by sums of marks if one uses the entire general fiber. For a fourfold the only remaining zero-norm test beyond identities comes from a nondominant evaluation. This explains why the [nonzero return of moving differences](cyclic-prym-elliptic-steps.md) does not settle support.
 
 ### Next calculation
