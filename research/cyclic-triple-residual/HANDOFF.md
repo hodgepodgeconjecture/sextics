@@ -39,6 +39,22 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[Successive moves and nonzero returns of differences](cyclic-prym-elliptic-steps.md).** For review, move four times and choose a fifth line through the endpoint. The translated evaluation minus the original one gives four mutually orthogonal contributions with strictly positive degree coefficients after the paired compact return on all of $V$. This uses the full sum over re-framings. Pairing a single difference with the original gives zero. With three steps the correction (5) has zero self-pairing, and proving it nonzero in cohomology would suffice. This is still open.
+
+### Next calculation
+
+Study the partial transpose for successive lines with correlated marks. Determine when the frame phases and the equalities at the common points reduce it to a sum of norms. Look for an incidence breaking this reduction or a nontrivial equality case. Retain the [traced differential operators](cyclic-prym-elliptic-hessian.md), the [full wave problem](cyclic-prym-wave.md#the-moving-term) and the [constructive strategy](#research-priorities-across-restarts).
+
+### Verification
+
+~~~sh
+python3 -B research/cyclic-triple-residual/cyclic_prym_elliptic_steps.py
+~~~
+
+Use Python 3.10 or later with python-flint 0.9. Expect direction minors 1, 2, 1, 1, 12 and mark minors 12, 11, 12, 6, 7 modulo 13. The geometric and compact arguments need independent review.
+
+## Earlier checkpoint on the elliptic Hessian
+
 **[Ten elliptic traces generate every rational divergence](cyclic-prym-elliptic-hessian.md).** For review, the full trace of second derivatives along elliptic curves through a variable point recovers the entire Hessian of one connection. Curvature gives back the differential. By adjunction the ten images give exactly the rational divergences. Equation (6) is equivalent to the [full wave test](cyclic-prym-wave.md#the-moving-term). For one traced representative of $vx$ all linear spatial multiples are simultaneously exact. The next three powers give three different kinds of elliptic contributions. The starting primitive remains open.
 
 ### Next calculation
