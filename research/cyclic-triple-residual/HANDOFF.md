@@ -39,6 +39,22 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[Horizontal jets for all 67 contacts](cyclic-prym-horizontal-jets.md).** For review, on the protected member the ratio $r=T/T'$ gives an explicit contact formula (8) including every partner, one double pole and three simple poles. For any $N\ge2$ we construct a section of degree $(N+2)(5N+12)$ with 67 independent vectors of holomorphic two-forms on the four smooth central surfaces. They extend as absolute closed two-forms through order $N$. Formula (10) transports the prescribed coefficients through ramification. Pairing with their local conjugates gives a positive definite sum after including all sheets. The chosen smooth completion has **zero** global trace. No test class from a single global two-form has been found. The protected certificate remains open.
+
+### Next calculation
+
+Seek one global two-form with nonzero pairing in (8). A concrete idea is to replace (9) by transport to a fixed surface via an algebraic correspondence. Check that the full trace back does not annihilate the chosen class. Preserving the entire plane projection in (9) risks cancellation when the two covers of the plane are independent, so allow the plane to move. An alternative is a singular completion with nonzero fixed part in the [period test](cyclic-prym-polar-period.md). Retain the [full wave test](cyclic-prym-wave-moment.md). Increasing the local order alone is insufficient.
+
+### Verification
+
+~~~sh
+python3 -B research/cyclic-triple-residual/cyclic_prym_horizontal_jets.py
+~~~
+
+Use Python 3.10 or later with SymPy, PyYAML and python-flint 0.9. Expect rational Hermite congruences, series of order six modulo 1009, ranks 56 and 67 on 216 rows. The all-order bounds with varying degree, Hodge and contact arguments require mathematical review.
+
+## Earlier checkpoint on polar periods
+
 **[A constant period on a polar pencil](cyclic-prym-polar-period.md).** For review, on a proposed prime $F=D=0$ use the full surface $F=D=F_{a-sb}=0$ for two general constant directions $a,b$. The residue with numerator $u^3x^3D_{a-sb}$ contributes precisely when its minimal Picard–Fuchs equation has the constant solution one. In a sufficiently ample pencil on a resolution a single auxiliary residue generates the varying part by differentiation. Appending the 67 protected columns gives rank gain zero or 67. On the ratio pencil $[T:T']$ with complementary root use (6)–(8), taking the leading coefficient of an affine period for a double pole. All tests include the complete trace. The Fermat join gives a nonzero answer on all 100 products of cubics. The protected certificate is open.
 
 ### Next calculation
