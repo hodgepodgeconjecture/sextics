@@ -39,6 +39,22 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[Paths between the labels in a paired elliptic trace](cyclic-prym-mark-paths.md).** For review, with locally quasi-finite evaluations, distinct curves and the full sum over independent point and line rotations, the paired matrix is positive semidefinite on an arbitrary incidence graph. Dimension forces a path in each nonzero mixed pairing. This still applies after cutting by sums of marks if one uses the entire general fiber. For a fourfold the only remaining zero-norm test beyond identities comes from a nondominant evaluation. This explains why the [nonzero return of moving differences](cyclic-prym-elliptic-steps.md) does not settle support.
+
+### Next calculation
+
+Seek a **correlated** moving relation. Try the two weighted lines on the same spatial line with cubics $Z$ and $-Z-L$ and use the transition of their two frames, including singular or split choices of a mark. Look for a nonzero pairing on one distinguished component. Keep the [traced differential operators](cyclic-prym-elliptic-hessian.md), the [full wave problem](cyclic-prym-wave.md#the-moving-term) and the [constructive strategy](#research-priorities-across-restarts).
+
+### Verification
+
+~~~sh
+python3 -B research/cyclic-triple-residual/cyclic_prym_mark_paths.py
+~~~
+
+Use Python 3.10 or later. The last two phase counts are 534 and 16000 with 12 and 0 surviving patterns. The script checks finite examples. The general dimension, cohomology and positivity arguments require independent review.
+
+## Earlier checkpoint on successive moves
+
 **[Successive moves and nonzero returns of differences](cyclic-prym-elliptic-steps.md).** For review, move four times and choose a fifth line through the endpoint. The translated evaluation minus the original one gives four mutually orthogonal contributions with strictly positive degree coefficients after the paired compact return on all of $V$. This uses the full sum over re-framings. Pairing a single difference with the original gives zero. With three steps the correction (5) has zero self-pairing, and proving it nonzero in cohomology would suffice. This is still open.
 
 ### Next calculation
