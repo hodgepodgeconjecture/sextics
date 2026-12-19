@@ -39,6 +39,24 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[Spatial determinant curve](cyclic-prym-spatial-determinant.md).** For review, on $T=0$ an actual determinant curve supplies the invariant 32-dimensional part of degree three for the two spatial symmetries. The supported projector specializes across the smooth 17-coefficient family. Pairing with $T=t v$ gives the full **infinitesimal** alternating trace $vT(2T^3+L)P$ up to a nonzero factor. It detects all thirteen spatial sextic probes of weight $(3,0)$ as the curve varies, including $u^3x^3$.
+
+This time the mixed matrix expression reaches the protected sector. The normal motion is only through order two. For this determinant presentation the term $v^3uwy$ obstructs continuation on $T=t v$ in order three. Along the whole curve the only common first-order displacements of the two symmetry-breaking weights are in the Jacobian ideal. No actual surface or protected certificate follows yet.
+
+### Next calculation
+
+Use the spatial correspondence to construct a second motion with more freedom than a scalar translate of the hyperplane. Test changes of the normal endomorphism and motions on a covering divisor, or transfer the relation directly to the [wave equation](cyclic-prym-wave.md#the-moving-term). Keep the full alternating trace as the detector. Compare the [enlarged family](cyclic-prym-cubic-locus.md) and the deformation method below.
+
+### Verification
+
+~~~sh
+python3 -B research/cyclic-triple-residual/cyclic_prym_spatial_determinant.py
+~~~
+
+Use Python 3.10 or later, NumPy and python-flint 0.9. Expect the four stacked ranks $16,13,11,11$ and the independent degree-20 ranks $613,614$. The geometric proof requires review.
+
+## Earlier checkpoint on full matrix lifts
+
 **[Full quaternion matrix](cyclic-prym-quaternion-lifts.md).** At the specified point of the protected member the invariant, rotation-fixed matrix problem has seven tangent parameters after changes of bases. For review, the Atiyah class obstruction pairing bounds the remaining local equations by two. The four original motions lie on an actual component of dimension at least five. Every additional direction increases the complete trace rank from five to at least six at ordinary points. This is still in $W$.
 
 The full matrix allows an extra ambient velocity outside the cubic pullbacks. In sector $P_1$ the codimension of liftable velocities is four instead of five. The gain is first-order. The [enlarged family construction](cyclic-prym-quaternion.md#preserving-a-contributing-plane-on-an-enlarged-family) and the [normal bundle criterion](cyclic-prym-bundle-lifts.md) still need a contributing surface in the correct family. The protected pair $V$ and the certificate remain open.
