@@ -39,6 +39,24 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[A rational trace on the discriminant](cyclic-prym-surface-trace.md).** For review, a surface parametrizing a successful family of curves in $X$ is equivalent to a point on a sextic twist over a curve of weighted lines, with nonzero ordinary trace (1). The parameters of the surface are allowed to be algebraic over the field of lines. All extra covers of the generic curve can be removed. Equivalently one can seek an algebraic period for a specified relative one-form. This suffices for the protected certificate. The converse from general divisor support is open.
+
+On the fixed member the discriminant terms in (3) give 26 independent coefficients on one germ. The sum over all branches can still vanish. A separate exact example has nonzero trace and shows how additional moving poles enter after duplication.
+
+### Next calculation
+
+Construct a point with nonzero **total** trace. Use the three sums (3) and (4) to try to retain a contribution at a distinguished moving branch. In particular look for a family on which the section specializes at a controlled set of points, with the other points related by symmetry or a trace identity. Keep the [closed weight construction](cyclic-prym-normal-weights.md) and [full wave problem](cyclic-prym-wave.md#the-moving-term) available for use beyond surface sources.
+
+### Verification
+
+~~~sh
+python3 -B research/cyclic-triple-residual/cyclic_prym_surface_trace.py
+~~~
+
+Use Python 3.10 or later with NumPy and python-flint 0.9. Expect evaluation determinant 8, Jacobian determinant 16, rank 26 in order six with minor 9, and the four entries $(-3,6,3,-6)/5$ on the separate example. The geometric, period and lifting arguments need independent review.
+
+## Earlier checkpoint on four critical values
+
 **[Four critical values](cyclic-prym-critical-marks.md) and [closed weights in normal coordinates](cyclic-prym-normal-weights.md).** For review, the conjugate cubics on a weighted line give four genuinely moving elliptic points. The new equations are a symmetric matrix contraction and a double divergence in three algebraic coordinates. Allowing a change of just the fourth mark over finite extensions and finite sums gives an equivalent test for the full certificate. With the four specified marks the sum of forms can match all 26 compact inputs exactly, including after the ordering trace. Two diagonal corrections give closedness through Taylor degree four at a specified branch. The scalar restriction fails, and global closedness remains open.
 
 A compact example has a nonzero trace using the fourth mark, where the first three cannot work. It uses an inverse character on a surface and a moving elliptic sum. This example is separate from the protected member.
