@@ -39,6 +39,22 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[Two points on one elliptic curve](cyclic-prym-wave-elliptic-pairs.md).** For review, the full problem has a test on a family of genus-ten curves. Move the second point on a plane cubic, solve a 55 by 55 system and differentiate once. The new representative (7) has a holomorphic last factor. Its ordinary field trace over all eleven companion points gives twelve times the starting residue class. A single further weighted moment of the specified forms detects all 67 inputs, with determinant 17 modulo 101. This proves nonvanishing of the traced **representatives**. The multiplier is proved before the last weighting. There is no nonvanishing claim for their field classes and no supporting divisor yet.
+
+### Next calculation
+
+Construct a moving relation for (11) of the new note. Test the third point on the same elliptic curve and a third-kind differential on the genus-ten fiber. Account for the movement of all the points before taking (9). In particular seek weights varying across the three cubic roots. Continue the [constructive strategy](#research-priorities-across-restarts), retaining the [full wave test](cyclic-prym-wave.md#the-moving-term), [summed trace](cyclic-prym-wave-summed.md) and [first normal order](cyclic-prym-wave-mellin.md#the-test).
+
+### Verification
+
+~~~sh
+python3 -B research/cyclic-triple-residual/cyclic_prym_wave_elliptic_pairs.py
+~~~
+
+Use Python 3.10 or later with python-flint 0.9. Expect 24 simple branch points, two sequences of ranks ending in 67, protected values 54, 69, 3 and rank and determinant 67, 17. The general mathematical arguments need independent review.
+
+## Earlier checkpoint on one Mellin moment
+
 **[One moment and a congruence](cyclic-prym-wave-mellin.md).** For review, a single moment identity propagates all positive powers by shifts in six auxiliary variables. There is an explicit parametrization of its entire kernel. A first-order congruence on the original sextic completes an equivalent test for the [protected certificate](../../data/cyclic-triple-residual/instance.rec). The slope $S$ can always be chosen in the pure sixth powers along four directions. The conversion to and from a rational field primitive is direct. A product of 432 translates on the protected member gives all the moment identities and the order-zero part of the congruence. The first-order error is nonzero and the protected problem remains open.
 
 ### Next calculation
