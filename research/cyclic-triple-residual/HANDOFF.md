@@ -39,6 +39,24 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[Pencil of spatial sections](cyclic-prym-spatial-pencil.md).** For review, the two invariant holomorphic three-forms generate all 96 invariant directions on $T=c v$ under differentiation. The Gysin projection of a threefold factors through the fixed part of the surface sections. A contributing map needs a quotient $V(1)$ there. A positive test uses the $x$-volume on the branch, the spatial velocity and one restricted class, with a scheme version at singular fibers.
+
+In particular any curve family in this pencil has zero protected trace, including integrations of the two speeds that preserve the spectral support. The infinitesimal result below still holds. The protected certificate remains open.
+
+### Next calculation
+
+Construct a family with both $T/v$ and [$u/w$](cyclic-prym-transverse.md#a-condition-on-a-supporting-threefold) nonconstant on the contributing curve. Look for a moving pencil on which one can use the spatial determinant correspondence, or an enlargement with a propagating relation. Test the sum over the entire fiber in the fixed part. Compare the [commuting pencils](cyclic-prym-commuting-pencils.md), [wave equation](cyclic-prym-wave.md#the-moving-term) and [enlarged family](cyclic-prym-cubic-locus.md).
+
+### Verification
+
+~~~sh
+python3 -B research/cyclic-triple-residual/cyclic_prym_spatial_pencil.py
+~~~
+
+Use Python 3.10 or later, NumPy, SciPy and python-flint 0.9. Expect both reductions to agree, with determinants 939, 1023 and 10822. The cohomological arguments require mathematical review.
+
+## Earlier checkpoint on two speeds
+
 **[Two normal speeds](cyclic-prym-spatial-branches.md).** For review, a quartic chosen by a 19-row linear system and two branches with speeds $v,\omega v$ give a third-order lift of all thirteen protected infinitesimal trace directions along the spatial determinant curve. The common cube absorbs the old obstruction. The difference $1-\omega$ survives the full alternating trace. The spatial square can be solved algebraically to all orders.
 
 There is a separate commutator condition. At order four its coefficient for this jet cannot be removed even by general matrix corrections. Thus we still need actual motions on the fourfold. Neither the surface nor the protected certificate has been obtained.
