@@ -39,6 +39,25 @@ Work on the full [wave equation (8)](cyclic-prym-wave.md#the-moving-term), inclu
 
 ## Active checkpoint and next calculation
 
+**[Full quaternion matrix](cyclic-prym-quaternion-lifts.md).** At the specified point of the protected member the invariant, rotation-fixed matrix problem has seven tangent parameters after changes of bases. For review, the Atiyah class obstruction pairing bounds the remaining local equations by two. The four original motions lie on an actual component of dimension at least five. Every additional direction increases the complete trace rank from five to at least six at ordinary points. This is still in $W$.
+
+The full matrix allows an extra ambient velocity outside the cubic pullbacks. In sector $P_1$ the codimension of liftable velocities is four instead of five. The gain is first-order. The [enlarged family construction](cyclic-prym-quaternion.md#preserving-a-contributing-plane-on-an-enlarged-family) and the [normal bundle criterion](cyclic-prym-bundle-lifts.md) still need a contributing surface in the correct family. The protected pair $V$ and the certificate remain open.
+
+### Next calculation
+
+Use right multiplication and the trace pairing to integrate motions beyond the norm formula. Try to identify the additional parameters geometrically, to obtain a common transverse ambient displacement on a contributing surface, or to force it by an obstruction-space bound. In particular test motions for which the residual obstruction classes pair trivially with the right multiplications. Compare the [wave equation](cyclic-prym-wave.md#the-moving-term).
+
+### Verification
+
+~~~sh
+python3 -B research/cyclic-triple-residual/cyclic_prym_quaternion.py
+python3 -B research/cyclic-triple-residual/cyclic_prym_quaternion_lifts.py
+~~~
+
+Use Python 3.10 or later, NumPy and python-flint 0.9. The second replay uses the first module. Expect the six rows of the even term table and final ranks $7,5,3$ modulo five. The deformation, dimension and trace comparisons require independent review.
+
+## Earlier checkpoint on the quaternion norm
+
 **[Quaternion norm](cyclic-prym-quaternion.md).** For review, four actual motions at the protected member have five independent full traces in the rotation-fixed summand $W$. The sixth pair keeps the rank-three quadric fixed and contributes zero. Any other tangent plane works in this slice. For such a plane there is an enlarged family of dimension at least 59 carrying both infinitesimal motions and the nonzero matrix test. It leaves the cubic pullbacks and admits the propagation argument. Actual surfaces with the member fixed on that enlarged family are still missing.
 
 ### Next calculation
